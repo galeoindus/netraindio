@@ -17,6 +17,7 @@ import { detectScript, SCRIPT_NAMES } from './nlp/script.js';
 import { getPack, listLanguages, summarise, PACKS } from './languages/registry.js';
 import { NAMES } from './nlp/names.js';
 import { GRAMMAR } from './languages/grammar.generated.js';
+import { SECURITY_HEADERS } from './security.js';
 
 const MAX_TEXT = 2000;
 const WINDOW_MS = 60_000;
@@ -30,6 +31,7 @@ function json(data, status = 200) {
   return new Response(JSON.stringify(data, null, 2), {
     status,
     headers: {
+      ...SECURITY_HEADERS,
       'content-type': 'application/json; charset=utf-8',
       'access-control-allow-origin': '*',
       'access-control-allow-headers': 'content-type',
@@ -82,6 +84,7 @@ export async function handleApi(request, app) {
     return new Response(null, {
       status: 204,
       headers: {
+        ...SECURITY_HEADERS,
         'access-control-allow-origin': '*',
         'access-control-allow-headers': 'content-type',
         'access-control-allow-methods': 'GET,POST,OPTIONS',

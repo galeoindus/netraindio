@@ -20,6 +20,7 @@ const MODULES = [
   'src/languages/names.generated.js',
   'src/languages/grammar.generated.js',
   'src/languages/registry.js',
+  'src/security.js',
   'src/nlp/identify.js',
   'src/nlp/names.js',
   'src/translate/grammar.js',
