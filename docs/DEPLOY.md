@@ -2,7 +2,35 @@
 
 One Worker serves both the API and the page, from one bundle. That is deliberate: the most common failure in a project like this is a deployed page whose API is not there.
 
-## Where it is published right now
+## Cloudflare Pages (the live site)
+
+**https://netraindio.pages.dev** — project `netraindio`, built from this repository.
+
+The project was created with an **empty build command and no output directory**, so
+Pages was publishing the repository root: `README.md`, `src/` and `public/` as loose
+files, with no `_worker.js` and therefore no API. Every request to `/api/*` was a 404.
+
+It is now configured as:
+
+| Setting | Value |
+|---|---|
+| Build command | `npm run build:pages` |
+| Build output directory | `dist` |
+| Root directory | *(repository root)* |
+
+`npm run build:pages` regenerates the packs, bundles the engine into `dist/_worker.js`
+(Pages advanced mode) and copies the static files beside it, plus a `404.html`. Pages
+then routes every request through that worker: `/api/*` is answered by the engine, and
+static files fall through to the asset handler.
+
+To publish by hand instead of by push:
+
+```bash
+npm run build:pages
+npx wrangler pages deploy dist --project-name netraindio
+```
+
+## Where else it is published
 
 **https://netraindio.bholaero1980.workers.dev** — Worker `netraindio`, account `b416a8a9dfc940e61b28938c132052f5`, deployed at 100% traffic with the `workers.dev` route enabled.
 
