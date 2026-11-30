@@ -12,6 +12,7 @@ import { readFile } from 'node:fs/promises';
 import { extname, join, normalize as normalizePath, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createApp, handleApi } from '../src/server.js';
+import { SECURITY_HEADERS } from '../src/security.js';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const PUBLIC = resolve(ROOT, 'public');
@@ -55,11 +56,17 @@ const server = createServer(async (req, res) => {
       return;
     }
     const data = await readFile(file);
-    res.writeHead(200, { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream' });
+    // The same headers the Worker sends, so a policy that would break the page
+    // breaks it here rather than after the deploy.
+    res.writeHead(200, {
+      ...SECURITY_HEADERS,
+      'content-type': TYPES[extname(file)] ?? 'application/octet-stream',
+    });
     res.end(data);
-  } catch (error) {
+  } catch {
+    // Do not echo the filesystem path back: a 404 is a 404.
     res.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' });
-    res.end(`Not found: ${error.message}`);
+    res.end('Not found');
   }
 });
 
