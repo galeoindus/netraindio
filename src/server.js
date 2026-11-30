@@ -58,9 +58,13 @@ function limited(app, key) {
 
 const MAX_BODY = 64 * 1024;
 
+// A frozen sentinel, not a `{ tooLarge: true }` literal: a client that sends
+// `{"tooLarge":true}` would otherwise be answered 413 for its own JSON.
+const TOO_LARGE = Object.freeze({ tooLarge: true });
+
 async function body(request) {
   const declared = Number(request.headers.get('content-length') ?? 0);
-  if (declared > MAX_BODY) return { tooLarge: true };
+  if (declared > MAX_BODY) return TOO_LARGE;
   let raw;
   try {
     raw = await request.text();
@@ -68,7 +72,7 @@ async function body(request) {
     return null;
   }
   // A streamed body carries no content-length, so measure it as well.
-  if (raw.length > MAX_BODY) return { tooLarge: true };
+  if (raw.length > MAX_BODY) return TOO_LARGE;
   try {
     return JSON.parse(raw);
   } catch {
@@ -175,7 +179,7 @@ export async function handleApi(request, app) {
     if (url.pathname === '/api/translate') {
       if (request.method !== 'POST') return json({ error: 'Use POST with {"text":"...","to":"hi"}' }, 405);
       const payload = await body(request);
-      if (payload?.tooLarge) return json({ error: `Body must be under ${MAX_BODY} bytes.` }, 413);
+      if (payload === TOO_LARGE) return json({ error: `Body must be under ${MAX_BODY} bytes.` }, 413);
       if (!payload) return json({ error: 'Body must be JSON.' }, 400);
       const raw = String(payload.text ?? '');
       const text = raw.slice(0, MAX_TEXT);
@@ -192,7 +196,7 @@ export async function handleApi(request, app) {
     if (url.pathname === '/api/ask') {
       if (request.method !== 'POST') return json({ error: 'Use POST with {"text":"..."}' }, 405);
       const payload = await body(request);
-      if (payload?.tooLarge) return json({ error: `Body must be under ${MAX_BODY} bytes.` }, 413);
+      if (payload === TOO_LARGE) return json({ error: `Body must be under ${MAX_BODY} bytes.` }, 413);
       if (!payload) return json({ error: 'Body must be JSON.' }, 400);
       const text = String(payload.text ?? '').slice(0, MAX_TEXT);
       if (!text.trim()) return json({ error: 'text is required' }, 400);

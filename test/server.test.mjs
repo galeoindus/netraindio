@@ -98,3 +98,20 @@ test('unknown routes and CORS preflight behave', async () => {
   );
   assert.equal(preflight.status, 204);
 });
+
+test('a body over the limit is refused, and a payload naming the sentinel is not', async () => {
+  const big = await handleApi(
+    new Request('https://netraindio.test/api/translate', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ text: 'x'.repeat(70 * 1024), to: 'ta' }),
+    }),
+    app,
+  );
+  assert.equal(big.status, 413);
+
+  // The size guard is a sentinel, so a client may use this key in its own JSON.
+  const named = await post('/api/translate', { text: 'water', to: 'ta', tooLarge: true });
+  assert.equal(named.status, 200);
+  assert.equal((await named.json()).ok, true);
+});
