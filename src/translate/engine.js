@@ -177,6 +177,23 @@ function brief(pack) {
   };
 }
 
+/**
+ * A danda replaces a sentence-final full stop — not the dots in an ellipsis and not
+ * the separator in 3.5. Both are parked on a placeholder, swapped back afterwards.
+ */
+function toDanda(text) {
+  const parked = [];
+  const hold = (match) => {
+    parked.push(match);
+    return `\u0000${parked.length - 1}\u0000`;
+  };
+  return text
+    .replace(/\.{2,}/g, hold)
+    .replace(/(?<=\d)\.(?=\d)/g, hold)
+    .replace(/\./g, '।')
+    .replace(/\u0000(\d+)\u0000/g, (_, index) => parked[Number(index)]);
+}
+
 function render(units, target) {
   let out = '';
   for (const unit of units) {
@@ -188,7 +205,7 @@ function render(units, target) {
     out += unit.surface;
   }
   let text = out.replace(/\s+([.,!?;:])/g, '$1').replace(/\s+/g, ' ').trim();
-  if (target.punctuation === 'danda') text = text.replace(/\./g, '।');
+  if (target.punctuation === 'danda') text = toDanda(text);
   if (target.direction === 'rtl') text = text.replace(/\?/g, '؟');
   return text;
 }

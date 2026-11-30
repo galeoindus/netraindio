@@ -4,7 +4,7 @@
 
 Zero npm dependencies. Zero vendor SDKs. No model, no API key, no per-request cost. The language data, the engine and the interface are all in this repository.
 
-**Live:** https://netraindio.movaindia.workers.dev
+**Live:** https://netraindio.bholaero1980.workers.dev
 
 ---
 
