@@ -18,6 +18,11 @@ It is now configured as:
 | Build output directory | `dist` |
 | Root directory | *(repository root)* |
 
+Security headers are sent twice over, because two layers answer requests:
+`public/_headers` covers static assets served by the asset layer, and
+`src/security.js` sets the same table on every response the Worker builds — a
+`_headers` file never reaches a response a Worker generates.
+
 `npm run build:pages` regenerates the packs, bundles the engine into `dist/_worker.js`
 (Pages advanced mode) and copies the static files beside it, plus a `404.html`. Pages
 then routes every request through that worker: `/api/*` is answered by the engine, and
@@ -46,7 +51,13 @@ To make a push publish automatically, pick one:
 
 Until one of those exists, publish by hand with the two commands below.
 
-## Cloudflare Workers (what the live site uses)
+## Cloudflare Workers (a second home, published by hand)
+
+The Worker is the same bundle Pages serves. `.github/workflows/deploy.yml` will
+publish it on a push to `main`, but only when the repository holds
+`CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`; without them the job prints a
+notice and skips rather than failing, so a push updates the Pages site and leaves
+this one alone. `npm run deploy` publishes it from a machine that is logged in.
 
 ```bash
 npm run deploy
@@ -95,7 +106,8 @@ The API is a single exported handler and the page is static, so the system also 
 1. rebuild the packs and **fail if the committed files drifted** from `_concepts.json`;
 2. validate every pack (schema, script ranges, duplicate surface forms);
 3. run the test suite on Node 22 and 24;
-4. build the Worker bundle, so a bundling break is caught before deploy.
+4. build the Worker bundle, so a bundling break is caught before deploy;
+5. build the Pages directory, so the publish path is exercised on every push.
 
 ## Rolling back
 
