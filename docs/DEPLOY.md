@@ -1,68 +1,58 @@
-# Deploy for free
+# Deploy
 
-## Cloudflare Workers (the live demo)
+One Worker serves both the API and the page, from one bundle. That is deliberate: the most common failure in a project like this is a deployed page whose API is not there.
 
-```bash
-npm run build          # dist/worker.js, built by our own flattener
-npx wrangler login     # free account, no card
-npx wrangler deploy    # reads wrangler.toml, binds AI + assets
-```
-
-### Moving to a new Cloudflare account
-
-A Worker belongs to the account that deployed it, so a new account starts with
-none — and the things that fail first are never the code:
-
-| Symptom | Cause | Fix |
-|---|---|---|
-| `Authentication error` / `10000` | the API token belongs to the old account | `npx wrangler login` again, or make a new token |
-| `Could not find account` / wrong account id | `CLOUDFLARE_ACCOUNT_ID` still points at the deleted account | copy the id from Workers & Pages → Account ID |
-| `binding AI not found` / `AI is not enabled` | Workers AI is off in the new account | dashboard → Workers AI → Enable |
-| `assets directory not found` | `wrangler deploy` ran outside the repository | run it from the repository root |
-| the site still shows the old build | the old account's route/custom domain is gone | the new Worker answers on `<name>.<subdomain>.workers.dev` |
-
-`wrangler deploy` creates the Worker on the first successful run, so there is no
-"project not found" step here. The workflow in `.github/workflows/deploy.yml`
-does the same on every push once `CLOUDFLARE_API_TOKEN` and
-`CLOUDFLARE_ACCOUNT_ID` are set as repository secrets.
-
-Free plan: 100,000 requests/day, static assets, HTTPS on `*.workers.dev`, and a
-daily Workers AI allowance for the model.
-
-Turn the model off (rule planner only) by deleting the `[ai]` block from
-`wrangler.toml` and redeploying.
-
-## Your own machine
+## Cloudflare Workers (what the live site uses)
 
 ```bash
-npm start                                   # http://localhost:8789
-LOCAL_LLM_URL=http://127.0.0.1:11434 npm start   # with a local model
+npm run deploy
 ```
 
-## Verify a deployment
+That runs, in order:
+
+1. `npm run languages` — regenerate every pack from the concept table;
+2. `npm run build` — flatten `src/` + `worker/` into `dist/worker.js` with the packs and the static files embedded;
+3. `npx wrangler deploy` — publish.
+
+First time only:
 
 ```bash
-curl -s https://your-app.workers.dev/api/health | jq '{model, tools: (.tools|length)}'
-
-curl -s -X POST https://your-app.workers.dev/api/run \
-  -H 'content-type: application/json' \
-  -d '{"goal":"what is 23*47+12"}' | jq '{status, answer, steps: (.steps|length)}'
-
-curl -s -X POST https://your-app.workers.dev/api/run \
-  -H 'content-type: application/json' \
-  -d '{"goal":"https://example.com पढ़ो","mode":"plan"}' | jq '{status, plan}'
+npx wrangler login
 ```
 
-## Limits on the free tier
+`wrangler.toml` needs no AI binding, no KV, no R2 and no secrets. The whole system is the bundle.
 
-- 30 runs/minute per IP per isolate (`src/server.js`).
-- 8 steps per run, 3 per subagent, 12-second fetch timeout.
-- Event log and sessions live in isolate memory; they vanish on redeploy. For
-  durable history, bind KV or R2 and swap the store in `src/server.js`.
-- Workers AI has a daily allowance; when it is exhausted the harness falls back
-  to the rule planner instead of failing.
+### What the bundle contains
 
-## Cost
+`scripts/build-worker.mjs` concatenates the modules in dependency order (they have unique top-level names, so stripping `import`/`export` is exact) and appends the contents of `public/` as an asset table. `worker/index.js` serves `/api/*` through `src/server.js` and everything else from that table, falling back to the `ASSETS` binding when the platform provides one.
 
-Nothing here bills at this size. The only outbound traffic is RSS feeds and the
-pages you ask the agent to read.
+### Verify after deploying
+
+```bash
+curl -s https://<your-worker>.workers.dev/api/health | head -20
+curl -s https://<your-worker>.workers.dev/api/translate \
+  -H 'content-type: application/json' -d '{"text":"good morning","to":"ta"}'
+```
+
+`/api/health` should report `"kind": "translator"` and a catalogue of 23 packs.
+
+## Anywhere else
+
+The API is a single exported handler and the page is static, so the system also runs as:
+
+- **A local server** — `npm start` (port 8787, no dependencies).
+- **Any Node host** — import `createApp` and `handleApi` from `src/server.js`.
+- **Any static host + a function** — publish `public/` as static files and route `/api/*` to the same handler. Nothing in the engine touches the filesystem or the network at request time.
+
+## Continuous integration
+
+`.github/workflows/ci.yml` runs on every push and pull request:
+
+1. rebuild the packs and **fail if the committed files drifted** from `_concepts.json`;
+2. validate every pack (schema, script ranges, duplicate surface forms);
+3. run the test suite on Node 22 and 24;
+4. build the Worker bundle, so a bundling break is caught before deploy.
+
+## Rolling back
+
+The packs are data and the engine is code, so the two roll back independently. Revert a pack commit to restore vocabulary without touching the pipeline; revert an engine commit to restore behaviour with the data intact.

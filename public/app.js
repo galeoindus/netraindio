@@ -1,369 +1,491 @@
 /**
- * app.js — netraindio workbench. Plain browser JavaScript, no framework, no CDN.
+ * public/app.js — the interface.
  *
- * Interface rules taken from the agent products that got this right:
- * a live step ledger, tool cards with arguments and durations, reasoning behind
- * a disclosure, an editable plan behind an approval gate, and a
- * verified / assumed / could-not-do footer on every result.
+ * Everything it shows comes from the API: the packs list, the concept space, and the
+ * per-request pipeline trace. No translation logic lives here, so the browser and the
+ * terminal cannot disagree about what the engine did.
  */
 
-const state = {
-  sessionId: newSessionId(),
-  mode: 'agent',
-  busy: false,
-  lastGoal: '',
-  plan: [],
-  artifacts: {},
-  events: [],
-  steps: [],
-};
-
 const $ = (id) => document.getElementById(id);
-const el = {
-  thread: $('thread'), intro: $('intro'), starters: $('starters'),
-  form: $('composer'), goal: $('goal'), send: $('send'), effort: $('effort'),
-  dot: $('status-dot'), statusText: $('status-text'),
-  modelChip: $('model-chip'), themeBtn: $('theme-btn'),
-  sessions: $('session-list'), newRun: $('new-run'),
-  paneArtifacts: $('pane-artifacts'), panePlan: $('pane-plan'), paneEvents: $('pane-events'),
+
+const state = {
+  languages: [],
+  source: 'auto',
+  target: 'hi',
+  lastResult: null,
+  busy: false,
 };
 
-const STARTERS = [
-  'Read https://example.com and summarise it',
-  'What is happening in cricket news?',
-  'Convert 12 km to miles',
-  'What time is it in Delhi?',
-  '(1200-950)/950*100',
-  'Save a note: RBI meeting tomorrow',
-];
+/* ── small helpers ─────────────────────────────────────────── */
 
-const newSessionId = () => (crypto.randomUUID ? crypto.randomUUID() : `s-${Date.now()}`);
-const esc = (v) => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const prose = (text) => esc(text).split(/\n{2,}/).map((p) => `<p>${p.replace(/\n/g, '<br />')}</p>`).join('');
-
-/* ── status ─────────────────────────────────────────────── */
-function setStatus(kind, text) {
-  el.dot.className = `dot ${kind}`;
-  el.statusText.textContent = text;
+function el(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text != null) node.textContent = text;
+  return node;
 }
 
-/* ── cards ──────────────────────────────────────────────── */
-function stepBlock(step) {
-  const args = Object.keys(step.args ?? {}).length ? JSON.stringify(step.args) : '';
-  return `
-    <div class="step">
-      <div class="step-row ${step.ok ? 'ok' : 'bad'}" data-step="${step.step}">
-        <span class="glyph">${step.ok ? '✓' : '✗'}</span>
-        <span class="step-title">${esc(step.tool)}${args ? ` <code>${esc(args.slice(0, 54))}</code>` : ''}</span>
-        <span class="step-dur">${step.ms ?? 0} ms</span>
-      </div>
-      <div class="step-detail">
-        ${step.thought ? `<p class="thought">${esc(step.thought)}</p>` : ''}
-        <p class="kv">args ${esc(args || '—')}</p>
-        <div class="out">${esc(step.observation ?? '')}</div>
-      </div>
-    </div>`;
+function setStatus(text, kind = '') {
+  $('status-text').textContent = text;
+  $('status-dot').className = `dot ${kind ? `is-${kind}` : ''}`;
 }
 
-function stepsCard(result) {
-  if (!result.steps?.length) return '';
-  const failed = result.steps.filter((s) => !s.ok).length;
-  return `<div class="card">
-    <div class="card-head"><span>Steps</span>
-      <span class="meta"><span>${result.steps.length}</span>${failed ? `<span style="color:var(--bad)">${failed} failed</span>` : ''}<span>${result.ms ?? 0} ms</span></span>
-    </div>
-    ${result.steps.map(stepBlock).join('')}
-  </div>`;
+async function api(path, options) {
+  const response = await fetch(path, options);
+  const data = await response.json().catch(() => ({ error: 'Bad response' }));
+  if (!response.ok && !data.error) data.error = `HTTP ${response.status}`;
+  return data;
 }
 
-function planCard(result) {
-  const steps = state.plan.length ? state.plan : result.plan ?? [];
-  if (!steps.length) return '';
-  const awaiting = result.status === 'awaiting_approval';
-  const items = steps.map((step, index) => `<li data-i="${index}">
-      ${esc(step.title ?? step.tool)} <code>${esc(step.tool)}</code>
-      ${awaiting ? '<button class="drop" type="button" title="Remove step">×</button>' : ''}
-    </li>`).join('');
-  const warnings = (result.warnings ?? []).map((w) => `<li>${esc(w)}</li>`).join('');
-  const estimate = result.estimate ? `${result.estimate.steps} steps · ${result.estimate.effort}` : '';
-  return `<div class="card plan">
-    <div class="card-head"><span>Plan${result.planSource === 'user' ? ' (yours)' : ''}</span><span class="meta">${esc(estimate)}</span></div>
-    <div class="card-body">
-      <ol>${items}</ol>
-      ${warnings ? `<ul class="warn-list">${warnings}</ul>` : ''}
-      ${awaiting ? `<div class="plan-actions"><button class="run-btn" type="button" data-approve="1">Approve and run</button><span class="estimate">Write tools ask first</span></div>` : ''}
-    </div>
-  </div>`;
+function langName(code) {
+  if (code === 'auto') return 'Detect language';
+  const found = state.languages.find((language) => language.code === code);
+  return found ? `${found.name} · ${found.native}` : code;
 }
 
-function reportCard(result) {
-  const report = result.report;
-  if (!report) return '';
-  const list = (items) => (items?.length ? `<ul>${items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>` : '<p class="none">none</p>');
-  return `<div class="card">
-    <div class="card-head"><span>Report</span></div>
-    <div class="report">
-      <div><h5>Verified</h5>${list(report.verified)}</div>
-      <div><h5>Assumed</h5>${list(report.assumed)}</div>
-      <div><h5>Could not do</h5>${list(report.couldNot)}</div>
-    </div>
-  </div>`;
+/* ── language selects ──────────────────────────────────────── */
+
+function fillSelects() {
+  const sourceSelect = $('source-lang');
+  const targetSelect = $('target-lang');
+  sourceSelect.innerHTML = '';
+  targetSelect.innerHTML = '';
+
+  const auto = el('option', null, 'Detect language');
+  auto.value = 'auto';
+  sourceSelect.append(auto);
+
+  for (const language of state.languages) {
+    const sourceOption = el('option', null, `${language.name} · ${language.native}`);
+    sourceOption.value = language.code;
+    sourceSelect.append(sourceOption);
+
+    const targetOption = el('option', null, `${language.name} · ${language.native}`);
+    targetOption.value = language.code;
+    targetSelect.append(targetOption);
+  }
+
+  sourceSelect.value = state.source;
+  targetSelect.value = state.target;
 }
 
-/* ── rendering ──────────────────────────────────────────── */
-function addTurn(goal) {
-  el.intro?.remove();
-  const turn = document.createElement('div');
-  turn.className = 'turn';
-  turn.innerHTML = `<div class="you"><div class="bubble">${esc(goal)}</div></div>
-    <div class="agent"><div class="card"><div class="card-body" style="color:var(--muted)">Working…</div></div></div>`;
-  el.thread.appendChild(turn);
-  scroll();
-  return turn.querySelector('[data-agent], .agent');
-}
+/* ── packs list ────────────────────────────────────────────── */
 
-function renderAgent(slot, result) {
-  const confidence = result.confidence !== undefined ? Math.round(result.confidence * 100) : null;
-  slot.innerHTML = `
-    ${result.answer ? `<div class="card"><div class="card-body">${prose(result.answer)}</div></div>` : ''}
-    ${planCard(result)}
-    ${stepsCard(result)}
-    ${reportCard(result)}
-    <div class="meta-row">
-      <span class="pill">${esc(result.status ?? 'done')}</span>
-      <span class="pill">${esc(result.stopped ?? '')}</span>
-      ${result.language ? `<span class="pill">${esc(result.language)}</span>` : ''}
-      <span class="pill">${result.ms ?? 0} ms</span>
-      ${confidence !== null ? `<span class="pill ${confidence >= 55 ? 'good' : 'warn'}">confidence ${confidence}%</span>` : ''}
-    </div>`;
+const MAX_COVERAGE = 90;
 
-  slot.querySelectorAll('.step-row').forEach((row) => row.addEventListener('click', () => row.classList.toggle('open')));
+function renderPacks(filter = '') {
+  const list = $('pack-list');
+  list.innerHTML = '';
+  const needle = filter.trim().toLowerCase();
+  const rows = state.languages.filter(
+    (language) =>
+      !needle ||
+      language.name.toLowerCase().includes(needle) ||
+      language.native.toLowerCase().includes(needle) ||
+      language.code.includes(needle),
+  );
 
-  slot.querySelector('[data-approve]')?.addEventListener('click', (event) => {
-    event.currentTarget.disabled = true;
-    event.currentTarget.textContent = 'Running…';
-    runGoal(state.lastGoal, { approved: true, mode: 'agent', plan: state.plan, silent: true });
-  });
+  if (!rows.length) {
+    list.append(el('li', 'ledger-empty', 'No language matches that filter.'));
+    return;
+  }
 
-  slot.querySelectorAll('.drop').forEach((button) => {
-    button.addEventListener('click', (event) => {
-      const index = Number(event.target.closest('li').dataset.i);
-      state.plan = state.plan.filter((_, position) => position !== index);
-      renderAgent(slot, { ...result, plan: state.plan });
+  for (const language of rows) {
+    const item = el('li');
+    item.dataset.code = language.code;
+    item.dataset.status = language.status;
+    if (language.code === state.target) item.classList.add('is-on');
+
+    const row = el('div', 'pack-row');
+    row.append(el('span', 'pack-name', language.name));
+    row.append(el('span', 'pack-native', language.native));
+    row.append(el('span', 'pack-code', language.code));
+    item.append(row);
+
+    const meta = el('div', 'pack-meta');
+    const bar = el('span', 'pack-bar');
+    const fill = el('i');
+    fill.style.width = `${Math.min(100, (language.stats.lexicon / MAX_COVERAGE) * 100)}%`;
+    bar.append(fill);
+    meta.append(bar);
+    meta.append(
+      el(
+        'span',
+        null,
+        `${language.stats.lexicon} concepts · ${language.status}`,
+      ),
+    );
+    item.append(meta);
+
+    item.addEventListener('click', () => {
+      state.target = language.code;
+      $('target-lang').value = language.code;
+      updateTargetNote();
+      renderPacks($('pack-search').value);
+      if ($('source').value.trim()) translate();
     });
-  });
 
-  state.steps = result.steps ?? [];
-  state.plan = result.plan ?? [];
-  state.artifacts = result.artifacts ?? {};
-  renderInspector();
-  scroll();
+    list.append(item);
+  }
 }
 
-function renderInspector() {
-  const names = Object.keys(state.artifacts ?? {});
-  el.paneArtifacts.innerHTML = names.length
-    ? names.map((name) => `<div class="artifact"><header><h4>${esc(name)}</h4>
-        <button class="copy" type="button" data-copy="${esc(name)}">copy</button></header>
-        <pre>${esc(state.artifacts[name])}</pre></div>`).join('')
-    : '<p class="empty-row">Nothing yet</p>';
+/* ── concepts list ─────────────────────────────────────────── */
 
-  el.paneArtifacts.querySelectorAll('[data-copy]').forEach((button) => {
-    button.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(state.artifacts[button.dataset.copy]);
-        button.textContent = 'copied';
-      } catch {
-        button.textContent = 'failed';
-      }
-    });
-  });
-
-  el.panePlan.innerHTML = state.plan.length
-    ? `<ol style="margin:0;padding-left:16px;font-size:12.5px">${state.plan.map((s) => `<li>${esc(s.title ?? s.tool)} <code>${esc(s.tool)}</code></li>`).join('')}</ol>`
-    : '<p class="empty-row">No plan</p>';
-
-  el.paneEvents.innerHTML = state.events.length
-    ? `<div class="events-log">${state.events.map((e) => `<div class="event-line">${e.seq}. ${esc(e.type)} ${esc(e.tool ?? '')}${e.ok === false ? ' ✗' : ''}</div>`).join('')}</div>`
-    : '<p class="empty-row">No events</p>';
+async function loadConcepts() {
+  const data = await api('/api/concepts');
+  const list = $('concept-list');
+  list.innerHTML = '';
+  if (!data.concepts) {
+    list.append(el('li', 'ledger-empty', 'Could not load the concept space.'));
+    return;
+  }
+  for (const concept of data.concepts) {
+    const item = el('li');
+    item.append(el('span', 'c-en', concept.english));
+    item.append(el('span', 'c-pos', concept.pos ?? ''));
+    item.append(el('span', 'c-count', `${concept.languages} langs`));
+    item.title = `concept id: ${concept.id}`;
+    list.append(item);
+  }
 }
 
-const scroll = () => { el.thread.scrollTop = el.thread.scrollHeight; };
+/* ── translation ───────────────────────────────────────────── */
 
-/* ── run ────────────────────────────────────────────────── */
-async function runGoal(goal, options = {}) {
-  if (state.busy) return;
+function updateTargetNote() {
+  const pack = state.languages.find((language) => language.code === $('target-lang').value);
+  state.target = $('target-lang').value;
+  $('target-note').textContent = pack
+    ? `${pack.script} · ${pack.wordOrder} · ${pack.stats.lexicon} concepts`
+    : '';
+}
+
+function wordCount(text) {
+  const matches = String(text).match(/[\p{L}\p{M}\p{N}]+/gu);
+  return matches ? matches.length : 0;
+}
+
+function renderOutput(result) {
+  const output = $('output');
+  output.innerHTML = '';
+
+  if (!result || !result.ok) {
+    output.append(el('p', 'placeholder', result?.error ?? 'Nothing to show.'));
+    return;
+  }
+
+  const paragraph = el('p', 'out-text');
+  paragraph.dir = result.target.direction === 'rtl' ? 'rtl' : 'ltr';
+
+  const unknown = new Set((result.unknown ?? []).map((word) => word.surface));
+  const parts = String(result.output).split(/(\s+)/);
+
+  for (const part of parts) {
+    if (!part.trim()) {
+      paragraph.append(document.createTextNode(part));
+      continue;
+    }
+    const bare = part.replace(/[.,!?;:।]+$/u, '');
+    if (unknown.has(bare)) {
+      const mark = el('span', 'out-word is-unknown', part);
+      mark.title = 'Kept in the source language — this pack has no form for it.';
+      paragraph.append(mark);
+    } else {
+      paragraph.append(document.createTextNode(part));
+    }
+  }
+
+  output.append(paragraph);
+}
+
+function renderMeter(result) {
+  const meter = $('meter');
+  if (!result || !result.ok || !result.total) {
+    meter.hidden = true;
+    return;
+  }
+  meter.hidden = false;
+  const percent = Math.round(result.coverage * 100);
+  $('meter-fill').style.width = `${percent}%`;
+  $('meter-text').textContent = `${result.translated}/${result.total} words · ${percent}%`;
+  meter.className = `meter ${percent < 50 ? 'is-bad' : percent < 80 ? 'is-low' : ''}`;
+}
+
+function renderUnknowns(result) {
+  const box = $('unknowns');
+  box.innerHTML = '';
+  if (!result || !result.ok || !result.unknown?.length) {
+    box.hidden = true;
+    return;
+  }
+  box.hidden = false;
+  box.append(el('h3', null, `Not in the ${result.target.name} pack — kept as written`));
+  const list = el('ul');
+  for (const word of result.unknown.slice(0, 24)) {
+    const item = el('li');
+    item.append(el('code', null, word.surface));
+    item.append(document.createTextNode(` — ${word.reason}`));
+    list.append(item);
+  }
+  box.append(list);
+}
+
+function renderLedger(result) {
+  const ledger = $('ledger');
+  ledger.innerHTML = '';
+  const notes = $('notes');
+  notes.innerHTML = '';
+
+  if (!result) {
+    ledger.append(el('li', 'ledger-empty', 'Translate something to see the six steps.'));
+    return;
+  }
+  if (!result.ok) {
+    ledger.append(el('li', 'ledger-empty', result.error ?? 'The engine stopped.'));
+    return;
+  }
+
+  for (const step of result.trace ?? []) {
+    const item = el('li', 'is-done');
+    item.append(el('span', 'step-name', step.step));
+    item.append(el('span', 'step-detail', step.detail));
+    ledger.append(item);
+  }
+
+  for (const note of result.notes ?? []) notes.append(el('p', null, note));
+}
+
+async function translate() {
+  const text = $('source').value.trim();
+  if (!text) {
+    $('output').innerHTML = '';
+    $('output').append(el('p', 'placeholder', 'Type something to translate.'));
+    renderMeter(null);
+    renderUnknowns(null);
+    renderLedger(null);
+    return;
+  }
+
   state.busy = true;
-  state.lastGoal = goal;
-  el.send.disabled = true;
-  setStatus('working', state.mode === 'plan' ? 'Planning…' : 'Working…');
-
-  const slot = options.silent ? document.querySelector('.turn:last-child .agent') : addTurn(goal);
+  $('translate-btn').disabled = true;
+  setStatus('translating', 'busy');
 
   try {
-    const response = await fetch('/api/run', {
+    const result = await api('/api/translate', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({
-        goal,
-        sessionId: state.sessionId,
-        mode: options.mode ?? state.mode,
-        approved: Boolean(options.approved),
-        plan: options.plan?.length ? options.plan : undefined,
-      }),
+      body: JSON.stringify({ text, from: $('source-lang').value, to: $('target-lang').value }),
     });
-    const result = await response.json();
 
-    if (!response.ok) {
-      slot.innerHTML = `<div class="card"><div class="card-body">Engine error: ${esc(result.error ?? 'unknown')}</div></div>`;
-      setStatus('waiting', 'Error');
+    state.lastResult = result;
+    renderOutput(result);
+    renderMeter(result);
+    renderUnknowns(result);
+    renderLedger(result);
+    $('target-count').textContent = result.ok ? `${wordCount(result.output)} words out` : '';
+
+    if (result.ok) {
+      setStatus(`${result.source.name} → ${result.target.name}`, 'live');
+      if ($('source-lang').value === 'auto' && result.source.code !== 'en') {
+        $('source-note').textContent = `${result.source.name} detected`;
+      }
     } else {
-      renderAgent(slot, result);
-      setStatus(result.status === 'awaiting_approval' ? 'waiting' : 'done',
-        result.status === 'awaiting_approval' ? 'Waiting for approval' : 'Done');
+      setStatus(result.error ?? 'failed', 'error');
     }
-    refreshSession();
   } catch (error) {
-    slot.innerHTML = `<div class="card"><div class="card-body">Network error: ${esc(String(error.message ?? error))}</div></div>`;
-    setStatus('waiting', 'Offline');
+    setStatus('offline', 'error');
+    renderOutput({ ok: false, error: `Request failed: ${error.message}` });
   } finally {
     state.busy = false;
-    el.send.disabled = false;
-    el.goal.focus();
+    $('translate-btn').disabled = false;
   }
 }
 
-async function refreshSession() {
-  try {
-    const data = await (await fetch(`/api/session/${encodeURIComponent(state.sessionId)}`)).json();
-    state.events = data.events ?? [];
-    if (data.artifacts) state.artifacts = data.artifacts;
-    renderInspector();
-    loadSessions();
-  } catch { /* the answer already landed */ }
-}
+/* ── ask ───────────────────────────────────────────────────── */
 
-async function loadSessions() {
+async function ask() {
+  const text = $('ask-input').value.trim();
+  if (!text) return;
+  const box = $('answer');
+  box.hidden = false;
+  box.innerHTML = '';
+  box.append(el('p', 'placeholder', 'reading…'));
+  setStatus('thinking', 'busy');
+
   try {
-    const data = await (await fetch('/api/sessions')).json();
-    const sessions = (data.sessions ?? []).filter((s) => s.goal).slice(0, 14);
-    el.sessions.innerHTML = sessions.length
-      ? sessions.map((s) => `<li><button type="button" data-session="${esc(s.id)}" class="${s.id === state.sessionId ? 'is-on' : ''}">${esc(s.goal.slice(0, 40))}</button></li>`).join('')
-      : '<li class="empty-row">No runs yet</li>';
-    el.sessions.querySelectorAll('[data-session]').forEach((button) => {
-      button.addEventListener('click', () => openSession(button.dataset.session));
+    const answer = await api('/api/ask', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ text }),
     });
-  } catch { /* ignore */ }
-}
+    box.innerHTML = '';
+    box.append(el('span', 'intent', answer.intent ?? 'answer'));
+    box.append(document.createTextNode(answer.reply ?? answer.error ?? ''));
 
-async function openSession(sessionId) {
-  state.sessionId = sessionId;
-  try {
-    const data = await (await fetch(`/api/session/${encodeURIComponent(sessionId)}`)).json();
-    const goalEvent = (data.events ?? []).find((e) => e.type === 'goal');
-    const answer = [...(data.events ?? [])].reverse().find((e) => e.type === 'answer');
-    const tools = (data.events ?? []).filter((e) => e.type === 'tool');
-    el.intro?.remove();
-    const slot = addTurn(goalEvent?.goal ?? sessionId);
-    renderAgent(slot, {
-      status: 'replayed',
-      stopped: 'from log',
-      answer: answer?.text ?? '',
-      plan: data.plan ?? [],
-      steps: tools.map((event, index) => ({
-        step: index + 1, tool: event.tool, args: event.args, ok: event.ok,
-        observation: event.observation, ms: event.ms,
-      })),
-      artifacts: data.artifacts,
-    });
-    loadSessions();
-  } catch { /* ignore */ }
-}
-
-/* ── wiring ─────────────────────────────────────────────── */
-const autosize = () => {
-  el.goal.style.height = 'auto';
-  el.goal.style.height = `${Math.min(140, el.goal.scrollHeight)}px`;
-};
-
-el.goal.addEventListener('input', () => {
-  autosize();
-  const length = el.goal.value.trim().length;
-  el.effort.textContent = length ? `${Math.max(1, Math.round(length / 40))} steps` : '';
-});
-
-el.goal.addEventListener('keydown', (event) => {
-  if (event.key === 'Enter' && !event.shiftKey) {
-    event.preventDefault();
-    el.form.requestSubmit();
+    if (answer.translation?.ok) {
+      state.lastResult = answer.translation;
+      renderOutput(answer.translation);
+      renderMeter(answer.translation);
+      renderUnknowns(answer.translation);
+      renderLedger(answer.translation);
+    }
+    setStatus(answer.intent ?? 'answered', 'live');
+  } catch (error) {
+    box.innerHTML = '';
+    box.append(document.createTextNode(`Request failed: ${error.message}`));
+    setStatus('offline', 'error');
   }
-});
+}
 
-el.form.addEventListener('submit', (event) => {
-  event.preventDefault();
-  const goal = el.goal.value.trim();
-  if (!goal) return;
-  el.goal.value = '';
-  autosize();
-  el.effort.textContent = '';
-  runGoal(goal);
-});
+/* ── wiring ────────────────────────────────────────────────── */
 
-document.querySelectorAll('.mode').forEach((button) => {
-  button.addEventListener('click', () => {
-    state.mode = button.dataset.mode;
-    document.querySelectorAll('.mode').forEach((other) => other.classList.toggle('is-on', other === button));
+function detectOnly() {
+  const text = $('source').value.trim();
+  if (!text) return;
+  api(`/api/detect?text=${encodeURIComponent(text.slice(0, 2000))}`).then((guess) => {
+    if (!guess.code) return;
+    $('source-note').textContent = `${guess.name} ${Math.round(guess.confidence * 100)}%`;
+    setStatus(`${guess.name} · ${Math.round(guess.confidence * 100)}% via ${guess.method}`, 'live');
   });
-});
+}
 
-document.querySelectorAll('.tab').forEach((tab) => {
-  tab.addEventListener('click', () => {
-    document.querySelectorAll('.tab').forEach((other) => other.classList.toggle('is-on', other === tab));
-    document.querySelectorAll('.pane').forEach((pane) => pane.classList.toggle('is-on', pane.id === `pane-${tab.dataset.tab}`));
-  });
-});
+function swap() {
+  const sourceValue = $('source-lang').value;
+  const targetValue = $('target-lang').value;
+  if (sourceValue === 'auto') {
+    const detected = state.lastResult?.source?.code;
+    if (!detected) return detectOnly();
+    $('source-lang').value = detected;
+  } else {
+    $('source-lang').value = targetValue;
+  }
+  $('target-lang').value = sourceValue === 'auto' ? (state.lastResult?.source?.code ?? 'en') : sourceValue;
+  updateTargetNote();
 
-el.newRun.addEventListener('click', () => {
-  state.sessionId = newSessionId();
-  state.steps = [];
-  state.plan = [];
-  state.artifacts = {};
-  state.events = [];
-  el.thread.innerHTML = '';
-  if (el.intro) el.thread.appendChild(el.intro);
-  renderInspector();
-  setStatus('idle', 'ready');
-  loadSessions();
-});
+  const sourceText = $('source').value;
+  const outputText = state.lastResult?.ok ? state.lastResult.output : '';
+  if (outputText) $('source').value = outputText;
+  else $('source').value = sourceText;
+  $('source-count').textContent = `${wordCount($('source').value)} words`;
+  renderPacks($('pack-search').value);
+  if (outputText) translate();
+}
 
-el.themeBtn.addEventListener('click', () => {
-  const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-  document.documentElement.dataset.theme = next;
-  try { localStorage.setItem('netraindio-theme', next); } catch { /* private mode */ }
-});
+function initTabs() {
+  for (const tab of document.querySelectorAll('.tab')) {
+    tab.addEventListener('click', () => {
+      for (const other of document.querySelectorAll('.tab')) other.classList.toggle('is-on', other === tab);
+      for (const body of document.querySelectorAll('.pane-body')) {
+        body.classList.toggle('is-on', body.id === `tab-${tab.dataset.tab}`);
+      }
+    });
+  }
+}
 
-try {
+function initTheme() {
   const saved = localStorage.getItem('netraindio-theme');
   if (saved) document.documentElement.dataset.theme = saved;
-} catch { /* ignore */ }
+  $('theme-btn').addEventListener('click', () => {
+    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    localStorage.setItem('netraindio-theme', next);
+  });
+}
 
-el.starters.innerHTML = STARTERS.map((text) => `<button type="button">${esc(text)}</button>`).join('');
-el.starters.addEventListener('click', (event) => {
-  const button = event.target.closest('button');
-  if (!button) return;
-  runGoal(button.textContent);
-});
+async function boot() {
+  initTheme();
+  initTabs();
 
-(async function boot() {
-  try {
-    const health = await (await fetch('/api/health')).json();
-    const label = /workers-ai|local model/.test(health.model) ? 'cloud reasoning' : 'own engine';
-    el.modelChip.textContent = label;
-    el.modelChip.title = health.model;
-    setStatus('idle', `${(health.tools ?? []).length} tools ready`);
-  } catch {
-    el.modelChip.textContent = 'offline';
-    setStatus('waiting', 'Server unreachable');
+  const health = await api('/api/health');
+  if (health.catalogue) {
+    const { languages, core, words } = health.catalogue;
+    $('foot-stats').textContent = `${languages} packs · ${core} with a core vocabulary · ${words} concept forms · engine ${health.engine}`;
+    setStatus(`${languages} packs ready`, 'live');
   }
-  loadSessions();
-})();
+
+  const data = await api('/api/languages');
+  state.languages = data.languages ?? [];
+  if (!state.languages.length) {
+    setStatus('no packs', 'error');
+    return;
+  }
+
+  const english = state.languages.find((language) => language.code === 'en');
+  const hindi = state.languages.find((language) => language.code === 'hi');
+  state.source = 'auto';
+  state.target = (hindi ?? english ?? state.languages[0]).code;
+
+  fillSelects();
+  updateTargetNote();
+  renderPacks();
+  loadConcepts();
+  renderLedger(null);
+
+  $('translate-btn').addEventListener('click', translate);
+  $('swap-btn').addEventListener('click', swap);
+  $('detect-btn').addEventListener('click', detectOnly);
+  $('ask-btn').addEventListener('click', ask);
+
+  $('clear-btn').addEventListener('click', () => {
+    $('source').value = '';
+    $('source-count').textContent = '0 words';
+    $('source-note').textContent = 'auto-detect';
+    state.lastResult = null;
+    renderOutput(null);
+    renderMeter(null);
+    renderUnknowns(null);
+    renderLedger(null);
+    $('target-count').textContent = '';
+    setStatus(`${state.languages.length} packs ready`, 'live');
+    $('source').focus();
+  });
+
+  $('copy-btn').addEventListener('click', async () => {
+    if (!state.lastResult?.ok) return;
+    try {
+      await navigator.clipboard.writeText(state.lastResult.output);
+      $('copy-btn').textContent = 'copied';
+      setTimeout(() => ($('copy-btn').textContent = 'copy'), 1400);
+    } catch {
+      $('copy-btn').textContent = 'failed';
+    }
+  });
+
+  $('source').addEventListener('input', () => {
+    $('source-count').textContent = `${wordCount($('source').value)} words`;
+  });
+
+  $('source').addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' && (event.metaKey || event.ctrlKey || !event.shiftKey)) {
+      event.preventDefault();
+      translate();
+    }
+  });
+
+  $('ask-input').addEventListener('keydown', (event) => {
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      ask();
+    }
+  });
+
+  $('source-lang').addEventListener('change', () => {
+    state.source = $('source-lang').value;
+    $('source-note').textContent = state.source === 'auto' ? 'auto-detect' : langName(state.source);
+    if ($('source').value.trim()) translate();
+  });
+
+  $('target-lang').addEventListener('change', () => {
+    updateTargetNote();
+    renderPacks($('pack-search').value);
+    if ($('source').value.trim()) translate();
+  });
+
+  $('pack-search').addEventListener('input', (event) => renderPacks(event.target.value));
+
+  // A first example, so the page is never an empty box.
+  $('source').value = 'good morning my friend';
+  $('source-count').textContent = `${wordCount($('source').value)} words`;
+  translate();
+}
+
+boot().catch((error) => setStatus(`boot failed: ${error.message}`, 'error'));

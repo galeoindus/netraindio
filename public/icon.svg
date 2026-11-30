@@ -1,11 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#7c9cff"/>
-      <stop offset="1" stop-color="#34d399"/>
-    </linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="14" fill="#080b14"/>
-  <rect x="6" y="6" width="52" height="52" rx="12" fill="url(#g)"/>
-  <path d="M20 22h24M20 32h16M20 42h20" stroke="#06111f" stroke-width="4" stroke-linecap="round"/>
+  <rect width="64" height="64" rx="14" fill="#141210"/>
+  <rect x="1.5" y="1.5" width="61" height="61" rx="13" fill="none" stroke="#332d29" stroke-width="1.5"/>
+  <text x="32" y="45" text-anchor="middle" font-family="Georgia, 'Noto Serif Devanagari', serif" font-size="34" fill="#d98a63">अ</text>
+  <path d="M18 52h12" stroke="#d98a63" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
 </svg>

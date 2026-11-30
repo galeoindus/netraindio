@@ -1,68 +1,100 @@
+import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import test from 'node:test';
 
 import { createApp, handleApi } from '../src/server.js';
 
-async function post(app, body, path = '/api/run') {
+const app = createApp();
+
+function get(path) {
+  return handleApi(new Request(`https://netraindio.test${path}`), app);
+}
+
+function post(path, payload) {
   return handleApi(
     new Request(`https://netraindio.test${path}`, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify(body),
+      body: JSON.stringify(payload),
     }),
-    app
+    app,
   );
 }
 
-test('health reports the runtime and the model', async () => {
-  const app = createApp({});
-  const body = await (await handleApi(new Request('https://netraindio.test/api/health'), app)).json();
-  assert.equal(body.ok, true);
-  assert.match(body.model, /rule planner|workers-ai|local model/);
-  assert.ok(body.tools.includes('fetch_url'));
-  assert.ok(body.runtime.includes('subagents'));
-});
-
-test('tools are published with their risk level', async () => {
-  const app = createApp({});
-  const body = await (await handleApi(new Request('https://netraindio.test/api/tools'), app)).json();
-  const note = body.tools.find((tool) => tool.name === 'note_save');
-  assert.equal(note.risk, 'write');
-  assert.equal(body.tools.find((tool) => tool.name === 'fetch_url').risk, 'read');
-});
-
-test('run endpoint answers a simple goal', async () => {
-  const app = createApp({});
-  const response = await post(app, { goal: 'what is 6*7', sessionId: 'h1' });
-  assert.equal(response.status, 200);
-  const body = await response.json();
-  assert.equal(body.status, 'done');
-  assert.match(body.answer, /42/);
-});
-
-test('run endpoint validates input', async () => {
-  const app = createApp({});
-  assert.equal((await post(app, {})).status, 400);
-  assert.equal((await handleApi(new Request('https://netraindio.test/api/run'), app)).status, 405);
-});
-
-test('plan mode returns a plan and no steps', async () => {
-  const app = createApp({});
-  const body = await (await post(app, { goal: 'what is 6*7', mode: 'plan' })).json();
-  assert.equal(body.status, 'awaiting_approval');
-  assert.equal(body.steps.length, 0);
-});
-
-test('session endpoint replays the event log', async () => {
-  const app = createApp({});
-  await post(app, { goal: 'what is 6*7', sessionId: 'h2' });
-  const body = await (await handleApi(new Request('https://netraindio.test/api/session/h2'), app)).json();
-  assert.equal(body.goal, 'what is 6*7');
-  assert.ok(body.events.length >= 4);
-  assert.ok(body.events.every((event) => typeof event.seq === 'number'));
-});
-
 test('non-api paths fall through to static assets', async () => {
-  const app = createApp({});
-  assert.equal(await handleApi(new Request('https://netraindio.test/'), app), null);
+  assert.equal(await handleApi(new Request('https://netraindio.test/index.html'), app), null);
+});
+
+test('health reports the catalogue', async () => {
+  const response = await get('/api/health');
+  const data = await response.json();
+  assert.equal(response.status, 200);
+  assert.equal(data.ok, true);
+  assert.equal(data.catalogue.languages, 23);
+  assert.equal(data.kind, 'translator');
+});
+
+test('the language list carries coverage for every pack', async () => {
+  const data = await (await get('/api/languages')).json();
+  assert.equal(data.languages.length, 23);
+  const hindi = data.languages.find((language) => language.code === 'hi');
+  assert.ok(hindi.stats.lexicon > 70);
+});
+
+test('one pack can be read on its own', async () => {
+  const data = await (await get('/api/language/ta')).json();
+  assert.equal(data.name, 'Tamil');
+  assert.equal(data.script, 'Taml');
+  assert.ok(data.sample.water);
+  assert.equal((await get('/api/language/zz')).status, 404);
+});
+
+test('translate accepts a POST and returns the pipeline', async () => {
+  const response = await post('/api/translate', { text: 'water', to: 'ta' });
+  const data = await response.json();
+  assert.equal(response.status, 200);
+  assert.equal(data.output, 'தண்ணீர்');
+  assert.ok(Array.isArray(data.trace));
+});
+
+test('translate validates its input', async () => {
+  assert.equal((await post('/api/translate', { text: 'water' })).status, 400);
+  assert.equal((await post('/api/translate', { to: 'hi' })).status, 400);
+  const bad = await post('/api/translate', { text: 'water', to: 'zz' });
+  assert.equal(bad.status, 400);
+  assert.match((await bad.json()).error, /No language pack/);
+});
+
+test('translate rejects a GET', async () => {
+  assert.equal((await get('/api/translate')).status, 405);
+});
+
+test('ask answers a plain-language request', async () => {
+  const data = await (await post('/api/ask', { text: 'say thank you in Tamil' })).json();
+  assert.equal(data.intent, 'translate');
+  assert.match(data.reply, /நன்றி/);
+  assert.equal(data.question, 'say thank you in Tamil');
+});
+
+test('lookup and detect read query parameters', async () => {
+  const found = await (await get('/api/lookup?term=water&to=ta')).json();
+  assert.equal(found.rows[0].form, 'தண்ணீர்');
+
+  const guess = await (await get(`/api/detect?text=${encodeURIComponent('நான் தண்ணீர்')}`)).json();
+  assert.equal(guess.code, 'ta');
+});
+
+test('the concept space is exposed with per-concept language counts', async () => {
+  const data = await (await get('/api/concepts')).json();
+  assert.ok(data.total >= 70);
+  const water = data.concepts.find((concept) => concept.id === 'water');
+  assert.ok(water.languages >= 15);
+});
+
+test('unknown routes and CORS preflight behave', async () => {
+  assert.equal((await get('/api/nope')).status, 404);
+  const preflight = await handleApi(
+    new Request('https://netraindio.test/api/translate', { method: 'OPTIONS' }),
+    app,
+  );
+  assert.equal(preflight.status, 204);
 });

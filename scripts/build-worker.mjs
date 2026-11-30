@@ -1,7 +1,9 @@
 /**
- * scripts/build-worker.mjs — flatten the harness into one ES module.
- * No bundler, no build dependency: our modules have unique top-level names,
- * so stripping imports/exports and concatenating in dependency order is exact.
+ * scripts/build-worker.mjs — flatten the translator into one ES module.
+ *
+ * No bundler, no build dependency: our modules have unique top-level names, so
+ * stripping imports/exports and concatenating in dependency order is exact. The
+ * language packs are already a generated ES module, so they ride along.
  */
 
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
@@ -11,22 +13,13 @@ import { fileURLToPath } from 'node:url';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
 const MODULES = [
-  'src/lib/text.js',
-  'src/lib/rss.js',
-  'src/lib/bm25.js',
-  'src/lib/summarize.js',
-  'src/runtime/eventlog.js',
-  'src/runtime/context.js',
-  'src/runtime/skills.js',
-  'src/tools/basic.js',
-  'src/tools/web.js',
-  'src/tools/news.js',
-  'src/tools/notes.js',
-  'src/tools/artifacts.js',
-  'src/tools/index.js',
-  'src/model/index.js',
-  'src/runtime/subagents.js',
-  'src/runtime/kernel.js',
+  'src/nlp/script.js',
+  'src/nlp/text.js',
+  'src/languages/packs.generated.js',
+  'src/languages/registry.js',
+  'src/nlp/identify.js',
+  'src/translate/engine.js',
+  'src/translate/understand.js',
   'src/server.js',
   'worker/index.js',
 ];

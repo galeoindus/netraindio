@@ -1,0 +1,23 @@
+{
+  "code": "sat",
+  "name": "Santali",
+  "native": "ᱥᱟᱱᱛᱟᱲᱤ",
+  "script": "Olck",
+  "direction": "ltr",
+  "family": "Austroasiatic",
+  "wordOrder": "SOV",
+  "punctuation": "fullstop",
+  "status": "template",
+  "region": "Jharkhand, West Bengal, Odisha",
+  "version": 1,
+  "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
+  "stats": {
+    "lexicon": 0,
+    "phrases": 0,
+    "numbers": 0
+  },
+  "pos": {},
+  "lexicon": {},
+  "phrases": {},
+  "numbers": {}
+}

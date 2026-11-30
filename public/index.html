@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>netraindio — agentic AI</title>
-<meta name="description" content="netraindio: an agent that plans, acts with tools, delegates to subagents and shows every step in a live ledger." />
-<meta name="theme-color" content="#0a0a0b" />
+<title>netraindio — translating system</title>
+<meta name="description" content="netraindio: a translating system with its own language packs. 22 scheduled Indian languages plus English, a shared concept space, and a pipeline you can inspect word by word." />
+<meta name="theme-color" content="#0d0c0b" />
 <link rel="manifest" href="/manifest.webmanifest" />
 <link rel="icon" href="/icon.svg" type="image/svg+xml" />
 <link rel="stylesheet" href="/styles.css" />
@@ -14,69 +14,122 @@
 
 <header class="topbar">
   <div class="brand">
-    <span class="mark" aria-hidden="true"></span>
+    <span class="mark" aria-hidden="true">अ</span>
     <span class="wordmark">netraindio</span>
+    <span class="tag">translating system</span>
   </div>
-
   <div class="status" role="status" aria-live="polite">
     <span class="dot" id="status-dot"></span>
-    <span id="status-text">ready</span>
+    <span id="status-text">starting</span>
   </div>
-
   <div class="topbar-right">
-    <span class="chip" id="model-chip">engine</span>
+    <a class="chip" id="packs-chip" href="#packs">packs</a>
     <button class="icon-btn" id="theme-btn" type="button" aria-label="Toggle theme" title="Light / dark">◐</button>
   </div>
 </header>
 
 <main class="shell">
-  <nav class="rail" aria-label="Runs">
-    <button class="new-run" id="new-run" type="button">+ New run</button>
-    <p class="rail-label">Runs</p>
-    <ul class="session-list" id="session-list"><li class="empty-row">No runs yet</li></ul>
-    <div class="rail-foot">
-      <span>12 tools · event log</span>
-      <a href="https://github.com/galeoindus/netraindio" target="_blank" rel="noreferrer">Source</a>
-    </div>
-  </nav>
 
-  <section class="thread-wrap">
-    <div class="thread" id="thread">
-      <div class="intro" id="intro">
-        <h1>What should it do?</h1>
-        <p>Give a goal. netraindio plans, runs tools, delegates when the work splits, and shows every step — including the ones that fail.</p>
-        <div class="starters" id="starters"></div>
-      </div>
-    </div>
+  <!-- ── translator ─────────────────────────────────────────── -->
+  <section class="work">
 
-    <form class="composer" id="composer">
-      <div class="composer-box">
-        <label class="sr-only" for="goal">Goal</label>
-        <textarea id="goal" rows="1" maxlength="800" placeholder="e.g. read https://example.com and summarise it"></textarea>
-        <div class="composer-bar">
-          <div class="modes" role="group" aria-label="Mode">
-            <button type="button" class="mode is-on" data-mode="agent">Run</button>
-            <button type="button" class="mode" data-mode="plan">Plan first</button>
-          </div>
-          <span class="effort" id="effort"></span>
-          <button class="send" id="send" type="submit" aria-label="Run" title="Run (Enter)">↑</button>
+    <div class="panes">
+      <div class="pane">
+        <div class="pane-head">
+          <label class="sr-only" for="source-lang">Source language</label>
+          <select id="source-lang" class="lang-select"></select>
+          <span class="pane-note" id="source-note">auto-detect</span>
+          <button class="icon-btn" id="detect-btn" type="button" title="Detect the language of this text">detect</button>
+        </div>
+        <textarea id="source" rows="6" maxlength="2000" spellcheck="false"
+          placeholder="Type or paste text — English, हिन्दी, தமிழ், বাংলা, اردو …"></textarea>
+        <div class="pane-foot">
+          <span id="source-count">0 words</span>
+          <button class="ghost" id="clear-btn" type="button">clear</button>
         </div>
       </div>
-      <p class="composer-note">Plans before it acts · write tools need approval · every step is logged</p>
-    </form>
+
+      <div class="pane-divider">
+        <button class="swap" id="swap-btn" type="button" title="Swap languages" aria-label="Swap languages">⇄</button>
+      </div>
+
+      <div class="pane">
+        <div class="pane-head">
+          <label class="sr-only" for="target-lang">Target language</label>
+          <select id="target-lang" class="lang-select"></select>
+          <span class="pane-note" id="target-note"></span>
+          <button class="icon-btn" id="copy-btn" type="button" title="Copy the translation">copy</button>
+        </div>
+        <div class="output" id="output" aria-live="polite" dir="auto">
+          <p class="placeholder">The translation appears here, with what the packs could and could not cover.</p>
+        </div>
+        <div class="pane-foot">
+          <div class="meter" id="meter" hidden>
+            <span class="meter-bar"><i id="meter-fill"></i></span>
+            <span id="meter-text"></span>
+          </div>
+          <span id="target-count"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="primary" id="translate-btn" type="button">Translate <kbd>⏎</kbd></button>
+      <span class="hint" id="hint">Runs entirely on this site — no external service is called.</span>
+    </div>
+
+    <div class="unknowns" id="unknowns" hidden></div>
+
+    <!-- ── ask ─────────────────────────────────────────────── -->
+    <div class="ask">
+      <label class="ask-label" for="ask-input">Or ask in plain words</label>
+      <div class="ask-row">
+        <input id="ask-input" type="text" maxlength="500" autocomplete="off"
+          placeholder="translate good morning to Tamil · what is the Tamil word for water · what language is this: नमस्ते" />
+        <button class="secondary" id="ask-btn" type="button">Ask</button>
+      </div>
+      <div class="answer" id="answer" hidden></div>
+    </div>
   </section>
 
-  <aside class="inspector" aria-label="Inspector">
+  <!-- ── inspector ──────────────────────────────────────────── -->
+  <aside class="inspector" aria-label="Pipeline and packs">
     <div class="tabs" role="tablist">
-      <button class="tab is-on" role="tab" data-tab="artifacts">Artifacts</button>
-      <button class="tab" role="tab" data-tab="plan">Plan</button>
-      <button class="tab" role="tab" data-tab="events">Log</button>
+      <button class="tab is-on" role="tab" data-tab="pipeline">Pipeline</button>
+      <button class="tab" role="tab" data-tab="packs">Packs</button>
+      <button class="tab" role="tab" data-tab="concepts">Concepts</button>
     </div>
-    <div class="pane is-on" id="pane-artifacts"><p class="empty-row">Nothing yet</p></div>
-    <div class="pane" id="pane-plan"><p class="empty-row">No plan</p></div>
-    <div class="pane" id="pane-events"><p class="empty-row">No events</p></div>
+
+    <div class="pane-body is-on" id="tab-pipeline">
+      <ol class="ledger" id="ledger">
+        <li class="ledger-empty">Translate something to see the six steps.</li>
+      </ol>
+      <div class="notes" id="notes"></div>
+    </div>
+
+    <div class="pane-body" id="tab-packs">
+      <div class="pack-search">
+        <input id="pack-search" type="search" placeholder="Filter languages" autocomplete="off" />
+      </div>
+      <ul class="pack-list" id="pack-list"><li class="ledger-empty">loading…</li></ul>
+      <p class="fine">Coverage is the number of concepts a pack can express. A template pack has the structure wired in but no vocabulary yet.</p>
+    </div>
+
+    <div class="pane-body" id="tab-concepts">
+      <p class="fine">Every pack is keyed by the same concept ids, so translation moves through concepts rather than through English words.</p>
+      <ul class="concept-list" id="concept-list"><li class="ledger-empty">loading…</li></ul>
+    </div>
   </aside>
 </main>
+
+<footer class="foot">
+  <span id="foot-stats">—</span>
+  <span class="foot-links">
+    <a href="https://github.com/galeoindus/netraindio" target="_blank" rel="noreferrer">Source</a>
+    <a href="/api/health">Health</a>
+    <a href="/api/languages">API</a>
+  </span>
+</footer>
 
 <script src="/app.js" type="module"></script>
 </body>

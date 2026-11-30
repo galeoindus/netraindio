@@ -1,0 +1,23 @@
+{
+  "code": "sd",
+  "name": "Sindhi",
+  "native": "سنڌي",
+  "script": "Arab",
+  "direction": "rtl",
+  "family": "Indo-Aryan",
+  "wordOrder": "SOV",
+  "punctuation": "fullstop",
+  "status": "template",
+  "region": "Sindhi diaspora",
+  "version": 1,
+  "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
+  "stats": {
+    "lexicon": 0,
+    "phrases": 0,
+    "numbers": 0
+  },
+  "pos": {},
+  "lexicon": {},
+  "phrases": {},
+  "numbers": {}
+}

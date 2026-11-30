@@ -1,28 +1,27 @@
 /**
- * server.js — the HTTP surface, shared by the Worker and the local server.
+ * src/server.js — the HTTP surface, shared by the Cloudflare Worker and the local server.
  *
- *   POST /api/run            run a goal (mode: "agent" | "plan", approved: bool)
- *   GET  /api/session/:id    the full event log, plan, answer and artifacts
- *   GET  /api/tools          tool catalogue
- *   GET  /api/health         model, tools, counters
- *   GET  /api/news?q=        the agent's own news index
+ *   POST /api/translate      { text, from?, to }        the engine
+ *   POST /api/ask            { text }                   plain-language request
+ *   GET  /api/languages                                 every pack, with coverage
+ *   GET  /api/language/:code                            one pack
+ *   GET  /api/lookup?term=water&to=ta                    dictionary lookup
+ *   GET  /api/concepts                                  the shared concept space
+ *   GET  /api/health                                    counters and build facts
  */
 
-import { EventLog } from './runtime/eventlog.js';
-import { Kernel } from './runtime/kernel.js';
-import { createModel } from './model/index.js';
-import { createTools, toolSpecs } from './tools/index.js';
+import { translate, lookup } from './translate/engine.js';
+import { understand, catalogue } from './translate/understand.js';
+import { identify } from './nlp/identify.js';
+import { detectScript, SCRIPT_NAMES } from './nlp/script.js';
+import { getPack, listLanguages, summarise, PACKS } from './languages/registry.js';
 
-const MAX_GOAL = 800;
+const MAX_TEXT = 2000;
 const WINDOW_MS = 60_000;
-const MAX_PER_WINDOW = 30;
+const MAX_PER_WINDOW = 60;
 
-export function createApp(env = {}) {
-  const log = new EventLog();
-  const model = createModel(env);
-  const { registry, newsStore } = createTools({ fetchImpl: env.fetchImpl });
-  const kernel = new Kernel({ model, registry, log, env });
-  return { log, model, registry, newsStore, kernel, env, rate: new Map() };
+export function createApp() {
+  return { rate: new Map(), started: new Date().toISOString() };
 }
 
 function json(data, status = 200) {
@@ -47,8 +46,16 @@ function limited(app, key) {
   }
   entry.count += 1;
   app.rate.set(key, entry);
-  if (app.rate.size > 1000) app.rate.clear();
+  if (app.rate.size > 2000) app.rate.clear();
   return entry.count > MAX_PER_WINDOW;
+}
+
+async function body(request) {
+  try {
+    return await request.json();
+  } catch {
+    return null;
+  }
 }
 
 export async function handleApi(request, app) {
@@ -73,78 +80,80 @@ export async function handleApi(request, app) {
     if (url.pathname === '/api/health') {
       return json({
         ok: true,
-        engine: 'netraindio/3.0',
-        model: app.model.name,
-        modelAvailable: app.model.available !== false,
-        tools: toolSpecs(app.registry).map((tool) => tool.name),
-        sessions: app.log.sessions.size,
-        runtime: ['event-log', 'plan-gate', 'subagents', 'context-compaction'],
+        engine: 'netraindio/4.0',
+        kind: 'translator',
+        startedAt: app.started,
+        catalogue: catalogue(),
+        runtime: ['concept-space', 'phrase-match', 'verb-final-reorder', 'coverage-report'],
+        pivot: 'concept ids (English is one pack, not a required hop)',
       });
     }
 
-    if (url.pathname === '/api/tools') {
-      return json({ tools: toolSpecs(app.registry) });
+    if (url.pathname === '/api/languages') {
+      return json({ languages: listLanguages() });
     }
 
-    if (url.pathname === '/api/sessions') {
-      return json({ sessions: app.log.list() });
-    }
-
-    if (url.pathname.startsWith('/api/session/')) {
-      const sessionId = decodeURIComponent(url.pathname.slice('/api/session/'.length)).slice(0, 64) || 'anonymous';
-      const state = app.log.replay(sessionId);
+    if (url.pathname.startsWith('/api/language/')) {
+      const code = decodeURIComponent(url.pathname.slice('/api/language/'.length)).slice(0, 8);
+      const pack = getPack(code);
+      if (!pack) return json({ error: `No pack for "${code}".` }, 404);
       return json({
-        sessionId,
-        goal: state.goal,
-        plan: state.plan,
-        answer: state.answer,
-        artifacts: state.artifacts,
-        events: app.log.events(sessionId),
+        ...summarise(pack),
+        numbers: pack.numbers,
+        sample: Object.fromEntries(Object.entries(pack.lexicon).slice(0, 24)),
       });
     }
 
-    if (url.pathname === '/api/run') {
-      if (request.method !== 'POST') return json({ error: 'Use POST with {"goal": "..."}' }, 405);
-      let body = {};
-      try {
-        body = await request.json();
-      } catch {
-        return json({ error: 'Body must be JSON: {"goal": "..."}' }, 400);
-      }
-      const goal = String(body.goal ?? '').trim();
-      if (!goal) return json({ error: 'goal is required' }, 400);
-      if (goal.length > MAX_GOAL) return json({ error: `goal must be under ${MAX_GOAL} characters` }, 400);
-
-      const sessionId = String(body.sessionId ?? '').slice(0, 64) || 'anonymous';
-      const mode = body.mode === 'plan' ? 'plan' : 'agent';
-      const result = await app.kernel.run(goal, {
-        sessionId,
-        mode,
-        approved: Boolean(body.approved),
-        plan: Array.isArray(body.plan) ? body.plan.slice(0, 8) : undefined,
-      });
-      return json(result);
+    if (url.pathname === '/api/concepts') {
+      const english = PACKS.en;
+      const concepts = Object.entries(english.lexicon).map(([id, word]) => ({
+        id,
+        english: word,
+        pos: english.pos?.[id] ?? null,
+        languages: Object.keys(PACKS).filter((code) => PACKS[code].lexicon[id]).length,
+      }));
+      return json({ concepts, total: concepts.length });
     }
 
-    if (url.pathname === '/api/news') {
-      const query = url.searchParams.get('q') ?? '';
-      const limit = Math.min(20, Number(url.searchParams.get('limit') ?? 10) || 10);
-      const store = await app.newsStore.ensureFresh();
-      const hits = app.newsStore.search(query, limit);
-      return json({
-        read: store.docs.length,
-        failures: store.failures,
-        articles: hits.map((hit) => ({
-          title: hit.doc.title,
-          link: hit.doc.link,
-          source: hit.doc.source,
-          publishedAt: hit.doc.publishedAt,
-        })),
-      });
+    if (url.pathname === '/api/lookup') {
+      const term = (url.searchParams.get('term') ?? '').slice(0, 120);
+      const to = url.searchParams.get('to') ?? '';
+      if (!term) return json({ error: 'term is required' }, 400);
+      return json(lookup(term, to ? { to } : {}));
+    }
+
+    if (url.pathname === '/api/detect') {
+      const sample = (url.searchParams.get('text') ?? '').slice(0, MAX_TEXT);
+      if (!sample) return json({ error: 'text is required' }, 400);
+      const guess = identify(sample);
+      const script = detectScript(sample);
+      return json({ ...guess, scriptName: script.scriptName ?? SCRIPT_NAMES[script.script] ?? null, scriptShare: Number(script.share.toFixed(2)) });
+    }
+
+    if (url.pathname === '/api/translate') {
+      if (request.method !== 'POST') return json({ error: 'Use POST with {"text":"...","to":"hi"}' }, 405);
+      const payload = await body(request);
+      if (!payload) return json({ error: 'Body must be JSON.' }, 400);
+      const text = String(payload.text ?? '').slice(0, MAX_TEXT);
+      const to = String(payload.to ?? '').trim();
+      if (!text.trim()) return json({ error: 'text is required' }, 400);
+      if (!to) return json({ error: 'to is required — the target language code, e.g. "ta"' }, 400);
+      const result = translate(text, { from: payload.from ? String(payload.from) : 'auto', to });
+      return json(result, result.ok ? 200 : 400);
+    }
+
+    if (url.pathname === '/api/ask') {
+      if (request.method !== 'POST') return json({ error: 'Use POST with {"text":"..."}' }, 405);
+      const payload = await body(request);
+      if (!payload) return json({ error: 'Body must be JSON.' }, 400);
+      const text = String(payload.text ?? '').slice(0, MAX_TEXT);
+      if (!text.trim()) return json({ error: 'text is required' }, 400);
+      const answer = understand(text);
+      return json({ ...answer, question: text });
     }
 
     return json({ error: 'Not found' }, 404);
   } catch (error) {
-    return json({ error: 'The kernel crashed', detail: String(error?.message ?? error) }, 500);
+    return json({ error: 'The engine crashed', detail: String(error?.message ?? error) }, 500);
   }
 }

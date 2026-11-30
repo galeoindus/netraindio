@@ -1,0 +1,23 @@
+{
+  "code": "mni",
+  "name": "Manipuri",
+  "native": "মৈতৈলোন্",
+  "script": "Beng",
+  "direction": "ltr",
+  "family": "Sino-Tibetan",
+  "wordOrder": "SOV",
+  "punctuation": "fullstop",
+  "status": "template",
+  "region": "Manipur",
+  "version": 1,
+  "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
+  "stats": {
+    "lexicon": 0,
+    "phrases": 0,
+    "numbers": 0
+  },
+  "pos": {},
+  "lexicon": {},
+  "phrases": {},
+  "numbers": {}
+}

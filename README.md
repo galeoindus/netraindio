@@ -1,123 +1,138 @@
 # netraindio
 
-**netraindio** is an agentic AI workbench. You give it a goal; it plans, calls tools, delegates to subagents when the work splits, and shows every step in a live ledger — with an approval gate before anything writes, and a verified / assumed / could-not-do footer on every result.
+**netraindio is a translating system that carries its own languages.** Twenty-three packs ship in this repository — the 22 scheduled Indian languages plus English — each one keyed to the same set of concept ids. Ask it anything, and it identifies the language, reads the text against the right pack, moves through the concept space, and writes the target out. Every step is shown, including the words it could not translate.
+
+Zero npm dependencies. Zero vendor SDKs. No model, no API key, no per-request cost. The language data, the engine and the interface are all in this repository.
 
 **Live:** https://netraindio.movaindia.workers.dev
 
-Zero npm dependencies. Zero vendor SDKs. The harness, the tools and the interface are all in this repository.
-
 ---
 
-## What was studied, and what changed
+## What it does
 
-The interface was rebuilt after reading teardowns of how the strongest agent products handle the same problems. The patterns that mattered, and where they live here:
+```
+"good morning"  →  தமிழ்: காலை வணக்கம்
+"पानी"          →  தமிழ்: தண்ணீர்          (Hindi in, Tamil out — no English hop)
+"நான் தண்ணீர்"   →  English: I water
+```
 
-| Pattern observed in the wild | What this build does |
+Three ways in:
+
+| Path | Example |
 |---|---|
-| **Live step ledger** — a vertical list with pending / running / done / failed glyphs, collapsing to one line and expanding to detail (Claude Code, Cursor, Manus) | `.ledger` in the thread: one row per step, click to open thought, arguments and output |
-| **Tool-call cards** — name, input, output, duration; failures stay visible instead of being retried away (Claude Code, ChatGPT Agent) | every row carries its tool, its args, its duration and a red ✗ when it failed — failed steps are never hidden |
-| **Reasoning disclosure** — thinking collapsed by default, never in the main flow (Claude, Cursor, Manus) | `thought` sits inside the expanded step, styled as an aside, not as prose |
-| **Editable plan behind approval** — numbered steps, remove or reorder, one Run button (Devin, Claude Code plan mode, Replit) | plan card with a `×` per step, an effort estimate, and Run — the edited plan is what executes |
-| **Effort preview** — tell the user whether this is 30 seconds or 30 minutes (Manus credits, Setproduct pattern 4) | `~Ns · N कदम` next to Run and above the plan |
-| **Risk-graded permissions** — read is silent, write asks, destructive always asks (Claude Code, Perplexity tool settings) | tools declare `risk: "read" \| "write"`; write tools stop at the gate every time |
-| **Progressive disclosure of status** — one line at the top, tap for the list, tap again for detail (Meta Muse's status display) | header status pill → drawer with *doing / done / needs approval* → full event log in the inspector |
-| **Trust footer** — verified, assumed, could not do, in three parts (Devin's blockers report, Setproduct pattern 14) | `report` object on every response, rendered as three columns |
-| **Sessions as places, not threads** — a sidebar of ongoing work (Meta Muse Spaces, Manus tasks) | left rail lists runs; clicking one replays its event log into the thread |
-| **Auditable action trail** — every action recorded and replayable (Muse Code's local event log) | append-only `EventLog` with `replay()` and JSONL export |
+| **Translate** — pick two languages and type | `good morning my friend` → Hindi |
+| **Ask** — say what you want in words | `translate thank you to Bengali`, `what is the Tamil word for water`, `what language is this: नमस्ते`, `which languages do you have` |
+| **API / CLI** | `POST /api/translate` · `node scripts/translate.mjs "water" --to ta` |
 
-The visual direction is deliberately quiet: one accent (clay), hairline rules, monospace for machine facts, 15px text on a near-black or warm-paper canvas, and no gradient furniture. A tool that shows you its work should not shout.
+## Why it is built this way
 
----
+A translation you cannot inspect is a translation you cannot correct. So the engine is six named steps, and the interface shows all six for every request:
 
-## How it runs
+| Step | What happens |
+|---|---|
+| **detect** | Script first (Tamil, Telugu, Kannada, Malayalam, Gujarati, Gurmukhi, Odia, Ol Chiki each belong to one language), then vocabulary scoring inside the shared scripts — Devanagari, Bengali, Arabic |
+| **analyse** | The text is read with the *source* pack: longest phrase match first, then concepts, then numbers, then unknown |
+| **transfer** | Each unit is looked up in the *target* pack by concept id. Hindi → Tamil never passes through English words |
+| **reorder** | Verb-final targets get the verb moved to the clause end |
+| **render** | Joined in the target script, with a danda instead of a full stop where the language uses one |
+| **score** | Coverage, plus the exact list of words the target pack could not express |
+
+That last row is the point. The system never invents a form. An unknown word stays in the source language, is marked in the output, and is listed with the reason — `concept "blockchain" is not in the Hindi pack`.
+
+## The language packs
+
+`languages/_concepts.json` is one table: 76 concepts — pronouns, numbers, 30 nouns, 18 verbs, adjectives, function words — with a form for every language that can vouch for one. `scripts/build-languages.mjs` expands it into one pack per language, plus the module the runtime imports.
 
 ```
-goal → plan → [approval gate] → decide → act → observe → compact → decide → … → answer
-                                                        │
-                                                   subagents (parallel)
+languages/_index.json       one row per language: script, family, word order, status
+languages/_concepts.json    one row per concept, with a form per language
+        │
+        ├── languages/hi.json … languages/en.json     the packs, committed
+        └── src/languages/packs.generated.js          what the engine imports
 ```
 
-- **8 steps** per run, **3** per subagent; the run stops on a final answer, on the same tool failing twice, or on the budget — and names which in `stopped`.
-- **Event log** (`src/runtime/eventlog.js`): every goal, plan, thought, tool call, subagent result, approval and answer appended once with a sequence number; `replay()` rebuilds state, `toJSONL()` exports a session.
-- **Context compaction** (`src/runtime/context.js`): last six events verbatim, everything older reduced to a five-sentence digest by our own extractive summariser.
-- **Subagents** (`src/runtime/subagents.js`): up to three in parallel, read-only tools, own budget, one summary each.
-- **Plan review** (`src/runtime/skills.js`): unknown tools, missing arguments and bloated plans are caught before a single tool runs.
+Coverage is stated, not implied:
 
-## Models
+| Status | Meaning | Packs |
+|---|---|---|
+| `core` | 75–76 concepts, 8 phrases, numbers 0–10 | Hindi, Bengali, Marathi, Tamil, Telugu, Kannada, Malayalam, Gujarati, Punjabi, Odia, Urdu, Assamese, Nepali, Sanskrit, English |
+| `partial` | Same shape, smaller confident vocabulary | Maithili, Konkani |
+| `template` | Structure wired in, **no vocabulary yet** — only numbers pass through | Dogri, Sindhi, Kashmiri, Manipuri, Bodo, Santali |
 
-Three backends behind one interface (`src/model/index.js`), chosen automatically:
+A template pack is not a broken pack; it is a slot with the script, word order, punctuation and API surface already in place, waiting for a native speaker to fill the table. `npm run validate` checks that every form sits in the script its language declares — a Bengali word cannot hide in a Devanagari pack.
 
-1. **Workers AI** — Cloudflare's hosted models on the free daily allowance, inside your own account. What the live demo uses. *The weights are Cloudflare's, not yours.*
-2. **LocalModel** — any OpenAI-compatible server on your own machine (Ollama, llama.cpp, LM Studio, or open weights such as Muse Spark Open). The only option where the model is genuinely yours.
-3. **RuleModel** — our deterministic planner. No model at all: it does what the tools allow and refuses the rest in plain words.
+## What it cannot do
 
-`GET /api/health` always names the active backend.
+This is a dictionary-and-rules engine, not a neural one, and it says so on every result:
+
+- **No inflection.** You get dictionary forms: `मैं किताब पढ़ना`, not `मैं किताब पढ़ता हूँ`. Case markers, verb agreement and gender are not applied.
+- **No word-sense disambiguation.** Hindi `वह` is he, she and that; one form comes back.
+- **A fixed vocabulary.** Anything outside the packs stays in the source and is reported. Long sentences will be partly translated.
+- **No transliteration.** Romanised Hindi (`paani`) is not understood — send Devanagari.
+
+Those limits are the honest boundary of the data in `languages/_concepts.json`. Every one of them lifts by adding rows to that table, not by changing the engine.
 
 ## Run it
 
 ```bash
 git clone https://github.com/galeoindus/netraindio.git
 cd netraindio
-npm start           # http://localhost:8789, nothing to install
-node --test test/   # 29 tests, no network
-npm run demo        # plan, gate, approval, steps and event log in the terminal
+npm start                 # → http://127.0.0.1:8787
+```
+
+No install step — there are no dependencies.
+
+```bash
+npm test                  # 51 tests: packs, NLP, engine, intents, HTTP
+npm run validate          # schema, script and duplicate checks on every pack
+npm run languages         # rebuild packs after editing _concepts.json
+npm run cli -- "water" --to ta
+npm run cli -- --ask "what is the Tamil word for water"
 ```
 
 ## API
 
 ```bash
-# run a goal
-curl -s -X POST https://netraindio.movaindia.workers.dev/api/run \
-  -H 'content-type: application/json' \
-  -d '{"goal":"12 km को miles में बदलो"}' | jq '.answer, .report'
-
-# plan first, no tool runs
-curl -s -X POST .../api/run -d '{"goal":"https://example.com पढ़ो","mode":"plan"}' | jq '.plan, .estimate'
-
-# approve, optionally with an edited plan
-curl -s -X POST .../api/run -d '{"goal":"...","approved":true,"plan":[{"tool":"fetch_url","args":{"url":"https://example.com"}}]}'
-
-# the audit trail
-curl -s .../api/session/<id> | jq '.events | length'
-curl -s .../api/sessions | jq '.sessions[0]'
+curl -s localhost:8787/api/translate -H 'content-type: application/json' \
+  -d '{"text":"good morning","to":"ta"}'
 ```
 
-| Route | Returns |
+| Route | Purpose |
 |---|---|
-| `POST /api/run` | answer, plan, steps, report, confidence, stop reason |
-| `GET /api/session/:id` | full event log, replayed state, artifacts |
-| `GET /api/sessions` | session list for the rail |
-| `GET /api/tools` | 12 tools with risk levels |
-| `GET /api/health` | model, tools, runtime |
-| `GET /api/news?q=` | own RSS + BM25 index |
+| `POST /api/translate` | `{ text, from?, to }` → output, coverage, unknowns, six-step trace |
+| `POST /api/ask` | `{ text }` → intent, reply, and the translation behind it |
+| `GET /api/languages` | every pack with its coverage |
+| `GET /api/language/:code` | one pack: script, family, word order, sample |
+| `GET /api/lookup?term=water&to=ta` | the word for a concept |
+| `GET /api/concepts` | the shared concept space, with per-concept language counts |
+| `GET /api/detect?text=…` | language identification |
+| `GET /api/health` | catalogue and build facts |
 
-## Structure
+## Deploy
 
-```
-src/
-  runtime/eventlog.js   append-only log, replay, JSONL
-  runtime/kernel.js     plan → gate → decide → act → observe loop, report footer
-  runtime/subagents.js  parallel delegation, read-only tools
-  runtime/context.js    compaction: digest + recent
-  runtime/skills.js     /plan /grill /goal /research, plan review
-  model/index.js        Workers AI | local open weights | rule planner
-  tools/                fetch, summarise, news, calculator, units, clock,
-                        text stats, artifacts, notes
-  lib/                  own text, RSS, BM25, summariser
-  server.js             one handler for Worker and Node
-public/                 the workbench: ledger, plan gate, report, inspector
+Cloudflare Workers, one command:
+
+```bash
+npm run deploy            # rebuild packs → bundle → wrangler deploy
 ```
 
-Design notes: `docs/ARCHITECTURE.md` · models: `docs/MODELS.md` · deploy: `docs/DEPLOY.md`
+The Worker serves the API and the static page from one bundle, so the app cannot end up with a working page and a dead API. See [docs/DEPLOY.md](docs/DEPLOY.md).
 
-## Honest limits
+## Repository map
 
-- General reasoning comes from a model; the harness only disciplines it. Answer quality tracks the model.
-- Workers AI's free allowance is finite; when it runs out the rule planner takes over.
-- The event log lives in isolate memory — durable history needs KV or R2.
-- Subagents are read-only so parallel writes cannot collide.
-- No shell, no filesystem, no arbitrary code execution. A capability that does not exist cannot be abused.
+```
+languages/           the data — index, concept table, generated packs
+src/nlp/             script detection, normalisation, tokenising, identification
+src/languages/       registry (what exists, what it covers) + generated packs
+src/translate/       engine (six steps) and understand (plain-language requests)
+src/server.js        the HTTP surface
+worker/              Cloudflare Worker entry
+public/              the interface
+scripts/             pack builder, validator, bundler, dev server, CLI
+test/                packs, NLP, engine, intents, HTTP
+docs/                architecture, languages, extending, deploy
+```
 
 ## Licence
 
-MIT © 2026 Bhola Kumar — see `LICENSE`.
+MIT. The language data is the part worth improving — pull requests with a native speaker's corrections are the most useful contribution this repository can receive.

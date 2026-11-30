@@ -1,17 +1,17 @@
 {
   "name": "netraindio",
-  "version": "3.0.0",
-  "description": "netraindio — an agentic AI workbench: live step ledger, approval-gated plans, parallel subagents, context compaction. Zero dependencies.",
+  "version": "4.0.0",
+  "description": "netraindio — a translating system with its own language packs: 22 scheduled Indian languages plus English, a shared concept space, a six-step pipeline you can inspect, and zero dependencies.",
   "type": "module",
   "license": "MIT",
   "author": "Bhola Kumar",
   "keywords": [
-    "agent",
-    "agentic-ai",
-    "harness",
-    "subagents",
-    "event-log",
+    "translation",
+    "indian-languages",
+    "language-packs",
+    "nlp",
     "cloudflare-workers",
+    "zero-dependencies",
     "open-source"
   ],
   "homepage": "https://github.com/galeoindus/netraindio",
@@ -25,9 +25,12 @@
   "scripts": {
     "start": "node scripts/dev-server.mjs",
     "test": "node --test",
-    "demo": "node scripts/demo.mjs",
+    "languages": "node scripts/build-languages.mjs",
+    "validate": "node scripts/validate-languages.mjs",
+    "check": "npm run languages && npm run validate && npm test",
     "build": "node scripts/build-worker.mjs",
-    "deploy": "npx wrangler deploy"
+    "deploy": "npm run languages && npm run build && npx wrangler deploy",
+    "cli": "node scripts/translate.mjs"
   },
   "dependencies": {},
   "devDependencies": {}

@@ -1,11 +1,11 @@
 {
-  "name": "netraindio — agentic AI",
+  "name": "netraindio — translating system",
   "short_name": "netraindio",
-  "description": "An agent that plans, acts with tools and shows every step in a live ledger.",
+  "description": "A translating system with its own language packs: 22 scheduled Indian languages and English, with an inspectable six-step pipeline.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#080b14",
-  "theme_color": "#080b14",
+  "background_color": "#0d0c0b",
+  "theme_color": "#0d0c0b",
   "icons": [
     {
       "src": "/icon.svg",

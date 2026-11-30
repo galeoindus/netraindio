@@ -1,57 +1,68 @@
 /**
- * scripts/dev-server.mjs — run the harness locally. `npm start`.
+ * scripts/dev-server.mjs — run the whole thing locally with no dependencies.
+ *
+ *   npm start        → http://127.0.0.1:8787
+ *
+ * Serves public/ as static files and routes /api/* through the same handler the
+ * Worker uses, so what you test here is what deploys.
  */
 
 import { createServer } from 'node:http';
-import { readFile, stat } from 'node:fs/promises';
-import { extname, join, normalize } from 'node:path';
+import { readFile } from 'node:fs/promises';
+import { extname, join, normalize as normalizePath, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-
 import { createApp, handleApi } from '../src/server.js';
 
-const PORT = Number(process.env.PORT ?? 8789);
-const PUBLIC_DIR = fileURLToPath(new URL('../public/', import.meta.url));
-const app = createApp(process.env);
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const PUBLIC = resolve(ROOT, 'public');
+const PORT = Number(process.env.PORT ?? 8787);
 
-const MIME = {
+const TYPES = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
   '.svg': 'image/svg+xml',
   '.webmanifest': 'application/manifest+json',
+  '.png': 'image/png',
+  '.ico': 'image/x-icon',
 };
 
-async function readBody(req) {
-  const chunks = [];
-  for await (const chunk of req) chunks.push(chunk);
-  return chunks.length ? Buffer.concat(chunks) : undefined;
-}
+const app = createApp();
 
 const server = createServer(async (req, res) => {
   try {
-    const url = new URL(req.url, `http://${req.headers.host ?? `localhost:${PORT}`}`);
-    const body = req.method === 'POST' ? await readBody(req) : undefined;
-    const request = new Request(url, { method: req.method, headers: req.headers, body });
+    const url = new URL(req.url, `http://${req.headers.host ?? 'localhost'}`);
+    const request = new Request(url, {
+      method: req.method,
+      headers: req.headers,
+      body: req.method === 'GET' || req.method === 'HEAD' ? undefined : req,
+      duplex: 'half',
+    });
 
-    const apiResponse = await handleApi(request, app);
-    if (apiResponse) {
-      res.writeHead(apiResponse.status, Object.fromEntries(apiResponse.headers));
-      res.end(await apiResponse.text());
+    const api = await handleApi(request, app);
+    if (api) {
+      const text = await api.text();
+      res.writeHead(api.status, Object.fromEntries(api.headers));
+      res.end(text);
       return;
     }
 
-    const pathname = url.pathname === '/' ? '/index.html' : url.pathname;
-    const filePath = join(PUBLIC_DIR, normalize(pathname).replace(/^(\.\.[/\\])+/, ''));
-    if (!filePath.startsWith(PUBLIC_DIR)) return res.writeHead(403).end('Forbidden');
-    const info = await stat(filePath).catch(() => null);
-    if (!info?.isFile()) return res.writeHead(404, { 'content-type': 'text/plain' }).end('Not found');
-    res.writeHead(200, { 'content-type': MIME[extname(filePath)] ?? 'application/octet-stream' });
-    res.end(await readFile(filePath));
+    const rel = url.pathname === '/' ? 'index.html' : decodeURIComponent(url.pathname).replace(/^\/+/, '');
+    const file = normalizePath(join(PUBLIC, rel));
+    if (!file.startsWith(PUBLIC)) {
+      res.writeHead(403).end('Forbidden');
+      return;
+    }
+    const data = await readFile(file);
+    res.writeHead(200, { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream' });
+    res.end(data);
   } catch (error) {
-    res.writeHead(500, { 'content-type': 'application/json' });
-    res.end(JSON.stringify({ error: String(error?.message ?? error) }));
+    res.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' });
+    res.end(`Not found: ${error.message}`);
   }
 });
 
-server.listen(PORT, () => console.log(`Swayam on http://localhost:${PORT}`));
+server.listen(PORT, () => {
+  console.log(`netraindio → http://127.0.0.1:${PORT}`);
+});

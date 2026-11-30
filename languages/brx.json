@@ -1,0 +1,23 @@
+{
+  "code": "brx",
+  "name": "Bodo",
+  "native": "बर’",
+  "script": "Deva",
+  "direction": "ltr",
+  "family": "Sino-Tibetan",
+  "wordOrder": "SOV",
+  "punctuation": "danda",
+  "status": "template",
+  "region": "Bodoland, Assam",
+  "version": 1,
+  "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
+  "stats": {
+    "lexicon": 0,
+    "phrases": 0,
+    "numbers": 0
+  },
+  "pos": {},
+  "lexicon": {},
+  "phrases": {},
+  "numbers": {}
+}

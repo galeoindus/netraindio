@@ -1,0 +1,23 @@
+{
+  "code": "doi",
+  "name": "Dogri",
+  "native": "डोगरी",
+  "script": "Deva",
+  "direction": "ltr",
+  "family": "Indo-Aryan",
+  "wordOrder": "SOV",
+  "punctuation": "danda",
+  "status": "template",
+  "region": "Jammu",
+  "version": 1,
+  "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
+  "stats": {
+    "lexicon": 0,
+    "phrases": 0,
+    "numbers": 0
+  },
+  "pos": {},
+  "lexicon": {},
+  "phrases": {},
+  "numbers": {}
+}
