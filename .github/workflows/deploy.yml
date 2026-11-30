@@ -1,9 +1,8 @@
 # Publish netraindio to Cloudflare Workers.
 #
 # `wrangler deploy` creates the Worker on the first run, so a fresh Cloudflare
-# account needs no project step here — only credentials. The two things that
-# do break a move to a new account are the account id and the Workers AI
-# binding, and both are reported plainly by the step below.
+# account needs no project step here — only credentials. There is no AI binding,
+# no KV and no R2: the language packs are inside the bundle.
 #
 # Needs two repository secrets:
 #   CLOUDFLARE_API_TOKEN   a token with "Workers Scripts: Edit"
@@ -48,9 +47,12 @@ jobs:
             echo "::notice title=Deploy skipped::Add CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID to publish on every push."
           fi
 
-      - name: Build the single-file worker
+      - name: Rebuild the packs and the single-file worker
         if: steps.check.outputs.ready == 'true'
-        run: npm run build
+        run: |
+          npm run languages
+          npm run validate
+          npm run build
 
       - name: Publish to Cloudflare Workers
         if: steps.check.outputs.ready == 'true'
