@@ -20,7 +20,7 @@
     "url": "git+https://github.com/galeoindus/netraindio.git"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
   "scripts": {
     "start": "node scripts/dev-server.mjs",

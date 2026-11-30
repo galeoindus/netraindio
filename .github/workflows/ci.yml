@@ -9,6 +9,12 @@ on:
 permissions:
   contents: read
 
+# A second push to main makes the first run's answer irrelevant: cancel it
+# instead of paying for two matrix runs of the same question.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -19,6 +25,8 @@ jobs:
         node: [22, 24]
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node }}
