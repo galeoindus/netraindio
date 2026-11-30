@@ -30,7 +30,9 @@
     "check": "npm run languages && npm run validate && npm test",
     "build": "node scripts/build-worker.mjs",
     "deploy": "npm run languages && npm run build && npx wrangler deploy",
-    "cli": "node scripts/translate.mjs"
+    "cli": "node scripts/translate.mjs",
+    "build:pages": "node scripts/build-pages.mjs",
+    "deploy:pages": "npm run build:pages && npx wrangler pages deploy dist --project-name netraindio"
   },
   "dependencies": {},
   "devDependencies": {}

@@ -29,13 +29,13 @@ test('health reports the catalogue', async () => {
   const data = await response.json();
   assert.equal(response.status, 200);
   assert.equal(data.ok, true);
-  assert.equal(data.catalogue.languages, 23);
+  assert.equal(data.catalogue.languages, 35);
   assert.equal(data.kind, 'translator');
 });
 
 test('the language list carries coverage for every pack', async () => {
   const data = await (await get('/api/languages')).json();
-  assert.equal(data.languages.length, 23);
+  assert.equal(data.languages.length, 35);
   const hindi = data.languages.find((language) => language.code === 'hi');
   assert.ok(hindi.stats.lexicon > 70);
 });

@@ -6,7 +6,7 @@ A translating system is a data problem wearing an interface. This document expla
 
 Every language pack is keyed by the same concept ids — `water`, `mother`, `go`, `good`, `i`. That single decision buys three things:
 
-- **Direct translation between any two languages.** Hindi → Tamil resolves `पानी` to the concept `water` and then to `தண்ணீர்`. English is not a required hop; it is one pack among twenty-three.
+- **Direct translation between any two languages.** Hindi → Tamil resolves `पानी` to the concept `water` and then to `தண்ணீர்`. English is not a required hop; it is one pack among thirty-five.
 - **Honest coverage.** If a pack has no entry for `water`, the gap is visible in the data, in the API and in the interface. Nothing is filled in at runtime.
 - **One place to improve.** A correction to the Tamil word for "rain" is one cell in one table, and every route — translate, lookup, ask, CLI — picks it up after `npm run languages`.
 

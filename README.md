@@ -1,6 +1,6 @@
 # netraindio
 
-**netraindio is a translating system that carries its own languages.** Twenty-three packs ship in this repository — the 22 scheduled Indian languages plus English — each one keyed to the same set of concept ids. Ask it anything, and it identifies the language, reads the text against the right pack, moves through the concept space, and writes the target out. Every step is shown, including the words it could not translate.
+**netraindio is a translating system that carries its own languages.** Thirty-five packs ship in this repository — the 22 scheduled Indian languages plus English — each one keyed to the same set of concept ids. Ask it anything, and it identifies the language, reads the text against the right pack, moves through the concept space, and writes the target out. Every step is shown, including the words it could not translate.
 
 Zero npm dependencies. Zero vendor SDKs. No model, no API key, no per-request cost. The language data, the engine and the interface are all in this repository.
 

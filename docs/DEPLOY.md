@@ -50,7 +50,7 @@ curl -s https://<your-worker>.workers.dev/api/translate \
   -H 'content-type: application/json' -d '{"text":"good morning","to":"ta"}'
 ```
 
-`/api/health` should report `"kind": "translator"` and a catalogue of 23 packs.
+`/api/health` should report `"kind": "translator"` and a catalogue of 35 packs.
 
 ## Anywhere else
 

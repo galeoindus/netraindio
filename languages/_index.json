@@ -5,7 +5,7 @@
     "note": "One entry per language pack. The build script (scripts/build-languages.mjs) reads this file plus _concepts.json and writes one pack per language into languages/<code>.json.",
     "statusMeaning": {
       "core": "A reviewed everyday vocabulary is present: pronouns, numbers, ~30 nouns, ~18 verbs, adjectives and function words.",
-      "partial": "A smaller confident subset is present; gaps fall back to the source word and are reported in coverage.",
+      "partial": "A smaller confident subset is present; gaps fall back to the source word and are reported in coverage. World languages are seeds awaiting native review.",
       "template": "Structure only. The pack is wired into the engine but carries no lexicon until a native speaker contributes one."
     }
   },
@@ -285,6 +285,150 @@
       "punctuation": "fullstop",
       "status": "template",
       "region": "Jharkhand, West Bengal, Odisha"
+    },
+    {
+      "code": "es",
+      "name": "Spanish",
+      "native": "Español",
+      "script": "Latn",
+      "direction": "ltr",
+      "family": "Romance",
+      "wordOrder": "SVO",
+      "punctuation": "fullstop",
+      "status": "partial",
+      "region": "Spain, Latin America"
+    },
+    {
+      "code": "fr",
+      "name": "French",
+      "native": "Français",
+      "script": "Latn",
+      "direction": "ltr",
+      "family": "Romance",
+      "wordOrder": "SVO",
+      "punctuation": "fullstop",
+      "status": "partial",
+      "region": "France, francophone Africa, Canada"
+    },
+    {
+      "code": "de",
+      "name": "German",
+      "native": "Deutsch",
+      "script": "Latn",
+      "direction": "ltr",
+      "family": "Germanic",
+      "wordOrder": "SVO",
+      "punctuation": "fullstop",
+      "status": "partial",
+      "region": "Germany, Austria, Switzerland"
+    },
+    {
+      "code": "it",
+      "name": "Italian",
+      "native": "Italiano",
+      "script": "Latn",
+      "direction": "ltr",
+      "family": "Romance",
+      "wordOrder": "SVO",
+      "punctuation": "fullstop",
+      "status": "partial",
+      "region": "Italy"
+    },
+    {
+      "code": "pt",
+      "name": "Portuguese",
+      "native": "Português",
+      "script": "Latn",
+      "direction": "ltr",
+      "family": "Romance",
+      "wordOrder": "SVO",
+      "punctuation": "fullstop",
+      "status": "partial",
+      "region": "Brazil, Portugal"
+    },
+    {
+      "code": "ru",
+      "name": "Russian",
+      "native": "Русский",
+      "script": "Cyrl",
+      "direction": "ltr",
+      "family": "Slavic",
+      "wordOrder": "SVO",
+      "punctuation": "fullstop",
+      "status": "partial",
+      "region": "Russia, Central Asia"
+    },
+    {
+      "code": "ar",
+      "name": "Arabic",
+      "native": "العربية",
+      "script": "Arab",
+      "direction": "rtl",
+      "family": "Semitic",
+      "wordOrder": "VSO",
+      "punctuation": "fullstop",
+      "status": "partial",
+      "region": "MENA region"
+    },
+    {
+      "code": "zh",
+      "name": "Chinese",
+      "native": "中文",
+      "script": "Hans",
+      "direction": "ltr",
+      "family": "Sino-Tibetan",
+      "wordOrder": "SVO",
+      "punctuation": "fullstop",
+      "status": "partial",
+      "region": "China, Singapore"
+    },
+    {
+      "code": "ja",
+      "name": "Japanese",
+      "native": "日本語",
+      "script": "Jpan",
+      "direction": "ltr",
+      "family": "Japonic",
+      "wordOrder": "SOV",
+      "punctuation": "fullstop",
+      "status": "partial",
+      "region": "Japan"
+    },
+    {
+      "code": "ko",
+      "name": "Korean",
+      "native": "한국어",
+      "script": "Kore",
+      "direction": "ltr",
+      "family": "Koreanic",
+      "wordOrder": "SOV",
+      "punctuation": "fullstop",
+      "status": "partial",
+      "region": "Korea"
+    },
+    {
+      "code": "id",
+      "name": "Indonesian",
+      "native": "Bahasa Indonesia",
+      "script": "Latn",
+      "direction": "ltr",
+      "family": "Austronesian",
+      "wordOrder": "SVO",
+      "punctuation": "fullstop",
+      "status": "partial",
+      "region": "Indonesia"
+    },
+    {
+      "code": "tr",
+      "name": "Turkish",
+      "native": "Türkçe",
+      "script": "Latn",
+      "direction": "ltr",
+      "family": "Turkic",
+      "wordOrder": "SOV",
+      "punctuation": "fullstop",
+      "status": "partial",
+      "region": "Türkiye, Cyprus"
     }
   ]
 }

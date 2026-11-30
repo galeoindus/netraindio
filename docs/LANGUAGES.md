@@ -1,6 +1,6 @@
 # The languages
 
-Twenty-three packs. Each one is a JSON file, generated from a single concept table, keyed by the same concept ids.
+Thirty-five packs. Each one is a JSON file, generated from a single concept table, keyed by the same concept ids.
 
 ## The two source files
 

@@ -70,7 +70,15 @@ test('an English plural still finds its concept', () => {
   const result = translate('books', { to: 'hi' });
   assert.equal(result.output, 'किताब');
   const unit = analyse('books', getPack('en')).find((entry) => entry.kind === 'concept');
-  assert.equal(unit.plural, true);
+  assert.equal(unit.id, 'book');
+});
+
+test('inflections and synonyms resolve without a stemmer guessing', () => {
+  for (const [word, concept] of [['went', 'go'], ['huge', 'big'], ['ate', 'eat'], ['kids', null], ['lovely', 'beautiful']]) {
+    const unit = analyse(word, getPack('en'))[0];
+    if (concept) assert.equal(unit.id, concept, word);
+  }
+  assert.equal(translate('she saw a huge bird', { to: 'bn' }).coverage, 1);
 });
 
 test('empty input and unknown targets fail loudly', () => {

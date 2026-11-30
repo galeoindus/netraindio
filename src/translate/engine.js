@@ -20,6 +20,17 @@ import { identify } from '../nlp/identify.js';
 import { getPack, PACKS } from '../languages/registry.js';
 
 const MAX_PHRASE_WORDS = 4;
+
+/**
+ * English function words carry grammar, not meaning. Every target here expresses the
+ * relationship with a case marker or word order instead, so these are dropped rather
+ * than left untranslated — and they do not count against coverage.
+ */
+const FILLER = new Set([
+  'a', 'an', 'the', 'to', 'of', 'in', 'on', 'at', 'for', 'with', 'from', 'by', 'into',
+  'about', 'after', 'before', 'over', 'under', 'and', 'or', 'but', 'if', 'then',
+  'than', 'as', 'there is', 'there are', 'some', 'any',
+]);
 const indexCache = new Map();
 
 /** Per-pack lookup tables, built once per isolate. */
@@ -33,6 +44,14 @@ function packIndex(pack) {
   for (const [concept, surface] of Object.entries(pack.lexicon)) {
     const form = surface.toLowerCase();
     if (!bySurface.has(form)) bySurface.set(form, concept);
+  }
+  // English ships every inflection and synonym of a concept, so "went", "eyes"
+  // and "huge" all reach the right entry without a stemmer guessing.
+  for (const [concept, forms] of Object.entries(pack.variants ?? {})) {
+    for (const form of forms) {
+      const key = String(form).toLowerCase();
+      if (!bySurface.has(key)) bySurface.set(key, concept);
+    }
   }
   for (const [english, surface] of Object.entries(pack.phrases)) {
     byPhrase.set(surface.toLowerCase(), english);
@@ -130,6 +149,12 @@ export function analyse(text, pack) {
     if (stem && index.bySurface.has(stem)) {
       const id = index.bySurface.get(stem);
       units.push({ kind: 'concept', id, pos: pack.pos?.[id] ?? null, surface: token.surface, plural: true });
+      i += 1;
+      continue;
+    }
+
+    if (pack.code === 'en' && FILLER.has(token.lower)) {
+      units.push({ kind: 'filler', surface: token.surface });
       i += 1;
       continue;
     }
@@ -296,7 +321,7 @@ export function translate(text, options = {}) {
 
   // 2. Analyse
   const units = analyse(input, source);
-  const content = units.filter((unit) => unit.kind !== 'punct');
+  const content = units.filter((unit) => unit.kind !== 'punct' && unit.kind !== 'filler');
   const phraseHits = content.filter((unit) => unit.kind === 'phrase').length;
   trace.push({
     step: 'analyse',
@@ -313,6 +338,7 @@ export function translate(text, options = {}) {
       rendered.push({ kind: 'punct', surface: unit.surface });
       continue;
     }
+    if (unit.kind === 'filler') continue;
     const surface = renderUnit(unit, target);
     if (surface == null) {
       unknown.push({

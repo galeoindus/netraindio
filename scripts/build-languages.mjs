@@ -22,6 +22,27 @@ await mkdir(OUT_DIR, { recursive: true });
 
 const index = JSON.parse(await readFile(resolve(LANG_DIR, '_index.json'), 'utf8'));
 const table = JSON.parse(await readFile(resolve(LANG_DIR, '_concepts.json'), 'utf8'));
+const world = JSON.parse(await readFile(resolve(LANG_DIR, '_world.json'), 'utf8'));
+const english = JSON.parse(await readFile(resolve(LANG_DIR, '_english.json'), 'utf8'));
+
+// World-language rows and English surface forms live in their own files so the
+// Indian-language table stays readable; merge them here, once.
+for (const concept of table.concepts) {
+  for (const [code, block] of Object.entries(world.languages)) {
+    const form = block.forms?.[concept.id];
+    if (form && !concept.forms[code]) concept.forms[code] = form;
+  }
+}
+for (const [english_, row] of Object.entries(world.languages)) {
+  for (const [digit, form] of Object.entries(row.numbers ?? {})) {
+    if (!table.numbers[digit]) table.numbers[digit] = {};
+    if (!table.numbers[digit][english_]) table.numbers[digit][english_] = form;
+  }
+  for (const [en, form] of Object.entries(row.phrases ?? {})) {
+    const row2 = table.phrases.find((phrase) => phrase.en === en);
+    if (row2 && !row2.forms[english_]) row2.forms[english_] = form;
+  }
+}
 
 const codes = index.languages.map((language) => language.code);
 
@@ -62,6 +83,7 @@ function buildPack(meta) {
     generated: 'scripts/build-languages.mjs — edit languages/_concepts.json, not this file',
     stats: { lexicon: Object.keys(lexicon).length, phrases: Object.keys(phrases).length, numbers: Object.keys(numbers).length },
     pos,
+    variants: meta.code === 'en' ? english.variants : undefined,
     lexicon,
     phrases,
     numbers,

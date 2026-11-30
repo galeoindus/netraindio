@@ -12,7 +12,8 @@ test('all 22 scheduled languages plus English are installed', () => {
   const scheduled = ['as', 'bn', 'brx', 'doi', 'gu', 'hi', 'kn', 'ks', 'kok', 'mai', 'ml', 'mni', 'mr', 'ne', 'or', 'pa', 'sa', 'sat', 'sd', 'ta', 'te', 'ur'];
   for (const code of scheduled) assert.ok(codes.includes(code), `missing ${code}`);
   assert.ok(codes.includes('en'));
-  assert.equal(codes.length, 23);
+  // 22 scheduled Indian languages + English + 12 world languages
+  assert.equal(codes.length, 35);
 });
 
 test('every pack carries the fields the engine reads', () => {
@@ -52,7 +53,7 @@ test('languages resolve by code, English name and native name', () => {
 
 test('the list is ordered by coverage so the usable packs come first', () => {
   const list = listLanguages();
-  assert.equal(list.length, 23);
+  assert.equal(list.length, 35);
   assert.ok(list[0].stats.total >= list.at(-1).stats.total);
   assert.equal(list[0].code, 'en');
 });

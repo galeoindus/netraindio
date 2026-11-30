@@ -45,8 +45,8 @@ test('identification questions name the language', () => {
 test('catalogue questions list the packs', () => {
   const answer = understand('which languages do you have');
   assert.equal(answer.intent, 'languages');
-  assert.match(answer.reply, /23 language packs/);
-  assert.equal(answer.data.languages.length, 23);
+  assert.match(answer.reply, /35 language packs/);
+  assert.equal(answer.data.languages.length, 35);
 });
 
 test('bare non-English text comes back in English', () => {
@@ -69,7 +69,7 @@ test('empty and unrecognised input get help, never a crash', () => {
 
 test('the catalogue counts what is installed', () => {
   const facts = catalogue();
-  assert.equal(facts.languages, 23);
-  assert.equal(facts.core + facts.partial + facts.template, 23);
+  assert.equal(facts.languages, 35);
+  assert.equal(facts.core + facts.partial + facts.template, 35);
   assert.ok(facts.words > 1000);
 });

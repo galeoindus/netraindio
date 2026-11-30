@@ -1,0 +1,483 @@
+{
+  "meta": {
+    "name": "netraindio English form table",
+    "note": "Every English surface form that should resolve to a concept: inflections, irregular verbs, plurals, comparatives and close synonyms. This is what makes the engine understand ordinary English instead of only the headword. The build merges these into languages/en.json as `variants`.",
+    "rule": "Add a form here, not a new concept, when the meaning is the same."
+  },
+  "variants": {
+    "i": [
+      "i",
+      "me",
+      "my",
+      "mine",
+      "myself"
+    ],
+    "you": [
+      "you",
+      "your",
+      "yours",
+      "yourself"
+    ],
+    "he": [
+      "he",
+      "him",
+      "his"
+    ],
+    "she": [
+      "she",
+      "her",
+      "hers"
+    ],
+    "we": [
+      "we",
+      "us",
+      "our",
+      "ours"
+    ],
+    "they": [
+      "they",
+      "them",
+      "their",
+      "theirs"
+    ],
+    "this": [
+      "this",
+      "these"
+    ],
+    "that": [
+      "that",
+      "those"
+    ],
+    "what": [
+      "what"
+    ],
+    "who": [
+      "who",
+      "whom",
+      "whose"
+    ],
+    "water": [
+      "water",
+      "waters"
+    ],
+    "food": [
+      "food",
+      "foods",
+      "meal",
+      "meals",
+      "dish"
+    ],
+    "milk": [
+      "milk"
+    ],
+    "tea": [
+      "tea",
+      "teas"
+    ],
+    "house": [
+      "house",
+      "houses",
+      "home",
+      "homes"
+    ],
+    "mother": [
+      "mother",
+      "mothers",
+      "mom",
+      "mum",
+      "mama",
+      "mommy"
+    ],
+    "father": [
+      "father",
+      "fathers",
+      "dad",
+      "daddy",
+      "papa"
+    ],
+    "brother": [
+      "brother",
+      "brothers"
+    ],
+    "sister": [
+      "sister",
+      "sisters"
+    ],
+    "friend": [
+      "friend",
+      "friends",
+      "buddy",
+      "pal",
+      "mate"
+    ],
+    "name": [
+      "name",
+      "names"
+    ],
+    "day": [
+      "day",
+      "days"
+    ],
+    "night": [
+      "night",
+      "nights",
+      "nighttime"
+    ],
+    "morning": [
+      "morning",
+      "mornings"
+    ],
+    "sun": [
+      "sun",
+      "sunshine"
+    ],
+    "moon": [
+      "moon",
+      "moons"
+    ],
+    "rain": [
+      "rain",
+      "rains",
+      "raining",
+      "rainy",
+      "rained"
+    ],
+    "tree": [
+      "tree",
+      "trees"
+    ],
+    "flower": [
+      "flower",
+      "flowers"
+    ],
+    "bird": [
+      "bird",
+      "birds"
+    ],
+    "dog": [
+      "dog",
+      "dogs",
+      "puppy"
+    ],
+    "cow": [
+      "cow",
+      "cows",
+      "cattle"
+    ],
+    "hand": [
+      "hand",
+      "hands"
+    ],
+    "eye": [
+      "eye",
+      "eyes"
+    ],
+    "head": [
+      "head",
+      "heads"
+    ],
+    "book": [
+      "book",
+      "books",
+      "novel"
+    ],
+    "school": [
+      "school",
+      "schools"
+    ],
+    "teacher": [
+      "teacher",
+      "teachers",
+      "tutor",
+      "instructor"
+    ],
+    "city": [
+      "city",
+      "cities",
+      "town",
+      "towns"
+    ],
+    "road": [
+      "road",
+      "roads",
+      "street",
+      "streets",
+      "way",
+      "ways"
+    ],
+    "be": [
+      "be",
+      "am",
+      "is",
+      "are",
+      "was",
+      "were",
+      "been",
+      "being",
+      "isn't",
+      "aren't",
+      "wasn't",
+      "weren't"
+    ],
+    "go": [
+      "go",
+      "goes",
+      "went",
+      "gone",
+      "going"
+    ],
+    "come": [
+      "come",
+      "comes",
+      "came",
+      "coming"
+    ],
+    "eat": [
+      "eat",
+      "eats",
+      "ate",
+      "eaten",
+      "eating"
+    ],
+    "drink": [
+      "drink",
+      "drinks",
+      "drank",
+      "drunk",
+      "drinking"
+    ],
+    "see": [
+      "see",
+      "sees",
+      "saw",
+      "seen",
+      "seeing",
+      "look",
+      "looks",
+      "looked",
+      "watching"
+    ],
+    "hear": [
+      "hear",
+      "hears",
+      "heard",
+      "hearing",
+      "listen",
+      "listens",
+      "listened"
+    ],
+    "speak": [
+      "speak",
+      "speaks",
+      "spoke",
+      "spoken",
+      "speaking",
+      "talk",
+      "talks",
+      "talked",
+      "say",
+      "says",
+      "said",
+      "tell",
+      "told"
+    ],
+    "read": [
+      "read",
+      "reads",
+      "reading"
+    ],
+    "write": [
+      "write",
+      "writes",
+      "wrote",
+      "written",
+      "writing"
+    ],
+    "give": [
+      "give",
+      "gives",
+      "gave",
+      "given",
+      "giving"
+    ],
+    "take": [
+      "take",
+      "takes",
+      "took",
+      "taken",
+      "taking"
+    ],
+    "sleep": [
+      "sleep",
+      "sleeps",
+      "slept",
+      "sleeping"
+    ],
+    "sit": [
+      "sit",
+      "sits",
+      "sat",
+      "sitting"
+    ],
+    "run": [
+      "run",
+      "runs",
+      "ran",
+      "running"
+    ],
+    "love": [
+      "love",
+      "loves",
+      "loved",
+      "loving",
+      "affection"
+    ],
+    "know": [
+      "know",
+      "knows",
+      "knew",
+      "known",
+      "knowing"
+    ],
+    "want": [
+      "want",
+      "wants",
+      "wanted",
+      "wanting",
+      "need",
+      "needs",
+      "needed",
+      "wish",
+      "wishes"
+    ],
+    "good": [
+      "good",
+      "better",
+      "best",
+      "fine",
+      "nice",
+      "great",
+      "okay",
+      "ok"
+    ],
+    "bad": [
+      "bad",
+      "worse",
+      "worst",
+      "poor",
+      "awful"
+    ],
+    "big": [
+      "big",
+      "bigger",
+      "biggest",
+      "large",
+      "larger",
+      "largest",
+      "huge",
+      "vast"
+    ],
+    "small": [
+      "small",
+      "smaller",
+      "smallest",
+      "little",
+      "tiny",
+      "minor"
+    ],
+    "new": [
+      "new",
+      "newer",
+      "newest",
+      "fresh",
+      "modern"
+    ],
+    "old": [
+      "old",
+      "older",
+      "oldest",
+      "aged",
+      "ancient",
+      "elderly"
+    ],
+    "hot": [
+      "hot",
+      "hotter",
+      "hottest",
+      "warm",
+      "boiling"
+    ],
+    "cold": [
+      "cold",
+      "colder",
+      "coldest",
+      "cool",
+      "chilly",
+      "freezing"
+    ],
+    "happy": [
+      "happy",
+      "happier",
+      "happiest",
+      "glad",
+      "joyful",
+      "cheerful",
+      "pleased"
+    ],
+    "beautiful": [
+      "beautiful",
+      "pretty",
+      "lovely",
+      "gorgeous",
+      "handsome",
+      "attractive"
+    ],
+    "yes": [
+      "yes",
+      "yeah",
+      "yep",
+      "sure",
+      "indeed"
+    ],
+    "no": [
+      "no",
+      "nope",
+      "nah",
+      "never",
+      "not",
+      "don't",
+      "doesn't",
+      "didn't",
+      "isn't"
+    ],
+    "very": [
+      "very",
+      "really",
+      "quite",
+      "extremely",
+      "so"
+    ],
+    "also": [
+      "also",
+      "too",
+      "as well",
+      "besides"
+    ],
+    "now": [
+      "now",
+      "currently",
+      "immediately",
+      "today"
+    ],
+    "here": [
+      "here"
+    ],
+    "there": [
+      "there"
+    ],
+    "please": [
+      "please",
+      "kindly"
+    ]
+  }
+}

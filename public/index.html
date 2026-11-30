@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>netraindio — translating system</title>
-<meta name="description" content="netraindio: a translating system with its own language packs. 22 scheduled Indian languages plus English, a shared concept space, and a pipeline you can inspect word by word." />
+<title>netraindio — translate between 35 languages</title>
+<meta name="description" content="netraindio translates between 22 Indian languages and 12 world languages using language packs that ship with the site. No API key, no per-request cost, and every step of the pipeline is visible." />
 <meta name="theme-color" content="#0d0c0b" />
 <link rel="manifest" href="/manifest.webmanifest" />
 <link rel="icon" href="/icon.svg" type="image/svg+xml" />
@@ -33,6 +33,11 @@
   <!-- ── translator ─────────────────────────────────────────── -->
   <section class="work">
 
+    <div class="hero">
+      <h1>Translate anything, into any of 35 languages.</h1>
+      <p>Its own language packs, its own engine, on your own site. Type a sentence and watch it move through the concept space — word by word, with the gaps named.</p>
+    </div>
+
     <div class="panes">
       <div class="pane">
         <div class="pane-head">
@@ -42,7 +47,7 @@
           <button class="icon-btn" id="detect-btn" type="button" title="Detect the language of this text">detect</button>
         </div>
         <textarea id="source" rows="6" maxlength="2000" spellcheck="false"
-          placeholder="Type or paste text — English, हिन्दी, தமிழ், বাংলা, اردو …"></textarea>
+          placeholder="Type or paste text in any of the 35 languages — English, हिन्दी, தமிழ், বাংলা, اردو, Español, 日本語 …"></textarea>
         <div class="pane-foot">
           <span id="source-count">0 words</span>
           <button class="ghost" id="clear-btn" type="button">clear</button>
@@ -75,7 +80,7 @@
 
     <div class="actions">
       <button class="primary" id="translate-btn" type="button">Translate <kbd>⏎</kbd></button>
-      <span class="hint" id="hint">Runs entirely on this site — no external service is called.</span>
+      <span class="hint" id="hint">No API key · no per-request cost · every step shown</span>
     </div>
 
     <div class="unknowns" id="unknowns" hidden></div>
