@@ -25,7 +25,7 @@ Nothing is fetched at request time, so a cold Worker has every language already 
 
 `scripts/validate-languages.mjs` is the gate: required fields, known script, every form inside the script its language declares, and a warning when two concepts share a surface form (legitimate for `वह` = he/she/that, suspicious anywhere else). CI fails on an error and reports the warnings.
 
-## 3. Seven steps, each one inspectable (`src/translate/engine.js`)
+## 3. The pipeline, each step inspectable (`src/translate/engine.js`)
 
 ```
 normalise → analyse → grammar → transfer → reorder → render → score
@@ -39,7 +39,7 @@ normalise → analyse → grammar → transfer → reorder → render → score
 - **render**: units are joined, punctuation is attached without a preceding space, and the target's punctuation convention is applied (`।` for Devanagari, Bengali, Gurmukhi, Gujarati, Odia; `؟` for Arabic-script targets).
 - **score**: `coverage = translated / content units`, plus the unknown list.
 
-Every step writes a `{ step, label, detail }` row into `trace`, and the interface renders that array directly. The CLI prints the same rows. There is no second implementation of the truth.
+Seven stages, six trace rows. `normalise` is folded into the first `analyse` row and `score` is reported as the result's `coverage` and `unknown` arrays rather than as a step, because it measures the other steps instead of doing work of its own. Every other stage writes a `{ step, label, detail }` row into `trace`, and the interface renders that array directly. The CLI prints the same rows. There is no second implementation of the truth.
 
 ## 4. Names are carried, not translated (`src/nlp/names.js`)
 

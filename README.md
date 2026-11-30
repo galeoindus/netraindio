@@ -1,6 +1,6 @@
 # netraindio
 
-**netraindio is a translating system that carries its own languages.** Thirty-five packs ship in this repository — the 22 scheduled Indian languages plus English — each one keyed to the same set of concept ids. Ask it anything, and it identifies the language, reads the text against the right pack, moves through the concept space, and writes the target out. Every step is shown, including the words it could not translate.
+**netraindio is a translating system that carries its own languages.** Thirty-five packs ship in this repository — the 22 scheduled Indian languages, English, and 12 world languages — each one keyed to the same set of concept ids. Ask it anything, and it identifies the language, reads the text against the right pack, moves through the concept space, and writes the target out. Every step is shown, including the words it could not translate.
 
 Zero npm dependencies. Zero vendor SDKs. No model, no API key, no per-request cost. The language data, the engine and the interface are all in this repository.
 
@@ -26,7 +26,7 @@ Three ways in:
 
 ## Why it is built this way
 
-A translation you cannot inspect is a translation you cannot correct. So the engine is seven named steps, and the interface shows all seven for every request:
+A translation you cannot inspect is a translation you cannot correct. So the engine is six named steps, and the interface shows all six for every request:
 
 | Step | What happens |
 |---|---|
@@ -36,9 +36,8 @@ A translation you cannot inspect is a translation you cannot correct. So the eng
 | **transfer** | Each unit is looked up in the *target* pack by concept id. Hindi → Tamil never passes through English words. A name is carried by sound instead of being translated |
 | **reorder** | Verb-final targets get the verb moved to the clause end; a verb-final source moves its verb out of the end for English |
 | **render** | Joined in the target script, with a danda instead of a full stop where the language uses one |
-| **score** | Coverage, plus the exact list of words the target pack could not express |
 
-That last row is the point. The system never invents a form. An unknown word stays in the source language, is marked in the output, and is listed with the reason — `concept "blockchain" is not in the Hindi pack`.
+The result carries coverage and the exact list of words the target pack could not express alongside the trace. That is the point. The system never invents a form. An unknown word stays in the source language, is marked in the output, and is listed with the reason — `concept "blockchain" is not in the Hindi pack`.
 
 ## Names are not vocabulary
 
@@ -117,7 +116,7 @@ npm start                 # → http://127.0.0.1:8787
 No install step — there are no dependencies.
 
 ```bash
-npm test                  # 51 tests: packs, NLP, engine, intents, HTTP
+npm test                  # 116 tests: packs, NLP, engine, intents, HTTP, security headers
 npm run validate          # schema, script and duplicate checks on every pack
 npm run languages         # rebuild packs after editing _concepts.json
 npm run cli -- "water" --to ta
@@ -160,8 +159,9 @@ The Worker serves the API and the static page from one bundle, so the app cannot
 languages/           the data — index, concept table, name gazetteer, grammar, packs
 src/nlp/             script detection, tokenising, identification, names, transliteration
 src/languages/       registry (what exists, what it covers) + generated packs
-src/translate/       engine (seven steps), grammar and understand (plain-language requests)
+src/translate/       engine (six steps), grammar and understand (plain-language requests)
 src/server.js        the HTTP surface
+src/security.js      the response headers every surface sends
 worker/              Cloudflare Worker entry
 public/              the interface
 scripts/             pack builder, validator, coverage audit, bundler, dev server, CLI
