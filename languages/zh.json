@@ -12,7 +12,7 @@
   "version": 1,
   "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
   "stats": {
-    "lexicon": 76,
+    "lexicon": 86,
     "phrases": 8,
     "numbers": 11
   },
@@ -92,7 +92,27 @@
     "now": "adv",
     "here": "adv",
     "there": "adv",
-    "please": "adv"
+    "please": "adv",
+    "my": "poss",
+    "your": "poss",
+    "his": "poss",
+    "her": "poss",
+    "our": "poss",
+    "their": "poss",
+    "not": "adv",
+    "and": "conj",
+    "or": "conj",
+    "but": "conj"
+  },
+  "grammar": {
+    "copula": "是",
+    "post": {
+      "dat": "到",
+      "loc": "在",
+      "abl": "从",
+      "com": "和",
+      "ben": "为"
+    }
   },
   "lexicon": {
     "i": "我",
@@ -170,7 +190,17 @@
     "now": "现在",
     "here": "这里",
     "there": "那里",
-    "please": "请"
+    "please": "请",
+    "my": "我的",
+    "your": "你的",
+    "his": "他的",
+    "her": "她的",
+    "our": "我们的",
+    "their": "他们的",
+    "not": "不",
+    "and": "和",
+    "or": "或",
+    "but": "但是"
   },
   "phrases": {
     "good morning": "早上好",

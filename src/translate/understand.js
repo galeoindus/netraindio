@@ -11,6 +11,7 @@ import { normalize, tokenize } from '../nlp/text.js';
 import { identify } from '../nlp/identify.js';
 import { resolveLanguage, listLanguages, getPack, coverageOf } from '../languages/registry.js';
 import { translate, lookup } from './engine.js';
+import { NAMES } from '../nlp/names.js';
 
 const QUOTED = /["“”'‘’]([^"“”'‘’]{1,400})["“”'‘’]/u;
 
@@ -162,9 +163,12 @@ export function understand(input) {
     if (!result.ok) {
       return { intent: 'translate', reply: result.error ?? 'That did not translate.', translation: result, trace };
     }
+    const carried = result.names?.length
+      ? ` Name${result.names.length === 1 ? '' : 's'} kept by sound: ${result.names.map((name) => `${name.surface} → ${name.form}`).join(', ')}.`
+      : '';
     const reply = result.unknown.length
-      ? `${found.pack.name}: ${result.output} — ${result.translated} of ${result.total} words came from the pack; ${result.unknown.length} stayed in the source (${result.unknown.map((word) => word.surface).slice(0, 5).join(', ')}).`
-      : `${found.pack.name}: ${result.output}`;
+      ? `${found.pack.name}: ${result.output} — ${result.translated} of ${result.total} words came from the pack; ${result.unknown.length} stayed in the source (${result.unknown.map((word) => word.surface).slice(0, 5).join(', ')}).${carried}`
+      : `${found.pack.name}: ${result.output}.${carried}`;
     trace.push(...result.trace);
     return { intent: 'translate', reply, translation: result, trace };
   }
@@ -220,6 +224,7 @@ export function catalogue() {
   const all = listLanguages();
   return {
     languages: all.length,
+    names: Object.keys(NAMES.people).length + Object.keys(NAMES.places).length,
     core: all.filter((language) => language.status === 'core').length,
     partial: all.filter((language) => language.status === 'partial').length,
     template: all.filter((language) => language.status === 'template').length,

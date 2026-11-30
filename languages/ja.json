@@ -12,7 +12,7 @@
   "version": 1,
   "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
   "stats": {
-    "lexicon": 76,
+    "lexicon": 86,
     "phrases": 8,
     "numbers": 11
   },
@@ -92,7 +92,27 @@
     "now": "adv",
     "here": "adv",
     "there": "adv",
-    "please": "adv"
+    "please": "adv",
+    "my": "poss",
+    "your": "poss",
+    "his": "poss",
+    "her": "poss",
+    "our": "poss",
+    "their": "poss",
+    "not": "adv",
+    "and": "conj",
+    "or": "conj",
+    "but": "conj"
+  },
+  "grammar": {
+    "copula": "です",
+    "post": {
+      "dat": "に",
+      "loc": "で",
+      "abl": "から",
+      "com": "と",
+      "ben": "のために"
+    }
   },
   "lexicon": {
     "i": "私",
@@ -170,7 +190,17 @@
     "now": "今",
     "here": "ここ",
     "there": "そこ",
-    "please": "ください"
+    "please": "ください",
+    "my": "私の",
+    "your": "あなたの",
+    "his": "彼の",
+    "her": "彼女の",
+    "our": "私たちの",
+    "their": "彼らの",
+    "not": "ない",
+    "and": "と",
+    "or": "または",
+    "but": "しかし"
   },
   "phrases": {
     "good morning": "おはよう",

@@ -1,44 +1,37 @@
 {
   "meta": {
     "name": "netraindio English form table",
-    "note": "Every English surface form that should resolve to a concept: inflections, irregular verbs, plurals, comparatives and close synonyms. This is what makes the engine understand ordinary English instead of only the headword. The build merges these into languages/en.json as `variants`.",
+    "note": "Every English surface form that should resolve to a concept: inflections, irregular verbs, plurals, comparatives and close synonyms. The build merges these into languages/en.json as `variants`. A possessive (my, your, his, her, our, their) and a negation (not) resolve to their own concept — they are never folded into a pronoun or into `no`, which is what a reader sees immediately as a wrong translation.",
     "rule": "Add a form here, not a new concept, when the meaning is the same."
   },
   "variants": {
     "i": [
       "i",
       "me",
-      "my",
-      "mine",
       "myself"
     ],
     "you": [
       "you",
-      "your",
-      "yours",
-      "yourself"
+      "yourself",
+      "yourselves"
     ],
     "he": [
       "he",
-      "him",
-      "his"
+      "him"
     ],
     "she": [
       "she",
-      "her",
-      "hers"
+      "herself"
     ],
     "we": [
       "we",
       "us",
-      "our",
-      "ours"
+      "ourselves"
     ],
     "they": [
       "they",
       "them",
-      "their",
-      "theirs"
+      "themselves"
     ],
     "this": [
       "this",
@@ -161,8 +154,7 @@
     ],
     "cow": [
       "cow",
-      "cows",
-      "cattle"
+      "cows"
     ],
     "hand": [
       "hand",
@@ -179,7 +171,8 @@
     "book": [
       "book",
       "books",
-      "novel"
+      "novel",
+      "novels"
     ],
     "school": [
       "school",
@@ -201,9 +194,7 @@
       "road",
       "roads",
       "street",
-      "streets",
-      "way",
-      "ways"
+      "streets"
     ],
     "be": [
       "be",
@@ -213,11 +204,7 @@
       "was",
       "were",
       "been",
-      "being",
-      "isn't",
-      "aren't",
-      "wasn't",
-      "weren't"
+      "being"
     ],
     "go": [
       "go",
@@ -436,38 +423,28 @@
       "yes",
       "yeah",
       "yep",
-      "sure",
       "indeed"
     ],
     "no": [
       "no",
       "nope",
-      "nah",
-      "never",
-      "not",
-      "don't",
-      "doesn't",
-      "didn't",
-      "isn't"
+      "nah"
     ],
     "very": [
       "very",
       "really",
       "quite",
-      "extremely",
-      "so"
+      "extremely"
     ],
     "also": [
       "also",
       "too",
-      "as well",
       "besides"
     ],
     "now": [
       "now",
       "currently",
-      "immediately",
-      "today"
+      "immediately"
     ],
     "here": [
       "here"
@@ -478,6 +455,56 @@
     "please": [
       "please",
       "kindly"
+    ],
+    "my": [
+      "my",
+      "mine",
+      "my own"
+    ],
+    "your": [
+      "your",
+      "yours"
+    ],
+    "his": [
+      "his"
+    ],
+    "her": [
+      "her",
+      "hers"
+    ],
+    "our": [
+      "our",
+      "ours"
+    ],
+    "their": [
+      "their",
+      "theirs"
+    ],
+    "not": [
+      "not",
+      "never",
+      "no longer",
+      "don't",
+      "doesn't",
+      "didn't",
+      "isn't",
+      "aren't",
+      "wasn't",
+      "weren't",
+      "won't",
+      "can't",
+      "cannot"
+    ],
+    "and": [
+      "and",
+      "&"
+    ],
+    "or": [
+      "or"
+    ],
+    "but": [
+      "but",
+      "however"
     ]
   }
 }

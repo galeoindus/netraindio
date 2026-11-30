@@ -111,5 +111,5 @@ test('lookup without a target returns every pack that has it', () => {
 test('the trace explains every step it took', () => {
   const result = translate('my friend', { to: 'bn' });
   const steps = result.trace.map((step) => step.step);
-  assert.deepEqual(steps, ['detect', 'analyse', 'transfer', 'reorder', 'render']);
+  assert.deepEqual(steps, ['detect', 'analyse', 'grammar', 'transfer', 'reorder', 'render']);
 });

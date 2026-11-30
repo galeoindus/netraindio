@@ -1,7 +1,7 @@
 {
   "name": "netraindio",
   "version": "4.0.0",
-  "description": "netraindio — a translating system with its own language packs: 22 scheduled Indian languages plus English, a shared concept space, a six-step pipeline you can inspect, and zero dependencies.",
+  "description": "netraindio — a translating system with its own language packs: 22 scheduled Indian languages plus English, a shared concept space, names carried across scripts, grammar for the copula and case markers, a seven-step pipeline you can inspect, and zero dependencies.",
   "type": "module",
   "license": "MIT",
   "author": "Bhola Kumar",
@@ -27,12 +27,13 @@
     "test": "node --test",
     "languages": "node scripts/build-languages.mjs",
     "validate": "node scripts/validate-languages.mjs",
-    "check": "npm run languages && npm run validate && npm test",
+    "check": "npm run languages && npm run validate && npm run audit --silent && npm test",
     "build": "node scripts/build-worker.mjs",
     "deploy": "npm run languages && npm run build && npx wrangler deploy",
     "cli": "node scripts/translate.mjs",
     "build:pages": "node scripts/build-pages.mjs",
-    "deploy:pages": "npm run build:pages && npx wrangler pages deploy dist --project-name netraindio"
+    "deploy:pages": "npm run build:pages && npx wrangler pages deploy dist --project-name netraindio",
+    "audit": "node scripts/audit-coverage.mjs"
   },
   "dependencies": {},
   "devDependencies": {}

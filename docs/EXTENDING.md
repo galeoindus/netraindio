@@ -1,6 +1,6 @@
 # Extending the system
 
-Three jobs, in order of how often you will do them.
+Five jobs, in order of how often you will do them.
 
 ## Add a word
 
@@ -18,8 +18,49 @@ npm test               # coverage assertions move with the data
 Rules the validator enforces:
 
 - The form must sit in the script the language declares in `_index.json`. A Bengali string inside the Devanagari range is an error, not a warning.
-- `pos` must be one of `pron`, `noun`, `verb`, `adj`, `adv`.
+- `pos` must be one of `pron`, `poss`, `noun`, `verb`, `adj`, `adv` (the list lives in `_concepts.json` under `meta.posValues`).
 - An empty string is an error; **omit the cell** if you do not know the word.
+- A `core` pack must carry every concept. A hole in a core pack is an error, not a warning.
+
+## Add a name
+
+A person or a place is one line in `languages/_names.json`. It then works in all 35 packs.
+
+```json
+"people": { "bhola": "bholaa" }
+```
+
+1. Write the roman spelling using the scheme at the top of the file: long vowels doubled (`aa`, `ii`, `uu`), retroflex in capitals (`T Th D Dh N`), a final inherent vowel written out.
+2. Run `node scripts/build-languages.mjs` and try it: `node scripts/translate.mjs "Bhola" --to ta` → போலா.
+
+A place whose native name is not a transliteration of the English word lists its forms:
+
+```json
+"india": { "roman": "bhaarata", "forms": { "hi": "भारत", "ta": "இந்தியா" } }
+```
+
+Every form is script-checked against that language, so a Devanagari string in the Tamil slot fails the build.
+
+## Add grammar for a language
+
+Open `languages/_grammar.json` and add the copula and the markers you are sure of. Omit what you are not sure of — a missing marker means the preposition stays untranslated, which is honest; a wrong marker is not.
+
+```json
+"hi": { "copula": "है", "post": { "dat": "को", "loc": "में" } }
+```
+
+- `"copula": ""` means the language does not write one (Tamil, Telugu, Kannada, Malayalam, Russian).
+- `"join": true` writes the marker onto the word, as Tamil does: `பள்ளிக்கு`.
+- Roles: `dat` to, `loc` in/at/on, `abl` from, `com` with, `ben` for, `gen` of.
+
+## Read the coverage audit
+
+```bash
+npm run audit            # one row per pack: concepts, phrases, numbers, markers, copula
+npm run audit -- --strict  # exit 1 if a core pack has a gap
+```
+
+The audit is the honest answer to "is this language finished?" — it counts what the data holds, not what the status label claims.
 
 ## Add a language
 

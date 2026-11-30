@@ -12,7 +12,7 @@
   "version": 1,
   "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
   "stats": {
-    "lexicon": 76,
+    "lexicon": 86,
     "phrases": 8,
     "numbers": 11
   },
@@ -92,7 +92,27 @@
     "now": "adv",
     "here": "adv",
     "there": "adv",
-    "please": "adv"
+    "please": "adv",
+    "my": "poss",
+    "your": "poss",
+    "his": "poss",
+    "her": "poss",
+    "our": "poss",
+    "their": "poss",
+    "not": "adv",
+    "and": "conj",
+    "or": "conj",
+    "but": "conj"
+  },
+  "grammar": {
+    "copula": "",
+    "post": {
+      "dat": "e",
+      "loc": "de",
+      "abl": "den",
+      "com": "ile",
+      "ben": "için"
+    }
   },
   "lexicon": {
     "i": "ben",
@@ -170,7 +190,17 @@
     "now": "şimdi",
     "here": "burada",
     "there": "orada",
-    "please": "lütfen"
+    "please": "lütfen",
+    "my": "benim",
+    "your": "senin",
+    "his": "onun",
+    "her": "onun",
+    "our": "bizim",
+    "their": "onların",
+    "not": "değil",
+    "and": "ve",
+    "or": "veya",
+    "but": "ama"
   },
   "phrases": {
     "good morning": "günaydın",

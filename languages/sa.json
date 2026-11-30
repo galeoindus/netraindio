@@ -12,7 +12,7 @@
   "version": 1,
   "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
   "stats": {
-    "lexicon": 75,
+    "lexicon": 86,
     "phrases": 7,
     "numbers": 11
   },
@@ -30,6 +30,7 @@
     "water": "noun",
     "food": "noun",
     "milk": "noun",
+    "tea": "noun",
     "house": "noun",
     "mother": "noun",
     "father": "noun",
@@ -91,7 +92,24 @@
     "now": "adv",
     "here": "adv",
     "there": "adv",
-    "please": "adv"
+    "please": "adv",
+    "my": "poss",
+    "your": "poss",
+    "his": "poss",
+    "her": "poss",
+    "our": "poss",
+    "their": "poss",
+    "not": "adv",
+    "and": "conj",
+    "or": "conj",
+    "but": "conj"
+  },
+  "grammar": {
+    "copula": "अस्ति",
+    "post": {
+      "com": "सह",
+      "ben": "कृते"
+    }
   },
   "lexicon": {
     "i": "अहम्",
@@ -107,6 +125,7 @@
     "water": "जलम्",
     "food": "भोजनम्",
     "milk": "दुग्धम्",
+    "tea": "चाय",
     "house": "गृहम्",
     "mother": "माता",
     "father": "पिता",
@@ -168,7 +187,17 @@
     "now": "इदानीम्",
     "here": "अत्र",
     "there": "तत्र",
-    "please": "कृपया"
+    "please": "कृपया",
+    "my": "मम",
+    "your": "तव",
+    "his": "तस्य",
+    "her": "तस्याः",
+    "our": "अस्माकम्",
+    "their": "तेषाम्",
+    "not": "न",
+    "and": "च",
+    "or": "वा",
+    "but": "किन्तु"
   },
   "phrases": {
     "good morning": "सुप्रभातम्",

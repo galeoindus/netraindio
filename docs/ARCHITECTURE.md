@@ -10,7 +10,9 @@ Every language pack is keyed by the same concept ids — `water`, `mother`, `go`
 - **Honest coverage.** If a pack has no entry for `water`, the gap is visible in the data, in the API and in the interface. Nothing is filled in at runtime.
 - **One place to improve.** A correction to the Tamil word for "rain" is one cell in one table, and every route — translate, lookup, ask, CLI — picks it up after `npm run languages`.
 
-76 concepts is deliberately small. A concept table that claims 50,000 entries and is wrong in a third of them is worse than one that says 76 and is right.
+86 concepts is deliberately small. A concept table that claims 50,000 entries and is wrong in a third of them is worse than one that says 83 and is right.
+
+Two kinds of word sit deliberately outside the concept space, because they are not vocabulary: a **name** (carried by sound, never translated) and a **copula or case marker** (grammar). Both are data files of their own — `languages/_names.json` and `languages/_grammar.json` — and both are described below.
 
 ## 2. Packs generated, not hand-maintained (`scripts/build-languages.mjs`)
 
@@ -23,22 +25,33 @@ Nothing is fetched at request time, so a cold Worker has every language already 
 
 `scripts/validate-languages.mjs` is the gate: required fields, known script, every form inside the script its language declares, and a warning when two concepts share a surface form (legitimate for `वह` = he/she/that, suspicious anywhere else). CI fails on an error and reports the warnings.
 
-## 3. Six steps, each one inspectable (`src/translate/engine.js`)
+## 3. Seven steps, each one inspectable (`src/translate/engine.js`)
 
 ```
-normalise → analyse → transfer → reorder → render → score
+normalise → analyse → grammar → transfer → reorder → render → score
 ```
 
 - **normalise** (`src/nlp/text.js`): NFC, zero-width characters removed, danda folded to a full stop, whitespace collapsed. Lookups always run on this form.
 - **analyse**: the source pack turns tokens into units — phrase (up to four words, longest first), concept, number, unknown. Phrases win, so `good morning` never becomes `good` + `morning`. A trailing `s` on an English word is tried as a plural so `books` still finds `book`.
-- **transfer**: each unit is resolved in the target pack by concept id. A unit that cannot be resolved becomes `unknown` with a reason; it is never guessed.
-- **reorder**: for verb-final targets, the verb unit moves to the end of the clause. One clause, one verb — the honest limit of what this vocabulary can carry.
+- **grammar** (`src/translate/grammar.js`): the copula and the case markers are fitted to the target. `is` becomes `है` at the end of a nominal predicate, or is dropped when a main verb is present (`I am going`), or is not written at all in Tamil, Telugu, Kannada and Malayalam. An English preposition becomes the target's marker — `to school` → `स्कूल को`, `பள்ளிக்கு`. A language with no row in `languages/_grammar.json` is left word by word, and the result says so.
+- **transfer**: each unit is resolved in the target pack by concept id. A name is carried instead: the gazetteer's native form if it has one, otherwise a transliteration into the target script (`src/nlp/translit.js`). A unit that cannot be resolved becomes `unknown` with a reason; it is never guessed.
+- **reorder**: for verb-final targets, the verb unit moves to the end of the clause; for an SVO target coming from an SOV source, it moves back out. One clause, one verb — the honest limit of what this vocabulary can carry.
 - **render**: units are joined, punctuation is attached without a preceding space, and the target's punctuation convention is applied (`।` for Devanagari, Bengali, Gurmukhi, Gujarati, Odia; `؟` for Arabic-script targets).
 - **score**: `coverage = translated / content units`, plus the unknown list.
 
 Every step writes a `{ step, label, detail }` row into `trace`, and the interface renders that array directly. The CLI prints the same rows. There is no second implementation of the truth.
 
-## 4. Identification from the data we already have (`src/nlp/identify.js`)
+## 4. Names are carried, not translated (`src/nlp/names.js`)
+
+A name has no concept id, so the concept space cannot hold it — but leaving `Bhola` in Latin script inside a Hindi sentence is the defect a reader sees first. The rule is one sentence long: **a name keeps its sound and changes only its script.**
+
+- `languages/_names.json` stores one canonical roman spelling per name (`bhola → bholaa`) plus, for a place whose native name differs, its form per language (India is भारत, not इंडिया).
+- `src/nlp/translit.js` rewrites that roman spelling into any installed script and reads it back out again, so भोला → போலா works without an English hop. Tamil writes long e/o and does not end a word on a bare inherent vowel; Urdu writes consonants and long vowels only. Those are the rules the tables encode.
+- Recognition is three signals, cheapest first: a gazetteer hit, a capital letter mid-sentence, or the word after *name* / *नाम* / *பெயர்*. A capitalised unknown word at the start of a sentence is a name too — a concept would have matched already.
+
+The result lists every name it carried, with the method (`native` or `transliterated`), so a reader can see what happened rather than trusting it.
+
+## 5. Identification from the data we already have (`src/nlp/identify.js`)
 
 Two signals, cheapest first:
 

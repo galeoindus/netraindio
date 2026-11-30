@@ -12,7 +12,7 @@
   "version": 1,
   "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
   "stats": {
-    "lexicon": 76,
+    "lexicon": 86,
     "phrases": 8,
     "numbers": 11
   },
@@ -92,7 +92,27 @@
     "now": "adv",
     "here": "adv",
     "there": "adv",
-    "please": "adv"
+    "please": "adv",
+    "my": "poss",
+    "your": "poss",
+    "his": "poss",
+    "her": "poss",
+    "our": "poss",
+    "their": "poss",
+    "not": "adv",
+    "and": "conj",
+    "or": "conj",
+    "but": "conj"
+  },
+  "grammar": {
+    "copula": "é",
+    "post": {
+      "dat": "a",
+      "loc": "em",
+      "abl": "de",
+      "com": "com",
+      "ben": "para"
+    }
   },
   "lexicon": {
     "i": "eu",
@@ -170,7 +190,17 @@
     "now": "agora",
     "here": "aqui",
     "there": "lá",
-    "please": "por favor"
+    "please": "por favor",
+    "my": "meu",
+    "your": "teu",
+    "his": "seu",
+    "her": "seu",
+    "our": "nosso",
+    "their": "seu",
+    "not": "não",
+    "and": "e",
+    "or": "ou",
+    "but": "mas"
   },
   "phrases": {
     "good morning": "bom dia",

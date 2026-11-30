@@ -213,20 +213,36 @@ function renderMeter(result) {
 function renderUnknowns(result) {
   const box = $('unknowns');
   box.innerHTML = '';
-  if (!result || !result.ok || !result.unknown?.length) {
+  if (!result || !result.ok || (!result.unknown?.length && !result.names?.length)) {
     box.hidden = true;
     return;
   }
   box.hidden = false;
-  box.append(el('h3', null, `Not in the ${result.target.name} pack — kept as written`));
-  const list = el('ul');
-  for (const word of result.unknown.slice(0, 24)) {
-    const item = el('li');
-    item.append(el('code', null, word.surface));
-    item.append(document.createTextNode(` — ${word.reason}`));
-    list.append(item);
+
+  if (result.names?.length) {
+    box.append(el('h3', null, 'Names — carried by sound, not translated'));
+    const names = el('ul');
+    for (const name of result.names.slice(0, 24)) {
+      const item = el('li');
+      item.append(el('code', null, name.surface));
+      item.append(document.createTextNode(` → ${name.form}`));
+      item.append(el('span', 'name-method', ` (${name.method === 'native' ? 'native form' : 'transliterated'})`));
+      names.append(item);
+    }
+    box.append(names);
   }
-  box.append(list);
+
+  if (result.unknown?.length) {
+    box.append(el('h3', null, `Not in the ${result.target.name} pack — kept as written`));
+    const list = el('ul');
+    for (const word of result.unknown.slice(0, 24)) {
+      const item = el('li');
+      item.append(el('code', null, word.surface));
+      item.append(document.createTextNode(` — ${word.reason}`));
+      list.append(item);
+    }
+    box.append(list);
+  }
 }
 
 function renderLedger(result) {

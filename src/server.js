@@ -15,6 +15,8 @@ import { understand, catalogue } from './translate/understand.js';
 import { identify } from './nlp/identify.js';
 import { detectScript, SCRIPT_NAMES } from './nlp/script.js';
 import { getPack, listLanguages, summarise, PACKS } from './languages/registry.js';
+import { NAMES } from './nlp/names.js';
+import { GRAMMAR } from './languages/grammar.generated.js';
 
 const MAX_TEXT = 2000;
 const WINDOW_MS = 60_000;
@@ -99,8 +101,30 @@ export async function handleApi(request, app) {
         kind: 'translator',
         startedAt: app.started,
         catalogue: catalogue(),
-        runtime: ['concept-space', 'phrase-match', 'verb-final-reorder', 'coverage-report'],
+        runtime: ['concept-space', 'phrase-match', 'name-transliteration', 'copula-and-case-markers', 'verb-final-reorder', 'coverage-report'],
         pivot: 'concept ids (English is one pack, not a required hop)',
+      });
+    }
+
+    if (url.pathname === '/api/names') {
+      const q = (url.searchParams.get('q') ?? '').trim().toLowerCase();
+      const all = [
+        ...Object.entries(NAMES.people).map(([name, row]) => ({ name, ...row })),
+        ...Object.entries(NAMES.places).map(([name, row]) => ({ name, ...row })),
+      ];
+      const rows = q ? all.filter((row) => row.name.includes(q) || row.roman.includes(q)) : all;
+      return json({
+        count: rows.length,
+        total: all.length,
+        note: 'A name is carried by sound into the target script; a place with a native name lists it under forms.',
+        names: rows.slice(0, 500),
+      });
+    }
+
+    if (url.pathname === '/api/grammar') {
+      return json({
+        note: 'Copula and case markers per language. A language with no entry is translated word by word.',
+        languages: GRAMMAR,
       });
     }
 

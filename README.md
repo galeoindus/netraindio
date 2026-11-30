@@ -26,36 +26,70 @@ Three ways in:
 
 ## Why it is built this way
 
-A translation you cannot inspect is a translation you cannot correct. So the engine is six named steps, and the interface shows all six for every request:
+A translation you cannot inspect is a translation you cannot correct. So the engine is seven named steps, and the interface shows all seven for every request:
 
 | Step | What happens |
 |---|---|
 | **detect** | Script first (Tamil, Telugu, Kannada, Malayalam, Gujarati, Gurmukhi, Odia, Ol Chiki each belong to one language), then vocabulary scoring inside the shared scripts — Devanagari, Bengali, Arabic |
-| **analyse** | The text is read with the *source* pack: longest phrase match first, then concepts, then numbers, then unknown |
-| **transfer** | Each unit is looked up in the *target* pack by concept id. Hindi → Tamil never passes through English words |
-| **reorder** | Verb-final targets get the verb moved to the clause end |
+| **analyse** | The text is read with the *source* pack: longest phrase match first, then concepts, then numbers, then names, then unknown |
+| **grammar** | The copula and the case markers are fitted: `is` becomes है at the end of the clause, or nothing at all in Tamil; `to school` becomes `स्कूल को` |
+| **transfer** | Each unit is looked up in the *target* pack by concept id. Hindi → Tamil never passes through English words. A name is carried by sound instead of being translated |
+| **reorder** | Verb-final targets get the verb moved to the clause end; a verb-final source moves its verb out of the end for English |
 | **render** | Joined in the target script, with a danda instead of a full stop where the language uses one |
 | **score** | Coverage, plus the exact list of words the target pack could not express |
 
 That last row is the point. The system never invents a form. An unknown word stays in the source language, is marked in the output, and is listed with the reason — `concept "blockchain" is not in the Hindi pack`.
 
+## Names are not vocabulary
+
+A name has no concept id and never will, but leaving `Bhola` in Latin script inside a Hindi sentence is the defect a reader notices first. So a name is carried, not translated:
+
+```
+my name is Bhola   →  मेरा नाम भोला है
+Rahul is my friend →  ராகுல் என் நண்பன்
+India is beautiful →  भारत सुंदर है
+```
+
+Three things make that work, and each is data in this repository:
+
+- **`languages/_names.json`** — one canonical roman spelling per name (`bhola → bholaa`), rewritten into all 35 scripts by `src/nlp/translit.js`. A place whose native name differs from a transliteration lists it per language: India is भारत, not इंडिया.
+- **`src/nlp/names.js`** — recognition. A gazetteer hit, a capital letter mid-sentence, or the word after *name* / *नाम* / *பெயர்* is a name, not a common noun. That is why `Grace` is a person and not "grace".
+- **`src/nlp/translit.js`** — the sound mapping, both ways, so a name can travel Hindi → Tamil without an English hop: भोला → போலா.
+
+## Grammar the word list cannot carry
+
+`languages/_grammar.json` holds the two things that make a translated sentence read as a sentence, per language:
+
+| Field | Example | Why |
+|---|---|---|
+| `copula` | Hindi `है`, Bengali `হয়`, Tamil *(none)* | `is` is not the verb "to be": it belongs at the end of a nominal predicate, or is not written at all |
+| `post` | `dat` `को` · `loc` `में` · `abl` `से` · `com` `के साथ` · `ben` `के लिए` | English puts the marker in front of the noun; Hindi puts it after, Tamil writes it onto the word (`பள்ளிக்கு`) |
+
+A language with no entry in that file is translated word by word, and the result says so instead of guessing.
+
 ## The language packs
 
-`languages/_concepts.json` is one table: 76 concepts — pronouns, numbers, 30 nouns, 18 verbs, adjectives, function words — with a form for every language that can vouch for one. `scripts/build-languages.mjs` expands it into one pack per language, plus the module the runtime imports.
+`languages/_concepts.json` is one table: 86 concepts — pronouns, possessives, numbers, 30 nouns, 18 verbs, adjectives, negation, conjunctions, function words — with a form for every language that can vouch for one. `scripts/build-languages.mjs` expands it into one pack per language, plus the modules the runtime imports.
 
 ```
 languages/_index.json       one row per language: script, family, word order, status
 languages/_concepts.json    one row per concept, with a form per language
+languages/_names.json       one roman spelling per person and place
+languages/_grammar.json     copula and case markers, per language
         │
         ├── languages/hi.json … languages/en.json     the packs, committed
-        └── src/languages/packs.generated.js          what the engine imports
+        ├── src/languages/packs.generated.js          what the engine imports
+        ├── src/languages/names.generated.js          the gazetteer, keyed for lookup
+        └── src/languages/grammar.generated.js        copula and case markers, keyed by language
 ```
+
+Nothing is hand-edited twice: the four source files are the truth, and everything under `src/languages/*.generated.js` is written by the build. `npm run check` rebuilds, validates and audits before the tests run.
 
 Coverage is stated, not implied:
 
 | Status | Meaning | Packs |
 |---|---|---|
-| `core` | 75–76 concepts, 8 phrases, numbers 0–10 | Hindi, Bengali, Marathi, Tamil, Telugu, Kannada, Malayalam, Gujarati, Punjabi, Odia, Urdu, Assamese, Nepali, Sanskrit, English |
+| `core` | all 86 concepts, 8 phrases, numbers 0–10, grammar | Hindi, Bengali, Marathi, Tamil, Telugu, Kannada, Malayalam, Gujarati, Punjabi, Odia, Urdu, Assamese, Nepali, Sanskrit, English |
 | `partial` | Same shape, smaller confident vocabulary | Maithili, Konkani |
 | `template` | Structure wired in, **no vocabulary yet** — only numbers pass through | Dogri, Sindhi, Kashmiri, Manipuri, Bodo, Santali |
 
@@ -99,11 +133,13 @@ curl -s localhost:8787/api/translate -H 'content-type: application/json' \
 
 | Route | Purpose |
 |---|---|
-| `POST /api/translate` | `{ text, from?, to }` → output, coverage, unknowns, six-step trace |
+| `POST /api/translate` | `{ text, from?, to }` → output, coverage, unknowns, names, seven-step trace |
 | `POST /api/ask` | `{ text }` → intent, reply, and the translation behind it |
 | `GET /api/languages` | every pack with its coverage |
 | `GET /api/language/:code` | one pack: script, family, word order, sample |
-| `GET /api/lookup?term=water&to=ta` | the word for a concept |
+| `GET /api/lookup?term=water&to=ta` | the word for a concept, or the forms of a name |
+| `GET /api/names?q=bho` | the name gazetteer |
+| `GET /api/grammar` | copula and case markers per language |
 | `GET /api/concepts` | the shared concept space, with per-concept language counts |
 | `GET /api/detect?text=…` | language identification |
 | `GET /api/health` | catalogue and build facts |
@@ -121,14 +157,14 @@ The Worker serves the API and the static page from one bundle, so the app cannot
 ## Repository map
 
 ```
-languages/           the data — index, concept table, generated packs
-src/nlp/             script detection, normalisation, tokenising, identification
+languages/           the data — index, concept table, name gazetteer, grammar, packs
+src/nlp/             script detection, tokenising, identification, names, transliteration
 src/languages/       registry (what exists, what it covers) + generated packs
-src/translate/       engine (six steps) and understand (plain-language requests)
+src/translate/       engine (seven steps), grammar and understand (plain-language requests)
 src/server.js        the HTTP surface
 worker/              Cloudflare Worker entry
 public/              the interface
-scripts/             pack builder, validator, bundler, dev server, CLI
+scripts/             pack builder, validator, coverage audit, bundler, dev server, CLI
 test/                packs, NLP, engine, intents, HTTP
 docs/                architecture, languages, extending, deploy
 ```

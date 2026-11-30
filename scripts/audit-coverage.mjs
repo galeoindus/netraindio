@@ -1,0 +1,64 @@
+/**
+ * scripts/audit-coverage.mjs — what each pack can actually say, in one table.
+ *
+ * A pack that is "core" should carry the whole concept space, a copula and its case
+ * markers. This prints the gaps rather than trusting the status label, so a
+ * contributor can see exactly what is missing before opening a pull request.
+ *
+ *   node scripts/audit-coverage.mjs           # the table
+ *   node scripts/audit-coverage.mjs --strict  # exit 1 when a core pack has a gap
+ */
+
+import { readFile } from 'node:fs/promises';
+import { resolve, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const LANG_DIR = resolve(ROOT, 'languages');
+
+const index = JSON.parse(await readFile(resolve(LANG_DIR, '_index.json'), 'utf8'));
+const table = JSON.parse(await readFile(resolve(LANG_DIR, '_concepts.json'), 'utf8'));
+const grammar = JSON.parse(await readFile(resolve(LANG_DIR, '_grammar.json'), 'utf8'));
+const names = JSON.parse(await readFile(resolve(LANG_DIR, '_names.json'), 'utf8'));
+
+const strict = process.argv.includes('--strict');
+const total = table.concepts.length;
+
+const rows = index.languages.map((language) => {
+  const concepts = table.concepts.filter((concept) => concept.forms[language.code] || language.code === 'en').length;
+  const phrases = table.phrases.filter((phrase) => phrase.forms[language.code] || language.code === 'en').length;
+  const numbers = Object.values(table.numbers).filter((row) => row[language.code] || language.code === 'en').length;
+  const rule = grammar.languages[language.code];
+  return {
+    code: language.code,
+    name: language.name,
+    status: language.status,
+    script: language.script,
+    concepts,
+    phrases,
+    numbers,
+    copula: rule ? (rule.copula === '' ? 'none' : rule.copula) : '—',
+    markers: rule?.post ? Object.keys(rule.post).length : 0,
+    names: Object.values(names.places).filter((row) => row.forms?.[language.code]).length,
+  };
+});
+
+const pad = (value, width) => String(value).padEnd(width);
+const right = (value, width) => String(value).padStart(width);
+
+console.log(`${pad('code', 5)}${pad('language', 14)}${pad('status', 9)}${pad('script', 7)}${right('concepts', 9)}${right('phrases', 8)}${right('numbers', 8)}${right('markers', 8)}  copula`);
+for (const row of rows) {
+  console.log(
+    `${pad(row.code, 5)}${pad(row.name, 14)}${pad(row.status, 9)}${pad(row.script, 7)}` +
+    `${right(`${row.concepts}/${total}`, 9)}${right(row.phrases, 8)}${right(row.numbers, 8)}${right(row.markers, 8)}  ${row.copula}`,
+  );
+}
+
+const gaps = rows.filter((row) => row.status === 'core' && (row.concepts < total || !row.markers));
+console.log(`\n${rows.length} packs · ${names.people ? Object.keys(names.people).length : 0} names · ${Object.keys(names.places).length} places · grammar for ${Object.keys(grammar.languages).length}`);
+if (gaps.length) {
+  console.log(`core packs with a gap: ${gaps.map((row) => `${row.code} (${row.concepts}/${total})`).join(', ')}`);
+  if (strict) process.exit(1);
+} else {
+  console.log('every core pack carries the whole concept space and its case markers');
+}

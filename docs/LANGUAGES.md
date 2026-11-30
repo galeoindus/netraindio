@@ -2,7 +2,16 @@
 
 Thirty-five packs. Each one is a JSON file, generated from a single concept table, keyed by the same concept ids.
 
-## The two source files
+## The four source files
+
+| File | Holds | Edited by |
+|---|---|---|
+| `languages/_index.json` | one row per language: script, family, word order, status | hand |
+| `languages/_concepts.json` | one row per concept, with a form per language | hand |
+| `languages/_names.json` | one roman spelling per person and place | hand |
+| `languages/_grammar.json` | copula and case markers, per language | hand |
+
+Everything under `src/languages/*.generated.js` and every `languages/<code>.json` is written by `scripts/build-languages.mjs`. Editing a generated file loses the change on the next build.
 
 ### `languages/_index.json`
 
@@ -30,15 +39,19 @@ One row per concept, with a form for every language that can vouch for one.
 
 A missing cell is a real gap. It is not filled by a neighbouring language, a transliteration or a guess — the engine reports it.
 
-The concept set is 76 entries:
+The concept set is 86 entries:
 
 | Group | Count | Examples |
 |---|---|---|
 | Pronouns | 10 | I, you, he, she, we, they, this, that, what, who |
+| Possessives | 6 | my, your, his, her, our, their |
 | Nouns | 30 | water, food, house, mother, friend, day, night, sun, rain, tree, book, school, city, road |
 | Verbs | 18 | be, go, come, eat, drink, see, hear, speak, read, write, give, take, sleep, sit, run, know, want |
 | Adjectives | 10 | good, bad, big, small, new, old, hot, cold, happy, beautiful |
-| Function words | 8 | yes, no, very, also, now, here, there, please |
+| Adverbs and function words | 9 | yes, no, not, very, also, now, here, there, please |
+| Conjunctions | 3 | and, or, but |
+
+A possessive is its own concept on purpose. Folding `my` into `I` is what produced `मैं नाम Bhola` instead of `मेरा नाम भोला है`, and it is the kind of error a reader spots in the first line.
 
 Plus numbers 0–10 and 8 fixed phrases per language (good morning, thank you, how are you, what is your name, I love you, I do not know, welcome, good night).
 
@@ -56,27 +69,51 @@ Plus numbers 0–10 and 8 fixed phrases per language (good morning, thank you, h
 
 `pos` is what the reorder step reads. `stats` is what the interface shows as a coverage bar. `generated` names the script, so nobody edits a pack by hand and loses it on the next build.
 
+## `languages/_names.json` — names, not vocabulary
+
+A name is not a concept. It has no meaning to translate, only a sound to keep. So the gazetteer stores one canonical roman spelling per name, and `src/nlp/translit.js` rewrites it into every script:
+
+```json
+"bhola": "bholaa",
+"india": { "roman": "bhaarata", "forms": { "hi": "भारत", "ta": "இந்தியா", "te": "భారతదేశం" } }
+```
+
+- A person gets a roman spelling only: भोला · போலா · ഭോല · بھولا all come from `bholaa`.
+- A place may list a native form per language, because India is भारत and not a transliteration of the English word.
+- The roman scheme is documented in the file itself: long vowels doubled (`aa`, `ii`, `uu`), retroflex in capitals (`T Th D Dh N`), a final inherent vowel written out (`raama` → राम, `raam` → राम्).
+
+## `languages/_grammar.json` — what a word list cannot say
+
+```json
+"hi": { "copula": "है", "post": { "dat": "को", "loc": "में", "abl": "से", "com": "के साथ", "ben": "के लिए" } },
+"ta": { "copula": "", "join": true, "post": { "dat": "க்கு", "loc": "இல்" } }
+```
+
+- `copula` is the present `is` for a nominal predicate. An empty string means the language does not write one — Tamil, Telugu, Kannada, Malayalam and Russian.
+- `post` is one marker per role: `dat` (to), `loc` (in/at/on), `abl` (from), `com` (with), `ben` (for), `gen` (of).
+- `join: true` writes the marker onto the word (`பள்ளிக்கு`); otherwise it stands beside it (`स्कूल को`), before the noun for an SVO target (`to school`).
+
 ## Coverage, honestly
 
 | Code | Language | Script | Concepts | Status |
 |---|---|---|---|---|
-| en | English | Latin | 76 | core |
-| hi | Hindi | Devanagari | 76 | core |
-| bn | Bengali | Bengali | 76 | core |
-| mr | Marathi | Devanagari | 76 | core |
-| ta | Tamil | Tamil | 76 | core |
-| te | Telugu | Telugu | 76 | core |
-| kn | Kannada | Kannada | 76 | core |
-| ml | Malayalam | Malayalam | 76 | core |
-| gu | Gujarati | Gujarati | 76 | core |
-| pa | Punjabi | Gurmukhi | 76 | core |
-| or | Odia | Odia | 76 | core |
-| ur | Urdu | Arabic | 76 | core |
-| as | Assamese | Bengali | 75 | core |
-| ne | Nepali | Devanagari | 76 | core |
-| sa | Sanskrit | Devanagari | 75 | core |
-| mai | Maithili | Devanagari | 76 | partial |
-| kok | Konkani | Devanagari | 76 | partial |
+| en | English | Latin | 86 | core |
+| hi | Hindi | Devanagari | 86 | core |
+| bn | Bengali | Bengali | 86 | core |
+| mr | Marathi | Devanagari | 86 | core |
+| ta | Tamil | Tamil | 86 | core |
+| te | Telugu | Telugu | 86 | core |
+| kn | Kannada | Kannada | 86 | core |
+| ml | Malayalam | Malayalam | 86 | core |
+| gu | Gujarati | Gujarati | 86 | core |
+| pa | Punjabi | Gurmukhi | 86 | core |
+| or | Odia | Odia | 86 | core |
+| ur | Urdu | Arabic | 86 | core |
+| as | Assamese | Bengali | 86 | core |
+| ne | Nepali | Devanagari | 86 | core |
+| sa | Sanskrit | Devanagari | 86 | core |
+| mai | Maithili | Devanagari | 86 | partial |
+| kok | Konkani | Devanagari | 86 | partial |
 | doi | Dogri | Devanagari | 0 | template |
 | sd | Sindhi | Arabic | 0 | template |
 | ks | Kashmiri | Arabic | 0 | template |
@@ -88,9 +125,10 @@ Why `partial` and `template` exist at all: claiming a language you cannot speak 
 
 ## Limits that come from the data, not the engine
 
-- **Dictionary forms only.** `मैं किताब पढ़ना` — the verb is not conjugated and the case marker is absent.
+- **Dictionary forms only.** `मैं किताब पढ़ना` — the verb is not conjugated for person or tense. The case marker *is* applied now (`स्कूल को`), but agreement is not.
 - **One form per concept.** Hindi `वह` covers he, she and that; the reverse lookup returns one of them.
-- **76 concepts.** Sentences outside that vocabulary come back partly translated, with the rest reported.
-- **No romanisation.** `paani` is not `पानी`; send the script.
+- **86 concepts.** Sentences outside that vocabulary come back partly translated, with the rest reported.
+- **Romanised input is not read as vocabulary.** `paani` is not `पानी`; send the script. Names are the exception — they are romanised by design.
+- **Transliteration is a sound map, not a spelling checker.** A name in the gazetteer is exact; a name outside it is readable but may not match the spelling a native writer would choose. Add it to `_names.json` and it is exact from then on.
 
 Each of these lifts by adding data, never by patching the pipeline.

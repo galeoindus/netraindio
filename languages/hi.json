@@ -12,7 +12,7 @@
   "version": 1,
   "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
   "stats": {
-    "lexicon": 76,
+    "lexicon": 86,
     "phrases": 8,
     "numbers": 11
   },
@@ -92,7 +92,27 @@
     "now": "adv",
     "here": "adv",
     "there": "adv",
-    "please": "adv"
+    "please": "adv",
+    "my": "poss",
+    "your": "poss",
+    "his": "poss",
+    "her": "poss",
+    "our": "poss",
+    "their": "poss",
+    "not": "adv",
+    "and": "conj",
+    "or": "conj",
+    "but": "conj"
+  },
+  "grammar": {
+    "copula": "है",
+    "post": {
+      "dat": "को",
+      "loc": "में",
+      "abl": "से",
+      "com": "के साथ",
+      "ben": "के लिए"
+    }
   },
   "lexicon": {
     "i": "मैं",
@@ -170,7 +190,17 @@
     "now": "अब",
     "here": "यहाँ",
     "there": "वहाँ",
-    "please": "कृपया"
+    "please": "कृपया",
+    "my": "मेरा",
+    "your": "तुम्हारा",
+    "his": "उसका",
+    "her": "उसकी",
+    "our": "हमारा",
+    "their": "उनका",
+    "not": "नहीं",
+    "and": "और",
+    "or": "या",
+    "but": "लेकिन"
   },
   "phrases": {
     "good morning": "सुप्रभात",

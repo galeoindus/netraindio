@@ -3,7 +3,9 @@
  *
  * Catches the mistakes a concept table invites: a form in the wrong script, a
  * stray Latin letter in a Devanagari pack, a duplicate surface form mapping to two
- * concepts, a pack that drifted from the generated copy.
+ * concepts, a pack that drifted from the generated copy — and, since names and
+ * grammar are data too, a gazetteer spelling the transliterator cannot read and a
+ * copula or case marker written in the wrong script.
  *
  *   node scripts/validate-languages.mjs      # exit 1 on any error
  */
@@ -46,6 +48,8 @@ const isAsciiLetter = (cp) => (cp >= 0x41 && cp <= 0x5a) || (cp >= 0x61 && cp <=
 
 const index = JSON.parse(await readFile(resolve(LANG_DIR, '_index.json'), 'utf8'));
 const table = JSON.parse(await readFile(resolve(LANG_DIR, '_concepts.json'), 'utf8'));
+const names = JSON.parse(await readFile(resolve(LANG_DIR, '_names.json'), 'utf8'));
+const grammar = JSON.parse(await readFile(resolve(LANG_DIR, '_grammar.json'), 'utf8'));
 
 const errors = [];
 const warnings = [];
@@ -81,7 +85,8 @@ for (const concept of table.concepts) {
   if (seenConcepts.has(concept.id)) errors.push(`duplicate concept id "${concept.id}"`);
   seenConcepts.add(concept.id);
   if (!concept.en) errors.push(`concept "${concept.id}" has no English form`);
-  if (!['pron', 'noun', 'verb', 'adj', 'adv'].includes(concept.pos)) errors.push(`concept "${concept.id}" has bad pos "${concept.pos}"`);
+  const POS = table.meta?.posValues ?? ['pron', 'noun', 'verb', 'adj', 'adv'];
+  if (!POS.includes(concept.pos)) errors.push(`concept "${concept.id}" has bad pos "${concept.pos}"`);
   for (const [code, form] of Object.entries(concept.forms)) {
     if (!codes.has(code)) errors.push(`concept "${concept.id}" has a form for unknown language "${code}"`);
     if (!form.trim()) errors.push(`concept "${concept.id}" has an empty ${code} form`);
@@ -104,6 +109,51 @@ for (const [digit, row] of Object.entries(table.numbers)) {
     if (!codes.has(code)) errors.push(`number ${digit} has a form for unknown language "${code}"`);
     const meta = index.languages.find((language) => language.code === code);
     if (meta) checkScript(code, meta.script, `number ${digit}`, form);
+  }
+}
+
+// Every core pack must carry the whole concept space: a hole here is a word the
+// engine would report as missing for a language that claims to be complete.
+const CORE = index.languages.filter((language) => language.status === 'core').map((language) => language.code);
+for (const code of CORE) {
+  const missing = table.concepts.filter((concept) => !concept.forms[code] && code !== 'en').map((concept) => concept.id);
+  if (missing.length) errors.push(`${code}: core pack is missing ${missing.length} concept(s) — ${missing.join(', ')}`);
+}
+
+// ── names ────────────────────────────────────────────────────
+// A name is written in one roman scheme and rewritten into every script, so a
+// character outside that scheme silently produces a broken name everywhere.
+const ROMAN = /^[A-Za-z ]+$/;
+const nameByCode = new Map(index.languages.map((language) => [language.code, language]));
+
+for (const [name, roman] of Object.entries(names.people)) {
+  if (!ROMAN.test(roman)) errors.push(`name "${name}": roman "${roman}" has characters outside the scheme`);
+  if (!roman.trim()) errors.push(`name "${name}": empty roman spelling`);
+}
+
+for (const [name, row] of Object.entries(names.places)) {
+  if (!ROMAN.test(row.roman ?? '')) errors.push(`place "${name}": roman "${row.roman}" has characters outside the scheme`);
+  for (const [code, form] of Object.entries(row.forms ?? {})) {
+    const meta = nameByCode.get(code);
+    if (!meta) {
+      errors.push(`place "${name}" has a form for unknown language "${code}"`);
+      continue;
+    }
+    checkScript(code, meta.script, `place ${name}`, form);
+  }
+}
+
+// ── grammar ──────────────────────────────────────────────────
+for (const [code, row] of Object.entries(grammar.languages)) {
+  const meta = nameByCode.get(code);
+  if (!meta) {
+    errors.push(`grammar: unknown language "${code}"`);
+    continue;
+  }
+  if (row.copula) checkScript(code, meta.script, 'grammar copula', row.copula);
+  for (const [role, marker] of Object.entries(row.post ?? {})) {
+    if (!['dat', 'loc', 'abl', 'com', 'ben', 'gen'].includes(role)) errors.push(`${code}: unknown case role "${role}"`);
+    checkScript(code, meta.script, `grammar ${role}`, marker);
   }
 }
 
@@ -142,7 +192,7 @@ for (const meta of index.languages) {
   }
 }
 
-const summary = `${index.languages.length} packs · ${table.concepts.length} concepts · ${table.phrases.length} phrases · ${table.numbers ? Object.keys(table.numbers).length : 0} numbers`;
+const summary = `${index.languages.length} packs · ${table.concepts.length} concepts · ${table.phrases.length} phrases · ${table.numbers ? Object.keys(table.numbers).length : 0} numbers · ${Object.keys(names.people).length} people · ${Object.keys(names.places).length} places · grammar for ${Object.keys(grammar.languages).length}`;
 if (warnings.length) {
   console.log(`warnings (${warnings.length}):`);
   for (const warning of warnings) console.log(`  · ${warning}`);

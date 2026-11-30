@@ -12,7 +12,7 @@
   "version": 1,
   "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
   "stats": {
-    "lexicon": 76,
+    "lexicon": 86,
     "phrases": 8,
     "numbers": 11
   },
@@ -92,7 +92,27 @@
     "now": "adv",
     "here": "adv",
     "there": "adv",
-    "please": "adv"
+    "please": "adv",
+    "my": "poss",
+    "your": "poss",
+    "his": "poss",
+    "her": "poss",
+    "our": "poss",
+    "their": "poss",
+    "not": "adv",
+    "and": "conj",
+    "or": "conj",
+    "but": "conj"
+  },
+  "grammar": {
+    "copula": "هو",
+    "post": {
+      "dat": "إلى",
+      "loc": "في",
+      "abl": "من",
+      "com": "مع",
+      "ben": "لأجل"
+    }
   },
   "lexicon": {
     "i": "أنا",
@@ -170,7 +190,17 @@
     "now": "الآن",
     "here": "هنا",
     "there": "هناك",
-    "please": "من فضلك"
+    "please": "من فضلك",
+    "my": "لي",
+    "your": "لك",
+    "his": "له",
+    "her": "لها",
+    "our": "لنا",
+    "their": "لهم",
+    "not": "لا",
+    "and": "و",
+    "or": "أو",
+    "but": "لكن"
   },
   "phrases": {
     "good morning": "صباح الخير",

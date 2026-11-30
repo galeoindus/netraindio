@@ -12,7 +12,7 @@
   "version": 1,
   "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
   "stats": {
-    "lexicon": 76,
+    "lexicon": 86,
     "phrases": 8,
     "numbers": 11
   },
@@ -92,43 +92,46 @@
     "now": "adv",
     "here": "adv",
     "there": "adv",
-    "please": "adv"
+    "please": "adv",
+    "my": "poss",
+    "your": "poss",
+    "his": "poss",
+    "her": "poss",
+    "our": "poss",
+    "their": "poss",
+    "not": "adv",
+    "and": "conj",
+    "or": "conj",
+    "but": "conj"
   },
   "variants": {
     "i": [
       "i",
       "me",
-      "my",
-      "mine",
       "myself"
     ],
     "you": [
       "you",
-      "your",
-      "yours",
-      "yourself"
+      "yourself",
+      "yourselves"
     ],
     "he": [
       "he",
-      "him",
-      "his"
+      "him"
     ],
     "she": [
       "she",
-      "her",
-      "hers"
+      "herself"
     ],
     "we": [
       "we",
       "us",
-      "our",
-      "ours"
+      "ourselves"
     ],
     "they": [
       "they",
       "them",
-      "their",
-      "theirs"
+      "themselves"
     ],
     "this": [
       "this",
@@ -251,8 +254,7 @@
     ],
     "cow": [
       "cow",
-      "cows",
-      "cattle"
+      "cows"
     ],
     "hand": [
       "hand",
@@ -269,7 +271,8 @@
     "book": [
       "book",
       "books",
-      "novel"
+      "novel",
+      "novels"
     ],
     "school": [
       "school",
@@ -291,9 +294,7 @@
       "road",
       "roads",
       "street",
-      "streets",
-      "way",
-      "ways"
+      "streets"
     ],
     "be": [
       "be",
@@ -303,11 +304,7 @@
       "was",
       "were",
       "been",
-      "being",
-      "isn't",
-      "aren't",
-      "wasn't",
-      "weren't"
+      "being"
     ],
     "go": [
       "go",
@@ -526,38 +523,28 @@
       "yes",
       "yeah",
       "yep",
-      "sure",
       "indeed"
     ],
     "no": [
       "no",
       "nope",
-      "nah",
-      "never",
-      "not",
-      "don't",
-      "doesn't",
-      "didn't",
-      "isn't"
+      "nah"
     ],
     "very": [
       "very",
       "really",
       "quite",
-      "extremely",
-      "so"
+      "extremely"
     ],
     "also": [
       "also",
       "too",
-      "as well",
       "besides"
     ],
     "now": [
       "now",
       "currently",
-      "immediately",
-      "today"
+      "immediately"
     ],
     "here": [
       "here"
@@ -568,7 +555,68 @@
     "please": [
       "please",
       "kindly"
+    ],
+    "my": [
+      "my",
+      "mine",
+      "my own"
+    ],
+    "your": [
+      "your",
+      "yours"
+    ],
+    "his": [
+      "his"
+    ],
+    "her": [
+      "her",
+      "hers"
+    ],
+    "our": [
+      "our",
+      "ours"
+    ],
+    "their": [
+      "their",
+      "theirs"
+    ],
+    "not": [
+      "not",
+      "never",
+      "no longer",
+      "don't",
+      "doesn't",
+      "didn't",
+      "isn't",
+      "aren't",
+      "wasn't",
+      "weren't",
+      "won't",
+      "can't",
+      "cannot"
+    ],
+    "and": [
+      "and",
+      "&"
+    ],
+    "or": [
+      "or"
+    ],
+    "but": [
+      "but",
+      "however"
     ]
+  },
+  "grammar": {
+    "copula": "is",
+    "post": {
+      "dat": "to",
+      "loc": "in",
+      "abl": "from",
+      "com": "with",
+      "ben": "for",
+      "gen": "of"
+    }
   },
   "lexicon": {
     "i": "I",
@@ -646,7 +694,17 @@
     "now": "now",
     "here": "here",
     "there": "there",
-    "please": "please"
+    "please": "please",
+    "my": "my",
+    "your": "your",
+    "his": "his",
+    "her": "her",
+    "our": "our",
+    "their": "their",
+    "not": "not",
+    "and": "and",
+    "or": "or",
+    "but": "but"
   },
   "phrases": {
     "good morning": "good morning",

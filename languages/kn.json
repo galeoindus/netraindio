@@ -12,7 +12,7 @@
   "version": 1,
   "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
   "stats": {
-    "lexicon": 76,
+    "lexicon": 86,
     "phrases": 8,
     "numbers": 11
   },
@@ -92,7 +92,28 @@
     "now": "adv",
     "here": "adv",
     "there": "adv",
-    "please": "adv"
+    "please": "adv",
+    "my": "poss",
+    "your": "poss",
+    "his": "poss",
+    "her": "poss",
+    "our": "poss",
+    "their": "poss",
+    "not": "adv",
+    "and": "conj",
+    "or": "conj",
+    "but": "conj"
+  },
+  "grammar": {
+    "copula": "",
+    "join": true,
+    "post": {
+      "dat": "ಗೆ",
+      "loc": "ನಲ್ಲಿ",
+      "abl": "ಇಂದ",
+      "com": "ಜೊತೆ",
+      "ben": "ಗಾಗಿ"
+    }
   },
   "lexicon": {
     "i": "ನಾನು",
@@ -170,7 +191,17 @@
     "now": "ಈಗ",
     "here": "ಇಲ್ಲಿ",
     "there": "ಅಲ್ಲಿ",
-    "please": "ದಯವಿಟ್ಟು"
+    "please": "ದಯವಿಟ್ಟು",
+    "my": "ನನ್ನ",
+    "your": "ನಿನ್ನ",
+    "his": "ಅವನ",
+    "her": "ಅವಳ",
+    "our": "ನಮ್ಮ",
+    "their": "ಅವರ",
+    "not": "ಅಲ್ಲ",
+    "and": "ಮತ್ತು",
+    "or": "ಅಥವಾ",
+    "but": "ಆದರೆ"
   },
   "phrases": {
     "good morning": "ಶುಭೋದಯ",

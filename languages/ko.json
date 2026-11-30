@@ -12,7 +12,7 @@
   "version": 1,
   "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
   "stats": {
-    "lexicon": 76,
+    "lexicon": 86,
     "phrases": 8,
     "numbers": 11
   },
@@ -92,7 +92,27 @@
     "now": "adv",
     "here": "adv",
     "there": "adv",
-    "please": "adv"
+    "please": "adv",
+    "my": "poss",
+    "your": "poss",
+    "his": "poss",
+    "her": "poss",
+    "our": "poss",
+    "their": "poss",
+    "not": "adv",
+    "and": "conj",
+    "or": "conj",
+    "but": "conj"
+  },
+  "grammar": {
+    "copula": "입니다",
+    "post": {
+      "dat": "에",
+      "loc": "에서",
+      "abl": "부터",
+      "com": "와",
+      "ben": "위해"
+    }
   },
   "lexicon": {
     "i": "나",
@@ -170,7 +190,17 @@
     "now": "지금",
     "here": "여기",
     "there": "거기",
-    "please": "제발"
+    "please": "제발",
+    "my": "나의",
+    "your": "너의",
+    "his": "그의",
+    "her": "그녀의",
+    "our": "우리의",
+    "their": "그들의",
+    "not": "안",
+    "and": "와",
+    "or": "또는",
+    "but": "하지만"
   },
   "phrases": {
     "good morning": "좋은 아침",

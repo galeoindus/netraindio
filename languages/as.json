@@ -12,7 +12,7 @@
   "version": 1,
   "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
   "stats": {
-    "lexicon": 75,
+    "lexicon": 86,
     "phrases": 8,
     "numbers": 11
   },
@@ -88,10 +88,31 @@
     "yes": "adv",
     "no": "adv",
     "very": "adv",
+    "also": "adv",
     "now": "adv",
     "here": "adv",
     "there": "adv",
-    "please": "adv"
+    "please": "adv",
+    "my": "poss",
+    "your": "poss",
+    "his": "poss",
+    "her": "poss",
+    "our": "poss",
+    "their": "poss",
+    "not": "adv",
+    "and": "conj",
+    "or": "conj",
+    "but": "conj"
+  },
+  "grammar": {
+    "copula": "",
+    "post": {
+      "dat": "লৈ",
+      "loc": "ত",
+      "abl": "পৰা",
+      "com": "সৈতে",
+      "ben": "বাবে"
+    }
   },
   "lexicon": {
     "i": "মই",
@@ -165,10 +186,21 @@
     "yes": "হয়",
     "no": "নহয়",
     "very": "বৰ",
+    "also": "আৰু",
     "now": "এতিয়া",
     "here": "ইয়াত",
     "there": "তাত",
-    "please": "অনুগ্ৰহ কৰি"
+    "please": "অনুগ্ৰহ কৰি",
+    "my": "মোৰ",
+    "your": "তোমাৰ",
+    "his": "তাৰ",
+    "her": "তাইৰ",
+    "our": "আমাৰ",
+    "their": "তেওঁলোকৰ",
+    "not": "নহয়",
+    "and": "আৰু",
+    "or": "বা",
+    "but": "কিন্তু"
   },
   "phrases": {
     "good morning": "শুভ ৰাতিপুৱা",

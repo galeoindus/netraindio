@@ -1,7 +1,7 @@
 {
   "meta": {
     "name": "netraindio world language table",
-    "note": "Core vocabulary for languages outside India, keyed by the same concept ids as _concepts.json. The build merges these rows into the matching packs. Every language here is marked partial in _index.json: the forms are a reviewed seed, not a complete lexicon.",
+    "note": "Core vocabulary for languages outside India, keyed by the same concept ids as _concepts.json. The build merges these rows into the matching packs. Every language here is marked partial in _index.json: the forms are a reviewed seed, not a complete lexicon. Possessives and negation carry their own forms; they are never folded into a pronoun.",
     "coverage": "pronouns, numbers 0-10, ~30 nouns, ~18 verbs, 10 adjectives, 8 function words, 8 phrases"
   },
   "languages": {
@@ -82,7 +82,17 @@
         "now": "ahora",
         "here": "aquí",
         "there": "allí",
-        "please": "por favor"
+        "please": "por favor",
+        "my": "mi",
+        "your": "tu",
+        "his": "su",
+        "her": "su",
+        "our": "nuestro",
+        "their": "su",
+        "not": "no",
+        "and": "y",
+        "or": "o",
+        "but": "pero"
       },
       "numbers": {
         "0": "cero",
@@ -185,7 +195,17 @@
         "now": "maintenant",
         "here": "ici",
         "there": "là",
-        "please": "s'il vous plaît"
+        "please": "s'il vous plaît",
+        "my": "mon",
+        "your": "ton",
+        "his": "son",
+        "her": "son",
+        "our": "notre",
+        "their": "leur",
+        "not": "pas",
+        "and": "et",
+        "or": "ou",
+        "but": "mais"
       },
       "numbers": {
         "0": "zéro",
@@ -288,7 +308,17 @@
         "now": "jetzt",
         "here": "hier",
         "there": "dort",
-        "please": "bitte"
+        "please": "bitte",
+        "my": "mein",
+        "your": "dein",
+        "his": "sein",
+        "her": "ihr",
+        "our": "unser",
+        "their": "ihr",
+        "not": "nicht",
+        "and": "und",
+        "or": "oder",
+        "but": "aber"
       },
       "numbers": {
         "0": "null",
@@ -391,7 +421,17 @@
         "now": "adesso",
         "here": "qui",
         "there": "là",
-        "please": "per favore"
+        "please": "per favore",
+        "my": "mio",
+        "your": "tuo",
+        "his": "suo",
+        "her": "suo",
+        "our": "nostro",
+        "their": "loro",
+        "not": "non",
+        "and": "e",
+        "or": "o",
+        "but": "ma"
       },
       "numbers": {
         "0": "zero",
@@ -494,7 +534,17 @@
         "now": "agora",
         "here": "aqui",
         "there": "lá",
-        "please": "por favor"
+        "please": "por favor",
+        "my": "meu",
+        "your": "teu",
+        "his": "seu",
+        "her": "seu",
+        "our": "nosso",
+        "their": "seu",
+        "not": "não",
+        "and": "e",
+        "or": "ou",
+        "but": "mas"
       },
       "numbers": {
         "0": "zero",
@@ -597,7 +647,17 @@
         "now": "сейчас",
         "here": "здесь",
         "there": "там",
-        "please": "пожалуйста"
+        "please": "пожалуйста",
+        "my": "мой",
+        "your": "твой",
+        "his": "его",
+        "her": "её",
+        "our": "наш",
+        "their": "их",
+        "not": "не",
+        "and": "и",
+        "or": "или",
+        "but": "но"
       },
       "numbers": {
         "0": "ноль",
@@ -700,7 +760,17 @@
         "now": "الآن",
         "here": "هنا",
         "there": "هناك",
-        "please": "من فضلك"
+        "please": "من فضلك",
+        "my": "لي",
+        "your": "لك",
+        "his": "له",
+        "her": "لها",
+        "our": "لنا",
+        "their": "لهم",
+        "not": "لا",
+        "and": "و",
+        "or": "أو",
+        "but": "لكن"
       },
       "numbers": {
         "0": "صفر",
@@ -803,7 +873,17 @@
         "now": "现在",
         "here": "这里",
         "there": "那里",
-        "please": "请"
+        "please": "请",
+        "my": "我的",
+        "your": "你的",
+        "his": "他的",
+        "her": "她的",
+        "our": "我们的",
+        "their": "他们的",
+        "not": "不",
+        "and": "和",
+        "or": "或",
+        "but": "但是"
       },
       "numbers": {
         "0": "零",
@@ -906,7 +986,17 @@
         "now": "今",
         "here": "ここ",
         "there": "そこ",
-        "please": "ください"
+        "please": "ください",
+        "my": "私の",
+        "your": "あなたの",
+        "his": "彼の",
+        "her": "彼女の",
+        "our": "私たちの",
+        "their": "彼らの",
+        "not": "ない",
+        "and": "と",
+        "or": "または",
+        "but": "しかし"
       },
       "numbers": {
         "0": "ゼロ",
@@ -1009,7 +1099,17 @@
         "now": "지금",
         "here": "여기",
         "there": "거기",
-        "please": "제발"
+        "please": "제발",
+        "my": "나의",
+        "your": "너의",
+        "his": "그의",
+        "her": "그녀의",
+        "our": "우리의",
+        "their": "그들의",
+        "not": "안",
+        "and": "와",
+        "or": "또는",
+        "but": "하지만"
       },
       "numbers": {
         "0": "영",
@@ -1112,7 +1212,17 @@
         "now": "sekarang",
         "here": "sini",
         "there": "sana",
-        "please": "tolong"
+        "please": "tolong",
+        "my": "saya",
+        "your": "kamu",
+        "his": "dia",
+        "her": "dia",
+        "our": "kami",
+        "their": "mereka",
+        "not": "tidak",
+        "and": "dan",
+        "or": "atau",
+        "but": "tapi"
       },
       "numbers": {
         "0": "nol",
@@ -1215,7 +1325,17 @@
         "now": "şimdi",
         "here": "burada",
         "there": "orada",
-        "please": "lütfen"
+        "please": "lütfen",
+        "my": "benim",
+        "your": "senin",
+        "his": "onun",
+        "her": "onun",
+        "our": "bizim",
+        "their": "onların",
+        "not": "değil",
+        "and": "ve",
+        "or": "veya",
+        "but": "ama"
       },
       "numbers": {
         "0": "sıfır",

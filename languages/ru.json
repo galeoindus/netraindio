@@ -12,7 +12,7 @@
   "version": 1,
   "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
   "stats": {
-    "lexicon": 76,
+    "lexicon": 86,
     "phrases": 8,
     "numbers": 11
   },
@@ -92,7 +92,27 @@
     "now": "adv",
     "here": "adv",
     "there": "adv",
-    "please": "adv"
+    "please": "adv",
+    "my": "poss",
+    "your": "poss",
+    "his": "poss",
+    "her": "poss",
+    "our": "poss",
+    "their": "poss",
+    "not": "adv",
+    "and": "conj",
+    "or": "conj",
+    "but": "conj"
+  },
+  "grammar": {
+    "copula": "",
+    "post": {
+      "dat": "к",
+      "loc": "в",
+      "abl": "из",
+      "com": "с",
+      "ben": "для"
+    }
   },
   "lexicon": {
     "i": "я",
@@ -170,7 +190,17 @@
     "now": "сейчас",
     "here": "здесь",
     "there": "там",
-    "please": "пожалуйста"
+    "please": "пожалуйста",
+    "my": "мой",
+    "your": "твой",
+    "his": "его",
+    "her": "её",
+    "our": "наш",
+    "their": "их",
+    "not": "не",
+    "and": "и",
+    "or": "или",
+    "but": "но"
   },
   "phrases": {
     "good morning": "доброе утро",

@@ -1,0 +1,306 @@
+{
+  "meta": {
+    "name": "netraindio grammar table",
+    "version": 1,
+    "note": "Grammar a word list cannot carry: the present copula (Hindi है, Nepali हो, none in Tamil or Bengali), and the markers that stand where English puts to / in / on / from / with / for. A language that has no entry here is translated word by word as before, and the engine says so instead of guessing.",
+    "fields": {
+      "copula": "present-tense 'is' for a nominal predicate; an empty string means the language has none",
+      "post": "marker per role: dat (to), loc (in/at/on), abl (from), com (with), ben (for)",
+      "join": "true when the marker is written onto the word, not beside it (Tamil, Telugu, Kannada, Malayalam)"
+    }
+  },
+  "languages": {
+    "en": {
+      "copula": "is",
+      "post": {
+        "dat": "to",
+        "loc": "in",
+        "abl": "from",
+        "com": "with",
+        "ben": "for",
+        "gen": "of"
+      }
+    },
+    "hi": {
+      "copula": "है",
+      "post": {
+        "dat": "को",
+        "loc": "में",
+        "abl": "से",
+        "com": "के साथ",
+        "ben": "के लिए"
+      }
+    },
+    "bn": {
+      "copula": "",
+      "post": {
+        "dat": "কে",
+        "loc": "তে",
+        "abl": "থেকে",
+        "com": "সঙ্গে",
+        "ben": "জন্য"
+      }
+    },
+    "mr": {
+      "copula": "आहे",
+      "post": {
+        "dat": "ला",
+        "loc": "मध्ये",
+        "abl": "पासून",
+        "com": "सोबत",
+        "ben": "साठी"
+      }
+    },
+    "gu": {
+      "copula": "છે",
+      "post": {
+        "dat": "ને",
+        "loc": "માં",
+        "abl": "થી",
+        "com": "સાથે",
+        "ben": "માટે"
+      }
+    },
+    "pa": {
+      "copula": "ਹੈ",
+      "post": {
+        "dat": "ਨੂੰ",
+        "loc": "ਵਿੱਚ",
+        "abl": "ਤੋਂ",
+        "com": "ਨਾਲ",
+        "ben": "ਲਈ"
+      }
+    },
+    "or": {
+      "copula": "",
+      "post": {
+        "dat": "କୁ",
+        "loc": "ରେ",
+        "abl": "ରୁ",
+        "com": "ସହ",
+        "ben": "ପାଇଁ"
+      }
+    },
+    "as": {
+      "copula": "",
+      "post": {
+        "dat": "লৈ",
+        "loc": "ত",
+        "abl": "পৰা",
+        "com": "সৈতে",
+        "ben": "বাবে"
+      }
+    },
+    "ne": {
+      "copula": "हो",
+      "post": {
+        "dat": "लाई",
+        "loc": "मा",
+        "abl": "बाट",
+        "com": "सँग",
+        "ben": "लागि"
+      }
+    },
+    "mai": {
+      "copula": "अछि",
+      "post": {
+        "dat": "केँ",
+        "loc": "मे",
+        "abl": "सँ",
+        "com": "सँगे",
+        "ben": "लेल"
+      }
+    },
+    "kok": {
+      "copula": "आसा",
+      "post": {
+        "dat": "क",
+        "loc": "त",
+        "abl": "सावन",
+        "com": "वांगडा",
+        "ben": "खातीर"
+      }
+    },
+    "ur": {
+      "copula": "ہے",
+      "post": {
+        "dat": "کو",
+        "loc": "میں",
+        "abl": "سے",
+        "com": "کے ساتھ",
+        "ben": "کے لیے"
+      }
+    },
+    "sa": {
+      "copula": "अस्ति",
+      "post": {
+        "com": "सह",
+        "ben": "कृते"
+      }
+    },
+    "ta": {
+      "copula": "",
+      "join": true,
+      "post": {
+        "dat": "க்கு",
+        "loc": "இல்",
+        "abl": "இருந்து",
+        "com": "உடன்",
+        "ben": "க்காக"
+      }
+    },
+    "te": {
+      "copula": "",
+      "join": true,
+      "post": {
+        "dat": "కి",
+        "loc": "లో",
+        "abl": "నుండి",
+        "com": "తో",
+        "ben": "కోసం"
+      }
+    },
+    "kn": {
+      "copula": "",
+      "join": true,
+      "post": {
+        "dat": "ಗೆ",
+        "loc": "ನಲ್ಲಿ",
+        "abl": "ಇಂದ",
+        "com": "ಜೊತೆ",
+        "ben": "ಗಾಗಿ"
+      }
+    },
+    "ml": {
+      "copula": "",
+      "join": true,
+      "post": {
+        "dat": "ക്ക്",
+        "loc": "യിൽ",
+        "abl": "നിന്ന്",
+        "com": "കൂടെ",
+        "ben": "വേണ്ടി"
+      }
+    },
+    "es": {
+      "copula": "es",
+      "post": {
+        "dat": "a",
+        "loc": "en",
+        "abl": "de",
+        "com": "con",
+        "ben": "para"
+      }
+    },
+    "fr": {
+      "copula": "est",
+      "post": {
+        "dat": "à",
+        "loc": "dans",
+        "abl": "de",
+        "com": "avec",
+        "ben": "pour"
+      }
+    },
+    "de": {
+      "copula": "ist",
+      "post": {
+        "dat": "zu",
+        "loc": "in",
+        "abl": "von",
+        "com": "mit",
+        "ben": "für"
+      }
+    },
+    "it": {
+      "copula": "è",
+      "post": {
+        "dat": "a",
+        "loc": "in",
+        "abl": "da",
+        "com": "con",
+        "ben": "per"
+      }
+    },
+    "pt": {
+      "copula": "é",
+      "post": {
+        "dat": "a",
+        "loc": "em",
+        "abl": "de",
+        "com": "com",
+        "ben": "para"
+      }
+    },
+    "ru": {
+      "copula": "",
+      "post": {
+        "dat": "к",
+        "loc": "в",
+        "abl": "из",
+        "com": "с",
+        "ben": "для"
+      }
+    },
+    "ar": {
+      "copula": "هو",
+      "post": {
+        "dat": "إلى",
+        "loc": "في",
+        "abl": "من",
+        "com": "مع",
+        "ben": "لأجل"
+      }
+    },
+    "zh": {
+      "copula": "是",
+      "post": {
+        "dat": "到",
+        "loc": "在",
+        "abl": "从",
+        "com": "和",
+        "ben": "为"
+      }
+    },
+    "ja": {
+      "copula": "です",
+      "post": {
+        "dat": "に",
+        "loc": "で",
+        "abl": "から",
+        "com": "と",
+        "ben": "のために"
+      }
+    },
+    "ko": {
+      "copula": "입니다",
+      "post": {
+        "dat": "에",
+        "loc": "에서",
+        "abl": "부터",
+        "com": "와",
+        "ben": "위해"
+      }
+    },
+    "id": {
+      "copula": "adalah",
+      "post": {
+        "dat": "ke",
+        "loc": "di",
+        "abl": "dari",
+        "com": "dengan",
+        "ben": "untuk"
+      }
+    },
+    "tr": {
+      "copula": "",
+      "post": {
+        "dat": "e",
+        "loc": "de",
+        "abl": "den",
+        "com": "ile",
+        "ben": "için"
+      }
+    }
+  }
+}

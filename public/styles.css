@@ -499,3 +499,9 @@ kbd {
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
 }
+
+/* A name is carried, not translated — say which way it was written. */
+.name-method {
+  opacity: 0.65;
+  font-size: 0.85em;
+}

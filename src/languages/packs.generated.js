@@ -20,7 +20,7 @@ export const PACKS = {
     "version": 1,
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
-      "lexicon": 76,
+      "lexicon": 86,
       "phrases": 8,
       "numbers": 11
     },
@@ -100,43 +100,46 @@ export const PACKS = {
       "now": "adv",
       "here": "adv",
       "there": "adv",
-      "please": "adv"
+      "please": "adv",
+      "my": "poss",
+      "your": "poss",
+      "his": "poss",
+      "her": "poss",
+      "our": "poss",
+      "their": "poss",
+      "not": "adv",
+      "and": "conj",
+      "or": "conj",
+      "but": "conj"
     },
     "variants": {
       "i": [
         "i",
         "me",
-        "my",
-        "mine",
         "myself"
       ],
       "you": [
         "you",
-        "your",
-        "yours",
-        "yourself"
+        "yourself",
+        "yourselves"
       ],
       "he": [
         "he",
-        "him",
-        "his"
+        "him"
       ],
       "she": [
         "she",
-        "her",
-        "hers"
+        "herself"
       ],
       "we": [
         "we",
         "us",
-        "our",
-        "ours"
+        "ourselves"
       ],
       "they": [
         "they",
         "them",
-        "their",
-        "theirs"
+        "themselves"
       ],
       "this": [
         "this",
@@ -259,8 +262,7 @@ export const PACKS = {
       ],
       "cow": [
         "cow",
-        "cows",
-        "cattle"
+        "cows"
       ],
       "hand": [
         "hand",
@@ -277,7 +279,8 @@ export const PACKS = {
       "book": [
         "book",
         "books",
-        "novel"
+        "novel",
+        "novels"
       ],
       "school": [
         "school",
@@ -299,9 +302,7 @@ export const PACKS = {
         "road",
         "roads",
         "street",
-        "streets",
-        "way",
-        "ways"
+        "streets"
       ],
       "be": [
         "be",
@@ -311,11 +312,7 @@ export const PACKS = {
         "was",
         "were",
         "been",
-        "being",
-        "isn't",
-        "aren't",
-        "wasn't",
-        "weren't"
+        "being"
       ],
       "go": [
         "go",
@@ -534,38 +531,28 @@ export const PACKS = {
         "yes",
         "yeah",
         "yep",
-        "sure",
         "indeed"
       ],
       "no": [
         "no",
         "nope",
-        "nah",
-        "never",
-        "not",
-        "don't",
-        "doesn't",
-        "didn't",
-        "isn't"
+        "nah"
       ],
       "very": [
         "very",
         "really",
         "quite",
-        "extremely",
-        "so"
+        "extremely"
       ],
       "also": [
         "also",
         "too",
-        "as well",
         "besides"
       ],
       "now": [
         "now",
         "currently",
-        "immediately",
-        "today"
+        "immediately"
       ],
       "here": [
         "here"
@@ -576,7 +563,68 @@ export const PACKS = {
       "please": [
         "please",
         "kindly"
+      ],
+      "my": [
+        "my",
+        "mine",
+        "my own"
+      ],
+      "your": [
+        "your",
+        "yours"
+      ],
+      "his": [
+        "his"
+      ],
+      "her": [
+        "her",
+        "hers"
+      ],
+      "our": [
+        "our",
+        "ours"
+      ],
+      "their": [
+        "their",
+        "theirs"
+      ],
+      "not": [
+        "not",
+        "never",
+        "no longer",
+        "don't",
+        "doesn't",
+        "didn't",
+        "isn't",
+        "aren't",
+        "wasn't",
+        "weren't",
+        "won't",
+        "can't",
+        "cannot"
+      ],
+      "and": [
+        "and",
+        "&"
+      ],
+      "or": [
+        "or"
+      ],
+      "but": [
+        "but",
+        "however"
       ]
+    },
+    "grammar": {
+      "copula": "is",
+      "post": {
+        "dat": "to",
+        "loc": "in",
+        "abl": "from",
+        "com": "with",
+        "ben": "for",
+        "gen": "of"
+      }
     },
     "lexicon": {
       "i": "I",
@@ -654,7 +702,17 @@ export const PACKS = {
       "now": "now",
       "here": "here",
       "there": "there",
-      "please": "please"
+      "please": "please",
+      "my": "my",
+      "your": "your",
+      "his": "his",
+      "her": "her",
+      "our": "our",
+      "their": "their",
+      "not": "not",
+      "and": "and",
+      "or": "or",
+      "but": "but"
     },
     "phrases": {
       "good morning": "good morning",
@@ -694,7 +752,7 @@ export const PACKS = {
     "version": 1,
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
-      "lexicon": 76,
+      "lexicon": 86,
       "phrases": 8,
       "numbers": 11
     },
@@ -774,7 +832,27 @@ export const PACKS = {
       "now": "adv",
       "here": "adv",
       "there": "adv",
-      "please": "adv"
+      "please": "adv",
+      "my": "poss",
+      "your": "poss",
+      "his": "poss",
+      "her": "poss",
+      "our": "poss",
+      "their": "poss",
+      "not": "adv",
+      "and": "conj",
+      "or": "conj",
+      "but": "conj"
+    },
+    "grammar": {
+      "copula": "है",
+      "post": {
+        "dat": "को",
+        "loc": "में",
+        "abl": "से",
+        "com": "के साथ",
+        "ben": "के लिए"
+      }
     },
     "lexicon": {
       "i": "मैं",
@@ -852,7 +930,17 @@ export const PACKS = {
       "now": "अब",
       "here": "यहाँ",
       "there": "वहाँ",
-      "please": "कृपया"
+      "please": "कृपया",
+      "my": "मेरा",
+      "your": "तुम्हारा",
+      "his": "उसका",
+      "her": "उसकी",
+      "our": "हमारा",
+      "their": "उनका",
+      "not": "नहीं",
+      "and": "और",
+      "or": "या",
+      "but": "लेकिन"
     },
     "phrases": {
       "good morning": "सुप्रभात",
@@ -892,7 +980,7 @@ export const PACKS = {
     "version": 1,
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
-      "lexicon": 76,
+      "lexicon": 86,
       "phrases": 8,
       "numbers": 11
     },
@@ -972,7 +1060,27 @@ export const PACKS = {
       "now": "adv",
       "here": "adv",
       "there": "adv",
-      "please": "adv"
+      "please": "adv",
+      "my": "poss",
+      "your": "poss",
+      "his": "poss",
+      "her": "poss",
+      "our": "poss",
+      "their": "poss",
+      "not": "adv",
+      "and": "conj",
+      "or": "conj",
+      "but": "conj"
+    },
+    "grammar": {
+      "copula": "",
+      "post": {
+        "dat": "কে",
+        "loc": "তে",
+        "abl": "থেকে",
+        "com": "সঙ্গে",
+        "ben": "জন্য"
+      }
     },
     "lexicon": {
       "i": "আমি",
@@ -1050,7 +1158,17 @@ export const PACKS = {
       "now": "এখন",
       "here": "এখানে",
       "there": "সেখানে",
-      "please": "দয়া করে"
+      "please": "দয়া করে",
+      "my": "আমার",
+      "your": "তোমার",
+      "his": "তার",
+      "her": "তার",
+      "our": "আমাদের",
+      "their": "তাদের",
+      "not": "না",
+      "and": "এবং",
+      "or": "বা",
+      "but": "কিন্তু"
     },
     "phrases": {
       "good morning": "সুপ্রভাত",
@@ -1090,7 +1208,7 @@ export const PACKS = {
     "version": 1,
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
-      "lexicon": 76,
+      "lexicon": 86,
       "phrases": 8,
       "numbers": 11
     },
@@ -1170,7 +1288,27 @@ export const PACKS = {
       "now": "adv",
       "here": "adv",
       "there": "adv",
-      "please": "adv"
+      "please": "adv",
+      "my": "poss",
+      "your": "poss",
+      "his": "poss",
+      "her": "poss",
+      "our": "poss",
+      "their": "poss",
+      "not": "adv",
+      "and": "conj",
+      "or": "conj",
+      "but": "conj"
+    },
+    "grammar": {
+      "copula": "आहे",
+      "post": {
+        "dat": "ला",
+        "loc": "मध्ये",
+        "abl": "पासून",
+        "com": "सोबत",
+        "ben": "साठी"
+      }
     },
     "lexicon": {
       "i": "मी",
@@ -1248,7 +1386,17 @@ export const PACKS = {
       "now": "आता",
       "here": "इथे",
       "there": "तिथे",
-      "please": "कृपया"
+      "please": "कृपया",
+      "my": "माझा",
+      "your": "तुझा",
+      "his": "त्याचा",
+      "her": "तिचा",
+      "our": "आमचा",
+      "their": "त्यांचा",
+      "not": "नाही",
+      "and": "आणि",
+      "or": "किंवा",
+      "but": "पण"
     },
     "phrases": {
       "good morning": "सुप्रभात",
@@ -1288,7 +1436,7 @@ export const PACKS = {
     "version": 1,
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
-      "lexicon": 76,
+      "lexicon": 86,
       "phrases": 8,
       "numbers": 11
     },
@@ -1368,7 +1516,28 @@ export const PACKS = {
       "now": "adv",
       "here": "adv",
       "there": "adv",
-      "please": "adv"
+      "please": "adv",
+      "my": "poss",
+      "your": "poss",
+      "his": "poss",
+      "her": "poss",
+      "our": "poss",
+      "their": "poss",
+      "not": "adv",
+      "and": "conj",
+      "or": "conj",
+      "but": "conj"
+    },
+    "grammar": {
+      "copula": "",
+      "join": true,
+      "post": {
+        "dat": "க்கு",
+        "loc": "இல்",
+        "abl": "இருந்து",
+        "com": "உடன்",
+        "ben": "க்காக"
+      }
     },
     "lexicon": {
       "i": "நான்",
@@ -1446,7 +1615,17 @@ export const PACKS = {
       "now": "இப்போது",
       "here": "இங்கே",
       "there": "அங்கே",
-      "please": "தயவுசெய்து"
+      "please": "தயவுசெய்து",
+      "my": "என்",
+      "your": "உன்",
+      "his": "அவன்",
+      "her": "அவள்",
+      "our": "எங்கள்",
+      "their": "அவர்கள்",
+      "not": "இல்லை",
+      "and": "மற்றும்",
+      "or": "அல்லது",
+      "but": "ஆனால்"
     },
     "phrases": {
       "good morning": "காலை வணக்கம்",
@@ -1486,7 +1665,7 @@ export const PACKS = {
     "version": 1,
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
-      "lexicon": 76,
+      "lexicon": 86,
       "phrases": 8,
       "numbers": 11
     },
@@ -1566,7 +1745,28 @@ export const PACKS = {
       "now": "adv",
       "here": "adv",
       "there": "adv",
-      "please": "adv"
+      "please": "adv",
+      "my": "poss",
+      "your": "poss",
+      "his": "poss",
+      "her": "poss",
+      "our": "poss",
+      "their": "poss",
+      "not": "adv",
+      "and": "conj",
+      "or": "conj",
+      "but": "conj"
+    },
+    "grammar": {
+      "copula": "",
+      "join": true,
+      "post": {
+        "dat": "కి",
+        "loc": "లో",
+        "abl": "నుండి",
+        "com": "తో",
+        "ben": "కోసం"
+      }
     },
     "lexicon": {
       "i": "నేను",
@@ -1644,7 +1844,17 @@ export const PACKS = {
       "now": "ఇప్పుడు",
       "here": "ఇక్కడ",
       "there": "అక్కడ",
-      "please": "దయచేసి"
+      "please": "దయచేసి",
+      "my": "నా",
+      "your": "నీ",
+      "his": "అతని",
+      "her": "ఆమె",
+      "our": "మా",
+      "their": "వారి",
+      "not": "కాదు",
+      "and": "మరియు",
+      "or": "లేదా",
+      "but": "కానీ"
     },
     "phrases": {
       "good morning": "శుభోదయం",
@@ -1684,7 +1894,7 @@ export const PACKS = {
     "version": 1,
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
-      "lexicon": 76,
+      "lexicon": 86,
       "phrases": 8,
       "numbers": 11
     },
@@ -1764,7 +1974,28 @@ export const PACKS = {
       "now": "adv",
       "here": "adv",
       "there": "adv",
-      "please": "adv"
+      "please": "adv",
+      "my": "poss",
+      "your": "poss",
+      "his": "poss",
+      "her": "poss",
+      "our": "poss",
+      "their": "poss",
+      "not": "adv",
+      "and": "conj",
+      "or": "conj",
+      "but": "conj"
+    },
+    "grammar": {
+      "copula": "",
+      "join": true,
+      "post": {
+        "dat": "ಗೆ",
+        "loc": "ನಲ್ಲಿ",
+        "abl": "ಇಂದ",
+        "com": "ಜೊತೆ",
+        "ben": "ಗಾಗಿ"
+      }
     },
     "lexicon": {
       "i": "ನಾನು",
@@ -1842,7 +2073,17 @@ export const PACKS = {
       "now": "ಈಗ",
       "here": "ಇಲ್ಲಿ",
       "there": "ಅಲ್ಲಿ",
-      "please": "ದಯವಿಟ್ಟು"
+      "please": "ದಯವಿಟ್ಟು",
+      "my": "ನನ್ನ",
+      "your": "ನಿನ್ನ",
+      "his": "ಅವನ",
+      "her": "ಅವಳ",
+      "our": "ನಮ್ಮ",
+      "their": "ಅವರ",
+      "not": "ಅಲ್ಲ",
+      "and": "ಮತ್ತು",
+      "or": "ಅಥವಾ",
+      "but": "ಆದರೆ"
     },
     "phrases": {
       "good morning": "ಶುಭೋದಯ",
@@ -1882,7 +2123,7 @@ export const PACKS = {
     "version": 1,
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
-      "lexicon": 76,
+      "lexicon": 86,
       "phrases": 8,
       "numbers": 11
     },
@@ -1962,7 +2203,28 @@ export const PACKS = {
       "now": "adv",
       "here": "adv",
       "there": "adv",
-      "please": "adv"
+      "please": "adv",
+      "my": "poss",
+      "your": "poss",
+      "his": "poss",
+      "her": "poss",
+      "our": "poss",
+      "their": "poss",
+      "not": "adv",
+      "and": "conj",
+      "or": "conj",
+      "but": "conj"
+    },
+    "grammar": {
+      "copula": "",
+      "join": true,
+      "post": {
+        "dat": "ക്ക്",
+        "loc": "യിൽ",
+        "abl": "നിന്ന്",
+        "com": "കൂടെ",
+        "ben": "വേണ്ടി"
+      }
     },
     "lexicon": {
       "i": "ഞാൻ",
@@ -2040,7 +2302,17 @@ export const PACKS = {
       "now": "ഇപ്പോൾ",
       "here": "ഇവിടെ",
       "there": "അവിടെ",
-      "please": "ദയവായി"
+      "please": "ദയവായി",
+      "my": "എന്റെ",
+      "your": "നിന്റെ",
+      "his": "അവന്റെ",
+      "her": "അവളുടെ",
+      "our": "ഞങ്ങളുടെ",
+      "their": "അവരുടെ",
+      "not": "അല്ല",
+      "and": "കൂടാതെ",
+      "or": "അല്ലെങ്കിൽ",
+      "but": "പക്ഷേ"
     },
     "phrases": {
       "good morning": "സുപ്രഭാതം",
@@ -2080,7 +2352,7 @@ export const PACKS = {
     "version": 1,
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
-      "lexicon": 76,
+      "lexicon": 86,
       "phrases": 8,
       "numbers": 11
     },
@@ -2160,7 +2432,27 @@ export const PACKS = {
       "now": "adv",
       "here": "adv",
       "there": "adv",
-      "please": "adv"
+      "please": "adv",
+      "my": "poss",
+      "your": "poss",
+      "his": "poss",
+      "her": "poss",
+      "our": "poss",
+      "their": "poss",
+      "not": "adv",
+      "and": "conj",
+      "or": "conj",
+      "but": "conj"
+    },
+    "grammar": {
+      "copula": "છે",
+      "post": {
+        "dat": "ને",
+        "loc": "માં",
+        "abl": "થી",
+        "com": "સાથે",
+        "ben": "માટે"
+      }
     },
     "lexicon": {
       "i": "હું",
@@ -2238,7 +2530,17 @@ export const PACKS = {
       "now": "હવે",
       "here": "અહીં",
       "there": "ત્યાં",
-      "please": "કૃપા કરીને"
+      "please": "કૃપા કરીને",
+      "my": "મારું",
+      "your": "તારું",
+      "his": "તેનું",
+      "her": "તેની",
+      "our": "અમારું",
+      "their": "તેમનું",
+      "not": "નહીં",
+      "and": "અને",
+      "or": "અથવા",
+      "but": "પણ"
     },
     "phrases": {
       "good morning": "સુપ્રભાત",
@@ -2278,7 +2580,7 @@ export const PACKS = {
     "version": 1,
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
-      "lexicon": 76,
+      "lexicon": 86,
       "phrases": 8,
       "numbers": 11
     },
@@ -2358,7 +2660,27 @@ export const PACKS = {
       "now": "adv",
       "here": "adv",
       "there": "adv",
-      "please": "adv"
+      "please": "adv",
+      "my": "poss",
+      "your": "poss",
+      "his": "poss",
+      "her": "poss",
+      "our": "poss",
+      "their": "poss",
+      "not": "adv",
+      "and": "conj",
+      "or": "conj",
+      "but": "conj"
+    },
+    "grammar": {
+      "copula": "ਹੈ",
+      "post": {
+        "dat": "ਨੂੰ",
+        "loc": "ਵਿੱਚ",
+        "abl": "ਤੋਂ",
+        "com": "ਨਾਲ",
+        "ben": "ਲਈ"
+      }
     },
     "lexicon": {
       "i": "ਮੈਂ",
@@ -2436,7 +2758,17 @@ export const PACKS = {
       "now": "ਹੁਣ",
       "here": "ਇੱਥੇ",
       "there": "ਉੱਥੇ",
-      "please": "ਕਿਰਪਾ ਕਰਕੇ"
+      "please": "ਕਿਰਪਾ ਕਰਕੇ",
+      "my": "ਮੇਰਾ",
+      "your": "ਤੇਰਾ",
+      "his": "ਉਸਦਾ",
+      "her": "ਉਸਦੀ",
+      "our": "ਸਾਡਾ",
+      "their": "ਉਨ੍ਹਾਂ ਦਾ",
+      "not": "ਨਹੀਂ",
+      "and": "ਅਤੇ",
+      "or": "ਜਾਂ",
+      "but": "ਪਰ"
     },
     "phrases": {
       "good morning": "ਸ਼ੁਭ ਸਵੇਰ",
@@ -2476,7 +2808,7 @@ export const PACKS = {
     "version": 1,
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
-      "lexicon": 76,
+      "lexicon": 86,
       "phrases": 8,
       "numbers": 11
     },
@@ -2556,7 +2888,27 @@ export const PACKS = {
       "now": "adv",
       "here": "adv",
       "there": "adv",
-      "please": "adv"
+      "please": "adv",
+      "my": "poss",
+      "your": "poss",
+      "his": "poss",
+      "her": "poss",
+      "our": "poss",
+      "their": "poss",
+      "not": "adv",
+      "and": "conj",
+      "or": "conj",
+      "but": "conj"
+    },
+    "grammar": {
+      "copula": "",
+      "post": {
+        "dat": "କୁ",
+        "loc": "ରେ",
+        "abl": "ରୁ",
+        "com": "ସହ",
+        "ben": "ପାଇଁ"
+      }
     },
     "lexicon": {
       "i": "ମୁଁ",
@@ -2634,7 +2986,17 @@ export const PACKS = {
       "now": "ଏବେ",
       "here": "ଏଠାରେ",
       "there": "ସେଠାରେ",
-      "please": "ଦୟାକରି"
+      "please": "ଦୟାକରି",
+      "my": "ମୋର",
+      "your": "ତୋର",
+      "his": "ତାର",
+      "her": "ତାର",
+      "our": "ଆମର",
+      "their": "ସେମାନଙ୍କ",
+      "not": "ନାହିଁ",
+      "and": "ଏବଂ",
+      "or": "କିମ୍ବା",
+      "but": "କିନ୍ତୁ"
     },
     "phrases": {
       "good morning": "ଶୁଭ ସକାଳ",
@@ -2674,7 +3036,7 @@ export const PACKS = {
     "version": 1,
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
-      "lexicon": 76,
+      "lexicon": 86,
       "phrases": 8,
       "numbers": 11
     },
@@ -2754,7 +3116,27 @@ export const PACKS = {
       "now": "adv",
       "here": "adv",
       "there": "adv",
-      "please": "adv"
+      "please": "adv",
+      "my": "poss",
+      "your": "poss",
+      "his": "poss",
+      "her": "poss",
+      "our": "poss",
+      "their": "poss",
+      "not": "adv",
+      "and": "conj",
+      "or": "conj",
+      "but": "conj"
+    },
+    "grammar": {
+      "copula": "ہے",
+      "post": {
+        "dat": "کو",
+        "loc": "میں",
+        "abl": "سے",
+        "com": "کے ساتھ",
+        "ben": "کے لیے"
+      }
     },
     "lexicon": {
       "i": "میں",
@@ -2832,7 +3214,17 @@ export const PACKS = {
       "now": "اب",
       "here": "یہاں",
       "there": "وہاں",
-      "please": "براہ کرم"
+      "please": "براہ کرم",
+      "my": "میرا",
+      "your": "تیرا",
+      "his": "اس کا",
+      "her": "اس کی",
+      "our": "ہمارا",
+      "their": "ان کا",
+      "not": "نہیں",
+      "and": "اور",
+      "or": "یا",
+      "but": "لیکن"
     },
     "phrases": {
       "good morning": "صبح بخیر",
@@ -2872,203 +3264,7 @@ export const PACKS = {
     "version": 1,
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
-      "lexicon": 75,
-      "phrases": 8,
-      "numbers": 11
-    },
-    "pos": {
-      "i": "pron",
-      "you": "pron",
-      "he": "pron",
-      "she": "pron",
-      "we": "pron",
-      "they": "pron",
-      "this": "pron",
-      "that": "pron",
-      "what": "pron",
-      "who": "pron",
-      "water": "noun",
-      "food": "noun",
-      "milk": "noun",
-      "tea": "noun",
-      "house": "noun",
-      "mother": "noun",
-      "father": "noun",
-      "brother": "noun",
-      "sister": "noun",
-      "friend": "noun",
-      "name": "noun",
-      "day": "noun",
-      "night": "noun",
-      "morning": "noun",
-      "sun": "noun",
-      "moon": "noun",
-      "rain": "noun",
-      "tree": "noun",
-      "flower": "noun",
-      "bird": "noun",
-      "dog": "noun",
-      "cow": "noun",
-      "hand": "noun",
-      "eye": "noun",
-      "head": "noun",
-      "book": "noun",
-      "school": "noun",
-      "teacher": "noun",
-      "city": "noun",
-      "road": "noun",
-      "be": "verb",
-      "go": "verb",
-      "come": "verb",
-      "eat": "verb",
-      "drink": "verb",
-      "see": "verb",
-      "hear": "verb",
-      "speak": "verb",
-      "read": "verb",
-      "write": "verb",
-      "give": "verb",
-      "take": "verb",
-      "sleep": "verb",
-      "sit": "verb",
-      "run": "verb",
-      "love": "noun",
-      "know": "verb",
-      "want": "verb",
-      "good": "adj",
-      "bad": "adj",
-      "big": "adj",
-      "small": "adj",
-      "new": "adj",
-      "old": "adj",
-      "hot": "adj",
-      "cold": "adj",
-      "happy": "adj",
-      "beautiful": "adj",
-      "yes": "adv",
-      "no": "adv",
-      "very": "adv",
-      "now": "adv",
-      "here": "adv",
-      "there": "adv",
-      "please": "adv"
-    },
-    "lexicon": {
-      "i": "মই",
-      "you": "তুমি",
-      "he": "সি",
-      "she": "তাই",
-      "we": "আমি",
-      "they": "সিহঁত",
-      "this": "এইটো",
-      "that": "সেইটো",
-      "what": "কি",
-      "who": "কোনে",
-      "water": "পানী",
-      "food": "খাদ্য",
-      "milk": "গাখীৰ",
-      "tea": "চাহ",
-      "house": "ঘৰ",
-      "mother": "মা",
-      "father": "দেউতা",
-      "brother": "ভাই",
-      "sister": "ভনী",
-      "friend": "বন্ধু",
-      "name": "নাম",
-      "day": "দিন",
-      "night": "ৰাতি",
-      "morning": "ৰাতিপুৱা",
-      "sun": "সূৰ্য",
-      "moon": "জোন",
-      "rain": "বৰষুণ",
-      "tree": "গছ",
-      "flower": "ফুল",
-      "bird": "চৰাই",
-      "dog": "কুকুৰ",
-      "cow": "গৰু",
-      "hand": "হাত",
-      "eye": "চকু",
-      "head": "মূৰ",
-      "book": "কিতাপ",
-      "school": "বিদ্যালয়",
-      "teacher": "শিক্ষক",
-      "city": "চহৰ",
-      "road": "পথ",
-      "be": "হোৱা",
-      "go": "যোৱা",
-      "come": "অহা",
-      "eat": "খোৱা",
-      "drink": "পান কৰা",
-      "see": "চোৱা",
-      "hear": "শুনা",
-      "speak": "ক’ব",
-      "read": "পঢ়া",
-      "write": "লিখা",
-      "give": "দিয়া",
-      "take": "লোৱা",
-      "sleep": "টোৱা",
-      "sit": "বহা",
-      "run": "দৌৰা",
-      "love": "ভালপোৱা",
-      "know": "জানা",
-      "want": "বিচৰা",
-      "good": "ভাল",
-      "bad": "বেয়া",
-      "big": "ডাঙৰ",
-      "small": "সৰু",
-      "new": "নতুন",
-      "old": "পুৰণি",
-      "hot": "গৰম",
-      "cold": "ঠাণ্ডা",
-      "happy": "সুখী",
-      "beautiful": "ধুনীয়া",
-      "yes": "হয়",
-      "no": "নহয়",
-      "very": "বৰ",
-      "now": "এতিয়া",
-      "here": "ইয়াত",
-      "there": "তাত",
-      "please": "অনুগ্ৰহ কৰি"
-    },
-    "phrases": {
-      "good morning": "শুভ ৰাতিপুৱা",
-      "good night": "শুভ ৰাতি",
-      "thank you": "ধন্যবাদ",
-      "how are you": "আপুনি কেনে আছে",
-      "what is your name": "আপোনাৰ নাম কি",
-      "i love you": "মই তোমাক ভাল পাওঁ",
-      "i do not know": "মই নাজানো",
-      "welcome": "স্বাগতম"
-    },
-    "numbers": {
-      "0": "শূন্য",
-      "1": "এক",
-      "2": "দুই",
-      "3": "তিনি",
-      "4": "চাৰি",
-      "5": "পাঁচ",
-      "6": "ছয়",
-      "7": "সাত",
-      "8": "আঠ",
-      "9": "ন",
-      "10": "দহ"
-    }
-  },
-  "ne": {
-    "code": "ne",
-    "name": "Nepali",
-    "native": "नेपाली",
-    "script": "Deva",
-    "direction": "ltr",
-    "family": "Indo-Aryan",
-    "wordOrder": "SOV",
-    "punctuation": "danda",
-    "status": "core",
-    "region": "Sikkim, Darjeeling hills",
-    "version": 1,
-    "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
-    "stats": {
-      "lexicon": 76,
+      "lexicon": 86,
       "phrases": 8,
       "numbers": 11
     },
@@ -3148,7 +3344,255 @@ export const PACKS = {
       "now": "adv",
       "here": "adv",
       "there": "adv",
-      "please": "adv"
+      "please": "adv",
+      "my": "poss",
+      "your": "poss",
+      "his": "poss",
+      "her": "poss",
+      "our": "poss",
+      "their": "poss",
+      "not": "adv",
+      "and": "conj",
+      "or": "conj",
+      "but": "conj"
+    },
+    "grammar": {
+      "copula": "",
+      "post": {
+        "dat": "লৈ",
+        "loc": "ত",
+        "abl": "পৰা",
+        "com": "সৈতে",
+        "ben": "বাবে"
+      }
+    },
+    "lexicon": {
+      "i": "মই",
+      "you": "তুমি",
+      "he": "সি",
+      "she": "তাই",
+      "we": "আমি",
+      "they": "সিহঁত",
+      "this": "এইটো",
+      "that": "সেইটো",
+      "what": "কি",
+      "who": "কোনে",
+      "water": "পানী",
+      "food": "খাদ্য",
+      "milk": "গাখীৰ",
+      "tea": "চাহ",
+      "house": "ঘৰ",
+      "mother": "মা",
+      "father": "দেউতা",
+      "brother": "ভাই",
+      "sister": "ভনী",
+      "friend": "বন্ধু",
+      "name": "নাম",
+      "day": "দিন",
+      "night": "ৰাতি",
+      "morning": "ৰাতিপুৱা",
+      "sun": "সূৰ্য",
+      "moon": "জোন",
+      "rain": "বৰষুণ",
+      "tree": "গছ",
+      "flower": "ফুল",
+      "bird": "চৰাই",
+      "dog": "কুকুৰ",
+      "cow": "গৰু",
+      "hand": "হাত",
+      "eye": "চকু",
+      "head": "মূৰ",
+      "book": "কিতাপ",
+      "school": "বিদ্যালয়",
+      "teacher": "শিক্ষক",
+      "city": "চহৰ",
+      "road": "পথ",
+      "be": "হোৱা",
+      "go": "যোৱা",
+      "come": "অহা",
+      "eat": "খোৱা",
+      "drink": "পান কৰা",
+      "see": "চোৱা",
+      "hear": "শুনা",
+      "speak": "ক’ব",
+      "read": "পঢ়া",
+      "write": "লিখা",
+      "give": "দিয়া",
+      "take": "লোৱা",
+      "sleep": "টোৱা",
+      "sit": "বহা",
+      "run": "দৌৰা",
+      "love": "ভালপোৱা",
+      "know": "জানা",
+      "want": "বিচৰা",
+      "good": "ভাল",
+      "bad": "বেয়া",
+      "big": "ডাঙৰ",
+      "small": "সৰু",
+      "new": "নতুন",
+      "old": "পুৰণি",
+      "hot": "গৰম",
+      "cold": "ঠাণ্ডা",
+      "happy": "সুখী",
+      "beautiful": "ধুনীয়া",
+      "yes": "হয়",
+      "no": "নহয়",
+      "very": "বৰ",
+      "also": "আৰু",
+      "now": "এতিয়া",
+      "here": "ইয়াত",
+      "there": "তাত",
+      "please": "অনুগ্ৰহ কৰি",
+      "my": "মোৰ",
+      "your": "তোমাৰ",
+      "his": "তাৰ",
+      "her": "তাইৰ",
+      "our": "আমাৰ",
+      "their": "তেওঁলোকৰ",
+      "not": "নহয়",
+      "and": "আৰু",
+      "or": "বা",
+      "but": "কিন্তু"
+    },
+    "phrases": {
+      "good morning": "শুভ ৰাতিপুৱা",
+      "good night": "শুভ ৰাতি",
+      "thank you": "ধন্যবাদ",
+      "how are you": "আপুনি কেনে আছে",
+      "what is your name": "আপোনাৰ নাম কি",
+      "i love you": "মই তোমাক ভাল পাওঁ",
+      "i do not know": "মই নাজানো",
+      "welcome": "স্বাগতম"
+    },
+    "numbers": {
+      "0": "শূন্য",
+      "1": "এক",
+      "2": "দুই",
+      "3": "তিনি",
+      "4": "চাৰি",
+      "5": "পাঁচ",
+      "6": "ছয়",
+      "7": "সাত",
+      "8": "আঠ",
+      "9": "ন",
+      "10": "দহ"
+    }
+  },
+  "ne": {
+    "code": "ne",
+    "name": "Nepali",
+    "native": "नेपाली",
+    "script": "Deva",
+    "direction": "ltr",
+    "family": "Indo-Aryan",
+    "wordOrder": "SOV",
+    "punctuation": "danda",
+    "status": "core",
+    "region": "Sikkim, Darjeeling hills",
+    "version": 1,
+    "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
+    "stats": {
+      "lexicon": 86,
+      "phrases": 8,
+      "numbers": 11
+    },
+    "pos": {
+      "i": "pron",
+      "you": "pron",
+      "he": "pron",
+      "she": "pron",
+      "we": "pron",
+      "they": "pron",
+      "this": "pron",
+      "that": "pron",
+      "what": "pron",
+      "who": "pron",
+      "water": "noun",
+      "food": "noun",
+      "milk": "noun",
+      "tea": "noun",
+      "house": "noun",
+      "mother": "noun",
+      "father": "noun",
+      "brother": "noun",
+      "sister": "noun",
+      "friend": "noun",
+      "name": "noun",
+      "day": "noun",
+      "night": "noun",
+      "morning": "noun",
+      "sun": "noun",
+      "moon": "noun",
+      "rain": "noun",
+      "tree": "noun",
+      "flower": "noun",
+      "bird": "noun",
+      "dog": "noun",
+      "cow": "noun",
+      "hand": "noun",
+      "eye": "noun",
+      "head": "noun",
+      "book": "noun",
+      "school": "noun",
+      "teacher": "noun",
+      "city": "noun",
+      "road": "noun",
+      "be": "verb",
+      "go": "verb",
+      "come": "verb",
+      "eat": "verb",
+      "drink": "verb",
+      "see": "verb",
+      "hear": "verb",
+      "speak": "verb",
+      "read": "verb",
+      "write": "verb",
+      "give": "verb",
+      "take": "verb",
+      "sleep": "verb",
+      "sit": "verb",
+      "run": "verb",
+      "love": "noun",
+      "know": "verb",
+      "want": "verb",
+      "good": "adj",
+      "bad": "adj",
+      "big": "adj",
+      "small": "adj",
+      "new": "adj",
+      "old": "adj",
+      "hot": "adj",
+      "cold": "adj",
+      "happy": "adj",
+      "beautiful": "adj",
+      "yes": "adv",
+      "no": "adv",
+      "very": "adv",
+      "also": "adv",
+      "now": "adv",
+      "here": "adv",
+      "there": "adv",
+      "please": "adv",
+      "my": "poss",
+      "your": "poss",
+      "his": "poss",
+      "her": "poss",
+      "our": "poss",
+      "their": "poss",
+      "not": "adv",
+      "and": "conj",
+      "or": "conj",
+      "but": "conj"
+    },
+    "grammar": {
+      "copula": "हो",
+      "post": {
+        "dat": "लाई",
+        "loc": "मा",
+        "abl": "बाट",
+        "com": "सँग",
+        "ben": "लागि"
+      }
     },
     "lexicon": {
       "i": "म",
@@ -3226,7 +3670,17 @@ export const PACKS = {
       "now": "अहिले",
       "here": "यहाँ",
       "there": "त्यहाँ",
-      "please": "कृपया"
+      "please": "कृपया",
+      "my": "मेरो",
+      "your": "तिम्रो",
+      "his": "उसको",
+      "her": "उसकी",
+      "our": "हाम्रो",
+      "their": "उनीहरूको",
+      "not": "होइन",
+      "and": "र",
+      "or": "वा",
+      "but": "तर"
     },
     "phrases": {
       "good morning": "शुभ प्रभात",
@@ -3266,7 +3720,7 @@ export const PACKS = {
     "version": 1,
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
-      "lexicon": 75,
+      "lexicon": 86,
       "phrases": 7,
       "numbers": 11
     },
@@ -3284,6 +3738,7 @@ export const PACKS = {
       "water": "noun",
       "food": "noun",
       "milk": "noun",
+      "tea": "noun",
       "house": "noun",
       "mother": "noun",
       "father": "noun",
@@ -3345,7 +3800,24 @@ export const PACKS = {
       "now": "adv",
       "here": "adv",
       "there": "adv",
-      "please": "adv"
+      "please": "adv",
+      "my": "poss",
+      "your": "poss",
+      "his": "poss",
+      "her": "poss",
+      "our": "poss",
+      "their": "poss",
+      "not": "adv",
+      "and": "conj",
+      "or": "conj",
+      "but": "conj"
+    },
+    "grammar": {
+      "copula": "अस्ति",
+      "post": {
+        "com": "सह",
+        "ben": "कृते"
+      }
     },
     "lexicon": {
       "i": "अहम्",
@@ -3361,6 +3833,7 @@ export const PACKS = {
       "water": "जलम्",
       "food": "भोजनम्",
       "milk": "दुग्धम्",
+      "tea": "चाय",
       "house": "गृहम्",
       "mother": "माता",
       "father": "पिता",
@@ -3422,7 +3895,17 @@ export const PACKS = {
       "now": "इदानीम्",
       "here": "अत्र",
       "there": "तत्र",
-      "please": "कृपया"
+      "please": "कृपया",
+      "my": "मम",
+      "your": "तव",
+      "his": "तस्य",
+      "her": "तस्याः",
+      "our": "अस्माकम्",
+      "their": "तेषाम्",
+      "not": "न",
+      "and": "च",
+      "or": "वा",
+      "but": "किन्तु"
     },
     "phrases": {
       "good morning": "सुप्रभातम्",
@@ -3461,7 +3944,7 @@ export const PACKS = {
     "version": 1,
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
-      "lexicon": 76,
+      "lexicon": 86,
       "phrases": 8,
       "numbers": 11
     },
@@ -3541,7 +4024,27 @@ export const PACKS = {
       "now": "adv",
       "here": "adv",
       "there": "adv",
-      "please": "adv"
+      "please": "adv",
+      "my": "poss",
+      "your": "poss",
+      "his": "poss",
+      "her": "poss",
+      "our": "poss",
+      "their": "poss",
+      "not": "adv",
+      "and": "conj",
+      "or": "conj",
+      "but": "conj"
+    },
+    "grammar": {
+      "copula": "अछि",
+      "post": {
+        "dat": "केँ",
+        "loc": "मे",
+        "abl": "सँ",
+        "com": "सँगे",
+        "ben": "लेल"
+      }
     },
     "lexicon": {
       "i": "हम",
@@ -3619,7 +4122,17 @@ export const PACKS = {
       "now": "आब",
       "here": "एतय",
       "there": "ओतय",
-      "please": "कृपया"
+      "please": "कृपया",
+      "my": "हमर",
+      "your": "तोहर",
+      "his": "ओकर",
+      "her": "ओकर",
+      "our": "हमर",
+      "their": "ओसभक",
+      "not": "नहि",
+      "and": "आ",
+      "or": "वा",
+      "but": "मुदा"
     },
     "phrases": {
       "good morning": "सुप्रभात",
@@ -3659,7 +4172,7 @@ export const PACKS = {
     "version": 1,
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
-      "lexicon": 76,
+      "lexicon": 86,
       "phrases": 8,
       "numbers": 11
     },
@@ -3739,7 +4252,27 @@ export const PACKS = {
       "now": "adv",
       "here": "adv",
       "there": "adv",
-      "please": "adv"
+      "please": "adv",
+      "my": "poss",
+      "your": "poss",
+      "his": "poss",
+      "her": "poss",
+      "our": "poss",
+      "their": "poss",
+      "not": "adv",
+      "and": "conj",
+      "or": "conj",
+      "but": "conj"
+    },
+    "grammar": {
+      "copula": "आसा",
+      "post": {
+        "dat": "क",
+        "loc": "त",
+        "abl": "सावन",
+        "com": "वांगडा",
+        "ben": "खातीर"
+      }
     },
     "lexicon": {
       "i": "हांव",
@@ -3817,7 +4350,17 @@ export const PACKS = {
       "now": "आतां",
       "here": "हांगा",
       "there": "थंय",
-      "please": "कृपा करून"
+      "please": "कृपा करून",
+      "my": "म्हजो",
+      "your": "तुजो",
+      "his": "ताचो",
+      "her": "तिचो",
+      "our": "आमचो",
+      "their": "तांचो",
+      "not": "ना",
+      "and": "आनी",
+      "or": "वा",
+      "but": "पूण"
     },
     "phrases": {
       "good morning": "सुप्रभात",
@@ -3862,6 +4405,7 @@ export const PACKS = {
       "numbers": 0
     },
     "pos": {},
+    "grammar": null,
     "lexicon": {},
     "phrases": {},
     "numbers": {}
@@ -3885,6 +4429,7 @@ export const PACKS = {
       "numbers": 0
     },
     "pos": {},
+    "grammar": null,
     "lexicon": {},
     "phrases": {},
     "numbers": {}
@@ -3908,6 +4453,7 @@ export const PACKS = {
       "numbers": 0
     },
     "pos": {},
+    "grammar": null,
     "lexicon": {},
     "phrases": {},
     "numbers": {}
@@ -3931,6 +4477,7 @@ export const PACKS = {
       "numbers": 0
     },
     "pos": {},
+    "grammar": null,
     "lexicon": {},
     "phrases": {},
     "numbers": {}
@@ -3954,6 +4501,7 @@ export const PACKS = {
       "numbers": 0
     },
     "pos": {},
+    "grammar": null,
     "lexicon": {},
     "phrases": {},
     "numbers": {}
@@ -3977,6 +4525,7 @@ export const PACKS = {
       "numbers": 0
     },
     "pos": {},
+    "grammar": null,
     "lexicon": {},
     "phrases": {},
     "numbers": {}
@@ -3995,7 +4544,7 @@ export const PACKS = {
     "version": 1,
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
-      "lexicon": 76,
+      "lexicon": 86,
       "phrases": 8,
       "numbers": 11
     },
@@ -4075,7 +4624,27 @@ export const PACKS = {
       "now": "adv",
       "here": "adv",
       "there": "adv",
-      "please": "adv"
+      "please": "adv",
+      "my": "poss",
+      "your": "poss",
+      "his": "poss",
+      "her": "poss",
+      "our": "poss",
+      "their": "poss",
+      "not": "adv",
+      "and": "conj",
+      "or": "conj",
+      "but": "conj"
+    },
+    "grammar": {
+      "copula": "es",
+      "post": {
+        "dat": "a",
+        "loc": "en",
+        "abl": "de",
+        "com": "con",
+        "ben": "para"
+      }
     },
     "lexicon": {
       "i": "yo",
@@ -4153,7 +4722,17 @@ export const PACKS = {
       "now": "ahora",
       "here": "aquí",
       "there": "allí",
-      "please": "por favor"
+      "please": "por favor",
+      "my": "mi",
+      "your": "tu",
+      "his": "su",
+      "her": "su",
+      "our": "nuestro",
+      "their": "su",
+      "not": "no",
+      "and": "y",
+      "or": "o",
+      "but": "pero"
     },
     "phrases": {
       "good morning": "buenos días",
@@ -4193,7 +4772,7 @@ export const PACKS = {
     "version": 1,
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
-      "lexicon": 76,
+      "lexicon": 86,
       "phrases": 8,
       "numbers": 11
     },
@@ -4273,7 +4852,27 @@ export const PACKS = {
       "now": "adv",
       "here": "adv",
       "there": "adv",
-      "please": "adv"
+      "please": "adv",
+      "my": "poss",
+      "your": "poss",
+      "his": "poss",
+      "her": "poss",
+      "our": "poss",
+      "their": "poss",
+      "not": "adv",
+      "and": "conj",
+      "or": "conj",
+      "but": "conj"
+    },
+    "grammar": {
+      "copula": "est",
+      "post": {
+        "dat": "à",
+        "loc": "dans",
+        "abl": "de",
+        "com": "avec",
+        "ben": "pour"
+      }
     },
     "lexicon": {
       "i": "je",
@@ -4351,7 +4950,17 @@ export const PACKS = {
       "now": "maintenant",
       "here": "ici",
       "there": "là",
-      "please": "s'il vous plaît"
+      "please": "s'il vous plaît",
+      "my": "mon",
+      "your": "ton",
+      "his": "son",
+      "her": "son",
+      "our": "notre",
+      "their": "leur",
+      "not": "pas",
+      "and": "et",
+      "or": "ou",
+      "but": "mais"
     },
     "phrases": {
       "good morning": "bonjour",
@@ -4391,7 +5000,7 @@ export const PACKS = {
     "version": 1,
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
-      "lexicon": 76,
+      "lexicon": 86,
       "phrases": 8,
       "numbers": 11
     },
@@ -4471,7 +5080,27 @@ export const PACKS = {
       "now": "adv",
       "here": "adv",
       "there": "adv",
-      "please": "adv"
+      "please": "adv",
+      "my": "poss",
+      "your": "poss",
+      "his": "poss",
+      "her": "poss",
+      "our": "poss",
+      "their": "poss",
+      "not": "adv",
+      "and": "conj",
+      "or": "conj",
+      "but": "conj"
+    },
+    "grammar": {
+      "copula": "ist",
+      "post": {
+        "dat": "zu",
+        "loc": "in",
+        "abl": "von",
+        "com": "mit",
+        "ben": "für"
+      }
     },
     "lexicon": {
       "i": "ich",
@@ -4549,7 +5178,17 @@ export const PACKS = {
       "now": "jetzt",
       "here": "hier",
       "there": "dort",
-      "please": "bitte"
+      "please": "bitte",
+      "my": "mein",
+      "your": "dein",
+      "his": "sein",
+      "her": "ihr",
+      "our": "unser",
+      "their": "ihr",
+      "not": "nicht",
+      "and": "und",
+      "or": "oder",
+      "but": "aber"
     },
     "phrases": {
       "good morning": "guten Morgen",
@@ -4589,7 +5228,7 @@ export const PACKS = {
     "version": 1,
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
-      "lexicon": 76,
+      "lexicon": 86,
       "phrases": 8,
       "numbers": 11
     },
@@ -4669,7 +5308,27 @@ export const PACKS = {
       "now": "adv",
       "here": "adv",
       "there": "adv",
-      "please": "adv"
+      "please": "adv",
+      "my": "poss",
+      "your": "poss",
+      "his": "poss",
+      "her": "poss",
+      "our": "poss",
+      "their": "poss",
+      "not": "adv",
+      "and": "conj",
+      "or": "conj",
+      "but": "conj"
+    },
+    "grammar": {
+      "copula": "è",
+      "post": {
+        "dat": "a",
+        "loc": "in",
+        "abl": "da",
+        "com": "con",
+        "ben": "per"
+      }
     },
     "lexicon": {
       "i": "io",
@@ -4747,7 +5406,17 @@ export const PACKS = {
       "now": "adesso",
       "here": "qui",
       "there": "là",
-      "please": "per favore"
+      "please": "per favore",
+      "my": "mio",
+      "your": "tuo",
+      "his": "suo",
+      "her": "suo",
+      "our": "nostro",
+      "their": "loro",
+      "not": "non",
+      "and": "e",
+      "or": "o",
+      "but": "ma"
     },
     "phrases": {
       "good morning": "buongiorno",
@@ -4787,7 +5456,7 @@ export const PACKS = {
     "version": 1,
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
-      "lexicon": 76,
+      "lexicon": 86,
       "phrases": 8,
       "numbers": 11
     },
@@ -4867,7 +5536,27 @@ export const PACKS = {
       "now": "adv",
       "here": "adv",
       "there": "adv",
-      "please": "adv"
+      "please": "adv",
+      "my": "poss",
+      "your": "poss",
+      "his": "poss",
+      "her": "poss",
+      "our": "poss",
+      "their": "poss",
+      "not": "adv",
+      "and": "conj",
+      "or": "conj",
+      "but": "conj"
+    },
+    "grammar": {
+      "copula": "é",
+      "post": {
+        "dat": "a",
+        "loc": "em",
+        "abl": "de",
+        "com": "com",
+        "ben": "para"
+      }
     },
     "lexicon": {
       "i": "eu",
@@ -4945,7 +5634,17 @@ export const PACKS = {
       "now": "agora",
       "here": "aqui",
       "there": "lá",
-      "please": "por favor"
+      "please": "por favor",
+      "my": "meu",
+      "your": "teu",
+      "his": "seu",
+      "her": "seu",
+      "our": "nosso",
+      "their": "seu",
+      "not": "não",
+      "and": "e",
+      "or": "ou",
+      "but": "mas"
     },
     "phrases": {
       "good morning": "bom dia",
@@ -4985,7 +5684,7 @@ export const PACKS = {
     "version": 1,
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
-      "lexicon": 76,
+      "lexicon": 86,
       "phrases": 8,
       "numbers": 11
     },
@@ -5065,7 +5764,27 @@ export const PACKS = {
       "now": "adv",
       "here": "adv",
       "there": "adv",
-      "please": "adv"
+      "please": "adv",
+      "my": "poss",
+      "your": "poss",
+      "his": "poss",
+      "her": "poss",
+      "our": "poss",
+      "their": "poss",
+      "not": "adv",
+      "and": "conj",
+      "or": "conj",
+      "but": "conj"
+    },
+    "grammar": {
+      "copula": "",
+      "post": {
+        "dat": "к",
+        "loc": "в",
+        "abl": "из",
+        "com": "с",
+        "ben": "для"
+      }
     },
     "lexicon": {
       "i": "я",
@@ -5143,7 +5862,17 @@ export const PACKS = {
       "now": "сейчас",
       "here": "здесь",
       "there": "там",
-      "please": "пожалуйста"
+      "please": "пожалуйста",
+      "my": "мой",
+      "your": "твой",
+      "his": "его",
+      "her": "её",
+      "our": "наш",
+      "their": "их",
+      "not": "не",
+      "and": "и",
+      "or": "или",
+      "but": "но"
     },
     "phrases": {
       "good morning": "доброе утро",
@@ -5183,7 +5912,7 @@ export const PACKS = {
     "version": 1,
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
-      "lexicon": 76,
+      "lexicon": 86,
       "phrases": 8,
       "numbers": 11
     },
@@ -5263,7 +5992,27 @@ export const PACKS = {
       "now": "adv",
       "here": "adv",
       "there": "adv",
-      "please": "adv"
+      "please": "adv",
+      "my": "poss",
+      "your": "poss",
+      "his": "poss",
+      "her": "poss",
+      "our": "poss",
+      "their": "poss",
+      "not": "adv",
+      "and": "conj",
+      "or": "conj",
+      "but": "conj"
+    },
+    "grammar": {
+      "copula": "هو",
+      "post": {
+        "dat": "إلى",
+        "loc": "في",
+        "abl": "من",
+        "com": "مع",
+        "ben": "لأجل"
+      }
     },
     "lexicon": {
       "i": "أنا",
@@ -5341,7 +6090,17 @@ export const PACKS = {
       "now": "الآن",
       "here": "هنا",
       "there": "هناك",
-      "please": "من فضلك"
+      "please": "من فضلك",
+      "my": "لي",
+      "your": "لك",
+      "his": "له",
+      "her": "لها",
+      "our": "لنا",
+      "their": "لهم",
+      "not": "لا",
+      "and": "و",
+      "or": "أو",
+      "but": "لكن"
     },
     "phrases": {
       "good morning": "صباح الخير",
@@ -5381,7 +6140,7 @@ export const PACKS = {
     "version": 1,
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
-      "lexicon": 76,
+      "lexicon": 86,
       "phrases": 8,
       "numbers": 11
     },
@@ -5461,7 +6220,27 @@ export const PACKS = {
       "now": "adv",
       "here": "adv",
       "there": "adv",
-      "please": "adv"
+      "please": "adv",
+      "my": "poss",
+      "your": "poss",
+      "his": "poss",
+      "her": "poss",
+      "our": "poss",
+      "their": "poss",
+      "not": "adv",
+      "and": "conj",
+      "or": "conj",
+      "but": "conj"
+    },
+    "grammar": {
+      "copula": "是",
+      "post": {
+        "dat": "到",
+        "loc": "在",
+        "abl": "从",
+        "com": "和",
+        "ben": "为"
+      }
     },
     "lexicon": {
       "i": "我",
@@ -5539,7 +6318,17 @@ export const PACKS = {
       "now": "现在",
       "here": "这里",
       "there": "那里",
-      "please": "请"
+      "please": "请",
+      "my": "我的",
+      "your": "你的",
+      "his": "他的",
+      "her": "她的",
+      "our": "我们的",
+      "their": "他们的",
+      "not": "不",
+      "and": "和",
+      "or": "或",
+      "but": "但是"
     },
     "phrases": {
       "good morning": "早上好",
@@ -5579,7 +6368,7 @@ export const PACKS = {
     "version": 1,
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
-      "lexicon": 76,
+      "lexicon": 86,
       "phrases": 8,
       "numbers": 11
     },
@@ -5659,7 +6448,27 @@ export const PACKS = {
       "now": "adv",
       "here": "adv",
       "there": "adv",
-      "please": "adv"
+      "please": "adv",
+      "my": "poss",
+      "your": "poss",
+      "his": "poss",
+      "her": "poss",
+      "our": "poss",
+      "their": "poss",
+      "not": "adv",
+      "and": "conj",
+      "or": "conj",
+      "but": "conj"
+    },
+    "grammar": {
+      "copula": "です",
+      "post": {
+        "dat": "に",
+        "loc": "で",
+        "abl": "から",
+        "com": "と",
+        "ben": "のために"
+      }
     },
     "lexicon": {
       "i": "私",
@@ -5737,7 +6546,17 @@ export const PACKS = {
       "now": "今",
       "here": "ここ",
       "there": "そこ",
-      "please": "ください"
+      "please": "ください",
+      "my": "私の",
+      "your": "あなたの",
+      "his": "彼の",
+      "her": "彼女の",
+      "our": "私たちの",
+      "their": "彼らの",
+      "not": "ない",
+      "and": "と",
+      "or": "または",
+      "but": "しかし"
     },
     "phrases": {
       "good morning": "おはよう",
@@ -5777,7 +6596,7 @@ export const PACKS = {
     "version": 1,
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
-      "lexicon": 76,
+      "lexicon": 86,
       "phrases": 8,
       "numbers": 11
     },
@@ -5857,7 +6676,27 @@ export const PACKS = {
       "now": "adv",
       "here": "adv",
       "there": "adv",
-      "please": "adv"
+      "please": "adv",
+      "my": "poss",
+      "your": "poss",
+      "his": "poss",
+      "her": "poss",
+      "our": "poss",
+      "their": "poss",
+      "not": "adv",
+      "and": "conj",
+      "or": "conj",
+      "but": "conj"
+    },
+    "grammar": {
+      "copula": "입니다",
+      "post": {
+        "dat": "에",
+        "loc": "에서",
+        "abl": "부터",
+        "com": "와",
+        "ben": "위해"
+      }
     },
     "lexicon": {
       "i": "나",
@@ -5935,7 +6774,17 @@ export const PACKS = {
       "now": "지금",
       "here": "여기",
       "there": "거기",
-      "please": "제발"
+      "please": "제발",
+      "my": "나의",
+      "your": "너의",
+      "his": "그의",
+      "her": "그녀의",
+      "our": "우리의",
+      "their": "그들의",
+      "not": "안",
+      "and": "와",
+      "or": "또는",
+      "but": "하지만"
     },
     "phrases": {
       "good morning": "좋은 아침",
@@ -5975,7 +6824,7 @@ export const PACKS = {
     "version": 1,
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
-      "lexicon": 76,
+      "lexicon": 86,
       "phrases": 8,
       "numbers": 11
     },
@@ -6055,7 +6904,27 @@ export const PACKS = {
       "now": "adv",
       "here": "adv",
       "there": "adv",
-      "please": "adv"
+      "please": "adv",
+      "my": "poss",
+      "your": "poss",
+      "his": "poss",
+      "her": "poss",
+      "our": "poss",
+      "their": "poss",
+      "not": "adv",
+      "and": "conj",
+      "or": "conj",
+      "but": "conj"
+    },
+    "grammar": {
+      "copula": "adalah",
+      "post": {
+        "dat": "ke",
+        "loc": "di",
+        "abl": "dari",
+        "com": "dengan",
+        "ben": "untuk"
+      }
     },
     "lexicon": {
       "i": "saya",
@@ -6133,7 +7002,17 @@ export const PACKS = {
       "now": "sekarang",
       "here": "sini",
       "there": "sana",
-      "please": "tolong"
+      "please": "tolong",
+      "my": "saya",
+      "your": "kamu",
+      "his": "dia",
+      "her": "dia",
+      "our": "kami",
+      "their": "mereka",
+      "not": "tidak",
+      "and": "dan",
+      "or": "atau",
+      "but": "tapi"
     },
     "phrases": {
       "good morning": "selamat pagi",
@@ -6173,7 +7052,7 @@ export const PACKS = {
     "version": 1,
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
-      "lexicon": 76,
+      "lexicon": 86,
       "phrases": 8,
       "numbers": 11
     },
@@ -6253,7 +7132,27 @@ export const PACKS = {
       "now": "adv",
       "here": "adv",
       "there": "adv",
-      "please": "adv"
+      "please": "adv",
+      "my": "poss",
+      "your": "poss",
+      "his": "poss",
+      "her": "poss",
+      "our": "poss",
+      "their": "poss",
+      "not": "adv",
+      "and": "conj",
+      "or": "conj",
+      "but": "conj"
+    },
+    "grammar": {
+      "copula": "",
+      "post": {
+        "dat": "e",
+        "loc": "de",
+        "abl": "den",
+        "com": "ile",
+        "ben": "için"
+      }
     },
     "lexicon": {
       "i": "ben",
@@ -6331,7 +7230,17 @@ export const PACKS = {
       "now": "şimdi",
       "here": "burada",
       "there": "orada",
-      "please": "lütfen"
+      "please": "lütfen",
+      "my": "benim",
+      "your": "senin",
+      "his": "onun",
+      "her": "onun",
+      "our": "bizim",
+      "their": "onların",
+      "not": "değil",
+      "and": "ve",
+      "or": "veya",
+      "but": "ama"
     },
     "phrases": {
       "good morning": "günaydın",
