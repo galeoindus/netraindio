@@ -129,7 +129,9 @@ export function identify(text) {
 
   const margin = runnerUp ? (winner.score - runnerUp.score) / winner.score : 1;
   const coverage = Math.min(1, winner.score / Math.max(1, tokens.filter((t) => t.type === 'word').length));
-  const confidence = 0.45 + 0.35 * coverage + 0.18 * margin;
+  // Margin scales the vocabulary evidence: a three-way tie keeps the floor, a clear
+  // winner earns the full amount.
+  const confidence = 0.45 + 0.35 * coverage * (0.5 + 0.5 * margin);
 
   return {
     code: winner.code,

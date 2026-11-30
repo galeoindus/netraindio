@@ -45,7 +45,7 @@ function payloadOf(text, found) {
   if (quoted) return quoted[1].trim();
   let body = stripLanguageClause(text, found);
   body = body.replace(INSTRUCTION_PREFIX, '').trim();
-  body = body.replace(/^(?:the\s+)?(?:word|translation)\s+(?:for|of)\s+/iu, '');
+  body = body.replace(/^(?:the\s+)?(?:word|translation)\s+(?:(?:for|of)\s+)?/iu, '');
   body = body.replace(/^(?:word|translation)\s+/iu, '');
   return body.replace(/^[\s,:-]+|[\s,:-?.]+$/g, '').trim();
 }
@@ -169,7 +169,7 @@ export function understand(input) {
     return { intent: 'translate', reply, translation: result, trace };
   }
 
-  if (/^(?:help|help me|what can you do|how do you work|क्या कर सकते|मदद)\b/iu.test(text)) {
+  if (/^(?:help|help me|what can you do|how do you work|क्या कर सकते|मदद)(?=\s|$|[^\p{L}\p{M}])/iu.test(text)) {
     return {
       intent: 'help',
       reply: HELP,
@@ -192,7 +192,7 @@ export function understand(input) {
     }
   }
 
-  if (/^(?:hi|hello|hey|namaste|नमस्ते|नमस्कार|வணக்கம்|నమస్కారం|নমস্কার)\b/iu.test(lower)) {
+  if (/^(?:hi|hello|hey|namaste|नमस्ते|नमस्कार|வணக்கம்|నమస్కారం|নমস্কার)(?=\s|$|[^\p{L}\p{M}])/iu.test(lower)) {
     return {
       intent: 'greeting',
       reply: `Hello. I translate between 22 scheduled Indian languages and English from language packs on this site. ${HELP.split('\n\n')[1]}`,

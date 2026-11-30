@@ -49,7 +49,8 @@ function packIndex(pack) {
 /** English plurals the lexicon does not list: "books" → "book". */
 function singular(word) {
   if (word.length > 3 && word.endsWith('ies')) return `${word.slice(0, -3)}y`;
-  if (word.length > 3 && word.endsWith('es')) return word.slice(0, -2);
+  // Only sibilants take "-es": eyes, shoes and names are -s plurals.
+  if (word.length > 3 && /(?:s|x|z|ch|sh)es$/.test(word)) return word.slice(0, -2);
   if (word.length > 2 && word.endsWith('s') && !word.endsWith('ss')) return word.slice(0, -1);
   return null;
 }
@@ -78,6 +79,13 @@ export function analyse(text, pack) {
 
     if (token.type === 'punct') {
       units.push({ kind: 'punct', surface: token.surface });
+      i += 1;
+      continue;
+    }
+
+    // A single-token phrase such as "welcome" is still a phrase.
+    if (index.byPhrase.has(token.lower)) {
+      units.push({ kind: 'phrase', en: index.byPhrase.get(token.lower), surface: token.surface });
       i += 1;
       continue;
     }
@@ -137,7 +145,7 @@ export function analyse(text, pack) {
 function renderUnit(unit, target) {
   if (unit.kind === 'phrase') return target.phrases[unit.en] ?? null;
   if (unit.kind === 'concept') return target.lexicon[unit.id] ?? null;
-  if (unit.kind === 'number') return target.numbers[unit.digit] ?? unit.digit;
+  if (unit.kind === 'number') return target.numbers[unit.digit] ?? null;
   return null;
 }
 
@@ -149,18 +157,39 @@ function renderUnit(unit, target) {
 function reorderForTarget(units, target) {
   if (target.wordOrder !== 'SOV') return { units, moved: false };
 
-  const contentIdx = units.map((unit, index) => (unit.kind === 'punct' ? -1 : index)).filter((index) => index >= 0);
-  if (contentIdx.length < 2) return { units, moved: false };
+  const out = [];
+  let clause = [];
+  let moved = false;
 
-  const lastContent = units[contentIdx[contentIdx.length - 1]];
-  if (lastContent.kind === 'concept' && lastContent.pos === 'verb') return { units, moved: false };
+  // One clause at a time: a verb belongs at the end of its own clause, before
+  // that clause's closing punctuation — never after the full stop.
+  const flush = () => {
+    const contentIdx = clause.map((unit, index) => (unit.kind === 'punct' ? -1 : index)).filter((index) => index >= 0);
+    if (contentIdx.length >= 2) {
+      const lastContent = clause[contentIdx[contentIdx.length - 1]];
+      const verbAlreadyLast = lastContent.kind === 'concept' && lastContent.pos === 'verb';
+      const verbIdx = contentIdx.find((index) => clause[index].kind === 'concept' && clause[index].pos === 'verb');
+      if (!verbAlreadyLast && verbIdx != null) {
+        const verb = clause[verbIdx];
+        const rest = clause.filter((_, index) => index !== verbIdx);
+        let at = rest.length;
+        while (at > 0 && rest[at - 1].kind === 'punct') at -= 1;
+        rest.splice(at, 0, verb);
+        clause = rest;
+        moved = true;
+      }
+    }
+    out.push(...clause);
+    clause = [];
+  };
 
-  const verbIdx = contentIdx.find((index) => units[index].kind === 'concept' && units[index].pos === 'verb');
-  if (verbIdx == null) return { units, moved: false };
+  for (const unit of units) {
+    clause.push(unit);
+    if (unit.kind === 'punct' && /[.!?]/.test(unit.surface)) flush();
+  }
+  if (clause.length) flush();
 
-  const verb = units[verbIdx];
-  const rest = units.filter((_, index) => index !== verbIdx);
-  return { units: [...rest, verb], moved: true };
+  return { units: out, moved };
 }
 
 const DEFAULTS = { from: 'auto' };

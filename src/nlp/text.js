@@ -46,11 +46,13 @@ export function splitSentences(text) {
   return out.map((sentence) => sentence.trim()).filter(Boolean);
 }
 
-const WORD = /[\p{L}\p{M}\p{N}]+/gu;
+// A number keeps its decimal point: 3.5 is one token, not three.
+const WORD = /\p{N}+(?:\.\p{N}+)*|[\p{L}\p{M}]+/gu;
 
 /**
  * Tokenise into words, numbers and punctuation.
- * Every token keeps `start`/`end` offsets into the normalised string.
+ * Every token keeps `start`/`end` offsets into `normalize(text)` — not into the
+ * caller's raw string, which may differ by zero-width characters and dandas.
  */
 export function tokenize(text) {
   const clean = normalize(text);
@@ -61,7 +63,7 @@ export function tokenize(text) {
     const start = match.index;
     if (start > last) tokens.push(...punctuation(clean.slice(last, start), last));
     tokens.push({
-      type: /^\p{N}+$/u.test(surface) ? 'number' : 'word',
+      type: /^\p{N}/u.test(surface) && !/\p{L}/u.test(surface) ? 'number' : 'word',
       surface,
       lower: surface.toLowerCase(),
       start,

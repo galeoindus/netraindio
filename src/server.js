@@ -46,13 +46,27 @@ function limited(app, key) {
   }
   entry.count += 1;
   app.rate.set(key, entry);
-  if (app.rate.size > 2000) app.rate.clear();
+  // Evict the oldest window rather than clearing every window, which would hand a
+  // throttled client a clean slate as soon as a flood of keys arrives.
+  if (app.rate.size > 2000) app.rate.delete(app.rate.keys().next().value);
   return entry.count > MAX_PER_WINDOW;
 }
 
+const MAX_BODY = 64 * 1024;
+
 async function body(request) {
+  const declared = Number(request.headers.get('content-length') ?? 0);
+  if (declared > MAX_BODY) return { tooLarge: true };
+  let raw;
   try {
-    return await request.json();
+    raw = await request.text();
+  } catch {
+    return null;
+  }
+  // A streamed body carries no content-length, so measure it as well.
+  if (raw.length > MAX_BODY) return { tooLarge: true };
+  try {
+    return JSON.parse(raw);
   } catch {
     return null;
   }
@@ -73,7 +87,8 @@ export async function handleApi(request, app) {
     });
   }
 
-  const ip = request.headers.get('cf-connecting-ip') || request.headers.get('x-forwarded-for') || 'local';
+  // Only the platform-supplied header counts: x-forwarded-for is the client's to forge.
+  const ip = request.headers.get('cf-connecting-ip') || 'local';
   if (limited(app, ip)) return json({ error: 'Too many requests — wait a minute.' }, 429);
 
   try {
@@ -133,18 +148,24 @@ export async function handleApi(request, app) {
     if (url.pathname === '/api/translate') {
       if (request.method !== 'POST') return json({ error: 'Use POST with {"text":"...","to":"hi"}' }, 405);
       const payload = await body(request);
+      if (payload?.tooLarge) return json({ error: `Body must be under ${MAX_BODY} bytes.` }, 413);
       if (!payload) return json({ error: 'Body must be JSON.' }, 400);
-      const text = String(payload.text ?? '').slice(0, MAX_TEXT);
+      const raw = String(payload.text ?? '');
+      const text = raw.slice(0, MAX_TEXT);
       const to = String(payload.to ?? '').trim();
       if (!text.trim()) return json({ error: 'text is required' }, 400);
       if (!to) return json({ error: 'to is required — the target language code, e.g. "ta"' }, 400);
       const result = translate(text, { from: payload.from ? String(payload.from) : 'auto', to });
+      if (result.notes && raw.length > MAX_TEXT) {
+        result.notes.unshift(`Input was cut to ${MAX_TEXT} characters before translating — the rest was not read.`);
+      }
       return json(result, result.ok ? 200 : 400);
     }
 
     if (url.pathname === '/api/ask') {
       if (request.method !== 'POST') return json({ error: 'Use POST with {"text":"..."}' }, 405);
       const payload = await body(request);
+      if (payload?.tooLarge) return json({ error: `Body must be under ${MAX_BODY} bytes.` }, 413);
       if (!payload) return json({ error: 'Body must be JSON.' }, 400);
       const text = String(payload.text ?? '').slice(0, MAX_TEXT);
       if (!text.trim()) return json({ error: 'text is required' }, 400);

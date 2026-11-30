@@ -206,7 +206,7 @@ function renderMeter(result) {
   meter.hidden = false;
   const percent = Math.round(result.coverage * 100);
   $('meter-fill').style.width = `${percent}%`;
-  $('meter-text').textContent = `${result.translated}/${result.total} words · ${percent}%`;
+  $('meter-text').textContent = `${result.translated}/${result.total} units · ${percent}%`;
   meter.className = `meter ${percent < 50 ? 'is-bad' : percent < 80 ? 'is-low' : ''}`;
 }
 
@@ -285,8 +285,10 @@ async function translate() {
 
     if (result.ok) {
       setStatus(`${result.source.name} → ${result.target.name}`, 'live');
-      if ($('source-lang').value === 'auto' && result.source.code !== 'en') {
-        $('source-note').textContent = `${result.source.name} detected`;
+      if ($('source-lang').value === 'auto') {
+        $('source-note').textContent = result.source.code === 'en'
+          ? 'English detected'
+          : `${result.source.name} detected`;
       }
     } else {
       setStatus(result.error ?? 'failed', 'error');
@@ -358,7 +360,8 @@ function swap() {
   } else {
     $('source-lang').value = targetValue;
   }
-  $('target-lang').value = sourceValue === 'auto' ? (state.lastResult?.source?.code ?? 'en') : sourceValue;
+  // The old target becomes the new source; the detected language takes the other side.
+  $('target-lang').value = sourceValue === 'auto' ? targetValue : sourceValue;
   updateTargetNote();
 
   const sourceText = $('source').value;
