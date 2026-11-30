@@ -45,3 +45,8 @@ jobs:
 
       - name: Build the single-file Worker bundle
         run: npm run build
+
+      # The Pages deploy builds from this script. Nothing else exercises it, so a
+      # broken Pages build would only surface at publish time.
+      - name: Build the Pages deployment directory
+        run: npm run build:pages

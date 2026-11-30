@@ -116,7 +116,7 @@ npm start                 # → http://127.0.0.1:8787
 No install step — there are no dependencies.
 
 ```bash
-npm test                  # 116 tests: packs, NLP, engine, intents, HTTP, security headers
+npm test                  # 117 tests: packs, NLP, engine, intents, HTTP, security headers
 npm run validate          # schema, script and duplicate checks on every pack
 npm run languages         # rebuild packs after editing _concepts.json
 npm run cli -- "water" --to ta
