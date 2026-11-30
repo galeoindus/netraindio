@@ -7,7 +7,7 @@
  * Workers answers /api/* here, and static files fall through to env.ASSETS.
  */
 
-import { mkdir, readFile, writeFile, readdir, copyFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile, readdir, copyFile, unlink } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
@@ -31,6 +31,8 @@ for (const file of await readdir(PUBLIC)) {
 
 const bundle = await readFile(join(DIST, 'worker.js'), 'utf8');
 await writeFile(join(DIST, '_worker.js'), bundle, 'utf8');
+// The bundle is the worker, not a download: it must not also sit at /worker.js.
+await unlink(join(DIST, 'worker.js'));
 
 // Pages also wants a 404 page for unknown paths.
 await writeFile(
@@ -46,4 +48,4 @@ font-family:system-ui,sans-serif;text-align:center;padding:24px}a{color:#e0976d}
   'utf8',
 );
 
-console.log('dist/ ready for Pages: index.html, _worker.js, 404.html and the rest');
+console.log('dist/ ready for Pages: index.html, _worker.js, 404.html and the rest (no raw bundle served)');
