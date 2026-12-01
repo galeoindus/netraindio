@@ -39,9 +39,10 @@ await writeFile(
   join(DIST, '404.html'),
   `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Not found — netraindio</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="any">
 <style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0b0a09;color:#f2ede6;
-font-family:system-ui,sans-serif;text-align:center;padding:24px}a{color:#e0976d}</style></head>
-<body><div><h1 style="font-weight:500">Page not found</h1>
+font-family:system-ui,sans-serif;text-align:center;padding:24px}a{color:#e0976d}img{width:56px;height:56px;margin-bottom:18px}</style></head>
+<body><div><img src="/logo-96.png" alt="netraindio"><h1 style="font-weight:500">Page not found</h1>
 <p style="color:#9b9287">That path does not exist on netraindio.</p>
 <p><a href="/">Back to the translator</a></p></div></body></html>
 `,

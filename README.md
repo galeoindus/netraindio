@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="public/logo.png" width="96" height="96" alt="netraindio — an A and a 文 on a blue-to-purple tile" />
+</p>
+
 # netraindio
 
 **netraindio is a translating system that carries its own languages.** Thirty-five packs ship in this repository — the 22 scheduled Indian languages, English, and 12 world languages — each one keyed to the same set of concept ids. Ask it anything, and it identifies the language, reads the text against the right pack, moves through the concept space, and writes the target out. Every step is shown, including the words it could not translate.
@@ -153,6 +157,25 @@ npm run deploy            # rebuild packs → bundle → wrangler deploy
 ```
 
 The Worker serves the API and the static page from one bundle, so the app cannot end up with a working page and a dead API. See [docs/DEPLOY.md](docs/DEPLOY.md).
+
+## The mark
+
+One logo, in every place the site names itself: the header, the footer, the browser tab, an
+installed app, an iOS home screen, and the card that appears when the link is shared.
+
+| File | Where it is used |
+|---|---|
+| `public/logo.png` · `public/logo-96.png` | header and footer mark, README |
+| `public/favicon.ico` · `favicon-16.png` · `favicon-32.png` | browser tab, bookmarks |
+| `public/apple-touch-icon.png` | iOS home screen |
+| `public/icon-192.png` · `icon-512.png` | web app manifest, `purpose: any` |
+| `public/icon-maskable-512.png` | Android launcher, `purpose: maskable` — the mark sits inside the safe circle |
+| `public/og-image.png` | `og:image` / `twitter:image`, 1200×630 |
+
+All of them are cut from one master artwork, so changing the logo means replacing that
+artwork and re-cutting the set — not editing nine files by hand. The small icons are also
+embedded in the Worker bundle (base64), so the page still shows its mark when the assets
+binding is not in play.
 
 ## Repository map
 

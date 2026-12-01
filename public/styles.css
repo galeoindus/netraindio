@@ -89,14 +89,10 @@ a { color: inherit; }
 
 .mark {
   width: 32px; height: 32px; flex: none;
-  display: grid; place-items: center;
-  border-radius: 10px;
-  background: linear-gradient(150deg, var(--accent), var(--accent-2));
-  color: #1a0f0a;
-  font-family: var(--serif);
-  font-size: 18px;
-  font-weight: 600;
-  box-shadow: 0 6px 20px -8px var(--accent);
+  display: block;
+  border-radius: 9px;
+  object-fit: contain;
+  filter: drop-shadow(0 5px 14px rgba(72, 62, 240, 0.32));
 }
 
 .wordmark { font-size: 17px; font-weight: 650; letter-spacing: -0.015em; }
@@ -469,6 +465,8 @@ kbd {
   border-top: 1px solid var(--line);
   font-family: var(--mono); font-size: 10.5px; color: var(--ink-3);
 }
+.foot-brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.foot-mark { width: 20px; height: 20px; border-radius: 6px; object-fit: contain; opacity: 0.9; }
 .foot-links { margin-left: auto; display: flex; gap: 16px; }
 .foot-links a { text-decoration: none; }
 .foot-links a:hover { color: var(--accent-2); }

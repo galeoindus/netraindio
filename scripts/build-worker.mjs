@@ -68,13 +68,28 @@ const PUBLIC = [
   ['/index.html', 'public/index.html', 'text/html; charset=utf-8'],
   ['/styles.css', 'public/styles.css', 'text/css; charset=utf-8'],
   ['/app.js', 'public/app.js', 'text/javascript; charset=utf-8'],
-  ['/icon.svg', 'public/icon.svg', 'image/svg+xml'],
   ['/manifest.webmanifest', 'public/manifest.webmanifest', 'application/manifest+json'],
+];
+
+// Binary assets ride along as base64. Only the handful the page itself needs are
+// embedded: the app icons and the social card are served by the assets binding,
+// and inlining them would add half a megabyte to a bundle whose whole point is
+// that it stays small.
+const BINARY = [
+  ['/favicon.ico', 'public/favicon.ico', 'image/x-icon'],
+  ['/favicon-16.png', 'public/favicon-16.png', 'image/png'],
+  ['/favicon-32.png', 'public/favicon-32.png', 'image/png'],
+  ['/apple-touch-icon.png', 'public/apple-touch-icon.png', 'image/png'],
+  ['/logo-96.png', 'public/logo-96.png', 'image/png'],
 ];
 
 const embedded = {};
 for (const [urlPath, file, type] of PUBLIC) {
   embedded[urlPath] = { type, body: await readFile(resolve(ROOT, file), 'utf8') };
+}
+for (const [urlPath, file, type] of BINARY) {
+  const bytes = await readFile(resolve(ROOT, file));
+  embedded[urlPath] = { type, encoding: 'base64', body: bytes.toString('base64') };
 }
 
 const assetsModule = `\n// ─── embedded assets ──────────────────────────────────────\nconst __ASSETS = ${JSON.stringify(embedded)};\n`;

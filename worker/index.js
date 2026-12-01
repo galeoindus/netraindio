@@ -15,6 +15,13 @@ import { withSecurityHeaders } from '../src/security.js';
 
 let app = null;
 
+function base64Bytes(text) {
+  const binary = atob(text);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i += 1) bytes[i] = binary.charCodeAt(i);
+  return bytes;
+}
+
 function embedded(request) {
   const table = typeof __ASSETS === 'undefined' ? null : __ASSETS;
   if (!table) return null;
@@ -22,7 +29,8 @@ function embedded(request) {
   const path = pathname === '/' ? '/index.html' : pathname;
   const hit = table[path];
   if (!hit) return null;
-  return new Response(hit.body, {
+  const body = hit.encoding === 'base64' ? base64Bytes(hit.body) : hit.body;
+  return new Response(body, {
     headers: { 'content-type': hit.type, 'cache-control': 'public, max-age=300' },
   });
 }
