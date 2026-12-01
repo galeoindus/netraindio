@@ -228,7 +228,7 @@ export const NAMES = {
       "type": "person"
     },
     "krishna": {
-      "roman": "kRuShNa",
+      "roman": "kRuSNa",
       "latin": "Krishna",
       "type": "person"
     },
@@ -338,7 +338,7 @@ export const NAMES = {
       "type": "person"
     },
     "usha": {
-      "roman": "uShaa",
+      "roman": "uSaa",
       "latin": "Usha",
       "type": "person"
     },
@@ -463,7 +463,7 @@ export const NAMES = {
       "type": "person"
     },
     "ghosh": {
-      "roman": "ghoSha",
+      "roman": "ghoSa",
       "latin": "Ghosh",
       "type": "person"
     },
@@ -530,6 +530,551 @@ export const NAMES = {
     "kuldeep": {
       "roman": "kuldiipa",
       "latin": "Kuldeep",
+      "type": "person"
+    },
+    "aarav": {
+      "roman": "aarava",
+      "latin": "Aarav",
+      "type": "person"
+    },
+    "vivaan": {
+      "roman": "vivaana",
+      "latin": "Vivaan",
+      "type": "person"
+    },
+    "aditya": {
+      "roman": "aaditya",
+      "latin": "Aditya",
+      "type": "person"
+    },
+    "vihaan": {
+      "roman": "vihaana",
+      "latin": "Vihaan",
+      "type": "person"
+    },
+    "reyansh": {
+      "roman": "reyaansha",
+      "latin": "Reyansh",
+      "type": "person"
+    },
+    "karthik": {
+      "roman": "kaarthika",
+      "latin": "Karthik",
+      "type": "person"
+    },
+    "ishaan": {
+      "roman": "ishaan",
+      "latin": "Ishaan",
+      "type": "person"
+    },
+    "advik": {
+      "roman": "advika",
+      "latin": "Advik",
+      "type": "person"
+    },
+    "rudra": {
+      "roman": "rudra",
+      "latin": "Rudra",
+      "type": "person"
+    },
+    "kabir": {
+      "roman": "kabiira",
+      "latin": "Kabir",
+      "type": "person"
+    },
+    "aryan": {
+      "roman": "aaryan",
+      "latin": "Aryan",
+      "type": "person"
+    },
+    "dhruv": {
+      "roman": "dhruva",
+      "latin": "Dhruv",
+      "type": "person"
+    },
+    "krish": {
+      "roman": "kRS",
+      "latin": "Krish",
+      "type": "person"
+    },
+    "rishabh": {
+      "roman": "riSabha",
+      "latin": "Rishabh",
+      "type": "person"
+    },
+    "samar": {
+      "roman": "samara",
+      "latin": "Samar",
+      "type": "person"
+    },
+    "yash": {
+      "roman": "yasha",
+      "latin": "Yash",
+      "type": "person"
+    },
+    "siddharth": {
+      "roman": "siddhaartha",
+      "latin": "Siddharth",
+      "type": "person"
+    },
+    "abhishek": {
+      "roman": "abhiSeka",
+      "latin": "Abhishek",
+      "type": "person"
+    },
+    "manish": {
+      "roman": "manisha",
+      "latin": "Manish",
+      "type": "person"
+    },
+    "rajat": {
+      "roman": "raajata",
+      "latin": "Rajat",
+      "type": "person"
+    },
+    "gaurav": {
+      "roman": "gaurava",
+      "latin": "Gaurav",
+      "type": "person"
+    },
+    "saurabh": {
+      "roman": "saurabha",
+      "latin": "Saurabh",
+      "type": "person"
+    },
+    "vishal": {
+      "roman": "vishaala",
+      "latin": "Vishal",
+      "type": "person"
+    },
+    "ashish": {
+      "roman": "aashiSa",
+      "latin": "Ashish",
+      "type": "person"
+    },
+    "pranav": {
+      "roman": "praNava",
+      "latin": "Pranav",
+      "type": "person"
+    },
+    "shubham": {
+      "roman": "shubhama",
+      "latin": "Shubham",
+      "type": "person"
+    },
+    "mohit": {
+      "roman": "mohita",
+      "latin": "Mohit",
+      "type": "person"
+    },
+    "rohan": {
+      "roman": "rohana",
+      "latin": "Rohan",
+      "type": "person"
+    },
+    "harsh": {
+      "roman": "harSa",
+      "latin": "Harsh",
+      "type": "person"
+    },
+    "sameer": {
+      "roman": "samiira",
+      "latin": "Sameer",
+      "type": "person"
+    },
+    "aadhya": {
+      "roman": "aadhyaa",
+      "latin": "Aadhya",
+      "type": "person"
+    },
+    "ananya": {
+      "roman": "ananyaa",
+      "latin": "Ananya",
+      "type": "person"
+    },
+    "diya": {
+      "roman": "diyaa",
+      "latin": "Diya",
+      "type": "person"
+    },
+    "ishita": {
+      "roman": "iSitaa",
+      "latin": "Ishita",
+      "type": "person"
+    },
+    "kritika": {
+      "roman": "kritikaa",
+      "latin": "Kritika",
+      "type": "person"
+    },
+    "meera": {
+      "roman": "miiraa",
+      "latin": "Meera",
+      "type": "person"
+    },
+    "nandini": {
+      "roman": "nandinii",
+      "latin": "Nandini",
+      "type": "person"
+    },
+    "pari": {
+      "roman": "parii",
+      "latin": "Pari",
+      "type": "person"
+    },
+    "riya": {
+      "roman": "riyaa",
+      "latin": "Riya",
+      "type": "person"
+    },
+    "saanvi": {
+      "roman": "saanvii",
+      "latin": "Saanvi",
+      "type": "person"
+    },
+    "tanvi": {
+      "roman": "tanvii",
+      "latin": "Tanvi",
+      "type": "person"
+    },
+    "trisha": {
+      "roman": "trishaa",
+      "latin": "Trisha",
+      "type": "person"
+    },
+    "vanya": {
+      "roman": "vanyaa",
+      "latin": "Vanya",
+      "type": "person"
+    },
+    "zara": {
+      "roman": "zaaraa",
+      "latin": "Zara",
+      "type": "person"
+    },
+    "aisha": {
+      "roman": "aaishaa",
+      "latin": "Aisha",
+      "type": "person"
+    },
+    "fatima": {
+      "roman": "faatimaa",
+      "latin": "Fatima",
+      "type": "person"
+    },
+    "kavya": {
+      "roman": "kaavyaa",
+      "latin": "Kavya",
+      "type": "person"
+    },
+    "madhu": {
+      "roman": "madhu",
+      "latin": "Madhu",
+      "type": "person"
+    },
+    "nalini": {
+      "roman": "nalinii",
+      "latin": "Nalini",
+      "type": "person"
+    },
+    "pallavi": {
+      "roman": "pallavii",
+      "latin": "Pallavi",
+      "type": "person"
+    },
+    "poonam": {
+      "roman": "puunama",
+      "latin": "Poonam",
+      "type": "person"
+    },
+    "preeti": {
+      "roman": "priiti",
+      "latin": "Preeti",
+      "type": "person"
+    },
+    "rupa": {
+      "roman": "ruupaa",
+      "latin": "Rupa",
+      "type": "person"
+    },
+    "sandhya": {
+      "roman": "sandhyaa",
+      "latin": "Sandhya",
+      "type": "person"
+    },
+    "seema": {
+      "roman": "siimaa",
+      "latin": "Seema",
+      "type": "person"
+    },
+    "shalini": {
+      "roman": "shalinii",
+      "latin": "Shalini",
+      "type": "person"
+    },
+    "shreya": {
+      "roman": "shreyaa",
+      "latin": "Shreya",
+      "type": "person"
+    },
+    "sonal": {
+      "roman": "sonala",
+      "latin": "Sonal",
+      "type": "person"
+    },
+    "sunaina": {
+      "roman": "sunainaa",
+      "latin": "Sunaina",
+      "type": "person"
+    },
+    "swati": {
+      "roman": "svaati",
+      "latin": "Swati",
+      "type": "person"
+    },
+    "uma": {
+      "roman": "umaa",
+      "latin": "Uma",
+      "type": "person"
+    },
+    "vidya": {
+      "roman": "vidyaa",
+      "latin": "Vidya",
+      "type": "person"
+    },
+    "yamini": {
+      "roman": "yaminii",
+      "latin": "Yamini",
+      "type": "person"
+    },
+    "anjali": {
+      "roman": "anjali",
+      "latin": "Anjali",
+      "type": "person"
+    },
+    "bhavna": {
+      "roman": "bhaavanaa",
+      "latin": "Bhavna",
+      "type": "person"
+    },
+    "agarwal": {
+      "roman": "agaravaala",
+      "latin": "Agarwal",
+      "type": "person"
+    },
+    "bhatt": {
+      "roman": "bhaTTa",
+      "latin": "Bhatt",
+      "type": "person"
+    },
+    "chandra": {
+      "roman": "chandra",
+      "latin": "Chandra",
+      "type": "person"
+    },
+    "chopra": {
+      "roman": "chopraa",
+      "latin": "Chopra",
+      "type": "person"
+    },
+    "deshmukh": {
+      "roman": "deshamukha",
+      "latin": "Deshmukh",
+      "type": "person"
+    },
+    "dubey": {
+      "roman": "dubeya",
+      "latin": "Dubey",
+      "type": "person"
+    },
+    "gandhi": {
+      "roman": "gaandhii",
+      "latin": "Gandhi",
+      "type": "person"
+    },
+    "garg": {
+      "roman": "garga",
+      "latin": "Garg",
+      "type": "person"
+    },
+    "goyal": {
+      "roman": "goyala",
+      "latin": "Goyal",
+      "type": "person"
+    },
+    "iyer": {
+      "roman": "aiyar",
+      "latin": "Iyer",
+      "type": "person"
+    },
+    "jain": {
+      "roman": "jaina",
+      "latin": "Jain",
+      "type": "person"
+    },
+    "joshi": {
+      "roman": "joshii",
+      "latin": "Joshi",
+      "type": "person"
+    },
+    "kapoor": {
+      "roman": "kapuura",
+      "latin": "Kapoor",
+      "type": "person"
+    },
+    "khanna": {
+      "roman": "khannaa",
+      "latin": "Khanna",
+      "type": "person"
+    },
+    "kulkarni": {
+      "roman": "kulakarNii",
+      "latin": "Kulkarni",
+      "type": "person"
+    },
+    "lal": {
+      "roman": "laala",
+      "latin": "Lal",
+      "type": "person"
+    },
+    "malhotra": {
+      "roman": "malhotraa",
+      "latin": "Malhotra",
+      "type": "person"
+    },
+    "mehta": {
+      "roman": "mehataa",
+      "latin": "Mehta",
+      "type": "person"
+    },
+    "nair": {
+      "roman": "naayara",
+      "latin": "Nair",
+      "type": "person"
+    },
+    "naidu": {
+      "roman": "naayuDu",
+      "latin": "Naidu",
+      "type": "person"
+    },
+    "narayan": {
+      "roman": "naaraayaNa",
+      "latin": "Narayan",
+      "type": "person"
+    },
+    "pandit": {
+      "roman": "paNDita",
+      "latin": "Pandit",
+      "type": "person"
+    },
+    "pillai": {
+      "roman": "pillaai",
+      "latin": "Pillai",
+      "type": "person"
+    },
+    "rao": {
+      "roman": "raavu",
+      "latin": "Rao",
+      "type": "person"
+    },
+    "rathore": {
+      "roman": "rathaura",
+      "latin": "Rathore",
+      "type": "person"
+    },
+    "reddy": {
+      "roman": "reDDii",
+      "latin": "Reddy",
+      "type": "person"
+    },
+    "saini": {
+      "roman": "sainii",
+      "latin": "Saini",
+      "type": "person"
+    },
+    "saxena": {
+      "roman": "saxenaa",
+      "latin": "Saxena",
+      "type": "person"
+    },
+    "sethi": {
+      "roman": "sethii",
+      "latin": "Sethi",
+      "type": "person"
+    },
+    "shah": {
+      "roman": "shaaha",
+      "latin": "Shah",
+      "type": "person"
+    },
+    "shetty": {
+      "roman": "sheTTii",
+      "latin": "Shetty",
+      "type": "person"
+    },
+    "srivastava": {
+      "roman": "shriivastaava",
+      "latin": "Srivastava",
+      "type": "person"
+    },
+    "thakur": {
+      "roman": "Thaakura",
+      "latin": "Thakur",
+      "type": "person"
+    },
+    "tripathi": {
+      "roman": "tripaaThii",
+      "latin": "Tripathi",
+      "type": "person"
+    },
+    "upadhyay": {
+      "roman": "upaadhyaaya",
+      "latin": "Upadhyay",
+      "type": "person"
+    },
+    "varma": {
+      "roman": "varmaa",
+      "latin": "Varma",
+      "type": "person"
+    },
+    "venkatesh": {
+      "roman": "venkaTesha",
+      "latin": "Venkatesh",
+      "type": "person"
+    },
+    "vyas": {
+      "roman": "vyaasa",
+      "latin": "Vyas",
+      "type": "person"
+    },
+    "wagh": {
+      "roman": "vaagha",
+      "latin": "Wagh",
+      "type": "person"
+    },
+    "zaidi": {
+      "roman": "zaidii",
+      "latin": "Zaidi",
+      "type": "person"
+    },
+    "singhania": {
+      "roman": "siMdhaaniyaa",
+      "latin": "Singhania",
+      "type": "person"
+    },
+    "birla": {
+      "roman": "biralaa",
+      "latin": "Birla",
+      "type": "person"
+    },
+    "tata": {
+      "roman": "taaTaa",
+      "latin": "Tata",
+      "type": "person"
+    },
+    "ambani": {
+      "roman": "ambaani",
+      "latin": "Ambani",
       "type": "person"
     }
   },
@@ -664,21 +1209,7 @@ export const NAMES = {
       "roman": "bengaluuru",
       "latin": "Bangalore",
       "type": "place",
-      "forms": {
-        "hi": "बेंगलुरु",
-        "mr": "बंगळुरू",
-        "bn": "বেঙ্গালুরু",
-        "gu": "બેંગલુરુ",
-        "pa": "ਬੈਂਗਲੁਰੂ",
-        "or": "ବେଙ୍ଗାଲୁରୁ",
-        "as": "বেঙ্গালুৰু",
-        "ne": "बेंगलुरु",
-        "ur": "بنگلورو",
-        "ta": "பெங்களூரு",
-        "te": "బెంగళూరు",
-        "kn": "ಬೆಂಗಳೂರು",
-        "ml": "ബെംഗളൂരു"
-      }
+      "forms": {}
     },
     "hyderabad": {
       "roman": "haidaraabaada",
@@ -764,21 +1295,7 @@ export const NAMES = {
       "roman": "keraLa",
       "latin": "Kerala",
       "type": "place",
-      "forms": {
-        "hi": "केरल",
-        "mr": "केरळ",
-        "bn": "কেরালা",
-        "gu": "કેરળ",
-        "pa": "ਕੇਰਲ",
-        "or": "କେରଳ",
-        "as": "কেৰালা",
-        "ne": "केरल",
-        "ur": "کیرلا",
-        "ta": "கேரளா",
-        "te": "కేరళ",
-        "kn": "ಕೇರಳ",
-        "ml": "കേരളം"
-      }
+      "forms": {}
     },
     "punjab": {
       "roman": "panjaaba",
@@ -819,6 +1336,912 @@ export const NAMES = {
         "kn": "ಬಂಗಾಳ",
         "ml": "ബംഗാൾ"
       }
+    },
+    "maharashtra": {
+      "roman": "mahaaraaSTra",
+      "latin": "Maharashtra",
+      "type": "place",
+      "forms": {}
+    },
+    "karnataka": {
+      "roman": "karnaaTaka",
+      "latin": "Karnataka",
+      "type": "place",
+      "forms": {}
+    },
+    "rajasthan": {
+      "roman": "raajasthaana",
+      "latin": "Rajasthan",
+      "type": "place",
+      "forms": {}
+    },
+    "gujarat": {
+      "roman": "gujaraata",
+      "latin": "Gujarat",
+      "type": "place",
+      "forms": {}
+    },
+    "bihar": {
+      "roman": "bihaara",
+      "latin": "Bihar",
+      "type": "place",
+      "forms": {}
+    },
+    "odisha": {
+      "roman": "odishaa",
+      "latin": "Odisha",
+      "type": "place",
+      "forms": {}
+    },
+    "assam": {
+      "roman": "asama",
+      "latin": "Assam",
+      "type": "place",
+      "forms": {}
+    },
+    "telangana": {
+      "roman": "telangaana",
+      "latin": "Telangana",
+      "type": "place",
+      "forms": {}
+    },
+    "jharkhand": {
+      "roman": "jhaarakhaNDa",
+      "latin": "Jharkhand",
+      "type": "place",
+      "forms": {}
+    },
+    "chhattisgarh": {
+      "roman": "chhattiisagaDha",
+      "latin": "Chhattisgarh",
+      "type": "place",
+      "forms": {}
+    },
+    "goa": {
+      "roman": "goaa",
+      "latin": "Goa",
+      "type": "place",
+      "forms": {}
+    },
+    "haryana": {
+      "roman": "hariyaaNaa",
+      "latin": "Haryana",
+      "type": "place",
+      "forms": {}
+    },
+    "uttarakhand": {
+      "roman": "uttaraakhaNDa",
+      "latin": "Uttarakhand",
+      "type": "place",
+      "forms": {}
+    },
+    "sikkim": {
+      "roman": "sikkima",
+      "latin": "Sikkim",
+      "type": "place",
+      "forms": {}
+    },
+    "tripura": {
+      "roman": "tripuraa",
+      "latin": "Tripura",
+      "type": "place",
+      "forms": {}
+    },
+    "manipur": {
+      "roman": "maNipura",
+      "latin": "Manipur",
+      "type": "place",
+      "forms": {}
+    },
+    "meghalaya": {
+      "roman": "meghaalaya",
+      "latin": "Meghalaya",
+      "type": "place",
+      "forms": {}
+    },
+    "nagaland": {
+      "roman": "naagaalainDa",
+      "latin": "Nagaland",
+      "type": "place",
+      "forms": {}
+    },
+    "mizoram": {
+      "roman": "mizoraama",
+      "latin": "Mizoram",
+      "type": "place",
+      "forms": {}
+    },
+    "arunachal": {
+      "roman": "aruNaaachala",
+      "latin": "Arunachal",
+      "type": "place",
+      "forms": {}
+    },
+    "himachal": {
+      "roman": "himaachala",
+      "latin": "Himachal",
+      "type": "place",
+      "forms": {}
+    },
+    "uttar": {
+      "roman": "uttara",
+      "latin": "Uttar",
+      "type": "place",
+      "forms": {}
+    },
+    "pradesh": {
+      "roman": "pradesha",
+      "latin": "Pradesh",
+      "type": "place",
+      "forms": {}
+    },
+    "mysore": {
+      "roman": "maisuuru",
+      "latin": "Mysore",
+      "type": "place",
+      "forms": {}
+    },
+    "coimbatore": {
+      "roman": "koimbattuura",
+      "latin": "Coimbatore",
+      "type": "place",
+      "forms": {}
+    },
+    "madurai": {
+      "roman": "maturai",
+      "latin": "Madurai",
+      "type": "place",
+      "forms": {}
+    },
+    "kochi": {
+      "roman": "kocci",
+      "latin": "Kochi",
+      "type": "place",
+      "forms": {}
+    },
+    "thiruvananthapuram": {
+      "roman": "tiruvanantapura",
+      "latin": "Thiruvananthapuram",
+      "type": "place",
+      "forms": {}
+    },
+    "visakhapatnam": {
+      "roman": "vishaakhaapaTTaNama",
+      "latin": "Visakhapatnam",
+      "type": "place",
+      "forms": {}
+    },
+    "vijayawada": {
+      "roman": "vijayaavaaDa",
+      "latin": "Vijayawada",
+      "type": "place",
+      "forms": {}
+    },
+    "nagpur": {
+      "roman": "naagapura",
+      "latin": "Nagpur",
+      "type": "place",
+      "forms": {}
+    },
+    "pune": {
+      "roman": "puNe",
+      "latin": "Pune",
+      "type": "place",
+      "forms": {}
+    },
+    "ahmedabad": {
+      "roman": "ahamadaabaada",
+      "latin": "Ahmedabad",
+      "type": "place",
+      "forms": {}
+    },
+    "surat": {
+      "roman": "suurata",
+      "latin": "Surat",
+      "type": "place",
+      "forms": {}
+    },
+    "jaipur": {
+      "roman": "jayaapura",
+      "latin": "Jaipur",
+      "type": "place",
+      "forms": {}
+    },
+    "lucknow": {
+      "roman": "lakhanau",
+      "latin": "Lucknow",
+      "type": "place",
+      "forms": {}
+    },
+    "kanpur": {
+      "roman": "kaanapura",
+      "latin": "Kanpur",
+      "type": "place",
+      "forms": {}
+    },
+    "patna": {
+      "roman": "paTanaa",
+      "latin": "Patna",
+      "type": "place",
+      "forms": {}
+    },
+    "bhopal": {
+      "roman": "bhopaala",
+      "latin": "Bhopal",
+      "type": "place",
+      "forms": {}
+    },
+    "indore": {
+      "roman": "indaura",
+      "latin": "Indore",
+      "type": "place",
+      "forms": {}
+    },
+    "chandigarh": {
+      "roman": "chaNDiigaDha",
+      "latin": "Chandigarh",
+      "type": "place",
+      "forms": {}
+    },
+    "amritsar": {
+      "roman": "amRitsara",
+      "latin": "Amritsar",
+      "type": "place",
+      "forms": {}
+    },
+    "ludhiana": {
+      "roman": "ludhiyaaNaa",
+      "latin": "Ludhiana",
+      "type": "place",
+      "forms": {}
+    },
+    "guwahati": {
+      "roman": "guvaahaati",
+      "latin": "Guwahati",
+      "type": "place",
+      "forms": {}
+    },
+    "bhubaneswar": {
+      "roman": "bhuubaneshvara",
+      "latin": "Bhubaneswar",
+      "type": "place",
+      "forms": {}
+    },
+    "ranchi": {
+      "roman": "raanchii",
+      "latin": "Ranchi",
+      "type": "place",
+      "forms": {}
+    },
+    "raipur": {
+      "roman": "raayapura",
+      "latin": "Raipur",
+      "type": "place",
+      "forms": {}
+    },
+    "dehradun": {
+      "roman": "deharaaduuna",
+      "latin": "Dehradun",
+      "type": "place",
+      "forms": {}
+    },
+    "shimla": {
+      "roman": "shimlaa",
+      "latin": "Shimla",
+      "type": "place",
+      "forms": {}
+    },
+    "srinagar": {
+      "roman": "shriinagara",
+      "latin": "Srinagar",
+      "type": "place",
+      "forms": {}
+    },
+    "jammu": {
+      "roman": "jammuu",
+      "latin": "Jammu",
+      "type": "place",
+      "forms": {}
+    },
+    "leh": {
+      "roman": "leha",
+      "latin": "Leh",
+      "type": "place",
+      "forms": {}
+    },
+    "gangtok": {
+      "roman": "gaangToka",
+      "latin": "Gangtok",
+      "type": "place",
+      "forms": {}
+    },
+    "agartala": {
+      "roman": "aagartalaa",
+      "latin": "Agartala",
+      "type": "place",
+      "forms": {}
+    },
+    "imphal": {
+      "roman": "imphaala",
+      "latin": "Imphal",
+      "type": "place",
+      "forms": {}
+    },
+    "shillong": {
+      "roman": "shilaanga",
+      "latin": "Shillong",
+      "type": "place",
+      "forms": {}
+    },
+    "kohima": {
+      "roman": "kohimaa",
+      "latin": "Kohima",
+      "type": "place",
+      "forms": {}
+    },
+    "aizawl": {
+      "roman": "aijaavala",
+      "latin": "Aizawl",
+      "type": "place",
+      "forms": {}
+    },
+    "itanagar": {
+      "roman": "itanaagara",
+      "latin": "Itanagar",
+      "type": "place",
+      "forms": {}
+    },
+    "puri": {
+      "roman": "purii",
+      "latin": "Puri",
+      "type": "place",
+      "forms": {}
+    },
+    "ajmer": {
+      "roman": "ajamera",
+      "latin": "Ajmer",
+      "type": "place",
+      "forms": {}
+    },
+    "mathura": {
+      "roman": "mathuraa",
+      "latin": "Mathura",
+      "type": "place",
+      "forms": {}
+    },
+    "ayodhya": {
+      "roman": "ayodhyaa",
+      "latin": "Ayodhya",
+      "type": "place",
+      "forms": {}
+    },
+    "meerut": {
+      "roman": "meraTha",
+      "latin": "Meerut",
+      "type": "place",
+      "forms": {}
+    },
+    "gorakhpur": {
+      "roman": "gorakhapura",
+      "latin": "Gorakhpur",
+      "type": "place",
+      "forms": {}
+    },
+    "allahabad": {
+      "roman": "prayaagaraaja",
+      "latin": "Allahabad",
+      "type": "place",
+      "forms": {}
+    },
+    "noida": {
+      "roman": "noiDaa",
+      "latin": "Noida",
+      "type": "place",
+      "forms": {}
+    },
+    "gurugram": {
+      "roman": "gurugaama",
+      "latin": "Gurugram",
+      "type": "place",
+      "forms": {}
+    },
+    "faridabad": {
+      "roman": "fariidaabaada",
+      "latin": "Faridabad",
+      "type": "place",
+      "forms": {}
+    },
+    "nashik": {
+      "roman": "naashika",
+      "latin": "Nashik",
+      "type": "place",
+      "forms": {}
+    },
+    "aurangabad": {
+      "roman": "auraMgaabaada",
+      "latin": "Aurangabad",
+      "type": "place",
+      "forms": {}
+    },
+    "solapur": {
+      "roman": "solaapura",
+      "latin": "Solapur",
+      "type": "place",
+      "forms": {}
+    },
+    "kolhapur": {
+      "roman": "kolaahapura",
+      "latin": "Kolhapur",
+      "type": "place",
+      "forms": {}
+    },
+    "thane": {
+      "roman": "ThaaNe",
+      "latin": "Thane",
+      "type": "place",
+      "forms": {}
+    },
+    "vadodara": {
+      "roman": "vaDaadaraa",
+      "latin": "Vadodara",
+      "type": "place",
+      "forms": {}
+    },
+    "rajkot": {
+      "roman": "raajakoTa",
+      "latin": "Rajkot",
+      "type": "place",
+      "forms": {}
+    },
+    "bhavnagar": {
+      "roman": "bhaavanagara",
+      "latin": "Bhavnagar",
+      "type": "place",
+      "forms": {}
+    },
+    "jamnagar": {
+      "roman": "jaamanagara",
+      "latin": "Jamnagar",
+      "type": "place",
+      "forms": {}
+    },
+    "warangal": {
+      "roman": "varaMgala",
+      "latin": "Warangal",
+      "type": "place",
+      "forms": {}
+    },
+    "guntur": {
+      "roman": "guMTuuru",
+      "latin": "Guntur",
+      "type": "place",
+      "forms": {}
+    },
+    "nellore": {
+      "roman": "nelluuru",
+      "latin": "Nellore",
+      "type": "place",
+      "forms": {}
+    },
+    "tirupati": {
+      "roman": "tirupati",
+      "latin": "Tirupati",
+      "type": "place",
+      "forms": {}
+    },
+    "salem": {
+      "roman": "selama",
+      "latin": "Salem",
+      "type": "place",
+      "forms": {}
+    },
+    "tiruchirappalli": {
+      "roman": "tirucciraappalli",
+      "latin": "Tiruchirappalli",
+      "type": "place",
+      "forms": {}
+    },
+    "tirunelveli": {
+      "roman": "tirunelveli",
+      "latin": "Tirunelveli",
+      "type": "place",
+      "forms": {}
+    },
+    "puducherry": {
+      "roman": "puducceri",
+      "latin": "Puducherry",
+      "type": "place",
+      "forms": {}
+    },
+    "kollam": {
+      "roman": "kolla",
+      "latin": "Kollam",
+      "type": "place",
+      "forms": {}
+    },
+    "palakkad": {
+      "roman": "paalakkaaDa",
+      "latin": "Palakkad",
+      "type": "place",
+      "forms": {}
+    },
+    "mangalore": {
+      "roman": "maMgaLuru",
+      "latin": "Mangalore",
+      "type": "place",
+      "forms": {}
+    },
+    "hubli": {
+      "roman": "hubaLLi",
+      "latin": "Hubli",
+      "type": "place",
+      "forms": {}
+    },
+    "belgaum": {
+      "roman": "belagaaMva",
+      "latin": "Belgaum",
+      "type": "place",
+      "forms": {}
+    },
+    "davangere": {
+      "roman": "daavaNegere",
+      "latin": "Davangere",
+      "type": "place",
+      "forms": {}
+    },
+    "pakistan": {
+      "roman": "paakistaana",
+      "latin": "Pakistan",
+      "type": "place",
+      "forms": {
+        "hi": "पाकिस्तान",
+        "bn": "পাকিস্তান",
+        "ta": "பாகிஸ்தான்",
+        "te": "పాకిస్తాన్",
+        "kn": "ಪಾಕಿಸ್ತಾನ",
+        "ml": "പാകിസ്ഥാൻ",
+        "gu": "પાકિસ્તાન",
+        "pa": "ਪਾਕਿਸਤਾਨ",
+        "mr": "पाकिस्तान",
+        "ur": "پاکستان",
+        "ne": "पाकिस्तान",
+        "or": "ପାକିସ୍ତାନ",
+        "as": "পাকিস্তান",
+        "sa": "पाकिस्तानम्"
+      }
+    },
+    "nepal": {
+      "roman": "neepaala",
+      "latin": "Nepal",
+      "type": "place",
+      "forms": {
+        "hi": "नेपाल",
+        "bn": "নেপাল",
+        "ta": "நேபாளம்",
+        "te": "నేపాల్",
+        "kn": "ನೇಪಾಳ",
+        "ml": "നേപ്പാൾ",
+        "gu": "નેપાળ",
+        "pa": "ਨੇਪਾਲ",
+        "mr": "नेपाळ",
+        "ur": "نیپال",
+        "ne": "नेपाल",
+        "or": "ନେପାଳ",
+        "as": "নেপাল",
+        "sa": "नेपालम्"
+      }
+    },
+    "bangladesh": {
+      "roman": "baanglaadesha",
+      "latin": "Bangladesh",
+      "type": "place",
+      "forms": {
+        "hi": "बांग्लादेश",
+        "bn": "বাংলাদেশ",
+        "ta": "வங்காளதேசம்",
+        "te": "బంగ్లాదేశ్",
+        "kn": "ಬಾಂಗ್ಲಾದೇಶ",
+        "ml": "ബംഗ്ലാദേശ്",
+        "gu": "બાંગ્લાદેશ",
+        "pa": "ਬੰਗਲਾਦੇਸ਼",
+        "mr": "बांगलादेश",
+        "ur": "بنگلہ دیش",
+        "ne": "बंगलादेश",
+        "or": "ବାଂଲାଦେଶ",
+        "as": "বাংলাদেশ",
+        "sa": "बाङ्ग्लादेशः"
+      }
+    },
+    "srilanka": {
+      "roman": "shriilaMkaa",
+      "latin": "Srilanka",
+      "type": "place",
+      "forms": {
+        "hi": "श्रीलंका",
+        "bn": "শ্রীলঙ্কা",
+        "ta": "இலங்கை",
+        "te": "శ్రీలంక",
+        "kn": "ಶ್ರೀಲಂಕಾ",
+        "ml": "ശ്രീലങ്ക",
+        "gu": "શ્રીલંકા",
+        "pa": "ਸ੍ਰੀਲੰਕਾ",
+        "mr": "श्रीलंका",
+        "ur": "سری لنکا",
+        "ne": "श्रीलङ्का",
+        "or": "ଶ୍ରୀଲଙ୍କା",
+        "as": "শ্ৰীলংকা",
+        "sa": "श्रीलङ्का"
+      }
+    },
+    "china": {
+      "roman": "ciinaa",
+      "latin": "China",
+      "type": "place",
+      "forms": {
+        "hi": "चीन",
+        "bn": "চীন",
+        "ta": "சீனா",
+        "te": "చైనా",
+        "kn": "ಚೀನಾ",
+        "ml": "ചൈന",
+        "gu": "ચીન",
+        "pa": "ਚੀਨ",
+        "mr": "चीन",
+        "ur": "چین",
+        "ne": "चीन",
+        "or": "ଚୀନ",
+        "as": "চীন",
+        "sa": "चीनः"
+      }
+    },
+    "japan": {
+      "roman": "jaapaana",
+      "latin": "Japan",
+      "type": "place",
+      "forms": {
+        "hi": "जापान",
+        "bn": "জাপান",
+        "ta": "ஜப்பான்",
+        "te": "జపాన్",
+        "kn": "ಜಪಾನ್",
+        "ml": "ജപ്പാൻ",
+        "gu": "જાપાન",
+        "pa": "ਜਾਪਾਨ",
+        "mr": "जपान",
+        "ur": "جاپان",
+        "ne": "जापान",
+        "or": "ଜାପାନ",
+        "as": "জাপান",
+        "sa": "जापानम्"
+      }
+    },
+    "america": {
+      "roman": "amerikaa",
+      "latin": "America",
+      "type": "place",
+      "forms": {
+        "hi": "अमेरिका",
+        "bn": "আমেরিকা",
+        "ta": "அமெரிக்கா",
+        "te": "అమెరికా",
+        "kn": "ಅಮೆರಿಕ",
+        "ml": "അമേരിക്ക",
+        "gu": "અમેરિકા",
+        "pa": "ਅਮਰੀਕਾ",
+        "mr": "अमेरिका",
+        "ur": "امریکہ",
+        "ne": "अमेरिका",
+        "or": "ଆମେରିକା",
+        "as": "আমেৰিকা",
+        "sa": "अमेरिका"
+      }
+    },
+    "england": {
+      "roman": "iMglaaiNDa",
+      "latin": "England",
+      "type": "place",
+      "forms": {
+        "hi": "इंग्लैंड",
+        "bn": "ইংল্যান্ড",
+        "ta": "இங்கிலாந்து",
+        "te": "ఇంగ్లాండ్",
+        "kn": "ಇಂಗ್ಲೆಂಡ್",
+        "ml": "ഇംഗ്ലണ്ട്",
+        "gu": "ઇંગ્લેન્ડ",
+        "pa": "ਇੰਗਲੈਂਡ",
+        "mr": "इंग्लंड",
+        "ur": "انگلینڈ",
+        "ne": "इङ्ग्ल्यान्ड",
+        "or": "ଇଂଲଣ୍ଡ",
+        "as": "ইংলেণ্ড",
+        "sa": "इङ्ग्लेण्ड्"
+      }
+    },
+    "britain": {
+      "roman": "briTena",
+      "latin": "Britain",
+      "type": "place",
+      "forms": {}
+    },
+    "russia": {
+      "roman": "raashiyaa",
+      "latin": "Russia",
+      "type": "place",
+      "forms": {
+        "hi": "रूस",
+        "bn": "রাশিয়া",
+        "ta": "ரஷ்யா",
+        "te": "రష్యా",
+        "kn": "ರಷ್ಯಾ",
+        "ml": "റഷ്യ",
+        "gu": "રશિયા",
+        "pa": "ਰੂਸ",
+        "mr": "रशिया",
+        "ur": "روس",
+        "ne": "रुस",
+        "or": "ରୁଷିଆ",
+        "as": "ৰাছিয়া",
+        "sa": "रषिया"
+      }
+    },
+    "france": {
+      "roman": "fraaMsa",
+      "latin": "France",
+      "type": "place",
+      "forms": {
+        "hi": "फ़्रांस",
+        "bn": "ফ্রান্স",
+        "ta": "பிரான்ஸ்",
+        "te": "ఫ్రాన్స్",
+        "kn": "ಫ್ರಾನ್ಸ್",
+        "ml": "ഫ്രാൻസ്",
+        "gu": "ફ્રાન્સ",
+        "pa": "ਫ਼ਰਾਂਸ",
+        "mr": "फ्रान्स",
+        "ur": "فرانس",
+        "ne": "फ्रान्स",
+        "or": "ଫ୍ରାନ୍ସ",
+        "as": "ফ্ৰান্স",
+        "sa": "फ्रान्स्"
+      }
+    },
+    "germany": {
+      "roman": "jarmanii",
+      "latin": "Germany",
+      "type": "place",
+      "forms": {}
+    },
+    "australia": {
+      "roman": "aasTreliyaa",
+      "latin": "Australia",
+      "type": "place",
+      "forms": {}
+    },
+    "canada": {
+      "roman": "kenaDaa",
+      "latin": "Canada",
+      "type": "place",
+      "forms": {}
+    },
+    "brazil": {
+      "roman": "braziila",
+      "latin": "Brazil",
+      "type": "place",
+      "forms": {}
+    },
+    "italy": {
+      "roman": "iTaalii",
+      "latin": "Italy",
+      "type": "place",
+      "forms": {}
+    },
+    "spain": {
+      "roman": "spena",
+      "latin": "Spain",
+      "type": "place",
+      "forms": {}
+    },
+    "portugal": {
+      "roman": "portugaala",
+      "latin": "Portugal",
+      "type": "place",
+      "forms": {}
+    },
+    "turkey": {
+      "roman": "tarkii",
+      "latin": "Turkey",
+      "type": "place",
+      "forms": {}
+    },
+    "iran": {
+      "roman": "iiraana",
+      "latin": "Iran",
+      "type": "place",
+      "forms": {}
+    },
+    "afghanistan": {
+      "roman": "afagaanistaana",
+      "latin": "Afghanistan",
+      "type": "place",
+      "forms": {}
+    },
+    "bhutan": {
+      "roman": "bhuuTaana",
+      "latin": "Bhutan",
+      "type": "place",
+      "forms": {}
+    },
+    "myanmar": {
+      "roman": "myaanaamaara",
+      "latin": "Myanmar",
+      "type": "place",
+      "forms": {}
+    },
+    "malaysia": {
+      "roman": "maleishiyaa",
+      "latin": "Malaysia",
+      "type": "place",
+      "forms": {}
+    },
+    "singapore": {
+      "roman": "siMgaapura",
+      "latin": "Singapore",
+      "type": "place",
+      "forms": {}
+    },
+    "thailand": {
+      "roman": "thaailaiNDa",
+      "latin": "Thailand",
+      "type": "place",
+      "forms": {}
+    },
+    "indonesia": {
+      "roman": "indoneshiyaa",
+      "latin": "Indonesia",
+      "type": "place",
+      "forms": {}
+    },
+    "egypt": {
+      "roman": "misa",
+      "latin": "Egypt",
+      "type": "place",
+      "forms": {}
+    },
+    "southafrica": {
+      "roman": "dakSiNa afrikaa",
+      "latin": "Southafrica",
+      "type": "place",
+      "forms": {}
+    },
+    "saudi": {
+      "roman": "saudii",
+      "latin": "Saudi",
+      "type": "place",
+      "forms": {}
+    },
+    "arabia": {
+      "roman": "arebiyaa",
+      "latin": "Arabia",
+      "type": "place",
+      "forms": {}
+    },
+    "emirates": {
+      "roman": "amiaraata",
+      "latin": "Emirates",
+      "type": "place",
+      "forms": {}
+    },
+    "kenya": {
+      "roman": "keniyaa",
+      "latin": "Kenya",
+      "type": "place",
+      "forms": {}
+    },
+    "nigeria": {
+      "roman": "naijiriyaa",
+      "latin": "Nigeria",
+      "type": "place",
+      "forms": {}
     }
   }
 };

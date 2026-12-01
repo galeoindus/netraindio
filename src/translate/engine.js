@@ -45,6 +45,37 @@ const FILLER = new Set([
 /** am / is / are are the present copula; was / were / been stay verbs. */
 const COPULA_FORMS = new Set(['am', 'is', 'are', "'s", 're']);
 
+/**
+ * Spans that must survive untouched: a URL, an email, a handle, a money amount, a
+ * measurement, a percentage. Translating them is always wrong, so they are lifted out
+ * before analysis and put back afterwards — the same idea a neural system expresses
+ * with a "do not translate" tag, done here with a plain placeholder.
+ */
+const PROTECT = [
+  /\b(?:https?:\/\/|www\.)[^\s<>"']+/giu,
+  /\b[\w.+-]+@[\w-]+\.[\w.]{2,}\b/giu,
+  /[@#][\p{L}\p{N}_]{2,}/gu,
+  /(?:₹|\$|€|£)\s?\d+(?:[.,]\d+)?\b/giu,
+  /\b\d+(?:[.,]\d+)?\s?(?:%|km|kg|ml|GB|MB|TB)(?![\p{L}])/giu,
+  /\b\d{1,2}:\d{2}(?:\s?[ap]\.?m\.?)?\b/giu,
+];
+
+const HOLD = /^ZQPROTECT([A-Z])$/;
+
+function protectSpans(text) {
+  const kept = [];
+  let out = text;
+  for (const pattern of PROTECT) {
+    out = out.replace(pattern, (match) => {
+      const index = kept.length;
+      if (index >= 26) return match;
+      kept.push(match);
+      return `ZQPROTECT${String.fromCharCode(65 + index)}`;
+    });
+  }
+  return { text: out, kept };
+}
+
 const indexCache = new Map();
 
 /** Per-pack lookup tables, built once per isolate. */
@@ -80,6 +111,17 @@ function packIndex(pack) {
   const index = { bySurface, byPhrase, byNumber, copula };
   indexCache.set(pack.code, index);
   return index;
+}
+
+/** English suffixes a lexicon does not list: "washing" → "wash", "cooked" → "cook". */
+function inflections(word) {
+  const out = [];
+  if (word.length > 4 && word.endsWith('ing')) out.push(word.slice(0, -3), `${word.slice(0, -3)}e`);
+  if (word.length > 3 && word.endsWith('ed')) out.push(word.slice(0, -2), `${word.slice(0, -2)}e`);
+  if (word.length > 3 && word.endsWith('ies')) out.push(`${word.slice(0, -3)}y`);
+  if (word.length > 3 && word.endsWith('es')) out.push(word.slice(0, -2));
+  if (word.length > 2 && word.endsWith('s') && !word.endsWith('ss')) out.push(word.slice(0, -1));
+  return out;
 }
 
 /** English plurals the lexicon does not list: "books" → "book". */
@@ -129,6 +171,12 @@ export function analyse(text, pack) {
 
     if (token.type === 'punct') {
       units.push({ kind: 'punct', surface: token.surface });
+      i += 1;
+      continue;
+    }
+
+    if (HOLD.test(token.surface)) {
+      units.push({ kind: 'verbatim', surface: token.surface });
       i += 1;
       continue;
     }
@@ -189,6 +237,16 @@ export function analyse(text, pack) {
       units.push({ kind: 'number', digit: token.surface, surface: token.surface });
       i += 1;
       continue;
+    }
+
+    if (pack.code === 'en') {
+      const stem = inflections(token.lower).find((candidate) => index.bySurface.has(candidate));
+      if (stem) {
+        const id = index.bySurface.get(stem);
+        units.push({ kind: 'concept', id, pos: pack.pos?.[id] ?? null, surface: token.surface, plural: token.lower.endsWith('s') });
+        i += 1;
+        continue;
+      }
     }
 
     const stem = singular(token.lower);
@@ -329,6 +387,14 @@ function reorderForTarget(units, target, source) {
   return { units: out, moved, direction };
 }
 
+/** The nearest readable form of an unknown word, so a reader is not left with a dead end. */
+function suggest(surface, fromScript, toScript) {
+  if (!surface || fromScript === toScript) return null;
+  const written = transliterate(surface, fromScript, toScript);
+  if (!written || written === surface) return null;
+  return written;
+}
+
 const DEFAULTS = { from: 'auto' };
 
 function brief(pack) {
@@ -387,7 +453,9 @@ export function translate(text, options = {}) {
   const started = Date.now();
   const trace = [];
   const notes = [];
-  const input = normalize(text);
+  const raw = normalize(text);
+  const held = protectSpans(raw);
+  const input = held.text;
   const to = String(options.to ?? '').trim();
   const from = String(options.from ?? DEFAULTS.from).trim() || 'auto';
 
@@ -468,6 +536,12 @@ export function translate(text, options = {}) {
     }
     if (unit.kind === 'filler') continue;
 
+    if (unit.kind === 'verbatim') {
+      translated += 1;
+      rendered.push({ kind: 'verbatim', surface: unit.surface });
+      continue;
+    }
+
     if (unit.kind === 'name') {
       const { form, method } = renderName(unit, target);
       names.push({ surface: unit.surface, form, roman: unit.roman, method });
@@ -484,9 +558,11 @@ export function translate(text, options = {}) {
 
     const surface = renderUnit(unit, target);
     if (surface == null) {
+      const suggestion = suggest(unit.surface, source.script, target.script);
       unknown.push({
         surface: unit.surface,
         reason: unit.kind === 'concept' ? `concept "${unit.id}" is not in the ${target.name} pack` : `not in the ${target.name} pack`,
+        ...(suggestion ? { suggestion } : {}),
       });
       rendered.push({ kind: 'unknown', surface: unit.surface, marker: unit.marker });
       continue;
@@ -511,7 +587,16 @@ export function translate(text, options = {}) {
   });
 
   // 6. Render
-  const output = render(ordered.units, target);
+  let output = render(ordered.units, target);
+  let protectedCount = 0;
+  if (held.kept.length) {
+    output = output.replace(/ZQPROTECT([A-Z])/g, (match, letter) => {
+      const value = held.kept[letter.charCodeAt(0) - 65];
+      if (value == null) return match;
+      protectedCount += 1;
+      return value;
+    });
+  }
   const coverage = content.length ? translated / content.length : 1;
   trace.push({
     step: 'render',
@@ -528,6 +613,9 @@ export function translate(text, options = {}) {
   if (names.length) {
     notes.push(`Names are not translated: ${names.map((name) => `${name.surface} → ${name.form}`).join(', ')}. Each one keeps its sound and changes only its script.`);
   }
+  if (protectedCount) {
+    notes.push(`${protectedCount} span${protectedCount === 1 ? '' : 's'} were kept exactly as written (a link, an address, a price or a measurement) — those are never translated.`);
+  }
   if (unknown.length) {
     notes.push('Unknown words stay in the source language and are listed with the result; the engine does not invent a form for them.');
   }
@@ -539,8 +627,9 @@ export function translate(text, options = {}) {
     ok: true,
     source: brief(source),
     target: brief(target),
-    input,
+    input: raw,
     output,
+    protected: held.kept,
     coverage: Number(coverage.toFixed(2)),
     translated,
     total: content.length,

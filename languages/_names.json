@@ -55,7 +55,7 @@
     "vikram": "vikraama",
     "ravi": "ravi",
     "shankar": "shankara",
-    "krishna": "kRuShNa",
+    "krishna": "kRuSNa",
     "gopal": "gopaala",
     "govind": "govinda",
     "hari": "hari",
@@ -77,7 +77,7 @@
     "parvati": "paarvatii",
     "radha": "raadhaa",
     "asha": "aashaa",
-    "usha": "uShaa",
+    "usha": "uSaa",
     "manisha": "manishaa",
     "shweta": "shvetaa",
     "sneha": "snehaa",
@@ -102,7 +102,7 @@
     "das": "daasa",
     "roy": "raaya",
     "bose": "basu",
-    "ghosh": "ghoSha",
+    "ghosh": "ghoSa",
     "sen": "sena",
     "khan": "khaana",
     "ahmed": "ahameda",
@@ -115,7 +115,116 @@
     "simran": "simarana",
     "harjit": "harjiita",
     "baljit": "baljiita",
-    "kuldeep": "kuldiipa"
+    "kuldeep": "kuldiipa",
+    "aarav": "aarava",
+    "vivaan": "vivaana",
+    "aditya": "aaditya",
+    "vihaan": "vihaana",
+    "reyansh": "reyaansha",
+    "karthik": "kaarthika",
+    "ishaan": "ishaan",
+    "advik": "advika",
+    "rudra": "rudra",
+    "kabir": "kabiira",
+    "aryan": "aaryan",
+    "dhruv": "dhruva",
+    "krish": "kRS",
+    "rishabh": "riSabha",
+    "samar": "samara",
+    "yash": "yasha",
+    "siddharth": "siddhaartha",
+    "abhishek": "abhiSeka",
+    "manish": "manisha",
+    "rajat": "raajata",
+    "gaurav": "gaurava",
+    "saurabh": "saurabha",
+    "vishal": "vishaala",
+    "ashish": "aashiSa",
+    "pranav": "praNava",
+    "shubham": "shubhama",
+    "mohit": "mohita",
+    "rohan": "rohana",
+    "harsh": "harSa",
+    "sameer": "samiira",
+    "aadhya": "aadhyaa",
+    "ananya": "ananyaa",
+    "diya": "diyaa",
+    "ishita": "iSitaa",
+    "kritika": "kritikaa",
+    "meera": "miiraa",
+    "nandini": "nandinii",
+    "pari": "parii",
+    "riya": "riyaa",
+    "saanvi": "saanvii",
+    "tanvi": "tanvii",
+    "trisha": "trishaa",
+    "vanya": "vanyaa",
+    "zara": "zaaraa",
+    "aisha": "aaishaa",
+    "fatima": "faatimaa",
+    "kavya": "kaavyaa",
+    "madhu": "madhu",
+    "nalini": "nalinii",
+    "pallavi": "pallavii",
+    "poonam": "puunama",
+    "preeti": "priiti",
+    "rupa": "ruupaa",
+    "sandhya": "sandhyaa",
+    "seema": "siimaa",
+    "shalini": "shalinii",
+    "shreya": "shreyaa",
+    "sonal": "sonala",
+    "sunaina": "sunainaa",
+    "swati": "svaati",
+    "uma": "umaa",
+    "vidya": "vidyaa",
+    "yamini": "yaminii",
+    "anjali": "anjali",
+    "bhavna": "bhaavanaa",
+    "agarwal": "agaravaala",
+    "bhatt": "bhaTTa",
+    "chandra": "chandra",
+    "chopra": "chopraa",
+    "deshmukh": "deshamukha",
+    "dubey": "dubeya",
+    "gandhi": "gaandhii",
+    "garg": "garga",
+    "goyal": "goyala",
+    "iyer": "aiyar",
+    "jain": "jaina",
+    "joshi": "joshii",
+    "kapoor": "kapuura",
+    "khanna": "khannaa",
+    "kulkarni": "kulakarNii",
+    "lal": "laala",
+    "malhotra": "malhotraa",
+    "mehta": "mehataa",
+    "nair": "naayara",
+    "naidu": "naayuDu",
+    "narayan": "naaraayaNa",
+    "pandit": "paNDita",
+    "pillai": "pillaai",
+    "rao": "raavu",
+    "rathore": "rathaura",
+    "reddy": "reDDii",
+    "saini": "sainii",
+    "saxena": "saxenaa",
+    "sethi": "sethii",
+    "shah": "shaaha",
+    "shetty": "sheTTii",
+    "srivastava": "shriivastaava",
+    "thakur": "Thaakura",
+    "tripathi": "tripaaThii",
+    "upadhyay": "upaadhyaaya",
+    "varma": "varmaa",
+    "venkatesh": "venkaTesha",
+    "vyas": "vyaasa",
+    "wagh": "vaagha",
+    "zaidi": "zaidii",
+    "singhania": "siMdhaaniyaa",
+    "birla": "biralaa",
+    "tata": "taaTaa",
+    "ambani": "ambaani"
   },
   "places": {
     "india": {
@@ -233,22 +342,7 @@
       }
     },
     "bangalore": {
-      "roman": "bengaluuru",
-      "forms": {
-        "hi": "बेंगलुरु",
-        "mr": "बंगळुरू",
-        "bn": "বেঙ্গালুরু",
-        "gu": "બેંગલુરુ",
-        "pa": "ਬੈਂਗਲੁਰੂ",
-        "or": "ବେଙ୍ଗାଲୁରୁ",
-        "as": "বেঙ্গালুৰু",
-        "ne": "बेंगलुरु",
-        "ur": "بنگلورو",
-        "ta": "பெங்களூரு",
-        "te": "బెంగళూరు",
-        "kn": "ಬೆಂಗಳೂರು",
-        "ml": "ബെംഗളൂരു"
-      }
+      "roman": "bengaluuru"
     },
     "hyderabad": {
       "roman": "haidaraabaada",
@@ -323,22 +417,7 @@
       }
     },
     "kerala": {
-      "roman": "keraLa",
-      "forms": {
-        "hi": "केरल",
-        "mr": "केरळ",
-        "bn": "কেরালা",
-        "gu": "કેરળ",
-        "pa": "ਕੇਰਲ",
-        "or": "କେରଳ",
-        "as": "কেৰালা",
-        "ne": "केरल",
-        "ur": "کیرلا",
-        "ta": "கேரளா",
-        "te": "కేరళ",
-        "kn": "ಕೇರಳ",
-        "ml": "കേരളം"
-      }
+      "roman": "keraLa"
     },
     "punjab": {
       "roman": "panjaaba",
@@ -375,6 +454,544 @@
         "kn": "ಬಂಗಾಳ",
         "ml": "ബംഗാൾ"
       }
+    },
+    "maharashtra": {
+      "roman": "mahaaraaSTra"
+    },
+    "karnataka": {
+      "roman": "karnaaTaka"
+    },
+    "rajasthan": {
+      "roman": "raajasthaana"
+    },
+    "gujarat": {
+      "roman": "gujaraata"
+    },
+    "bihar": {
+      "roman": "bihaara"
+    },
+    "odisha": {
+      "roman": "odishaa"
+    },
+    "assam": {
+      "roman": "asama"
+    },
+    "telangana": {
+      "roman": "telangaana"
+    },
+    "jharkhand": {
+      "roman": "jhaarakhaNDa"
+    },
+    "chhattisgarh": {
+      "roman": "chhattiisagaDha"
+    },
+    "goa": {
+      "roman": "goaa"
+    },
+    "haryana": {
+      "roman": "hariyaaNaa"
+    },
+    "uttarakhand": {
+      "roman": "uttaraakhaNDa"
+    },
+    "sikkim": {
+      "roman": "sikkima"
+    },
+    "tripura": {
+      "roman": "tripuraa"
+    },
+    "manipur": {
+      "roman": "maNipura"
+    },
+    "meghalaya": {
+      "roman": "meghaalaya"
+    },
+    "nagaland": {
+      "roman": "naagaalainDa"
+    },
+    "mizoram": {
+      "roman": "mizoraama"
+    },
+    "arunachal": {
+      "roman": "aruNaaachala"
+    },
+    "himachal": {
+      "roman": "himaachala"
+    },
+    "uttar": {
+      "roman": "uttara"
+    },
+    "pradesh": {
+      "roman": "pradesha"
+    },
+    "mysore": {
+      "roman": "maisuuru"
+    },
+    "coimbatore": {
+      "roman": "koimbattuura"
+    },
+    "madurai": {
+      "roman": "maturai"
+    },
+    "kochi": {
+      "roman": "kocci"
+    },
+    "thiruvananthapuram": {
+      "roman": "tiruvanantapura"
+    },
+    "visakhapatnam": {
+      "roman": "vishaakhaapaTTaNama"
+    },
+    "vijayawada": {
+      "roman": "vijayaavaaDa"
+    },
+    "nagpur": {
+      "roman": "naagapura"
+    },
+    "pune": {
+      "roman": "puNe"
+    },
+    "ahmedabad": {
+      "roman": "ahamadaabaada"
+    },
+    "surat": {
+      "roman": "suurata"
+    },
+    "jaipur": {
+      "roman": "jayaapura"
+    },
+    "lucknow": {
+      "roman": "lakhanau"
+    },
+    "kanpur": {
+      "roman": "kaanapura"
+    },
+    "patna": {
+      "roman": "paTanaa"
+    },
+    "bhopal": {
+      "roman": "bhopaala"
+    },
+    "indore": {
+      "roman": "indaura"
+    },
+    "chandigarh": {
+      "roman": "chaNDiigaDha"
+    },
+    "amritsar": {
+      "roman": "amRitsara"
+    },
+    "ludhiana": {
+      "roman": "ludhiyaaNaa"
+    },
+    "guwahati": {
+      "roman": "guvaahaati"
+    },
+    "bhubaneswar": {
+      "roman": "bhuubaneshvara"
+    },
+    "ranchi": {
+      "roman": "raanchii"
+    },
+    "raipur": {
+      "roman": "raayapura"
+    },
+    "dehradun": {
+      "roman": "deharaaduuna"
+    },
+    "shimla": {
+      "roman": "shimlaa"
+    },
+    "srinagar": {
+      "roman": "shriinagara"
+    },
+    "jammu": {
+      "roman": "jammuu"
+    },
+    "leh": {
+      "roman": "leha"
+    },
+    "gangtok": {
+      "roman": "gaangToka"
+    },
+    "agartala": {
+      "roman": "aagartalaa"
+    },
+    "imphal": {
+      "roman": "imphaala"
+    },
+    "shillong": {
+      "roman": "shilaanga"
+    },
+    "kohima": {
+      "roman": "kohimaa"
+    },
+    "aizawl": {
+      "roman": "aijaavala"
+    },
+    "itanagar": {
+      "roman": "itanaagara"
+    },
+    "puri": {
+      "roman": "purii"
+    },
+    "ajmer": {
+      "roman": "ajamera"
+    },
+    "mathura": {
+      "roman": "mathuraa"
+    },
+    "ayodhya": {
+      "roman": "ayodhyaa"
+    },
+    "meerut": {
+      "roman": "meraTha"
+    },
+    "gorakhpur": {
+      "roman": "gorakhapura"
+    },
+    "allahabad": {
+      "roman": "prayaagaraaja"
+    },
+    "noida": {
+      "roman": "noiDaa"
+    },
+    "gurugram": {
+      "roman": "gurugaama"
+    },
+    "faridabad": {
+      "roman": "fariidaabaada"
+    },
+    "nashik": {
+      "roman": "naashika"
+    },
+    "aurangabad": {
+      "roman": "auraMgaabaada"
+    },
+    "solapur": {
+      "roman": "solaapura"
+    },
+    "kolhapur": {
+      "roman": "kolaahapura"
+    },
+    "thane": {
+      "roman": "ThaaNe"
+    },
+    "vadodara": {
+      "roman": "vaDaadaraa"
+    },
+    "rajkot": {
+      "roman": "raajakoTa"
+    },
+    "bhavnagar": {
+      "roman": "bhaavanagara"
+    },
+    "jamnagar": {
+      "roman": "jaamanagara"
+    },
+    "warangal": {
+      "roman": "varaMgala"
+    },
+    "guntur": {
+      "roman": "guMTuuru"
+    },
+    "nellore": {
+      "roman": "nelluuru"
+    },
+    "tirupati": {
+      "roman": "tirupati"
+    },
+    "salem": {
+      "roman": "selama"
+    },
+    "tiruchirappalli": {
+      "roman": "tirucciraappalli"
+    },
+    "tirunelveli": {
+      "roman": "tirunelveli"
+    },
+    "puducherry": {
+      "roman": "puducceri"
+    },
+    "kollam": {
+      "roman": "kolla"
+    },
+    "palakkad": {
+      "roman": "paalakkaaDa"
+    },
+    "mangalore": {
+      "roman": "maMgaLuru"
+    },
+    "hubli": {
+      "roman": "hubaLLi"
+    },
+    "belgaum": {
+      "roman": "belagaaMva"
+    },
+    "davangere": {
+      "roman": "daavaNegere"
+    },
+    "pakistan": {
+      "roman": "paakistaana",
+      "forms": {
+        "hi": "पाकिस्तान",
+        "bn": "পাকিস্তান",
+        "ta": "பாகிஸ்தான்",
+        "te": "పాకిస్తాన్",
+        "kn": "ಪಾಕಿಸ್ತಾನ",
+        "ml": "പാകിസ്ഥാൻ",
+        "gu": "પાકિસ્તાન",
+        "pa": "ਪਾਕਿਸਤਾਨ",
+        "mr": "पाकिस्तान",
+        "ur": "پاکستان",
+        "ne": "पाकिस्तान",
+        "or": "ପାକିସ୍ତାନ",
+        "as": "পাকিস্তান",
+        "sa": "पाकिस्तानम्"
+      }
+    },
+    "nepal": {
+      "roman": "neepaala",
+      "forms": {
+        "hi": "नेपाल",
+        "bn": "নেপাল",
+        "ta": "நேபாளம்",
+        "te": "నేపాల్",
+        "kn": "ನೇಪಾಳ",
+        "ml": "നേപ്പാൾ",
+        "gu": "નેપાળ",
+        "pa": "ਨੇਪਾਲ",
+        "mr": "नेपाळ",
+        "ur": "نیپال",
+        "ne": "नेपाल",
+        "or": "ନେପାଳ",
+        "as": "নেপাল",
+        "sa": "नेपालम्"
+      }
+    },
+    "bangladesh": {
+      "roman": "baanglaadesha",
+      "forms": {
+        "hi": "बांग्लादेश",
+        "bn": "বাংলাদেশ",
+        "ta": "வங்காளதேசம்",
+        "te": "బంగ్లాదేశ్",
+        "kn": "ಬಾಂಗ್ಲಾದೇಶ",
+        "ml": "ബംഗ്ലാദേശ്",
+        "gu": "બાંગ્લાદેશ",
+        "pa": "ਬੰਗਲਾਦੇਸ਼",
+        "mr": "बांगलादेश",
+        "ur": "بنگلہ دیش",
+        "ne": "बंगलादेश",
+        "or": "ବାଂଲାଦେଶ",
+        "as": "বাংলাদেশ",
+        "sa": "बाङ्ग्लादेशः"
+      }
+    },
+    "srilanka": {
+      "roman": "shriilaMkaa",
+      "forms": {
+        "hi": "श्रीलंका",
+        "bn": "শ্রীলঙ্কা",
+        "ta": "இலங்கை",
+        "te": "శ్రీలంక",
+        "kn": "ಶ್ರೀಲಂಕಾ",
+        "ml": "ശ്രീലങ്ക",
+        "gu": "શ્રીલંકા",
+        "pa": "ਸ੍ਰੀਲੰਕਾ",
+        "mr": "श्रीलंका",
+        "ur": "سری لنکا",
+        "ne": "श्रीलङ्का",
+        "or": "ଶ୍ରୀଲଙ୍କା",
+        "as": "শ্ৰীলংকা",
+        "sa": "श्रीलङ्का"
+      }
+    },
+    "china": {
+      "roman": "ciinaa",
+      "forms": {
+        "hi": "चीन",
+        "bn": "চীন",
+        "ta": "சீனா",
+        "te": "చైనా",
+        "kn": "ಚೀನಾ",
+        "ml": "ചൈന",
+        "gu": "ચીન",
+        "pa": "ਚੀਨ",
+        "mr": "चीन",
+        "ur": "چین",
+        "ne": "चीन",
+        "or": "ଚୀନ",
+        "as": "চীন",
+        "sa": "चीनः"
+      }
+    },
+    "japan": {
+      "roman": "jaapaana",
+      "forms": {
+        "hi": "जापान",
+        "bn": "জাপান",
+        "ta": "ஜப்பான்",
+        "te": "జపాన్",
+        "kn": "ಜಪಾನ್",
+        "ml": "ജപ്പാൻ",
+        "gu": "જાપાન",
+        "pa": "ਜਾਪਾਨ",
+        "mr": "जपान",
+        "ur": "جاپان",
+        "ne": "जापान",
+        "or": "ଜାପାନ",
+        "as": "জাপান",
+        "sa": "जापानम्"
+      }
+    },
+    "america": {
+      "roman": "amerikaa",
+      "forms": {
+        "hi": "अमेरिका",
+        "bn": "আমেরিকা",
+        "ta": "அமெரிக்கா",
+        "te": "అమెరికా",
+        "kn": "ಅಮೆರಿಕ",
+        "ml": "അമേരിക്ക",
+        "gu": "અમેરિકા",
+        "pa": "ਅਮਰੀਕਾ",
+        "mr": "अमेरिका",
+        "ur": "امریکہ",
+        "ne": "अमेरिका",
+        "or": "ଆମେରିକା",
+        "as": "আমেৰিকা",
+        "sa": "अमेरिका"
+      }
+    },
+    "england": {
+      "roman": "iMglaaiNDa",
+      "forms": {
+        "hi": "इंग्लैंड",
+        "bn": "ইংল্যান্ড",
+        "ta": "இங்கிலாந்து",
+        "te": "ఇంగ్లాండ్",
+        "kn": "ಇಂಗ್ಲೆಂಡ್",
+        "ml": "ഇംഗ്ലണ്ട്",
+        "gu": "ઇંગ્લેન્ડ",
+        "pa": "ਇੰਗਲੈਂਡ",
+        "mr": "इंग्लंड",
+        "ur": "انگلینڈ",
+        "ne": "इङ्ग्ल्यान्ड",
+        "or": "ଇଂଲଣ୍ଡ",
+        "as": "ইংলেণ্ড",
+        "sa": "इङ्ग्लेण्ड्"
+      }
+    },
+    "britain": {
+      "roman": "briTena"
+    },
+    "russia": {
+      "roman": "raashiyaa",
+      "forms": {
+        "hi": "रूस",
+        "bn": "রাশিয়া",
+        "ta": "ரஷ்யா",
+        "te": "రష్యా",
+        "kn": "ರಷ್ಯಾ",
+        "ml": "റഷ്യ",
+        "gu": "રશિયા",
+        "pa": "ਰੂਸ",
+        "mr": "रशिया",
+        "ur": "روس",
+        "ne": "रुस",
+        "or": "ରୁଷିଆ",
+        "as": "ৰাছিয়া",
+        "sa": "रषिया"
+      }
+    },
+    "france": {
+      "roman": "fraaMsa",
+      "forms": {
+        "hi": "फ़्रांस",
+        "bn": "ফ্রান্স",
+        "ta": "பிரான்ஸ்",
+        "te": "ఫ్రాన్స్",
+        "kn": "ಫ್ರಾನ್ಸ್",
+        "ml": "ഫ്രാൻസ്",
+        "gu": "ફ્રાન્સ",
+        "pa": "ਫ਼ਰਾਂਸ",
+        "mr": "फ्रान्स",
+        "ur": "فرانس",
+        "ne": "फ्रान्स",
+        "or": "ଫ୍ରାନ୍ସ",
+        "as": "ফ্ৰান্স",
+        "sa": "फ्रान्स्"
+      }
+    },
+    "germany": {
+      "roman": "jarmanii"
+    },
+    "australia": {
+      "roman": "aasTreliyaa"
+    },
+    "canada": {
+      "roman": "kenaDaa"
+    },
+    "brazil": {
+      "roman": "braziila"
+    },
+    "italy": {
+      "roman": "iTaalii"
+    },
+    "spain": {
+      "roman": "spena"
+    },
+    "portugal": {
+      "roman": "portugaala"
+    },
+    "turkey": {
+      "roman": "tarkii"
+    },
+    "iran": {
+      "roman": "iiraana"
+    },
+    "afghanistan": {
+      "roman": "afagaanistaana"
+    },
+    "bhutan": {
+      "roman": "bhuuTaana"
+    },
+    "myanmar": {
+      "roman": "myaanaamaara"
+    },
+    "malaysia": {
+      "roman": "maleishiyaa"
+    },
+    "singapore": {
+      "roman": "siMgaapura"
+    },
+    "thailand": {
+      "roman": "thaailaiNDa"
+    },
+    "indonesia": {
+      "roman": "indoneshiyaa"
+    },
+    "egypt": {
+      "roman": "misa"
+    },
+    "southafrica": {
+      "roman": "dakSiNa afrikaa"
+    },
+    "saudi": {
+      "roman": "saudii"
+    },
+    "arabia": {
+      "roman": "arebiyaa"
+    },
+    "emirates": {
+      "roman": "amiaraata"
+    },
+    "kenya": {
+      "roman": "keniyaa"
+    },
+    "nigeria": {
+      "roman": "naijiriyaa"
     }
   }
 }

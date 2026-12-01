@@ -39,7 +39,9 @@ One row per concept, with a form for every language that can vouch for one.
 
 A missing cell is a real gap. It is not filled by a neighbouring language, a transliteration or a guess — the engine reports it.
 
-The concept set is 86 entries:
+The concept set is 307 entries, in two tiers: **core** (86 — the everyday words every core pack promises) and **extended** (221 — the vocabulary a pack grows into). A core pack must carry the core tier; the audit reports extended coverage per pack. `
+
+The 86 core concepts:
 
 | Group | Count | Examples |
 |---|---|---|
@@ -50,6 +52,8 @@ The concept set is 86 entries:
 | Adjectives | 10 | good, bad, big, small, new, old, hot, cold, happy, beautiful |
 | Adverbs and function words | 9 | yes, no, not, very, also, now, here, there, please |
 | Conjunctions | 3 | and, or, but |
+
+The 221 extended concepts cover family, the body, animals, colours, food, nature, time, places, the house, clothing, occupations, 56 verbs, 34 adjectives, question words, directions, abstract nouns and function words. Numbers run 0–20, then tens to 100. Phrases are 29: greetings, courtesy, travel, money, health and emergencies.
 
 A possessive is its own concept on purpose. Folding `my` into `I` is what produced `मैं नाम Bhola` instead of `मेरा नाम भोला है`, and it is the kind of error a reader spots in the first line.
 
@@ -97,23 +101,23 @@ A name is not a concept. It has no meaning to translate, only a sound to keep. S
 
 | Code | Language | Script | Concepts | Status |
 |---|---|---|---|---|
-| en | English | Latin | 86 | core |
-| hi | Hindi | Devanagari | 86 | core |
-| bn | Bengali | Bengali | 86 | core |
-| mr | Marathi | Devanagari | 86 | core |
-| ta | Tamil | Tamil | 86 | core |
-| te | Telugu | Telugu | 86 | core |
-| kn | Kannada | Kannada | 86 | core |
-| ml | Malayalam | Malayalam | 86 | core |
-| gu | Gujarati | Gujarati | 86 | core |
-| pa | Punjabi | Gurmukhi | 86 | core |
-| or | Odia | Odia | 86 | core |
-| ur | Urdu | Arabic | 86 | core |
-| as | Assamese | Bengali | 86 | core |
-| ne | Nepali | Devanagari | 86 | core |
-| sa | Sanskrit | Devanagari | 86 | core |
-| mai | Maithili | Devanagari | 86 | partial |
-| kok | Konkani | Devanagari | 86 | partial |
+| en | English | Latin | 307 | core |
+| hi | Hindi | Devanagari | 307 | core |
+| bn | Bengali | Bengali | 307 | core |
+| mr | Marathi | Devanagari | 307 | core |
+| ta | Tamil | Tamil | 307 | core |
+| te | Telugu | Telugu | 307 | core |
+| kn | Kannada | Kannada | 307 | core |
+| ml | Malayalam | Malayalam | 307 | core |
+| gu | Gujarati | Gujarati | 307 | core |
+| pa | Punjabi | Gurmukhi | 307 | core |
+| or | Odia | Odia | 307 | core |
+| ur | Urdu | Arabic | 307 | core |
+| as | Assamese | Bengali | 307 | core |
+| ne | Nepali | Devanagari | 307 | core |
+| sa | Sanskrit | Devanagari | 307 | core |
+| mai | Maithili | Devanagari | 307 | partial |
+| kok | Konkani | Devanagari | 307 | partial |
 | doi | Dogri | Devanagari | 0 | template |
 | sd | Sindhi | Arabic | 0 | template |
 | ks | Kashmiri | Arabic | 0 | template |
@@ -127,7 +131,7 @@ Why `partial` and `template` exist at all: claiming a language you cannot speak 
 
 - **Dictionary forms only.** `मैं किताब पढ़ना` — the verb is not conjugated for person or tense. The case marker *is* applied now (`स्कूल को`), but agreement is not.
 - **One form per concept.** Hindi `वह` covers he, she and that; the reverse lookup returns one of them.
-- **86 concepts.** Sentences outside that vocabulary come back partly translated, with the rest reported.
+- **307 concepts.** Sentences outside that vocabulary come back partly translated, with the rest reported — and an unknown word now carries a readable transliteration as a suggestion.
 - **Romanised input is not read as vocabulary.** `paani` is not `पानी`; send the script. Names are the exception — they are romanised by design.
 - **Transliteration is a sound map, not a spelling checker.** A name in the gazetteer is exact; a name outside it is readable but may not match the spelling a native writer would choose. Add it to `_names.json` and it is exact from then on.
 

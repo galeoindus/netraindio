@@ -11,6 +11,7 @@
  */
 
 import { readFile } from 'node:fs/promises';
+import { parseRoman } from '../src/nlp/translit.js';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -116,23 +117,29 @@ for (const [digit, row] of Object.entries(table.numbers)) {
 // engine would report as missing for a language that claims to be complete.
 const CORE = index.languages.filter((language) => language.status === 'core').map((language) => language.code);
 for (const code of CORE) {
-  const missing = table.concepts.filter((concept) => !concept.forms[code] && code !== 'en').map((concept) => concept.id);
-  if (missing.length) errors.push(`${code}: core pack is missing ${missing.length} concept(s) — ${missing.join(', ')}`);
+  const missing = table.concepts
+    .filter((concept) => (concept.tier ?? 'core') === 'core')
+    .filter((concept) => !concept.forms[code] && code !== 'en')
+    .map((concept) => concept.id);
+  if (missing.length) errors.push(`${code}: core pack is missing ${missing.length} core concept(s) — ${missing.join(', ')}`);
 }
 
 // ── names ────────────────────────────────────────────────────
 // A name is written in one roman scheme and rewritten into every script, so a
 // character outside that scheme silently produces a broken name everywhere.
-const ROMAN = /^[A-Za-z ]+$/;
+// Every unit of a roman spelling must be a sound the transliterator knows.
+// A space is a word break inside a name ("dakShiNa afrikaa"); everything else must
+// be a sound the transliterator knows.
+const romanIsReadable = (roman) => parseRoman(roman).every((unit) => unit.type !== 'other' || unit.key === ' ');
 const nameByCode = new Map(index.languages.map((language) => [language.code, language]));
 
 for (const [name, roman] of Object.entries(names.people)) {
-  if (!ROMAN.test(roman)) errors.push(`name "${name}": roman "${roman}" has characters outside the scheme`);
   if (!roman.trim()) errors.push(`name "${name}": empty roman spelling`);
+  else if (!romanIsReadable(roman)) errors.push(`name "${name}": roman "${roman}" has characters the scheme cannot read`);
 }
 
 for (const [name, row] of Object.entries(names.places)) {
-  if (!ROMAN.test(row.roman ?? '')) errors.push(`place "${name}": roman "${row.roman}" has characters outside the scheme`);
+  if (!romanIsReadable(row.roman ?? '')) errors.push(`place "${name}": roman "${row.roman}" has characters the scheme cannot read`);
   for (const [code, form] of Object.entries(row.forms ?? {})) {
     const meta = nameByCode.get(code);
     if (!meta) {

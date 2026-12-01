@@ -68,12 +68,12 @@ A language with no entry in that file is translated word by word, and the result
 
 ## The language packs
 
-`languages/_concepts.json` is one table: 86 concepts — pronouns, possessives, numbers, 30 nouns, 18 verbs, adjectives, negation, conjunctions, function words — with a form for every language that can vouch for one. `scripts/build-languages.mjs` expands it into one pack per language, plus the modules the runtime imports.
+`languages/_concepts.json` is one table: 307 concepts — pronouns, possessives, family, body, animals, colours, food, nature, time, places, house, clothing, work, 56 verbs, 34 adjectives, question words, conjunctions, function words — with a form for every language that can vouch for one. `scripts/build-languages.mjs` expands it into one pack per language, plus the modules the runtime imports.
 
 ```
 languages/_index.json       one row per language: script, family, word order, status
 languages/_concepts.json    one row per concept, with a form per language
-languages/_names.json       one roman spelling per person and place
+languages/_names.json       one roman spelling per person and place (214 people, 140 places)
 languages/_grammar.json     copula and case markers, per language
         │
         ├── languages/hi.json … languages/en.json     the packs, committed
@@ -88,7 +88,7 @@ Coverage is stated, not implied:
 
 | Status | Meaning | Packs |
 |---|---|---|
-| `core` | all 86 concepts, 8 phrases, numbers 0–10, grammar | Hindi, Bengali, Marathi, Tamil, Telugu, Kannada, Malayalam, Gujarati, Punjabi, Odia, Urdu, Assamese, Nepali, Sanskrit, English |
+| `core` | all 86 core concepts, 29 phrases, numbers 0–20 and tens to 100, grammar | Hindi, Bengali, Marathi, Tamil, Telugu, Kannada, Malayalam, Gujarati, Punjabi, Odia, Urdu, Assamese, Nepali, Sanskrit, English |
 | `partial` | Same shape, smaller confident vocabulary | Maithili, Konkani |
 | `template` | Structure wired in, **no vocabulary yet** — only numbers pass through | Dogri, Sindhi, Kashmiri, Manipuri, Bodo, Santali |
 
@@ -139,6 +139,7 @@ curl -s localhost:8787/api/translate -H 'content-type: application/json' \
 | `GET /api/lookup?term=water&to=ta` | the word for a concept, or the forms of a name |
 | `GET /api/names?q=bho` | the name gazetteer |
 | `GET /api/grammar` | copula and case markers per language |
+| `GET /api/grammar` | copula and case markers per language |
 | `GET /api/concepts` | the shared concept space, with per-concept language counts |
 | `GET /api/detect?text=…` | language identification |
 | `GET /api/health` | catalogue and build facts |
@@ -166,7 +167,7 @@ worker/              Cloudflare Worker entry
 public/              the interface
 scripts/             pack builder, validator, coverage audit, bundler, dev server, CLI
 test/                packs, NLP, engine, intents, HTTP
-docs/                architecture, languages, extending, deploy
+docs/                architecture, languages, extending, research, capacity, deploy
 ```
 
 ## Licence

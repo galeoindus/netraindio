@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
 import { translate, lookup, analyse } from '../src/translate/engine.js';
-import { getPack } from '../src/languages/registry.js';
+import { getPack, coreConcepts } from '../src/languages/registry.js';
 
 test('one word, one concept, one form', () => {
   const result = translate('water', { to: 'hi' });
@@ -86,11 +86,10 @@ test('empty input and unknown targets fail loudly', () => {
   assert.match(translate('water', { to: 'xx' }).error, /No language pack/);
 });
 
-test('every core pack can render the whole concept space', () => {
-  const english = getPack('en');
+test('every core pack carries the whole core concept set', () => {
   for (const code of ['hi', 'bn', 'mr', 'ta', 'te', 'kn', 'ml', 'gu', 'pa', 'or', 'ur', 'ne']) {
     const pack = getPack(code);
-    const missing = Object.keys(english.lexicon).filter((concept) => !pack.lexicon[concept]);
+    const missing = coreConcepts.filter((concept) => !pack.lexicon[concept]);
     assert.equal(missing.length, 0, `${code} is missing ${missing.join(', ')}`);
   }
 });

@@ -6,9 +6,12 @@
  * about a language is derived here.
  */
 
-import { PACKS, PACK_CODES } from './packs.generated.js';
+import { PACKS, PACK_CODES, CORE_CONCEPTS } from './packs.generated.js';
 
 export const codes = PACK_CODES;
+
+/** The concept ids a core pack promises; everything else is the extended set. */
+export const coreConcepts = CORE_CONCEPTS;
 
 export function getPack(code) {
   const normalised = String(code ?? '').trim().toLowerCase();
@@ -22,9 +25,10 @@ export function hasPack(code) {
 /** What a pack can do, in numbers a user can act on. */
 export function coverageOf(pack) {
   const lexicon = Object.keys(pack.lexicon).length;
+  const core = CORE_CONCEPTS.filter((id) => pack.lexicon[id]).length;
   const phrases = Object.keys(pack.phrases).length;
   const numbers = Object.keys(pack.numbers).length;
-  return { lexicon, phrases, numbers, total: lexicon + phrases + numbers };
+  return { lexicon, core, phrases, numbers, total: lexicon + phrases + numbers };
 }
 
 export function summarise(pack) {

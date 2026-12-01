@@ -23,9 +23,11 @@ const names = JSON.parse(await readFile(resolve(LANG_DIR, '_names.json'), 'utf8'
 
 const strict = process.argv.includes('--strict');
 const total = table.concepts.length;
+const coreIds = table.concepts.filter((concept) => (concept.tier ?? 'core') === 'core').map((concept) => concept.id);
 
 const rows = index.languages.map((language) => {
   const concepts = table.concepts.filter((concept) => concept.forms[language.code] || language.code === 'en').length;
+  const core = coreIds.filter((id) => language.code === 'en' || table.concepts.find((concept) => concept.id === id)?.forms[language.code]).length;
   const phrases = table.phrases.filter((phrase) => phrase.forms[language.code] || language.code === 'en').length;
   const numbers = Object.values(table.numbers).filter((row) => row[language.code] || language.code === 'en').length;
   const rule = grammar.languages[language.code];
@@ -35,6 +37,7 @@ const rows = index.languages.map((language) => {
     status: language.status,
     script: language.script,
     concepts,
+    core,
     phrases,
     numbers,
     copula: rule ? (rule.copula === '' ? 'none' : rule.copula) : '—',
@@ -46,19 +49,19 @@ const rows = index.languages.map((language) => {
 const pad = (value, width) => String(value).padEnd(width);
 const right = (value, width) => String(value).padStart(width);
 
-console.log(`${pad('code', 5)}${pad('language', 14)}${pad('status', 9)}${pad('script', 7)}${right('concepts', 9)}${right('phrases', 8)}${right('numbers', 8)}${right('markers', 8)}  copula`);
+console.log(`${pad('code', 5)}${pad('language', 14)}${pad('status', 9)}${pad('script', 7)}${right('core', 7)}${right('all', 9)}${right('phrases', 8)}${right('numbers', 8)}${right('markers', 8)}  copula`);
 for (const row of rows) {
   console.log(
     `${pad(row.code, 5)}${pad(row.name, 14)}${pad(row.status, 9)}${pad(row.script, 7)}` +
-    `${right(`${row.concepts}/${total}`, 9)}${right(row.phrases, 8)}${right(row.numbers, 8)}${right(row.markers, 8)}  ${row.copula}`,
+    `${right(`${row.core}/${coreIds.length}`, 7)}${right(`${row.concepts}/${total}`, 9)}${right(row.phrases, 8)}${right(row.numbers, 8)}${right(row.markers, 8)}  ${row.copula}`,
   );
 }
 
-const gaps = rows.filter((row) => row.status === 'core' && (row.concepts < total || !row.markers));
+const gaps = rows.filter((row) => row.status === 'core' && (row.core < coreIds.length || !row.markers));
 console.log(`\n${rows.length} packs · ${names.people ? Object.keys(names.people).length : 0} names · ${Object.keys(names.places).length} places · grammar for ${Object.keys(grammar.languages).length}`);
 if (gaps.length) {
-  console.log(`core packs with a gap: ${gaps.map((row) => `${row.code} (${row.concepts}/${total})`).join(', ')}`);
+  console.log(`core packs with a gap: ${gaps.map((row) => `${row.code} (${row.core}/${coreIds.length} core)`).join(', ')}`);
   if (strict) process.exit(1);
 } else {
-  console.log('every core pack carries the whole concept space and its case markers');
+  console.log('every core pack carries the core concept set and its case markers');
 }

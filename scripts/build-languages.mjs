@@ -123,6 +123,9 @@ const module = `${banner}
 export const PACKS = ${JSON.stringify(packs, null, 2)};
 
 export const PACK_CODES = ${JSON.stringify(codes)};
+
+/** The concepts every core pack must carry; the rest is the extended vocabulary. */
+export const CORE_CONCEPTS = ${JSON.stringify(table.concepts.filter((concept) => (concept.tier ?? 'core') === 'core').map((concept) => concept.id))};
 `;
 
 await writeFile(resolve(OUT_DIR, 'packs.generated.js'), module, 'utf8');

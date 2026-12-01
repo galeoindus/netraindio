@@ -27,7 +27,7 @@ export const CONSONANTS = [
   'T', 'Th', 'D', 'Dh', 'N',
   't', 'th', 'd', 'dh', 'n',
   'p', 'ph', 'b', 'bh', 'm',
-  'y', 'r', 'l', 'v',
+  'y', 'r', 'l', 'L', 'v',
   'sh', 'S', 's', 'h',
 ];
 
@@ -48,7 +48,7 @@ const TABLE = {
       T: 'ट', Th: 'ठ', D: 'ड', Dh: 'ढ', N: 'ण',
       t: 'त', th: 'थ', d: 'द', dh: 'ध', n: 'न',
       p: 'प', ph: 'फ', b: 'ब', bh: 'भ', m: 'म',
-      y: 'य', r: 'र', l: 'ल', v: 'व',
+      y: 'य', r: 'र', l: 'ल', L: 'ळ', v: 'व',
       sh: 'श', S: 'ष', s: 'स', h: 'ह',
     },
     virama: '्', anusvara: 'ं', candrabindu: 'ँ', visarga: 'ः',
@@ -64,7 +64,7 @@ const TABLE = {
       T: 'ট', Th: 'ঠ', D: 'ড', Dh: 'ঢ', N: 'ণ',
       t: 'ত', th: 'থ', d: 'দ', dh: 'ধ', n: 'ন',
       p: 'প', ph: 'ফ', b: 'ব', bh: 'ভ', m: 'ম',
-      y: 'য', r: 'র', l: 'ল', v: 'ব',
+      y: 'য', r: 'র', l: 'ল', L: 'ল', v: 'ব',
       sh: 'শ', S: 'ষ', s: 'স', h: 'হ',
     },
     virama: '্', anusvara: 'ং', candrabindu: 'ঁ', visarga: 'ঃ',
@@ -80,7 +80,7 @@ const TABLE = {
       T: 'ਟ', Th: 'ਠ', D: 'ਡ', Dh: 'ਢ', N: 'ਣ',
       t: 'ਤ', th: 'ਥ', d: 'ਦ', dh: 'ਧ', n: 'ਨ',
       p: 'ਪ', ph: 'ਫ', b: 'ਬ', bh: 'ਭ', m: 'ਮ',
-      y: 'ਯ', r: 'ਰ', l: 'ਲ', v: 'ਵ',
+      y: 'ਯ', r: 'ਰ', l: 'ਲ', L: 'ਲ਼', v: 'ਵ',
       sh: 'ਸ਼', S: 'ਸ਼', s: 'ਸ', h: 'ਹ',
     },
     virama: '੍', anusvara: 'ੰ', candrabindu: 'ਁ', visarga: 'ਃ',
@@ -96,7 +96,7 @@ const TABLE = {
       T: 'ટ', Th: 'ઠ', D: 'ડ', Dh: 'ઢ', N: 'ણ',
       t: 'ત', th: 'થ', d: 'દ', dh: 'ધ', n: 'ન',
       p: 'પ', ph: 'ફ', b: 'બ', bh: 'ભ', m: 'મ',
-      y: 'ય', r: 'ર', l: 'લ', v: 'વ',
+      y: 'ય', r: 'ર', l: 'લ', L: 'ળ', v: 'વ',
       sh: 'શ', S: 'ષ', s: 'સ', h: 'હ',
     },
     virama: '્', anusvara: 'ં', candrabindu: 'ઁ', visarga: 'ઃ',
@@ -112,7 +112,7 @@ const TABLE = {
       T: 'ଟ', Th: 'ଠ', D: 'ଡ', Dh: 'ଢ', N: 'ଣ',
       t: 'ତ', th: 'ଥ', d: 'ଦ', dh: 'ଧ', n: 'ନ',
       p: 'ପ', ph: 'ଫ', b: 'ବ', bh: 'ଭ', m: 'ମ',
-      y: 'ଯ', r: 'ର', l: 'ଲ', v: 'ଵ',
+      y: 'ଯ', r: 'ର', l: 'ଲ', L: 'ଳ', v: 'ଵ',
       sh: 'ଶ', S: 'ଷ', s: 'ସ', h: 'ହ',
     },
     virama: '୍', anusvara: 'ଂ', candrabindu: 'ଁ', visarga: 'ଃ',
@@ -128,7 +128,7 @@ const TABLE = {
       T: 'ட', Th: 'ட', D: 'ட', Dh: 'ட', N: 'ண',
       t: 'த', th: 'த', d: 'த', dh: 'த', n: 'ந',
       p: 'ப', ph: 'ப', b: 'ப', bh: 'ப', m: 'ம',
-      y: 'ய', r: 'ர', l: 'ல', v: 'வ',
+      y: 'ய', r: 'ர', l: 'ல', L: 'ள', v: 'வ',
       sh: 'ஷ', S: 'ஷ', s: 'ஸ', h: 'ஹ',
     },
     virama: '்', anusvara: 'ம்', candrabindu: '', visarga: 'ஃ',
@@ -143,7 +143,7 @@ const TABLE = {
       T: 'ట', Th: 'ఠ', D: 'డ', Dh: 'ఢ', N: 'ణ',
       t: 'త', th: 'థ', d: 'ద', dh: 'ధ', n: 'న',
       p: 'ప', ph: 'ఫ', b: 'బ', bh: 'భ', m: 'మ',
-      y: 'య', r: 'ర', l: 'ల', v: 'వ',
+      y: 'య', r: 'ర', l: 'ల', L: 'ళ', v: 'వ',
       sh: 'శ', S: 'ష', s: 'స', h: 'హ',
     },
     virama: '్', anusvara: 'ం', candrabindu: 'ఁ', visarga: 'ః',
@@ -158,7 +158,7 @@ const TABLE = {
       T: 'ಟ', Th: 'ಠ', D: 'ಡ', Dh: 'ಢ', N: 'ಣ',
       t: 'ತ', th: 'ಥ', d: 'ದ', dh: 'ಧ', n: 'ನ',
       p: 'ಪ', ph: 'ಫ', b: 'ಬ', bh: 'ಭ', m: 'ಮ',
-      y: 'ಯ', r: 'ರ', l: 'ಲ', v: 'ವ',
+      y: 'ಯ', r: 'ರ', l: 'ಲ', L: 'ಳ', v: 'ವ',
       sh: 'ಶ', S: 'ಷ', s: 'ಸ', h: 'ಹ',
     },
     virama: '್', anusvara: 'ಂ', candrabindu: 'ಁ', visarga: 'ಃ',
@@ -173,7 +173,7 @@ const TABLE = {
       T: 'ട', Th: 'ഠ', D: 'ഡ', Dh: 'ഢ', N: 'ണ',
       t: 'ത', th: 'ഥ', d: 'ദ', dh: 'ധ', n: 'ന',
       p: 'പ', ph: 'ഫ', b: 'ബ', bh: 'ഭ', m: 'മ',
-      y: 'യ', r: 'ര', l: 'ല', v: 'വ',
+      y: 'യ', r: 'ര', l: 'ല', L: 'ള', v: 'വ',
       sh: 'ശ', S: 'ഷ', s: 'സ', h: 'ഹ',
     },
     virama: '്', anusvara: 'ം', candrabindu: '', visarga: 'ഃ',
@@ -193,7 +193,7 @@ const TABLE = {
       T: 'ٹ', Th: 'ٹھ', D: 'ڈ', Dh: 'ڈھ', N: 'ن',
       t: 'ت', th: 'تھ', d: 'د', dh: 'دھ', n: 'ن',
       p: 'پ', ph: 'پھ', b: 'ب', bh: 'بھ', m: 'م',
-      y: 'ی', r: 'ر', l: 'ل', v: 'و',
+      y: 'ی', r: 'ر', l: 'ل', L: 'ل', v: 'و',
       sh: 'ش', S: 'ص', s: 'س', h: 'ہ',
     },
     virama: '', anusvara: 'ں', candrabindu: '', visarga: '',
@@ -203,7 +203,7 @@ const TABLE = {
 /** Scripts this module can write. */
 export const WRITABLE = Object.keys(TABLE);
 
-/** Letters the scheme does not use on their own are read as their nearest sound. */
+/** A capital M marks anusvara, so "tamiLnaaDu" and "siMdhaaniyaa" both read true. */
 const ALIAS = { c: 'k', q: 'k', x: 'ks', w: 'v', f: 'ph', z: 'j' };
 
 /** Longest key first, so "chh" wins over "ch" and "ch" over "c". */
@@ -230,6 +230,11 @@ export function parseRoman(word) {
     if (hit) {
       units.push({ type: VOWELS.includes(hit) ? 'vowel' : 'cons', key: hit });
       i += hit.length;
+      continue;
+    }
+    if (text[i] === 'M') {
+      units.push({ type: 'nasal', key: 'M' });
+      i += 1;
       continue;
     }
     const alias = ALIAS[text[i].toLowerCase()];
@@ -284,6 +289,11 @@ export function toScript(word, script) {
       continue;
     }
 
+    if (unit.type === 'nasal') {
+      out += table.anusvara || 'n';
+      continue;
+    }
+
     out += unit.key;
   }
   return out;
@@ -306,7 +316,7 @@ function reverseIndex(script) {
       // comes back as its unmarked sound (k, not kh).
       if (!index.has(glyph)) index.set(glyph, key);
     }
-    if (table.anusvara) index.set(table.anusvara, 'n');
+    if (table.anusvara) index.set(table.anusvara, 'M');
     if (table.virama) index.set(table.virama, '');
     if (table.candrabindu) index.set(table.candrabindu, 'n');
   }
