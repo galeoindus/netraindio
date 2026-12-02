@@ -4,8 +4,9 @@ This repository is maintained by a scheduled agent (Amigo) that runs unattended
 every second day at **13:00 IST**. Each run starts four review sub-agents in
 parallel, puts their combined work through the local gate, lands it as one
 commit on `main`, watches the CI run that commit starts, tends the GitHub side
-of the repository, and reports by email. This file is the contract it follows,
-so a human can check any change it made against the rule it claims to obey.
+of the repository, reads Search Console, and reports in the chat. This file is
+the contract it follows, so a human can check any change it made against the
+rule it claims to obey.
 
 ## The loop
 
@@ -95,10 +96,19 @@ instead of claiming the inbox is clear.
 - Bump a dependency major without a passing full suite and a note in the body.
 - Add a runtime dependency to the Worker bundle; zero dependencies is the point.
 - Hand-edit a generated pack instead of regenerating it.
+## Google Search Console
+
+This repository publishes a Worker and has no Search Console property, so there
+is nothing to read there. If a property is registered for it later, the rules
+below apply unchanged: indexing and sitemap state are read each run, a crawl
+problem is reproduced locally, and the fix lands in this repository rather than
+in a Search Console setting.
+
 
 ## The report
 
-Every run ends with one email to the owner, in English:
+The run reports in the chat where the owner asked for it, in Hindi. It sends no
+report email: the owner's inbox is watched, not written to.
 
 | Section | Content |
 |---|---|
@@ -106,14 +116,33 @@ Every run ends with one email to the owner, in English:
 | Findings | every finding, kept or dropped, and why |
 | Checks | each gate above, pass or fail |
 | GitHub | what was done on issues, pull requests, branches and mentions |
+| Search Console | indexing and sitemap state, and what was fixed because of it |
+| Inbox | what was answered, and what was left for the owner |
 | Next | what it deliberately left for the next run |
-| Accounts | one line each for Gmail, Sentry, Search Console, Analytics, Calendar, Drive — status only, never credentials |
 
-A run that found nothing still sends the report. Silence is indistinguishable
-from a broken schedule.
+A run that found nothing still reports. Silence is indistinguishable from a
+broken schedule.
+
+## The inbox: answer, never broadcast
+
+The agent keeps an eye on the owner's Gmail. When a message needs an answer it
+replies from the owner's own address, and the reply must fit the message it
+answers:
+
+- written in the language the message was written in, at its level of detail —
+  a Hindi enquiry gets Hindi, a terse notice gets a short answer;
+- accurate: only facts it can verify from the repository, the run log or the
+  message itself, with the reference (commit, run id, advisory, URL);
+- nothing the owner would not send: no credentials, no personal data, no prices
+  or commitments, no legal, medical or financial statement, nothing rude,
+  defamatory or misleading, and nothing that puts words in the owner's mouth
+  about a decision he has not made.
+
+Money, invoices, refunds, contracts, legal, medical, tax, complaints and
+anything personal are drafted and left for the owner — never sent.
 
 ## Language
 
-Everything this agent writes is in English: commit messages, the report email,
-the briefings and this document. Code, commands, file names and workflow names
-are English in any case.
+Commit messages, this document, code and workflow names are English. The chat
+report is Hindi, because that is where the owner reads it. An email reply is in
+the language of the email it answers.
