@@ -145,6 +145,38 @@ facts it can verify, states that the decision is his, and commits him to
 nothing. The chat report then names that message, so he knows a decision is
 waiting on him — but the reply itself has already gone out.
 
+## Connected accounts
+
+Every connected account is read once a day, in the daily run:
+
+| Account | What is read |
+|---|---|
+| Gmail | unread and important mail, anything that looks like a real problem, and mail that needs an answer |
+| Google Search Console | indexing state of the pages that matter, sitemap submitted/indexed/errors/warnings, and clicks, impressions, CTR and position for the top queries |
+| Google Analytics | sessions, users and top pages for the last 7 days, and which way the line is going |
+| Google BigQuery | whether the datasets are reachable, and any query needed for a number the other accounts only summarise |
+| Sentry | new and unresolved issues, and anything that got worse |
+| Linear | open issues assigned to the owner, and anything overdue |
+| Google Calendar | the next 7 days, and a meeting with no agenda or a clash |
+| Google Tasks | open items, and anything past its date |
+| Google Drive, Docs, Sheets, Slides | what changed in the last two days, and anything shared with someone new |
+| Google Meet | meetings in the next 7 days that were created or changed |
+| Figma, Canva, Excalidraw | recent files, and anything untouched for a long time |
+| GitHub | CI state of the repositories, open issues, pull requests, branches, mentions |
+
+Read only, with one exception. The run creates and changes nothing in Calendar,
+Tasks, Linear, Docs, Sheets, Slides or Drive: no event, no task, no issue, no
+file, no edit. A finding that would need one of those is named in the report and
+left for the owner.
+
+The exception is Search Console, where a site's own health is administered:
+after a crawl defect is fixed in this repository the run resubmits the sitemap,
+and if a live site has no property at all it registers the property so the next
+run has something to read. Both actions are named in the report.
+
+An account with no data gets one line saying so, never a section of guesses, and
+a number is only reported if a tool returned it.
+
 ## Language
 
 Commit messages, this document, code and workflow names are English. The chat
