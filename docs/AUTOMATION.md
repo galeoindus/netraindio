@@ -117,7 +117,7 @@ report email: the owner's inbox is watched, not written to.
 | Checks | each gate above, pass or fail |
 | GitHub | what was done on issues, pull requests, branches and mentions |
 | Search Console | indexing and sitemap state, and what was fixed because of it |
-| Inbox | what was answered, and what was left for the owner |
+| Inbox | what was answered and to whom, and anything still waiting on his decision |
 | Next | what it deliberately left for the next run |
 
 A run that found nothing still reports. Silence is indistinguishable from a
@@ -138,8 +138,12 @@ answers:
   defamatory or misleading, and nothing that puts words in the owner's mouth
   about a decision he has not made.
 
-Money, invoices, refunds, contracts, legal, medical, tax, complaints and
-anything personal are drafted and left for the owner — never sent.
+There is no draft queue. A message that needs an answer gets one, and nothing
+is left parked for the owner to finish. Where the answer genuinely depends on a
+decision only he can make, the reply says so in its own words: it gives the
+facts it can verify, states that the decision is his, and commits him to
+nothing. The chat report then names that message, so he knows a decision is
+waiting on him — but the reply itself has already gone out.
 
 ## Language
 
