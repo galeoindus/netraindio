@@ -691,7 +691,7 @@ async function boot() {
   }
   const core = state.languages.filter((language) => language.status === 'core').length;
   const words = state.languages.reduce((sum, language) => sum + language.stats.lexicon, 0);
-  $('foot-stats').textContent = `${state.languages.length} packs · ${core} core · ${words.toLocaleString('en-IN')} concept forms · engine 4.3.1`;
+  $('foot-stats').textContent = `${state.languages.length} packs · ${core} core · ${words.toLocaleString('en-IN')} concept forms · engine 4.4.0`;
   setStatus(`${state.languages.length} packs · local engine ready`, 'live');
 
   const english = state.languages.find((language) => language.code === 'en');

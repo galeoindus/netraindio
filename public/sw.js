@@ -1,5 +1,5 @@
 /* Offline app shell and first-party browser engine; pack JSON is cached on demand. */
-const CACHE_NAME = 'netraindio-v4.3.1';
+const CACHE_NAME = 'netraindio-v4.4.0';
 const SHELL = [
   '/', '/index.html', '/styles.css', '/app.js', '/manifest.webmanifest', '/sw.js',
   '/engine/nlp/script.js', '/engine/nlp/text.js', '/engine/nlp/translit.js', '/engine/nlp/identify.js', '/engine/nlp/names.js',
