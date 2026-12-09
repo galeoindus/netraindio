@@ -56,7 +56,7 @@ curl -s https://<your-host>/packs/hi.json
 curl -s https://<your-host>/api/agent/capabilities
 ```
 
-The health response identifies the engine as `netraindio/4.3.0` and reports the 35 independent language assets. The manifest records every pack's URL, byte size, SHA-256 checksum, language status and per-file size validation.
+The health response identifies the engine as `netraindio/4.3.1` and reports the 35 independent language assets. The manifest records every pack's URL, byte size, SHA-256 checksum, language status and per-file size validation.
 
 ## Rollback
 
