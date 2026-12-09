@@ -14,8 +14,21 @@
   "stats": {
     "lexicon": 86,
     "phrases": 8,
-    "numbers": 11
+    "numbers": 11,
+    "signals": 10
   },
+  "signals": [
+    "yang",
+    "dan",
+    "di",
+    "ini",
+    "itu",
+    "tidak",
+    "untuk",
+    "dengan",
+    "adalah",
+    "karena"
+  ],
   "pos": {
     "i": "pron",
     "you": "pron",

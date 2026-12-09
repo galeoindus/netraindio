@@ -14,8 +14,10 @@
   "stats": {
     "lexicon": 0,
     "phrases": 0,
-    "numbers": 0
+    "numbers": 0,
+    "signals": 0
   },
+  "signals": [],
   "pos": {},
   "grammar": null,
   "lexicon": {},

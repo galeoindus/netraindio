@@ -46,6 +46,8 @@ test('catalogue questions list the packs', () => {
   const answer = understand('which languages do you have');
   assert.equal(answer.intent, 'languages');
   assert.match(answer.reply, /35 language packs/);
+  assert.match(answer.reply, /Templates awaiting native-speaker vocabulary/);
+  assert.match(answer.reply, /no external translation API/i);
   assert.equal(answer.data.languages.length, 35);
 });
 
@@ -64,7 +66,8 @@ test('a target is asked for when it is missing', () => {
 test('empty and unrecognised input get help, never a crash', () => {
   assert.equal(understand('').intent, 'empty');
   assert.ok(['help', 'translate', 'greeting'].includes(understand('xyzzy').intent));
-  assert.match(understand('help me').reply, /22 scheduled Indian languages/);
+  assert.match(understand('help me').reply, /35 language packs/);
+  assert.match(understand('help me').reply, /six are still templates/);
 });
 
 test('the catalogue counts what is installed', () => {

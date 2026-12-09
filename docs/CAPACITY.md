@@ -1,49 +1,67 @@
-# How much language data fits in 1 GB — and in 10 GB
+# Cloudflare capacity and language-pack sizing
 
-You asked what can be stored inside 1 GB or 10 GB. Here is the arithmetic for this repository, measured, not estimated.
+This project deliberately keeps its language data compact. A language pack is a data
+unit, not a reservation that must be padded to fill a hosting limit.
 
-## What the repository holds today
+## The limits that apply
 
-| File | Bytes | What is in it |
-|---|---|---|
-| `languages/_concepts.json` | 174 KB | 307 concepts × 4,912 language cells |
-| `languages/_names.json` | 25 KB | 214 people + 140 places |
-| `languages/_grammar.json` | 6 KB | copula and case markers, 29 languages |
-| `languages/<code>.json` (35 packs) | 378 KB | the same data, one file per language |
-| `src/languages/packs.generated.js` | 401 KB | what the runtime imports |
-| `dist/worker.js` (whole site) | 317 KB | engine + data + interface, one file |
+The old 3 MB Free / 10 MB paid Worker-size figures are obsolete. Cloudflare's current
+Workers limits list a **64 MiB uncompressed Worker script size**. The limit applies to
+the complete deployed Worker bundle, not to each language independently. Cloudflare
+Pages separately documents a **25 MiB maximum for one static asset**.
 
-So the entire translating system — 307 concepts in 16 Indian languages plus 12 world languages, 29 phrases, 29 numbers, 354 names, grammar for 29 languages — is **under 400 KB**. A single photograph is larger.
+- Workers limits: <https://developers.cloudflare.com/workers/platform/limits/>
+- Pages limits: <https://developers.cloudflare.com/pages/platform/limits/>
 
-## The cost of one cell
+The build now checks both constraints before it can produce a deployment directory:
 
-4,912 cells occupy 174,199 bytes: **about 35 bytes per translated word**. Indic scripts are three bytes per character in UTF-8, and a typical entry is `"water":"पानी"` plus its share of the JSON punctuation.
+- `scripts/build-worker.mjs` measures the UTF-8 byte count of the complete Worker bundle
+  and fails above 64 MiB.
+- `scripts/build-pages.mjs` fails if any static file exceeds 25 MiB and rechecks the
+  `_worker.js` bundle before writing it.
 
-That gives a straight answer to your question:
+These checks are safety rails. They do not mean every language should consume 64 MiB.
+Filling a pack with duplicated words, guessed translations or padding would make the
+site slower and lower quality without adding useful language coverage.
 
-| Budget | Cells that fit | Concepts across 16 languages | Across 35 languages |
-|---|---|---|---|
-| 1 MB | ~30,000 | ~1,900 | ~860 |
-| 10 MB | ~300,000 | ~19,000 | ~8,600 |
-| 1 GB | ~30 million | ~1.9 million | ~860,000 |
-| 10 GB | ~300 million | ~19 million | ~8.6 million |
+## What the repository currently ships
 
-## Why 1 GB is not the constraint
+- 35 language packs total.
+- 15 `core` packs and 14 `partial` packs contain vocabulary.
+- 6 `template` packs currently have no concept vocabulary; they provide metadata and
+  a place for native-speaker contributions, not full translation coverage.
+- The shared concept table has 307 concepts. Pack-specific phrase, number, grammar,
+  variant and language-identification data are stored alongside the pack.
 
-Two limits matter more than disk:
+Each generated `languages/<code>.json` is independently inspectable. The complete
+runtime pack can also be fetched from `/api/language/<code>?full=1`. The default
+`/api/language/<code>` response stays small and returns a summary/sample.
 
-1. **The runtime.** A Cloudflare Worker may carry 3 MB of script on the free plan and 10 MB compressed on the paid plan. 1 GB of lexicon cannot travel in the bundle, whatever the disk allows. A lexicon that big has to be sharded — one file per language, fetched when a language is chosen — and the compact core stays in the bundle. The build already separates the two: `CORE_CONCEPTS` in `packs.generated.js` is the set every core pack must carry, and everything else is the extended tier that a shard can serve.
-2. **Verification.** Every cell is a claim that *this* is the right word in *that* language. The reason this repository has 307 concepts and not 19,000 is not storage — it is that each one was written down deliberately, and a wrong cell is worse than a missing one. A 1 GB lexicon is roughly 30 million such claims. That is not a build problem, it is a staffing problem: native speakers, per language, checking cells.
+## Why language size is not the quality measure
 
-So the honest answer is: **the structure now scales to 10 GB; the vocabulary does not fill it yet, and should not pretend to.** The system reports every gap instead of inventing a form, which is what makes a large table safe to grow into.
+A 64 MiB file full of arbitrary strings is not a translation model. Each lexicon entry
+must map to the right concept; grammatical rules must be correct; and common forms,
+inflections, phrases and regional variants must be tested with fluent speakers. The
+engine therefore reports missing vocabulary rather than creating forms from a related
+language or guessing at an unknown word.
 
-## What the next step would look like
+The current engine is a local dictionary-and-rules translator, not a neural model. It
+can be improved in layers without introducing a vendor API:
 
-When the extended vocabulary outgrows the bundle:
+1. Add reviewed entries to `languages/_concepts.json` and phrases to the phrase table.
+2. Add language-specific grammar, morphology and inflection rules only when supported
+   by examples and native-speaker review.
+3. Expand the source-language signal lists in `languages/_signals.json`; these signals
+   aid language identification only and are not treated as translation words.
+4. Add corpus-based regression tests for each language and each important language pair.
+5. If broad free-text translation is needed, train and bundle a model locally. Model
+   weights, runtime memory, CPU time and license constraints then become the real
+   sizing questions; a JSON dictionary is not a substitute for that model.
 
-1. `scripts/build-languages.mjs` writes `languages/<code>.json` (already), plus `public/lexicon/<code>.json` holding only the extended tier.
-2. The Worker keeps the core tier and answers from it; `/api/lexicon/:code` serves the shard.
-3. The browser fetches one shard when a target language is chosen, caches it, and the engine swaps it in — the same interface, one more data source.
-4. `npm run audit` reports core and extended coverage separately, so a shard that is only half-filled is visible before it ships.
+## Performance strategy
 
-That is a change of two files and one route, because the data model already separates "what every pack promises" from "what it has grown to include".
+The Worker is a single prebuilt module with generated language data. Per-language
+reverse indexes and CJK segmentation tries are built lazily and cached in the Worker
+isolate. The engine makes no external network request while translating. Keep the
+lexicon and grammar data inside the pack; do not fetch third-party language files at
+request time.

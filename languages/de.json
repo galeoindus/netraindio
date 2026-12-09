@@ -14,8 +14,21 @@
   "stats": {
     "lexicon": 86,
     "phrases": 8,
-    "numbers": 11
+    "numbers": 11,
+    "signals": 10
   },
+  "signals": [
+    "der",
+    "die",
+    "das",
+    "und",
+    "nicht",
+    "mit",
+    "für",
+    "ist",
+    "sind",
+    "weil"
+  ],
   "pos": {
     "i": "pron",
     "you": "pron",

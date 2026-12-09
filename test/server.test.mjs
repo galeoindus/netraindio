@@ -115,3 +115,14 @@ test('a body over the limit is refused, and a payload naming the sentinel is not
   assert.equal(named.status, 200);
   assert.equal((await named.json()).ok, true);
 });
+
+
+test('a complete language pack can be fetched independently', async () => {
+  const response = await handleApi(new Request('https://example.test/api/language/hi?full=1'), app);
+  assert.equal(response.status, 200);
+  const data = await response.json();
+  assert.equal(data.code, 'hi');
+  assert.ok(data.lexicon.water);
+  assert.ok(data.grammar);
+  assert.ok(Array.isArray(data.signals));
+});

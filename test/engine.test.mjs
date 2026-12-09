@@ -112,3 +112,21 @@ test('the trace explains every step it took', () => {
   const steps = result.trace.map((step) => step.step);
   assert.deepEqual(steps, ['detect', 'analyse', 'grammar', 'transfer', 'reorder', 'render']);
 });
+
+
+test('unspaced Chinese text is segmented and translated from its own pack', () => {
+  const result = translate('我喝水', { to: 'en' });
+  assert.equal(result.source.code, 'zh');
+  assert.equal(result.output, 'I drink water');
+  assert.equal(result.coverage, 1);
+  assert.equal(result.unknown.length, 0);
+});
+
+test('unspaced Japanese text skips grammatical particles in coverage', () => {
+  const result = translate('私は水を飲む', { to: 'en' });
+  assert.equal(result.source.code, 'ja');
+  assert.equal(result.output, 'I drink water');
+  assert.equal(result.coverage, 1);
+  assert.equal(result.total, 3);
+  assert.equal(result.unknown.length, 0);
+});

@@ -4,7 +4,8 @@
  *   POST /api/translate      { text, from?, to }        the engine
  *   POST /api/ask            { text }                   plain-language request
  *   GET  /api/languages                                 every pack, with coverage
- *   GET  /api/language/:code                            one pack
+ *   GET  /api/language/:code                            pack summary and sample
+ *   GET  /api/language/:code?full=1                     complete self-contained pack
  *   GET  /api/lookup?term=water&to=ta                    dictionary lookup
  *   GET  /api/concepts                                  the shared concept space
  *   GET  /api/health                                    counters and build facts
@@ -104,7 +105,7 @@ export async function handleApi(request, app) {
     if (url.pathname === '/api/health') {
       return json({
         ok: true,
-        engine: 'netraindio/4.0',
+        engine: 'netraindio/4.1',
         kind: 'translator',
         startedAt: app.started,
         catalogue: catalogue(),
@@ -143,6 +144,13 @@ export async function handleApi(request, app) {
       const code = decodeURIComponent(url.pathname.slice('/api/language/'.length)).slice(0, 8);
       const pack = getPack(code);
       if (!pack) return json({ error: `No pack for "${code}".` }, 404);
+      if (url.searchParams.get('full') === '1') {
+        return json({
+          ...pack,
+          downloadable: true,
+          note: 'Complete pack for offline inspection/export. Runtime updates still require rebuilding and deploying the application.',
+        });
+      }
       return json({
         ...summarise(pack),
         numbers: pack.numbers,

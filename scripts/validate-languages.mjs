@@ -49,6 +49,27 @@ const isAsciiLetter = (cp) => (cp >= 0x41 && cp <= 0x5a) || (cp >= 0x61 && cp <=
 
 const index = JSON.parse(await readFile(resolve(LANG_DIR, '_index.json'), 'utf8'));
 const table = JSON.parse(await readFile(resolve(LANG_DIR, '_concepts.json'), 'utf8'));
+const world = JSON.parse(await readFile(resolve(LANG_DIR, '_world.json'), 'utf8'));
+const signals = JSON.parse(await readFile(resolve(LANG_DIR, '_signals.json'), 'utf8'));
+
+// The build merges world-language seed forms before generating the packs. Validate
+// the same merged data here, or the validator would report real packs as empty.
+for (const concept of table.concepts) {
+  for (const [code, block] of Object.entries(world.languages)) {
+    const form = block.forms?.[concept.id];
+    if (form && !concept.forms[code]) concept.forms[code] = form;
+  }
+}
+for (const [code, row] of Object.entries(world.languages)) {
+  for (const [digit, form] of Object.entries(row.numbers ?? {})) {
+    if (!table.numbers[digit]) table.numbers[digit] = {};
+    if (!table.numbers[digit][code]) table.numbers[digit][code] = form;
+  }
+  for (const [english, form] of Object.entries(row.phrases ?? {})) {
+    const phrase = table.phrases.find((item) => item.en === english);
+    if (phrase && !phrase.forms[code]) phrase.forms[code] = form;
+  }
+}
 const names = JSON.parse(await readFile(resolve(LANG_DIR, '_names.json'), 'utf8'));
 const grammar = JSON.parse(await readFile(resolve(LANG_DIR, '_grammar.json'), 'utf8'));
 
@@ -63,6 +84,29 @@ for (const meta of index.languages) {
   }
   if (!RANGES[meta.script]) errors.push(`${meta.code}: unknown script "${meta.script}"`);
   if (!['core', 'partial', 'template'].includes(meta.status)) errors.push(`${meta.code}: bad status "${meta.status}"`);
+}
+
+// Language-identification signals must be in the writing system they claim to identify.
+for (const [code, entries] of Object.entries(signals.languages ?? {})) {
+  const meta = index.languages.find((language) => language.code === code);
+  if (!meta) {
+    errors.push(`signals: unknown language "${code}"`);
+    continue;
+  }
+  if (!Array.isArray(entries)) {
+    errors.push(`signals: ${code} must be an array`);
+    continue;
+  }
+  const seen = new Set();
+  for (const signal of entries) {
+    if (typeof signal !== 'string' || !signal.trim()) {
+      errors.push(`signals: ${code} has an empty or non-string entry`);
+      continue;
+    }
+    if (seen.has(signal)) errors.push(`signals: ${code} repeats "${signal}"`);
+    seen.add(signal);
+    checkScript(code, meta.script, 'language signal', signal);
+  }
 }
 
 // A surface form must sit in the script the language declares.
@@ -174,6 +218,8 @@ for (const meta of index.languages) {
     continue;
   }
   if (pack.name !== meta.name) errors.push(`${meta.code}: pack name drifted from the index`);
+  const expectedSignals = signals.languages?.[meta.code] ?? [];
+  if (JSON.stringify(pack.signals ?? []) !== JSON.stringify(expectedSignals)) errors.push(`${meta.code}: generated language signals drifted — run npm run languages`);
   const expectedLexicon = table.concepts.filter((concept) => concept.forms[meta.code] ?? meta.code === 'en').length;
   if (Object.keys(pack.lexicon).length !== expectedLexicon) {
     warnings.push(`${meta.code}: pack has ${Object.keys(pack.lexicon).length} concepts, table has ${expectedLexicon} — run npm run languages`);

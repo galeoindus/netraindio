@@ -14,8 +14,21 @@
   "stats": {
     "lexicon": 86,
     "phrases": 8,
-    "numbers": 11
+    "numbers": 11,
+    "signals": 10
   },
+  "signals": [
+    "ve",
+    "bir",
+    "bu",
+    "değil",
+    "için",
+    "ben",
+    "sen",
+    "ile",
+    "çok",
+    "ama"
+  ],
   "pos": {
     "i": "pron",
     "you": "pron",

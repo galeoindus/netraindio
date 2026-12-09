@@ -1,6 +1,6 @@
 # What I read, and what I built from it
 
-Four open-source translation projects were read as design references. Nothing was copied: no code, no data file, no dictionary. Each section names the idea, then says where — or whether — it appears in this repository, in my own implementation.
+Open-source translation systems were studied as design references, including rule-based MT, offline model packaging, self-hosted APIs, Indic preprocessing and browser-side neural inference. Nothing was copied: no code, no data file, no dictionary. Each section separates a design idea from what this repository actually implements.
 
 | Project | What it is | Read for |
 |---|---|---|
@@ -52,6 +52,21 @@ Where that lives here:
 
 What I did **not** take: their model, their tokenizer, their corpora, their library, or their training procedure. Nothing here is trained; every form is data a person wrote down.
 
+
+## 5. Bergamot — local neural translation in the browser
+
+Bergamot is a browser-oriented machine-translation project built around Marian models
+and WebAssembly. It demonstrates that browser-side translation can avoid a remote
+translation API, but it still needs substantial trained model files and an inference
+runtime; the absence of an API does not mean the system has no model dependency or
+language-data cost.
+
+Where that is relevant here: it is a research path for a future, independently trained
+local model tier. It is not part of this release. This repository remains a plain
+JavaScript dictionary-and-rules engine with zero runtime package dependencies.
+
+What I did **not** take: Bergamot's runtime, model weights, training code or model format.
+
 ## The one idea none of them gave me
 
 Every project above decides what to do with a **name** by falling back to "keep the source spelling". That is the defect this repository started with: `Bhola` left in Latin script inside a Hindi sentence. The fix — a gazetteer of one roman spelling per name, rewritten into every installed script, with native forms where a transliteration would be wrong — is in `languages/_names.json`, `src/nlp/names.js` and `src/nlp/translit.js`, and it is the part I would keep if I could keep only one.
@@ -60,6 +75,9 @@ Every project above decides what to do with a **name** by falling back to "keep 
 
 - Apertium: *Apertium system architecture* and *A long introduction to transfer rules* (wiki.apertium.org), and the engine overview at apertium.github.io.
 - IndicTrans2: *Towards High-Quality and Accessible Machine Translation Models for all 22 Scheduled Indian Languages* (arXiv:2305.16307).
-- Argos Translate and LibreTranslate: their public repositories and documentation.
+- Argos Translate: <https://github.com/argosopentech/argos-translate> — offline model packages.
+- LibreTranslate: <https://github.com/LibreTranslate/LibreTranslate> — self-hosted API surface.
+- Bergamot: <https://github.com/browsermt/bergamot> — browser-side neural inference.
+
 
 Read for design, quoted nowhere. Every line in this repository was written for it.

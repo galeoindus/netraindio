@@ -7,7 +7,7 @@
  * Workers answers /api/* here, and static files fall through to env.ASSETS.
  */
 
-import { mkdir, readFile, writeFile, readdir, copyFile, unlink } from 'node:fs/promises';
+import { mkdir, readFile, writeFile, readdir, copyFile, unlink, stat } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
@@ -15,6 +15,8 @@ import { execFileSync } from 'node:child_process';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = resolve(ROOT, 'dist');
 const PUBLIC = resolve(ROOT, 'public');
+const MAX_PAGES_ASSET_BYTES = 25 * 1024 * 1024;
+const MAX_WORKER_BYTES = 64 * 1024 * 1024;
 
 // 1. Regenerate the packs from the concept table, so a deploy can never ship stale data.
 execFileSync(process.execPath, [resolve(ROOT, 'scripts/build-languages.mjs')], { stdio: 'inherit' });
@@ -26,10 +28,19 @@ execFileSync(process.execPath, [resolve(ROOT, 'scripts/build-worker.mjs')], { st
 await mkdir(DIST, { recursive: true });
 for (const file of await readdir(PUBLIC)) {
   if (file.endsWith('.map')) continue;
-  await copyFile(join(PUBLIC, file), join(DIST, file));
+  const source = join(PUBLIC, file);
+  const { size } = await stat(source);
+  if (size > MAX_PAGES_ASSET_BYTES) {
+    throw new Error(`Pages asset ${file} is ${(size / 1024 / 1024).toFixed(2)} MiB; maximum per static asset is 25 MiB.`);
+  }
+  await copyFile(source, join(DIST, file));
 }
 
 const bundle = await readFile(join(DIST, 'worker.js'), 'utf8');
+const bundleBytes = Buffer.byteLength(bundle, 'utf8');
+if (bundleBytes > MAX_WORKER_BYTES) {
+  throw new Error(`Pages _worker.js is ${(bundleBytes / 1024 / 1024).toFixed(2)} MiB; Worker bundle guard is 64 MiB uncompressed.`);
+}
 await writeFile(join(DIST, '_worker.js'), bundle, 'utf8');
 // The bundle is the worker, not a download: it must not also sit at /worker.js.
 await unlink(join(DIST, 'worker.js'));
@@ -49,4 +60,4 @@ font-family:system-ui,sans-serif;text-align:center;padding:24px}a{color:#e0976d}
   'utf8',
 );
 
-console.log('dist/ ready for Pages: index.html, _worker.js, 404.html and the rest (no raw bundle served)');
+console.log(`dist/ ready for Pages: ${((await stat(join(DIST, '_worker.js'))).size / 1024 / 1024).toFixed(3)} MiB worker + static assets (each ≤25 MiB)`);

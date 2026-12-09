@@ -75,6 +75,117 @@ export function tokenize(text) {
   return tokens;
 }
 
+
+/**
+ * A canonical comparison key for dictionary matching. NFKC folds presentation
+ * variants (notably Arabic forms); the explicit mark removal makes unvowelled and
+ * vocalised Arabic input compare consistently without changing displayed text.
+ */
+export function lookupKey(text) {
+  return normalize(text)
+    .normalize('NFKC')
+    .toLowerCase()
+    .replace(/[\u064b-\u065f\u0670\u06d6-\u06ed\u0640]/gu, '');
+}
+
+const CJK_CHAR = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u;
+const noSpaceSegmenters = new Map();
+
+function segmenterFor(pack) {
+  if (noSpaceSegmenters.has(pack.code)) return noSpaceSegmenters.get(pack.code);
+  const root = { next: new Map(), terminal: false };
+  const forms = [
+    ...Object.values(pack.lexicon ?? {}),
+    ...Object.values(pack.phrases ?? {}),
+    ...Object.values(pack.numbers ?? {}),
+    ...Object.values(pack.variants ?? {}).flat(),
+    pack.grammar?.copula,
+    ...Object.keys(pack.grammar?.sourceParticles ?? {}),
+  ].filter((form) => typeof form === 'string' && form && !/\s/u.test(form));
+
+  for (const form of forms) {
+    const chars = [...lookupKey(form)];
+    if (!chars.length) continue;
+    let node = root;
+    for (const char of chars) {
+      if (!node.next.has(char)) node.next.set(char, { next: new Map(), terminal: false });
+      node = node.next.get(char);
+    }
+    node.terminal = true;
+  }
+  noSpaceSegmenters.set(pack.code, root);
+  return root;
+}
+
+function hasMatchAt(chars, start, root) {
+  let node = root;
+  for (let index = start; index < chars.length; index += 1) {
+    node = node.next.get(lookupKey(chars[index]));
+    if (!node) return false;
+    if (node.terminal) return true;
+  }
+  return false;
+}
+
+function longestMatch(chars, start, root) {
+  let node = root;
+  let best = -1;
+  for (let index = start; index < chars.length; index += 1) {
+    node = node.next.get(lookupKey(chars[index]));
+    if (!node) break;
+    if (node.terminal) best = index + 1;
+  }
+  return best;
+}
+
+/**
+ * Split Chinese/Japanese text with a dictionary-aware longest match. Generic Unicode
+ * tokenisation treats a whole no-space sentence as one word; that makes both language
+ * identification and translation fail even when every word is already in the pack.
+ * Unknown runs are preserved as one unit instead of being guessed character by char.
+ */
+export function tokenizeForPack(text, pack) {
+  const base = tokenize(text);
+  if (!pack || !['Hans', 'Jpan'].includes(pack.script)) return base;
+  const trie = segmenterFor(pack);
+  const out = [];
+
+  for (const token of base) {
+    if (token.type !== 'word' || !CJK_CHAR.test(token.surface)) {
+      out.push(token);
+      continue;
+    }
+
+    const chars = [...token.surface];
+    let cursor = 0;
+    while (cursor < chars.length) {
+      if (!CJK_CHAR.test(chars[cursor])) {
+        const start = cursor;
+        cursor += 1;
+        while (cursor < chars.length && !CJK_CHAR.test(chars[cursor])) cursor += 1;
+        const surface = chars.slice(start, cursor).join('');
+        out.push({ type: 'word', surface, lower: surface.toLowerCase(), start: token.start + start, end: token.start + cursor });
+        continue;
+      }
+
+      const matchedEnd = longestMatch(chars, cursor, trie);
+      if (matchedEnd > cursor) {
+        const surface = chars.slice(cursor, matchedEnd).join('');
+        out.push({ type: 'word', surface, lower: lookupKey(surface), start: token.start + cursor, end: token.start + matchedEnd });
+        cursor = matchedEnd;
+        continue;
+      }
+
+      const start = cursor;
+      cursor += 1;
+      while (cursor < chars.length && CJK_CHAR.test(chars[cursor]) && !hasMatchAt(chars, cursor, trie)) cursor += 1;
+      const surface = chars.slice(start, cursor).join('');
+      out.push({ type: 'word', surface, lower: lookupKey(surface), start: token.start + start, end: token.start + cursor });
+    }
+  }
+  return out;
+}
+
 function punctuation(chunk, offset) {
   const out = [];
   for (let i = 0; i < chunk.length; i += 1) {

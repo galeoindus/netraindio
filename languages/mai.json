@@ -14,8 +14,19 @@
   "stats": {
     "lexicon": 307,
     "phrases": 8,
-    "numbers": 11
+    "numbers": 11,
+    "signals": 8
   },
+  "signals": [
+    "अछि",
+    "नहि",
+    "हमर",
+    "अहाँ",
+    "किएक",
+    "कतय",
+    "आब",
+    "मुदा"
+  ],
   "pos": {
     "i": "pron",
     "you": "pron",

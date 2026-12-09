@@ -1,13 +1,12 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="system">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>netraindio — translate between 35 languages</title>
-<meta name="description" content="netraindio translates between 22 Indian languages and 12 world languages using language packs that ship with the site. No API key, no per-request cost, and every step of the pipeline is visible." />
+<title>netraindio — 35 language packs, offline-first translator</title>
+<meta name="description" content="netraindio is an offline-first dictionary-and-rules translator with 35 language packs: 29 populated packs and six templates. It flags uncertain language detection and shows missing words." />
 <meta name="theme-color" content="#0d0c0b" />
 <meta name="msvalidate.01" content="4639DD412ABA73E6E1F03C91C3FED52C" />
-<meta name="google-site-verification" content="vx-SPrX576HQHzdPve8olT2NBU5I4eBHy7rnqO-1dfk" />
 <link rel="manifest" href="/manifest.webmanifest" />
 <link rel="icon" href="/favicon.ico" sizes="any" />
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
@@ -15,8 +14,8 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="netraindio" />
-<meta property="og:title" content="netraindio — translate between 35 languages" />
-<meta property="og:description" content="Its own language packs, its own engine, on your own site. No API key, no per-request cost, and every step of the pipeline is visible." />
+<meta property="og:title" content="netraindio — 35 language packs, offline-first translator" />
+<meta property="og:description" content="A self-hosted dictionary-and-rules translator with local language packs, visible coverage and no runtime translation API." />
 <meta property="og:url" content="https://netraindio.pages.dev/" />
 <meta property="og:image" content="https://netraindio.pages.dev/og-image.png" />
 <meta property="og:image:type" content="image/png" />
@@ -24,8 +23,8 @@
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="The netraindio mark: an A and a 文 on a blue-to-purple tile." />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="netraindio — translate between 35 languages" />
-<meta name="twitter:description" content="Its own language packs, its own engine, on your own site. No API key, no per-request cost, and every step of the pipeline is visible." />
+<meta name="twitter:title" content="netraindio — 35 language packs, offline-first translator" />
+<meta name="twitter:description" content="A self-hosted dictionary-and-rules translator with local language packs, visible coverage and no runtime translation API." />
 <meta name="twitter:image" content="https://netraindio.pages.dev/og-image.png" />
 <meta name="twitter:image:alt" content="The netraindio mark: an A and a 文 on a blue-to-purple tile." />
 <link rel="stylesheet" href="/styles.css" />
@@ -44,7 +43,7 @@
   </div>
   <div class="topbar-right">
     <a class="chip" id="packs-chip" href="#packs">packs</a>
-    <button class="icon-btn" id="theme-btn" type="button" aria-label="Toggle theme" title="Light / dark">◐</button>
+    <button class="icon-btn" id="theme-btn" type="button" aria-label="Theme: system" title="Cycle system, dark and light themes">◐</button>
   </div>
 </header>
 
@@ -54,9 +53,11 @@
   <section class="work">
 
     <div class="hero">
-      <h1>Translate anything, into any of 35 languages.</h1>
-      <p>Its own language packs, its own engine, on your own site. Type a sentence and watch it move through the concept space — word by word, with the gaps named.</p>
+      <h1>Translate across 35 language packs.</h1>
+      <p>Local language packs and a visible translation pipeline. 29 packs have vocabulary; six are templates awaiting reviewed contributions. Ambiguous language detection is flagged instead of silently guessed.</p>
     </div>
+
+    <div class="detect-notice" id="detect-notice" role="status" aria-live="polite" hidden></div>
 
     <div class="panes">
       <div class="pane">
@@ -67,7 +68,7 @@
           <button class="icon-btn" id="detect-btn" type="button" title="Detect the language of this text">detect</button>
         </div>
         <textarea id="source" rows="6" maxlength="2000" spellcheck="false"
-          placeholder="Type or paste text in any of the 35 languages — English, हिन्दी, தமிழ், বাংলা, اردو, Español, 日本語 …"></textarea>
+          placeholder="Type or paste text in a supported language — English, हिन्दी, தமிழ், বাংলা, اردو, Español, 日本語 …"></textarea>
         <div class="pane-foot">
           <span id="source-count">0 words</span>
           <button class="ghost" id="clear-btn" type="button">clear</button>
@@ -100,7 +101,7 @@
 
     <div class="actions">
       <button class="primary" id="translate-btn" type="button">Translate <kbd>⏎</kbd></button>
-      <span class="hint" id="hint">No API key · no per-request cost · every step shown</span>
+      <span class="hint" id="hint">Local packs · uncertain detection flagged · coverage shown</span>
     </div>
 
     <div class="unknowns" id="unknowns" hidden></div>
@@ -119,20 +120,20 @@
 
   <!-- ── inspector ──────────────────────────────────────────── -->
   <aside class="inspector" aria-label="Pipeline and packs">
-    <div class="tabs" role="tablist">
-      <button class="tab is-on" role="tab" data-tab="pipeline">Pipeline</button>
-      <button class="tab" role="tab" data-tab="packs">Packs</button>
-      <button class="tab" role="tab" data-tab="concepts">Concepts</button>
+    <div class="tabs" role="tablist" aria-label="Translator details">
+      <button class="tab is-on" id="tab-button-pipeline" role="tab" aria-selected="true" aria-controls="tab-pipeline" tabindex="0" data-tab="pipeline">Pipeline</button>
+      <button class="tab" id="tab-button-packs" role="tab" aria-selected="false" aria-controls="tab-packs" tabindex="-1" data-tab="packs">Packs</button>
+      <button class="tab" id="tab-button-concepts" role="tab" aria-selected="false" aria-controls="tab-concepts" tabindex="-1" data-tab="concepts">Concepts</button>
     </div>
 
-    <div class="pane-body is-on" id="tab-pipeline">
+    <div class="pane-body is-on" id="tab-pipeline" role="tabpanel" aria-labelledby="tab-button-pipeline" tabindex="0">
       <ol class="ledger" id="ledger">
         <li class="ledger-empty">Translate something to see every step.</li>
       </ol>
       <div class="notes" id="notes"></div>
     </div>
 
-    <div class="pane-body" id="tab-packs">
+    <div class="pane-body" id="tab-packs" role="tabpanel" aria-labelledby="tab-button-packs" tabindex="0">
       <div class="pack-search">
         <input id="pack-search" type="search" placeholder="Filter languages" autocomplete="off" />
       </div>
@@ -140,7 +141,7 @@
       <p class="fine">Coverage is the number of concepts a pack can express. A template pack has the structure wired in but no vocabulary yet.</p>
     </div>
 
-    <div class="pane-body" id="tab-concepts">
+    <div class="pane-body" id="tab-concepts" role="tabpanel" aria-labelledby="tab-button-concepts" tabindex="0">
       <p class="fine">Every pack is keyed by the same concept ids, so translation moves through concepts rather than through English words.</p>
       <ul class="concept-list" id="concept-list"><li class="ledger-empty">loading…</li></ul>
     </div>

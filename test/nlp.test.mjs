@@ -1,7 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { normalize, tokenize, splitSentences, wordCount } from '../src/nlp/text.js';
+import { normalize, tokenize, tokenizeForPack, splitSentences, wordCount } from '../src/nlp/text.js';
+import { getPack } from '../src/languages/registry.js';
 import { detectScript, scriptOfChar, inScript } from '../src/nlp/script.js';
 import { identify } from '../src/nlp/identify.js';
 
@@ -60,4 +61,26 @@ test('identification admits when it is only guessing from the script', () => {
 test('identification of English text lands on the English pack', () => {
   assert.equal(identify('water and food').code, 'en');
   assert.equal(identify('').method, 'empty');
+});
+
+
+test('language signals resolve common Latin-script languages without a remote detector', () => {
+  assert.equal(identify('agua y comida').code, 'es');
+  assert.equal(identify('bonjour et merci').code, 'fr');
+  assert.equal(identify('Guten Morgen und danke').code, 'de');
+});
+
+test('CJK dictionary tokenisation segments unspaced text with pack vocabulary', () => {
+  const chinese = tokenizeForPack('我喝水', getPack('zh')).map((token) => token.surface);
+  const japanese = tokenizeForPack('私は水を飲む', getPack('ja')).map((token) => token.surface);
+  assert.deepEqual(chinese, ['我', '喝', '水']);
+  assert.deepEqual(japanese, ['私', 'は', '水', 'を', '飲む']);
+  assert.equal(identify('私は水を飲む').code, 'ja');
+});
+
+test('a shared-script guess without evidence is explicitly marked uncertain', () => {
+  const guess = identify('xyz');
+  assert.equal(guess.script, 'Latn');
+  assert.equal(guess.needsConfirmation, true);
+  assert.ok(guess.confidence < 0.62);
 });

@@ -11,6 +11,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const MAX_WORKER_BYTES = 64 * 1024 * 1024;
 
 const MODULES = [
   'src/nlp/script.js',
@@ -95,6 +96,10 @@ for (const [urlPath, file, type] of BINARY) {
 const assetsModule = `\n// ─── embedded assets ──────────────────────────────────────\nconst __ASSETS = ${JSON.stringify(embedded)};\n`;
 
 const bundle = `${banner}\n\n${parts.join('\n\n')}\n${assetsModule}`;
+const bundleBytes = Buffer.byteLength(bundle, 'utf8');
+if (bundleBytes > MAX_WORKER_BYTES) {
+  throw new Error(`Worker bundle is ${(bundleBytes / 1024 / 1024).toFixed(2)} MiB; Cloudflare limit is 64 MiB uncompressed.`);
+}
 await mkdir(resolve(ROOT, 'dist'), { recursive: true });
 await writeFile(resolve(ROOT, 'dist/worker.js'), bundle, 'utf8');
-console.log(`dist/worker.js — ${(bundle.length / 1024).toFixed(1)} KB, default export: ${/export\s+default/.test(bundle)}`);
+console.log(`dist/worker.js — ${(bundleBytes / 1024 / 1024).toFixed(3)} MiB / 64 MiB uncompressed, default export: ${/export\s+default/.test(bundle)}`);

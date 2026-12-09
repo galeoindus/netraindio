@@ -14,8 +14,21 @@
   "stats": {
     "lexicon": 86,
     "phrases": 8,
-    "numbers": 11
+    "numbers": 11,
+    "signals": 10
   },
+  "signals": [
+    "的",
+    "了",
+    "在",
+    "和",
+    "不",
+    "是",
+    "吗",
+    "为什么",
+    "哪里",
+    "我们"
+  ],
   "pos": {
     "i": "pron",
     "you": "pron",
@@ -106,6 +119,17 @@
   },
   "grammar": {
     "copula": "是",
+    "sourceParticles": {
+      "的": null,
+      "了": null,
+      "吗": null,
+      "呢": null,
+      "着": null,
+      "在": "loc",
+      "从": "abl",
+      "到": "dat",
+      "和": "com"
+    },
     "post": {
       "dat": "到",
       "loc": "在",

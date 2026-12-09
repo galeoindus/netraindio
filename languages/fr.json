@@ -14,8 +14,21 @@
   "stats": {
     "lexicon": 86,
     "phrases": 8,
-    "numbers": 11
+    "numbers": 11,
+    "signals": 10
   },
+  "signals": [
+    "le",
+    "la",
+    "les",
+    "et",
+    "que",
+    "avec",
+    "pour",
+    "est",
+    "sont",
+    "mais"
+  ],
   "pos": {
     "i": "pron",
     "you": "pron",

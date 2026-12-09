@@ -21,7 +21,7 @@
  * reported per result instead of being hidden.
  */
 
-import { normalize, tokenize } from '../nlp/text.js';
+import { normalize, tokenizeForPack, lookupKey } from '../nlp/text.js';
 import { identify } from '../nlp/identify.js';
 import { getPack, PACKS } from '../languages/registry.js';
 import { detectScript } from '../nlp/script.js';
@@ -87,26 +87,26 @@ function packIndex(pack) {
   const byNumber = new Map(); // lowercased surface -> digit
 
   for (const [concept, surface] of Object.entries(pack.lexicon)) {
-    const form = surface.toLowerCase();
+    const form = lookupKey(surface);
     if (!bySurface.has(form)) bySurface.set(form, concept);
   }
   // English ships every inflection and synonym of a concept, so "went", "eyes"
   // and "huge" all reach the right entry without a stemmer guessing.
   for (const [concept, forms] of Object.entries(pack.variants ?? {})) {
     for (const form of forms) {
-      const key = String(form).toLowerCase();
+      const key = lookupKey(form);
       if (!bySurface.has(key)) bySurface.set(key, concept);
     }
   }
   for (const [english, surface] of Object.entries(pack.phrases)) {
-    byPhrase.set(surface.toLowerCase(), english);
+    byPhrase.set(lookupKey(surface), english);
   }
   for (const [digit, surface] of Object.entries(pack.numbers)) {
-    byNumber.set(surface.toLowerCase(), digit);
+    byNumber.set(lookupKey(surface), digit);
   }
 
   // The copula a pack writes is a word a speaker types: "है", "আছে", "ہے".
-  const copula = pack.grammar?.copula ? pack.grammar.copula.toLowerCase() : null;
+  const copula = pack.grammar?.copula ? lookupKey(pack.grammar.copula) : null;
 
   const index = { bySurface, byPhrase, byNumber, copula };
   indexCache.set(pack.code, index);
@@ -161,13 +161,14 @@ function atSentenceStart(text, offset) {
 export function analyse(text, pack) {
   const index = packIndex(pack);
   const clean = normalize(text);
-  const tokens = tokenize(clean);
+  const tokens = tokenizeForPack(clean, pack);
   const script = detectScript(clean).script ?? pack.script;
   const units = [];
   let i = 0;
 
   while (i < tokens.length) {
     const token = tokens[i];
+    const tokenKey = lookupKey(token.surface);
 
     if (token.type === 'punct') {
       units.push({ kind: 'punct', surface: token.surface });
@@ -182,8 +183,8 @@ export function analyse(text, pack) {
     }
 
     // A single-token phrase such as "welcome" is still a phrase.
-    if (index.byPhrase.has(token.lower)) {
-      units.push({ kind: 'phrase', en: index.byPhrase.get(token.lower), surface: token.surface });
+    if (index.byPhrase.has(tokenKey)) {
+      units.push({ kind: 'phrase', en: index.byPhrase.get(tokenKey), surface: token.surface });
       i += 1;
       continue;
     }
@@ -193,9 +194,9 @@ export function analyse(text, pack) {
     for (let span = Math.min(MAX_PHRASE_WORDS, wordsAhead(tokens, i)); span >= 2; span -= 1) {
       const window = tokens.slice(i, i + span);
       if (window.some((t) => t.type === 'punct')) continue;
-      const joined = window.map((t) => t.lower).join(' ');
+      const joined = lookupKey(window.map((t) => t.surface).join(' '));
       if (index.byPhrase.has(joined)) {
-        units.push({ kind: 'phrase', en: index.byPhrase.get(joined), surface: joined });
+        units.push({ kind: 'phrase', en: index.byPhrase.get(joined), surface: window.map((t) => t.surface).join(' ') });
         matched = span;
         break;
       }
@@ -205,8 +206,8 @@ export function analyse(text, pack) {
       continue;
     }
 
-    if (index.bySurface.has(token.lower)) {
-      const id = index.bySurface.get(token.lower);
+    if (index.bySurface.has(tokenKey)) {
+      const id = index.bySurface.get(tokenKey);
       // "am / is / are" is the copula, not the verb "to be" — a target writes it
       // after the predicate, or not at all.
       if (id === 'be' && (COPULA_FORMS.has(token.lower) || pack.code === 'en')) {
@@ -221,20 +222,26 @@ export function analyse(text, pack) {
       continue;
     }
 
-    if (index.copula && token.lower === index.copula) {
+    if (index.copula && tokenKey === index.copula) {
       units.push({ kind: 'copula', surface: token.surface });
       i += 1;
       continue;
     }
 
-    if (index.byNumber.has(token.lower)) {
-      units.push({ kind: 'number', digit: index.byNumber.get(token.lower), surface: token.surface });
+    if (index.byNumber.has(tokenKey)) {
+      units.push({ kind: 'number', digit: index.byNumber.get(tokenKey), surface: token.surface });
       i += 1;
       continue;
     }
 
     if (token.type === 'number') {
       units.push({ kind: 'number', digit: token.surface, surface: token.surface });
+      i += 1;
+      continue;
+    }
+
+    if (Object.hasOwn(pack.grammar?.sourceParticles ?? {}, tokenKey)) {
+      units.push({ kind: 'particle', role: pack.grammar.sourceParticles[tokenKey], surface: token.surface });
       i += 1;
       continue;
     }
@@ -466,8 +473,10 @@ export function translate(text, options = {}) {
 
   // 1. Source language
   let source;
+  let detection = null;
   if (from === 'auto') {
     const guess = identify(input);
+    detection = guess;
     source = getPack(guess.code) ?? getPack('en');
     trace.push({
       step: 'detect',
@@ -496,13 +505,14 @@ export function translate(text, options = {}) {
       names: [],
       trace,
       notes: ['Source and target are the same language.'],
+      ...(detection ? { detection } : {}),
       ms: Date.now() - started,
     };
   }
 
   // 2. Analyse
   const units = analyse(input, source);
-  const content = units.filter((unit) => unit.kind !== 'punct' && unit.kind !== 'filler');
+  const content = units.filter((unit) => !['punct', 'filler', 'particle'].includes(unit.kind));
   const phraseHits = content.filter((unit) => unit.kind === 'phrase').length;
   const nameUnits = content.filter((unit) => unit.kind === 'name');
   trace.push({
@@ -604,6 +614,10 @@ export function translate(text, options = {}) {
     detail: `${target.script} script · ${target.punctuation === 'danda' ? 'danda' : 'full stop'} · coverage ${Math.round(coverage * 100)}%`,
   });
 
+  if (detection?.needsConfirmation) {
+    const alternatives = detection.alternatives?.slice(0, 3).map((row) => row.name).filter((name) => name !== source.name) ?? [];
+    notes.unshift(`Source-language detection is uncertain (${Math.round(detection.confidence * 100)}%). The text uses a shared script; the current guess is ${source.name}${alternatives.length ? `, with ${alternatives.join(', ')} also possible` : ''}. Choose the source language manually before relying on this result.`);
+  }
   if (target.status === 'template') {
     notes.push(`${target.name} is a template pack: the structure is wired in but no vocabulary has been contributed yet, so only numbers pass through.`);
   }
@@ -635,6 +649,7 @@ export function translate(text, options = {}) {
     total: content.length,
     unknown,
     names,
+    ...(detection ? { detection } : {}),
     trace,
     notes,
     ms: Date.now() - started,

@@ -75,10 +75,10 @@ export function applyGrammar(units, target) {
         continue;
       }
 
-      if (unit.kind === 'prep') {
+      if (unit.kind === 'prep' || unit.kind === 'particle') {
         // Only a language with a marker table can place it; otherwise the preposition
         // stays dropped, exactly as before.
-        if (grammar?.post?.[unit.role]) pending = unit.role;
+        if (unit.role && grammar?.post?.[unit.role]) pending = unit.role;
         continue;
       }
 

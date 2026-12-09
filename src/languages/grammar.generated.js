@@ -250,6 +250,17 @@ export const GRAMMAR = {
   },
   "zh": {
     "copula": "是",
+    "sourceParticles": {
+      "的": null,
+      "了": null,
+      "吗": null,
+      "呢": null,
+      "着": null,
+      "在": "loc",
+      "从": "abl",
+      "到": "dat",
+      "和": "com"
+    },
     "post": {
       "dat": "到",
       "loc": "在",
@@ -260,6 +271,17 @@ export const GRAMMAR = {
   },
   "ja": {
     "copula": "です",
+    "sourceParticles": {
+      "は": null,
+      "が": null,
+      "を": null,
+      "に": "dat",
+      "へ": "dat",
+      "で": "loc",
+      "から": "abl",
+      "と": "com",
+      "の": "gen"
+    },
     "post": {
       "dat": "に",
       "loc": "で",
@@ -270,6 +292,18 @@ export const GRAMMAR = {
   },
   "ko": {
     "copula": "입니다",
+    "sourceParticles": {
+      "은": null,
+      "는": null,
+      "이": null,
+      "가": null,
+      "을": null,
+      "를": null,
+      "에": "dat",
+      "에서": "loc",
+      "부터": "abl",
+      "와": "com"
+    },
     "post": {
       "dat": "에",
       "loc": "에서",

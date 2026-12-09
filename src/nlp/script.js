@@ -86,6 +86,19 @@ export function detectScript(text) {
       dominant = script;
     }
   }
+
+  // Han characters are shared by Chinese and Japanese. Any Hiragana/Katakana
+  // in an otherwise CJK-dominant sample is strong evidence for Japanese; without
+  // kana, Han-only text stays ambiguous and is handled by language scoring.
+  const cjk = (counts.Hans ?? 0) + (counts.Jpan ?? 0);
+  const largestNonCjk = Math.max(0, ...Object.entries(counts)
+    .filter(([script]) => script !== 'Hans' && script !== 'Jpan')
+    .map(([, count]) => count));
+  if ((counts.Jpan ?? 0) > 0 && cjk >= largestNonCjk) {
+    dominant = 'Jpan';
+    best = cjk;
+  }
+
   return {
     script: dominant,
     scriptName: dominant ? SCRIPT_NAMES[dominant] : null,

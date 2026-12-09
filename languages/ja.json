@@ -14,8 +14,21 @@
   "stats": {
     "lexicon": 86,
     "phrases": 8,
-    "numbers": 11
+    "numbers": 11,
+    "signals": 10
   },
+  "signals": [
+    "は",
+    "が",
+    "を",
+    "に",
+    "です",
+    "ます",
+    "から",
+    "そして",
+    "なぜ",
+    "どこ"
+  ],
   "pos": {
     "i": "pron",
     "you": "pron",
@@ -106,6 +119,17 @@
   },
   "grammar": {
     "copula": "です",
+    "sourceParticles": {
+      "は": null,
+      "が": null,
+      "を": null,
+      "に": "dat",
+      "へ": "dat",
+      "で": "loc",
+      "から": "abl",
+      "と": "com",
+      "の": "gen"
+    },
     "post": {
       "dat": "に",
       "loc": "で",

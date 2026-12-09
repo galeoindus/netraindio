@@ -4,9 +4,9 @@
 
 # netraindio
 
-**netraindio is a translating system that carries its own languages.** Thirty-five packs ship in this repository — the 22 scheduled Indian languages, English, and 12 world languages — each one keyed to the same set of concept ids. Ask it anything, and it identifies the language, reads the text against the right pack, moves through the concept space, and writes the target out. Every step is shown, including the words it could not translate.
+**netraindio is a self-hosted, offline-first dictionary-and-rules translation system.** Thirty-five packs ship in this repository — including 29 with some vocabulary and six that are still templates. Each populated pack is keyed to the same concept ids. The engine identifies a likely source language, reads text against that pack, transfers concepts, and reports every word it could not translate. Shared-script ambiguity is shown instead of hidden.
 
-Zero npm dependencies. Zero vendor SDKs. No model, no API key, no per-request cost. The language data, the engine and the interface are all in this repository.
+Zero npm runtime dependencies and no external translation API or vendor SDK. The language data, engine and interface are in this repository. Hosting and deployment may still incur charges from the chosen platform or account plan.
 
 **Live:** https://netraindio.pages.dev — published from `main` on every push. The same bundle also runs as a Worker (`https://netraindio.bholaero1980.workers.dev`) when `npm run deploy` is run.
 
@@ -30,18 +30,18 @@ Three ways in:
 
 ## Why it is built this way
 
-A translation you cannot inspect is a translation you cannot correct. So the engine is six named steps, and the interface shows all six for every request:
+A translation you cannot inspect is a translation you cannot correct. So the engine is six named steps, and the interface shows all six for every request. Chinese and Japanese inputs are segmented by longest dictionary match instead of being treated as one unbroken token:
 
 | Step | What happens |
 |---|---|
-| **detect** | Script first (Tamil, Telugu, Kannada, Malayalam, Gujarati, Gurmukhi, Odia, Ol Chiki each belong to one language), then vocabulary scoring inside the shared scripts — Devanagari, Bengali, Arabic |
+| **detect** | Script first, then pack vocabulary and per-language signal words inside shared scripts. Low-evidence results are marked uncertain and suggest manual source selection |
 | **analyse** | The text is read with the *source* pack: longest phrase match first, then concepts, then numbers, then names, then unknown |
 | **grammar** | The copula and the case markers are fitted: `is` becomes है at the end of the clause, or nothing at all in Tamil; `to school` becomes `स्कूल को` |
 | **transfer** | Each unit is looked up in the *target* pack by concept id. Hindi → Tamil never passes through English words. A name is carried by sound instead of being translated |
 | **reorder** | Verb-final targets get the verb moved to the clause end; a verb-final source moves its verb out of the end for English |
 | **render** | Joined in the target script, with a danda instead of a full stop where the language uses one |
 
-The result carries coverage and the exact list of words the target pack could not express alongside the trace. That is the point. The system never invents a form. An unknown word stays in the source language, is marked in the output, and is listed with the reason — `concept "blockchain" is not in the Hindi pack`.
+The result carries coverage and the exact list of words the target pack could not express alongside the trace. Chinese and Japanese unspaced text is segmented with a pack-specific dictionary trie. Diacritics and Unicode compatibility variants are normalised for lookup while the original text is retained for display. The system never invents a form. An unknown word stays in the source language, is marked in the output, and is listed with the reason — `concept "blockchain" is not in the Hindi pack`.
 
 ## Names are not vocabulary
 
@@ -79,6 +79,7 @@ languages/_index.json       one row per language: script, family, word order, st
 languages/_concepts.json    one row per concept, with a form per language
 languages/_names.json       one roman spelling per person and place (214 people, 140 places)
 languages/_grammar.json     copula and case markers, per language
+languages/_signals.json     language-ID clues only, not translation entries
         │
         ├── languages/hi.json … languages/en.json     the packs, committed
         ├── src/languages/packs.generated.js          what the engine imports
@@ -92,20 +93,22 @@ Coverage is stated, not implied:
 
 | Status | Meaning | Packs |
 |---|---|---|
-| `core` | all 86 core concepts, 29 phrases, numbers 0–20 and tens to 100, grammar | Hindi, Bengali, Marathi, Tamil, Telugu, Kannada, Malayalam, Gujarati, Punjabi, Odia, Urdu, Assamese, Nepali, Sanskrit, English |
-| `partial` | Same shape, smaller confident vocabulary | Maithili, Konkani |
+| `core` | all 86 core concepts, extended vocabulary, number forms and grammar | Hindi, Bengali, Marathi, Tamil, Telugu, Kannada, Malayalam, Gujarati, Punjabi, Odia, Urdu, Assamese, Nepali, Sanskrit, English |
+| `partial` | Seed vocabulary with reduced coverage | Maithili, Konkani and 12 world languages |
 | `template` | Structure wired in, **no vocabulary yet** — only numbers pass through | Dogri, Sindhi, Kashmiri, Manipuri, Bodo, Santali |
 
 A template pack is not a broken pack; it is a slot with the script, word order, punctuation and API surface already in place, waiting for a native speaker to fill the table. `npm run validate` checks that every form sits in the script its language declares — a Bengali word cannot hide in a Devanagari pack.
 
 ## What it cannot do
 
-This is a dictionary-and-rules engine, not a neural one, and it says so on every result:
+This is a dictionary-and-rules engine, not a neural one. It does not understand arbitrary prose the way a trained translation model does, and it says so on every result:
 
 - **No inflection.** You get dictionary forms: `मैं किताब पढ़ना`, not `मैं किताब पढ़ता हूँ`. Case markers, verb agreement and gender are not applied.
 - **No word-sense disambiguation.** Hindi `वह` is he, she and that; one form comes back.
 - **A fixed vocabulary.** Anything outside the packs stays in the source and is reported. Long sentences will be partly translated.
-- **No transliteration.** Romanised Hindi (`paani`) is not understood — send Devanagari.
+- **No romanised-language parsing.** Romanised Hindi (`paani`) is not understood as Hindi vocabulary — send Devanagari.
+- **Language identification is not infallible.** Short text, names, code-switching and languages sharing a script can remain ambiguous; the app now flags low-confidence results instead of claiming certainty.
+- **Six packs are templates.** Dogri, Sindhi, Kashmiri, Manipuri, Bodo and Santali still need reviewed vocabulary before meaningful translation is possible.
 
 Those limits are the honest boundary of the data in `languages/_concepts.json`. Every one of them lifts by adding rows to that table, not by changing the engine.
 
@@ -120,7 +123,7 @@ npm start                 # → http://127.0.0.1:8787
 No install step — there are no dependencies.
 
 ```bash
-npm test                  # 117 tests: packs, NLP, engine, intents, HTTP, security headers
+npm test                  # regression tests for packs, NLP, CJK segmentation, engine, API and security
 npm run validate          # schema, script and duplicate checks on every pack
 npm run languages         # rebuild packs after editing _concepts.json
 npm run cli -- "water" --to ta
@@ -136,13 +139,13 @@ curl -s localhost:8787/api/translate -H 'content-type: application/json' \
 
 | Route | Purpose |
 |---|---|
-| `POST /api/translate` | `{ text, from?, to }` → output, coverage, unknowns, names, seven-step trace |
+| `POST /api/translate` | `{ text, from?, to }` → output, coverage, unknowns, names, six-step trace |
 | `POST /api/ask` | `{ text }` → intent, reply, and the translation behind it |
 | `GET /api/languages` | every pack with its coverage |
-| `GET /api/language/:code` | one pack: script, family, word order, sample |
+| `GET /api/language/:code` | one pack summary and sample |
+| `GET /api/language/:code?full=1` | complete pack JSON: lexicon, phrases, grammar, variants and detection signals |
 | `GET /api/lookup?term=water&to=ta` | the word for a concept, or the forms of a name |
 | `GET /api/names?q=bho` | the name gazetteer |
-| `GET /api/grammar` | copula and case markers per language |
 | `GET /api/grammar` | copula and case markers per language |
 | `GET /api/concepts` | the shared concept space, with per-concept language counts |
 | `GET /api/detect?text=…` | language identification |
@@ -156,7 +159,7 @@ Cloudflare Workers, one command:
 npm run deploy            # rebuild packs → bundle → wrangler deploy
 ```
 
-The Worker serves the API and the static page from one bundle, so the app cannot end up with a working page and a dead API. See [docs/DEPLOY.md](docs/DEPLOY.md).
+The Worker serves the API and the static page from one bundle, so the app cannot end up with a working page and a dead API. The build rejects Worker bundles above 64 MiB uncompressed and Pages static assets above 25 MiB each; those are platform limits, not per-language quotas. See [docs/DEPLOY.md](docs/DEPLOY.md).
 
 ## The mark
 

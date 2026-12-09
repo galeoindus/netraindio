@@ -5,6 +5,7 @@
  *   languages/_concepts.json   one row per concept, with a form per language that can vouch for it
  *   languages/_names.json      one canonical roman spelling per person and place
  *   languages/_grammar.json    copula and case markers, per language
+ *   languages/_signals.json    source-language clues, never used as translation words
  *        │
  *        ├── languages/<code>.json              the human-readable pack, committed to the repo
  *        ├── src/languages/packs.generated.js   the same packs as an ES module the runtime imports
@@ -30,6 +31,7 @@ const world = JSON.parse(await readFile(resolve(LANG_DIR, '_world.json'), 'utf8'
 const english = JSON.parse(await readFile(resolve(LANG_DIR, '_english.json'), 'utf8'));
 const names = JSON.parse(await readFile(resolve(LANG_DIR, '_names.json'), 'utf8'));
 const grammar = JSON.parse(await readFile(resolve(LANG_DIR, '_grammar.json'), 'utf8'));
+const signals = JSON.parse(await readFile(resolve(LANG_DIR, '_signals.json'), 'utf8'));
 
 // World-language rows and English surface forms live in their own files so the
 // Indian-language table stays readable; merge them here, once.
@@ -87,7 +89,8 @@ function buildPack(meta) {
     region: meta.region,
     version: 1,
     generated: 'scripts/build-languages.mjs — edit languages/_concepts.json, not this file',
-    stats: { lexicon: Object.keys(lexicon).length, phrases: Object.keys(phrases).length, numbers: Object.keys(numbers).length },
+    stats: { lexicon: Object.keys(lexicon).length, phrases: Object.keys(phrases).length, numbers: Object.keys(numbers).length, signals: (signals.languages[meta.code] ?? []).length },
+    signals: signals.languages[meta.code] ?? [],
     pos,
     variants: meta.code === 'en' ? english.variants : undefined,
     grammar: grammar.languages[meta.code] ?? null,

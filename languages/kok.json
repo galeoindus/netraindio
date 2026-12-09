@@ -14,8 +14,19 @@
   "stats": {
     "lexicon": 307,
     "phrases": 8,
-    "numbers": 11
+    "numbers": 11,
+    "signals": 8
   },
+  "signals": [
+    "आनी",
+    "आसा",
+    "म्हाका",
+    "तूं",
+    "आमकां",
+    "किदें",
+    "खंय",
+    "पूण"
+  ],
   "pos": {
     "i": "pron",
     "you": "pron",

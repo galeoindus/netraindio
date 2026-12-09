@@ -76,14 +76,14 @@ function dropLanguageName(payload, text, found) {
 /** Every language as one readable line, for the "what do you have" answer. */
 export function languageLine() {
   const all = listLanguages();
-  const core = all.filter((language) => language.status === 'core' && language.code !== 'en');
+  const core = all.filter((language) => language.status === 'core');
   const partial = all.filter((language) => language.status === 'partial');
   const template = all.filter((language) => language.status === 'template');
   return { all, core, partial, template };
 }
 
 const HELP = [
-  'I translate between 22 scheduled Indian languages and English, using language packs that ship with this site — no external API is called.',
+  'I have 35 language packs: 22 scheduled Indian languages, English, and 12 other languages. Twenty-nine packs contain some vocabulary; six are still templates and cannot yet translate meaningful text. No external translation API is called.',
   'Try: “translate good morning to Tamil”, “what is the Tamil word for water”, “what language is this: नमस्ते आप कैसे हैं”, or “which languages do you have”.',
   'Each answer shows its pipeline: which pack identified the text, how many words the target pack could cover, and which words it could not.',
 ].join('\n\n');
@@ -119,10 +119,11 @@ export function understand(input) {
     const { all, core, partial, template } = languageLine();
     const names = core.map((language) => language.name).join(', ');
     const reply = [
-      `${all.length} language packs are installed: ${names}, and English as the pivot.`,
-      partial.length ? `Partial vocabularies: ${partial.map((language) => language.name).join(', ')}.` : '',
-      template.length ? `Structure only, awaiting a contributor: ${template.map((language) => language.name).join(', ')}.` : '',
+      `${all.length} language packs are installed. Core vocabulary: ${names}.`,
+      partial.length ? `Partial vocabulary: ${partial.map((language) => language.name).join(', ')}.` : '',
+      template.length ? `Templates awaiting native-speaker vocabulary: ${template.map((language) => language.name).join(', ')}. These do not yet support meaningful translation.` : '',
       'Every pack is a file in this repository — the site reads it directly.',
+      'Translation runs locally from these packs; no external translation API is called.',
     ]
       .filter(Boolean)
       .join(' ');
@@ -199,7 +200,7 @@ export function understand(input) {
   if (/^(?:hi|hello|hey|namaste|नमस्ते|नमस्कार|வணக்கம்|నమస్కారం|নমস্কার)(?=\s|$|[^\p{L}\p{M}])/iu.test(lower)) {
     return {
       intent: 'greeting',
-      reply: `Hello. I translate between 22 scheduled Indian languages and English from language packs on this site. ${HELP.split('\n\n')[1]}`,
+      reply: `Hello. ${HELP.split('\n\n')[0]} ${HELP.split('\n\n')[1]}`,
       trace: [{ step: 'understand', label: 'Greeting', detail: 'offered the two entry points' }],
     };
   }

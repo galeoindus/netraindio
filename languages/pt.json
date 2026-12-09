@@ -14,8 +14,21 @@
   "stats": {
     "lexicon": 86,
     "phrases": 8,
-    "numbers": 11
+    "numbers": 11,
+    "signals": 10
   },
+  "signals": [
+    "o",
+    "a",
+    "os",
+    "as",
+    "e",
+    "que",
+    "com",
+    "para",
+    "não",
+    "está"
+  ],
   "pos": {
     "i": "pron",
     "you": "pron",

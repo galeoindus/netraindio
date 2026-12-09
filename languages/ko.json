@@ -14,8 +14,21 @@
   "stats": {
     "lexicon": 86,
     "phrases": 8,
-    "numbers": 11
+    "numbers": 11,
+    "signals": 10
   },
+  "signals": [
+    "은",
+    "는",
+    "이",
+    "가",
+    "을",
+    "를",
+    "그리고",
+    "입니다",
+    "아니",
+    "왜"
+  ],
   "pos": {
     "i": "pron",
     "you": "pron",
@@ -106,6 +119,18 @@
   },
   "grammar": {
     "copula": "입니다",
+    "sourceParticles": {
+      "은": null,
+      "는": null,
+      "이": null,
+      "가": null,
+      "을": null,
+      "를": null,
+      "에": "dat",
+      "에서": "loc",
+      "부터": "abl",
+      "와": "com"
+    },
     "post": {
       "dat": "에",
       "loc": "에서",

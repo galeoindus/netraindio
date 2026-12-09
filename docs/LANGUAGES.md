@@ -2,7 +2,7 @@
 
 Thirty-five packs. Each one is a JSON file, generated from a single concept table, keyed by the same concept ids.
 
-## The four source files
+## The five source files
 
 | File | Holds | Edited by |
 |---|---|---|
@@ -10,8 +10,9 @@ Thirty-five packs. Each one is a JSON file, generated from a single concept tabl
 | `languages/_concepts.json` | one row per concept, with a form per language | hand |
 | `languages/_names.json` | one roman spelling per person and place | hand |
 | `languages/_grammar.json` | copula and case markers, per language | hand |
+| `languages/_signals.json` | language-identification clues, never translation words | hand |
 
-Everything under `src/languages/*.generated.js` and every `languages/<code>.json` is written by `scripts/build-languages.mjs`. Editing a generated file loses the change on the next build.
+Everything under `src/languages/*.generated.js` and every `languages/<code>.json` is written by `scripts/build-languages.mjs`. Editing a generated file loses the change on the next build. `_signals.json` is used only to rank candidate source languages; these clues are not treated as lexical entries or translated words.
 
 ### `languages/_index.json`
 
@@ -64,14 +65,14 @@ Plus numbers 0–10 and 8 fixed phrases per language (good morning, thank you, h
 ```json
 { "code": "hi", "name": "Hindi", "native": "हिन्दी", "script": "Deva",
   "wordOrder": "SOV", "punctuation": "danda", "status": "core",
-  "stats": { "lexicon": 76, "phrases": 8, "numbers": 11 },
+  "stats": { "lexicon": 307, "phrases": 29, "numbers": 29, "signals": 11 },
   "pos": { "water": "noun", "go": "verb" },
   "lexicon": { "water": "पानी" },
   "phrases": { "good morning": "सुप्रभात" },
   "numbers": { "0": "शून्य" } }
 ```
 
-`pos` is what the reorder step reads. `stats` is what the interface shows as a coverage bar. `generated` names the script, so nobody edits a pack by hand and loses it on the next build.
+`pos` is what the reorder step reads. `stats` is what the interface shows as a coverage bar. `signals` supports language identification only. `generated` names the script, so nobody edits a pack by hand and loses it on the next build.
 
 ## `languages/_names.json` — names, not vocabulary
 
@@ -99,6 +100,12 @@ A name is not a concept. It has no meaning to translate, only a sound to keep. S
 
 ## Coverage, honestly
 
+The 12 world-language packs are seeded from `languages/_world.json`; the builder merges
+those rows into the shared concept table before generating packs. The validator and
+coverage audit use that same merge, so the reported coverage matches the data actually
+shipped. Signal words in `_signals.json` only help identify a source language and are
+never counted as translation vocabulary.
+
 | Code | Language | Script | Concepts | Status |
 |---|---|---|---|---|
 | en | English | Latin | 307 | core |
@@ -118,6 +125,18 @@ A name is not a concept. It has no meaning to translate, only a sound to keep. S
 | sa | Sanskrit | Devanagari | 307 | core |
 | mai | Maithili | Devanagari | 307 | partial |
 | kok | Konkani | Devanagari | 307 | partial |
+| es | Spanish | Latin | 86 | partial |
+| fr | French | Latin | 86 | partial |
+| de | German | Latin | 86 | partial |
+| it | Italian | Latin | 86 | partial |
+| pt | Portuguese | Latin | 86 | partial |
+| ru | Russian | Cyrillic | 86 | partial |
+| ar | Arabic | Arabic | 86 | partial |
+| zh | Chinese | Han | 86 | partial |
+| ja | Japanese | Japanese | 86 | partial |
+| ko | Korean | Hangul | 86 | partial |
+| id | Indonesian | Latin | 86 | partial |
+| tr | Turkish | Latin | 86 | partial |
 | doi | Dogri | Devanagari | 0 | template |
 | sd | Sindhi | Arabic | 0 | template |
 | ks | Kashmiri | Arabic | 0 | template |
@@ -131,7 +150,7 @@ Why `partial` and `template` exist at all: claiming a language you cannot speak 
 
 - **Dictionary forms only.** `मैं किताब पढ़ना` — the verb is not conjugated for person or tense. The case marker *is* applied now (`स्कूल को`), but agreement is not.
 - **One form per concept.** Hindi `वह` covers he, she and that; the reverse lookup returns one of them.
-- **307 concepts.** Sentences outside that vocabulary come back partly translated, with the rest reported — and an unknown word now carries a readable transliteration as a suggestion.
+- **307 concepts for core Indian-language packs and English; 86 seed concepts for the 12 world-language packs.** Maithili and Konkani also include 307 concepts but have reduced phrase/number data. Sentences outside a pack's vocabulary come back partly translated, with the rest reported.
 - **Romanised input is not read as vocabulary.** `paani` is not `पानी`; send the script. Names are the exception — they are romanised by design.
 - **Transliteration is a sound map, not a spelling checker.** A name in the gazetteer is exact; a name outside it is readable but may not match the spelling a native writer would choose. Add it to `_names.json` and it is exact from then on.
 

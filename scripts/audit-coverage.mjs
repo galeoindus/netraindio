@@ -18,6 +18,25 @@ const LANG_DIR = resolve(ROOT, 'languages');
 
 const index = JSON.parse(await readFile(resolve(LANG_DIR, '_index.json'), 'utf8'));
 const table = JSON.parse(await readFile(resolve(LANG_DIR, '_concepts.json'), 'utf8'));
+const world = JSON.parse(await readFile(resolve(LANG_DIR, '_world.json'), 'utf8'));
+
+// Match build-languages.mjs: world-language seeds live in _world.json.
+for (const concept of table.concepts) {
+  for (const [code, block] of Object.entries(world.languages)) {
+    const form = block.forms?.[concept.id];
+    if (form && !concept.forms[code]) concept.forms[code] = form;
+  }
+}
+for (const [code, row] of Object.entries(world.languages)) {
+  for (const [digit, form] of Object.entries(row.numbers ?? {})) {
+    if (!table.numbers[digit]) table.numbers[digit] = {};
+    if (!table.numbers[digit][code]) table.numbers[digit][code] = form;
+  }
+  for (const [english, form] of Object.entries(row.phrases ?? {})) {
+    const phrase = table.phrases.find((item) => item.en === english);
+    if (phrase && !phrase.forms[code]) phrase.forms[code] = form;
+  }
+}
 const grammar = JSON.parse(await readFile(resolve(LANG_DIR, '_grammar.json'), 'utf8'));
 const names = JSON.parse(await readFile(resolve(LANG_DIR, '_names.json'), 'utf8'));
 

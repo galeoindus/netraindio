@@ -22,8 +22,21 @@ export const PACKS = {
     "stats": {
       "lexicon": 307,
       "phrases": 29,
-      "numbers": 29
+      "numbers": 29,
+      "signals": 10
     },
+    "signals": [
+      "the",
+      "is",
+      "are",
+      "was",
+      "were",
+      "with",
+      "from",
+      "because",
+      "what",
+      "where"
+    ],
     "pos": {
       "i": "pron",
       "you": "pron",
@@ -1235,8 +1248,22 @@ export const PACKS = {
     "stats": {
       "lexicon": 307,
       "phrases": 29,
-      "numbers": 29
+      "numbers": 29,
+      "signals": 11
     },
+    "signals": [
+      "और",
+      "है",
+      "हैं",
+      "था",
+      "थी",
+      "में",
+      "को",
+      "से",
+      "नहीं",
+      "क्योंकि",
+      "लेकिन"
+    ],
     "pos": {
       "i": "pron",
       "you": "pron",
@@ -1944,8 +1971,21 @@ export const PACKS = {
     "stats": {
       "lexicon": 307,
       "phrases": 29,
-      "numbers": 29
+      "numbers": 29,
+      "signals": 10
     },
+    "signals": [
+      "এবং",
+      "হয়",
+      "হয়েছে",
+      "নেই",
+      "কেন",
+      "কিন্তু",
+      "থেকে",
+      "জন্য",
+      "আমি",
+      "তুমি"
+    ],
     "pos": {
       "i": "pron",
       "you": "pron",
@@ -2653,8 +2693,21 @@ export const PACKS = {
     "stats": {
       "lexicon": 307,
       "phrases": 29,
-      "numbers": 29
+      "numbers": 29,
+      "signals": 10
     },
+    "signals": [
+      "आणि",
+      "आहे",
+      "आहेत",
+      "मध्ये",
+      "नाही",
+      "म्हणून",
+      "माझे",
+      "तुम्ही",
+      "कसे",
+      "पण"
+    ],
     "pos": {
       "i": "pron",
       "you": "pron",
@@ -3362,8 +3415,21 @@ export const PACKS = {
     "stats": {
       "lexicon": 307,
       "phrases": 29,
-      "numbers": 29
+      "numbers": 29,
+      "signals": 10
     },
+    "signals": [
+      "மற்றும்",
+      "இருக்கிறது",
+      "இல்லை",
+      "என்று",
+      "எனக்கு",
+      "உங்கள்",
+      "ஆனால்",
+      "எங்கே",
+      "ஏன்",
+      "இது"
+    ],
     "pos": {
       "i": "pron",
       "you": "pron",
@@ -4072,8 +4138,21 @@ export const PACKS = {
     "stats": {
       "lexicon": 307,
       "phrases": 29,
-      "numbers": 29
+      "numbers": 29,
+      "signals": 10
     },
+    "signals": [
+      "మరియు",
+      "ఉంది",
+      "కాదు",
+      "లేదు",
+      "కోసం",
+      "నుండి",
+      "మీరు",
+      "ఎక్కడ",
+      "ఎందుకు",
+      "కానీ"
+    ],
     "pos": {
       "i": "pron",
       "you": "pron",
@@ -4782,8 +4861,21 @@ export const PACKS = {
     "stats": {
       "lexicon": 307,
       "phrases": 29,
-      "numbers": 29
+      "numbers": 29,
+      "signals": 10
     },
+    "signals": [
+      "ಮತ್ತು",
+      "ಇದೆ",
+      "ಇಲ್ಲ",
+      "ನೀವು",
+      "ನನ್ನ",
+      "ಅವರು",
+      "ಎಲ್ಲಿ",
+      "ಏಕೆ",
+      "ಆದರೆ",
+      "ಇಂದ"
+    ],
     "pos": {
       "i": "pron",
       "you": "pron",
@@ -5492,8 +5584,21 @@ export const PACKS = {
     "stats": {
       "lexicon": 307,
       "phrases": 29,
-      "numbers": 29
+      "numbers": 29,
+      "signals": 10
     },
+    "signals": [
+      "കൂടാതെ",
+      "ഉണ്ട്",
+      "അല്ല",
+      "ഇല്ല",
+      "നിങ്ങൾ",
+      "എന്റെ",
+      "എവിടെ",
+      "എന്തുകൊണ്ട്",
+      "പക്ഷേ",
+      "നിന്ന്"
+    ],
     "pos": {
       "i": "pron",
       "you": "pron",
@@ -6202,8 +6307,21 @@ export const PACKS = {
     "stats": {
       "lexicon": 307,
       "phrases": 29,
-      "numbers": 29
+      "numbers": 29,
+      "signals": 10
     },
+    "signals": [
+      "અને",
+      "છે",
+      "નથી",
+      "માં",
+      "માટે",
+      "મારું",
+      "તમે",
+      "ક્યાં",
+      "શા માટે",
+      "પરંતુ"
+    ],
     "pos": {
       "i": "pron",
       "you": "pron",
@@ -6911,8 +7029,21 @@ export const PACKS = {
     "stats": {
       "lexicon": 307,
       "phrases": 29,
-      "numbers": 29
+      "numbers": 29,
+      "signals": 10
     },
+    "signals": [
+      "ਅਤੇ",
+      "ਹੈ",
+      "ਨਹੀਂ",
+      "ਵਿੱਚ",
+      "ਨੂੰ",
+      "ਤੋਂ",
+      "ਤੁਸੀਂ",
+      "ਕਿੱਥੇ",
+      "ਕਿਉਂ",
+      "ਪਰ"
+    ],
     "pos": {
       "i": "pron",
       "you": "pron",
@@ -7620,8 +7751,21 @@ export const PACKS = {
     "stats": {
       "lexicon": 307,
       "phrases": 29,
-      "numbers": 29
+      "numbers": 29,
+      "signals": 10
     },
+    "signals": [
+      "ଏବଂ",
+      "ଅଛି",
+      "ନାହିଁ",
+      "ମୁଁ",
+      "ତୁମେ",
+      "କାହିଁକି",
+      "କେଉଁଠି",
+      "ପାଇଁ",
+      "କିନ୍ତୁ",
+      "ଠାରୁ"
+    ],
     "pos": {
       "i": "pron",
       "you": "pron",
@@ -8329,8 +8473,21 @@ export const PACKS = {
     "stats": {
       "lexicon": 307,
       "phrases": 29,
-      "numbers": 29
+      "numbers": 29,
+      "signals": 10
     },
+    "signals": [
+      "میں",
+      "ہے",
+      "ہیں",
+      "نہیں",
+      "اور",
+      "سے",
+      "کو",
+      "لیے",
+      "لیکن",
+      "کیوں"
+    ],
     "pos": {
       "i": "pron",
       "you": "pron",
@@ -9038,8 +9195,21 @@ export const PACKS = {
     "stats": {
       "lexicon": 307,
       "phrases": 29,
-      "numbers": 29
+      "numbers": 29,
+      "signals": 10
     },
+    "signals": [
+      "আৰু",
+      "আছে",
+      "নাই",
+      "মই",
+      "তুমি",
+      "কিয়",
+      "ক'ত",
+      "বাবে",
+      "কিন্তু",
+      "পৰা"
+    ],
     "pos": {
       "i": "pron",
       "you": "pron",
@@ -9747,8 +9917,21 @@ export const PACKS = {
     "stats": {
       "lexicon": 307,
       "phrases": 29,
-      "numbers": 29
+      "numbers": 29,
+      "signals": 10
     },
+    "signals": [
+      "र",
+      "छ",
+      "छन्",
+      "होइन",
+      "लाई",
+      "बाट",
+      "तपाईं",
+      "किन",
+      "कहाँ",
+      "तर"
+    ],
     "pos": {
       "i": "pron",
       "you": "pron",
@@ -10456,8 +10639,21 @@ export const PACKS = {
     "stats": {
       "lexicon": 307,
       "phrases": 28,
-      "numbers": 29
+      "numbers": 29,
+      "signals": 10
     },
+    "signals": [
+      "च",
+      "अस्ति",
+      "भवति",
+      "नमः",
+      "किम्",
+      "कुत्र",
+      "अहम्",
+      "त्वम्",
+      "न",
+      "एव"
+    ],
     "pos": {
       "i": "pron",
       "you": "pron",
@@ -11161,8 +11357,19 @@ export const PACKS = {
     "stats": {
       "lexicon": 307,
       "phrases": 8,
-      "numbers": 11
+      "numbers": 11,
+      "signals": 8
     },
+    "signals": [
+      "अछि",
+      "नहि",
+      "हमर",
+      "अहाँ",
+      "किएक",
+      "कतय",
+      "आब",
+      "मुदा"
+    ],
     "pos": {
       "i": "pron",
       "you": "pron",
@@ -11831,8 +12038,19 @@ export const PACKS = {
     "stats": {
       "lexicon": 307,
       "phrases": 8,
-      "numbers": 11
+      "numbers": 11,
+      "signals": 8
     },
+    "signals": [
+      "आनी",
+      "आसा",
+      "म्हाका",
+      "तूं",
+      "आमकां",
+      "किदें",
+      "खंय",
+      "पूण"
+    ],
     "pos": {
       "i": "pron",
       "you": "pron",
@@ -12501,8 +12719,10 @@ export const PACKS = {
     "stats": {
       "lexicon": 0,
       "phrases": 0,
-      "numbers": 0
+      "numbers": 0,
+      "signals": 0
     },
+    "signals": [],
     "pos": {},
     "grammar": null,
     "lexicon": {},
@@ -12525,8 +12745,10 @@ export const PACKS = {
     "stats": {
       "lexicon": 0,
       "phrases": 0,
-      "numbers": 0
+      "numbers": 0,
+      "signals": 0
     },
+    "signals": [],
     "pos": {},
     "grammar": null,
     "lexicon": {},
@@ -12549,8 +12771,10 @@ export const PACKS = {
     "stats": {
       "lexicon": 0,
       "phrases": 0,
-      "numbers": 0
+      "numbers": 0,
+      "signals": 0
     },
+    "signals": [],
     "pos": {},
     "grammar": null,
     "lexicon": {},
@@ -12573,8 +12797,10 @@ export const PACKS = {
     "stats": {
       "lexicon": 0,
       "phrases": 0,
-      "numbers": 0
+      "numbers": 0,
+      "signals": 0
     },
+    "signals": [],
     "pos": {},
     "grammar": null,
     "lexicon": {},
@@ -12597,8 +12823,10 @@ export const PACKS = {
     "stats": {
       "lexicon": 0,
       "phrases": 0,
-      "numbers": 0
+      "numbers": 0,
+      "signals": 0
     },
+    "signals": [],
     "pos": {},
     "grammar": null,
     "lexicon": {},
@@ -12621,8 +12849,10 @@ export const PACKS = {
     "stats": {
       "lexicon": 0,
       "phrases": 0,
-      "numbers": 0
+      "numbers": 0,
+      "signals": 0
     },
+    "signals": [],
     "pos": {},
     "grammar": null,
     "lexicon": {},
@@ -12645,8 +12875,21 @@ export const PACKS = {
     "stats": {
       "lexicon": 86,
       "phrases": 8,
-      "numbers": 11
+      "numbers": 11,
+      "signals": 10
     },
+    "signals": [
+      "el",
+      "la",
+      "los",
+      "las",
+      "y",
+      "que",
+      "con",
+      "para",
+      "está",
+      "porque"
+    ],
     "pos": {
       "i": "pron",
       "you": "pron",
@@ -12873,8 +13116,21 @@ export const PACKS = {
     "stats": {
       "lexicon": 86,
       "phrases": 8,
-      "numbers": 11
+      "numbers": 11,
+      "signals": 10
     },
+    "signals": [
+      "le",
+      "la",
+      "les",
+      "et",
+      "que",
+      "avec",
+      "pour",
+      "est",
+      "sont",
+      "mais"
+    ],
     "pos": {
       "i": "pron",
       "you": "pron",
@@ -13101,8 +13357,21 @@ export const PACKS = {
     "stats": {
       "lexicon": 86,
       "phrases": 8,
-      "numbers": 11
+      "numbers": 11,
+      "signals": 10
     },
+    "signals": [
+      "der",
+      "die",
+      "das",
+      "und",
+      "nicht",
+      "mit",
+      "für",
+      "ist",
+      "sind",
+      "weil"
+    ],
     "pos": {
       "i": "pron",
       "you": "pron",
@@ -13329,8 +13598,21 @@ export const PACKS = {
     "stats": {
       "lexicon": 86,
       "phrases": 8,
-      "numbers": 11
+      "numbers": 11,
+      "signals": 10
     },
+    "signals": [
+      "il",
+      "lo",
+      "gli",
+      "e",
+      "che",
+      "con",
+      "per",
+      "sono",
+      "non",
+      "ma"
+    ],
     "pos": {
       "i": "pron",
       "you": "pron",
@@ -13557,8 +13839,21 @@ export const PACKS = {
     "stats": {
       "lexicon": 86,
       "phrases": 8,
-      "numbers": 11
+      "numbers": 11,
+      "signals": 10
     },
+    "signals": [
+      "o",
+      "a",
+      "os",
+      "as",
+      "e",
+      "que",
+      "com",
+      "para",
+      "não",
+      "está"
+    ],
     "pos": {
       "i": "pron",
       "you": "pron",
@@ -13785,8 +14080,21 @@ export const PACKS = {
     "stats": {
       "lexicon": 86,
       "phrases": 8,
-      "numbers": 11
+      "numbers": 11,
+      "signals": 10
     },
+    "signals": [
+      "и",
+      "в",
+      "не",
+      "что",
+      "это",
+      "на",
+      "с",
+      "как",
+      "но",
+      "для"
+    ],
     "pos": {
       "i": "pron",
       "you": "pron",
@@ -14013,8 +14321,21 @@ export const PACKS = {
     "stats": {
       "lexicon": 86,
       "phrases": 8,
-      "numbers": 11
+      "numbers": 11,
+      "signals": 10
     },
+    "signals": [
+      "في",
+      "على",
+      "هذا",
+      "هذه",
+      "الذي",
+      "التي",
+      "لا",
+      "لكن",
+      "لماذا",
+      "أين"
+    ],
     "pos": {
       "i": "pron",
       "you": "pron",
@@ -14241,8 +14562,21 @@ export const PACKS = {
     "stats": {
       "lexicon": 86,
       "phrases": 8,
-      "numbers": 11
+      "numbers": 11,
+      "signals": 10
     },
+    "signals": [
+      "的",
+      "了",
+      "在",
+      "和",
+      "不",
+      "是",
+      "吗",
+      "为什么",
+      "哪里",
+      "我们"
+    ],
     "pos": {
       "i": "pron",
       "you": "pron",
@@ -14333,6 +14667,17 @@ export const PACKS = {
     },
     "grammar": {
       "copula": "是",
+      "sourceParticles": {
+        "的": null,
+        "了": null,
+        "吗": null,
+        "呢": null,
+        "着": null,
+        "在": "loc",
+        "从": "abl",
+        "到": "dat",
+        "和": "com"
+      },
       "post": {
         "dat": "到",
         "loc": "在",
@@ -14469,8 +14814,21 @@ export const PACKS = {
     "stats": {
       "lexicon": 86,
       "phrases": 8,
-      "numbers": 11
+      "numbers": 11,
+      "signals": 10
     },
+    "signals": [
+      "は",
+      "が",
+      "を",
+      "に",
+      "です",
+      "ます",
+      "から",
+      "そして",
+      "なぜ",
+      "どこ"
+    ],
     "pos": {
       "i": "pron",
       "you": "pron",
@@ -14561,6 +14919,17 @@ export const PACKS = {
     },
     "grammar": {
       "copula": "です",
+      "sourceParticles": {
+        "は": null,
+        "が": null,
+        "を": null,
+        "に": "dat",
+        "へ": "dat",
+        "で": "loc",
+        "から": "abl",
+        "と": "com",
+        "の": "gen"
+      },
       "post": {
         "dat": "に",
         "loc": "で",
@@ -14697,8 +15066,21 @@ export const PACKS = {
     "stats": {
       "lexicon": 86,
       "phrases": 8,
-      "numbers": 11
+      "numbers": 11,
+      "signals": 10
     },
+    "signals": [
+      "은",
+      "는",
+      "이",
+      "가",
+      "을",
+      "를",
+      "그리고",
+      "입니다",
+      "아니",
+      "왜"
+    ],
     "pos": {
       "i": "pron",
       "you": "pron",
@@ -14789,6 +15171,18 @@ export const PACKS = {
     },
     "grammar": {
       "copula": "입니다",
+      "sourceParticles": {
+        "은": null,
+        "는": null,
+        "이": null,
+        "가": null,
+        "을": null,
+        "를": null,
+        "에": "dat",
+        "에서": "loc",
+        "부터": "abl",
+        "와": "com"
+      },
       "post": {
         "dat": "에",
         "loc": "에서",
@@ -14925,8 +15319,21 @@ export const PACKS = {
     "stats": {
       "lexicon": 86,
       "phrases": 8,
-      "numbers": 11
+      "numbers": 11,
+      "signals": 10
     },
+    "signals": [
+      "yang",
+      "dan",
+      "di",
+      "ini",
+      "itu",
+      "tidak",
+      "untuk",
+      "dengan",
+      "adalah",
+      "karena"
+    ],
     "pos": {
       "i": "pron",
       "you": "pron",
@@ -15153,8 +15560,21 @@ export const PACKS = {
     "stats": {
       "lexicon": 86,
       "phrases": 8,
-      "numbers": 11
+      "numbers": 11,
+      "signals": 10
     },
+    "signals": [
+      "ve",
+      "bir",
+      "bu",
+      "değil",
+      "için",
+      "ben",
+      "sen",
+      "ile",
+      "çok",
+      "ama"
+    ],
     "pos": {
       "i": "pron",
       "you": "pron",

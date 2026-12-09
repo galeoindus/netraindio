@@ -14,6 +14,9 @@ const state = {
   target: 'hi',
   lastResult: null,
   busy: false,
+  translationRequest: 0,
+  askRequest: 0,
+  detectRequest: 0,
 };
 
 /* ── small helpers ─────────────────────────────────────────── */
@@ -71,7 +74,7 @@ function fillSelects() {
 
 /* ── packs list ────────────────────────────────────────────── */
 
-const MAX_COVERAGE = 90;
+const MAX_COVERAGE = 307;
 
 function renderPacks(filter = '') {
   const list = $('pack-list');
@@ -112,9 +115,16 @@ function renderPacks(filter = '') {
       el(
         'span',
         null,
-        `${language.stats.lexicon} concepts · ${language.status}`,
+        `${language.stats.lexicon} concepts · ${language.stats.phrases} phrases · ${language.status}`,
       ),
     );
+    const packLink = el('a', 'pack-download', 'JSON');
+    packLink.href = `/api/language/${encodeURIComponent(language.code)}?full=1`;
+    packLink.target = '_blank';
+    packLink.rel = 'noopener';
+    packLink.title = `Open the complete ${language.name} language pack`;
+    packLink.addEventListener('click', (event) => event.stopPropagation());
+    meta.append(packLink);
     item.append(meta);
 
     item.addEventListener('click', () => {
@@ -162,6 +172,31 @@ function updateTargetNote() {
 function wordCount(text) {
   const matches = String(text).match(/[\p{L}\p{M}\p{N}]+/gu);
   return matches ? matches.length : 0;
+}
+
+function renderDetection(detection) {
+  const notice = $('detect-notice');
+  notice.innerHTML = '';
+  if (!detection) {
+    notice.hidden = true;
+    notice.className = 'detect-notice';
+    return;
+  }
+
+  const percent = Math.round((detection.confidence ?? 0) * 100);
+  const heading = detection.needsConfirmation
+    ? `Language check needed · ${percent}% confidence`
+    : `Detected ${detection.name} · ${percent}% confidence`;
+  notice.className = `detect-notice ${detection.needsConfirmation ? 'is-warning' : 'is-clear'}`;
+  notice.append(el('strong', null, heading));
+
+  let detail = `${detection.scriptName ?? 'Writing system'} · ${detection.method ?? 'local detection'}`;
+  if (detection.needsConfirmation) {
+    const alternatives = (detection.alternatives ?? []).slice(0, 3)
+      .map((item) => item.name).filter((name) => name && name !== detection.name);
+    detail = `The script can belong to more than one language. Best match: ${detection.name}. ${alternatives.length ? `Also possible: ${alternatives.join(', ')}. ` : ''}Choose the source language manually before relying on this translation.`;
+  }
+  notice.append(el('span', null, detail));
 }
 
 function renderOutput(result) {
@@ -271,13 +306,18 @@ function renderLedger(result) {
 }
 
 async function translate() {
+  const requestId = ++state.translationRequest;
   const text = $('source').value.trim();
   if (!text) {
+    state.busy = false;
+    $('translate-btn').disabled = false;
     $('output').innerHTML = '';
     $('output').append(el('p', 'placeholder', 'Type something to translate.'));
     renderMeter(null);
     renderUnknowns(null);
     renderLedger(null);
+    renderDetection(null);
+    state.lastResult = null;
     return;
   }
 
@@ -291,36 +331,42 @@ async function translate() {
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ text, from: $('source-lang').value, to: $('target-lang').value }),
     });
+    if (requestId !== state.translationRequest) return;
 
     state.lastResult = result;
     renderOutput(result);
     renderMeter(result);
     renderUnknowns(result);
     renderLedger(result);
+    renderDetection(result.detection ?? null);
     $('target-count').textContent = result.ok ? `${wordCount(result.output)} words out` : '';
 
     if (result.ok) {
       setStatus(`${result.source.name} → ${result.target.name}`, 'live');
       if ($('source-lang').value === 'auto') {
-        $('source-note').textContent = result.source.code === 'en'
-          ? 'English detected'
-          : `${result.source.name} detected`;
+        $('source-note').textContent = result.detection?.needsConfirmation
+          ? `check ${result.source.name} · ${Math.round((result.detection.confidence ?? 0) * 100)}%`
+          : `${result.source.name} · ${Math.round((result.detection?.confidence ?? 1) * 100)}%`;
       }
     } else {
       setStatus(result.error ?? 'failed', 'error');
     }
   } catch (error) {
+    if (requestId !== state.translationRequest) return;
     setStatus('offline', 'error');
     renderOutput({ ok: false, error: `Request failed: ${error.message}` });
   } finally {
-    state.busy = false;
-    $('translate-btn').disabled = false;
+    if (requestId === state.translationRequest) {
+      state.busy = false;
+      $('translate-btn').disabled = false;
+    }
   }
 }
 
 /* ── ask ───────────────────────────────────────────────────── */
 
 async function ask() {
+  const requestId = ++state.askRequest;
   const text = $('ask-input').value.trim();
   if (!text) return;
   const box = $('answer');
@@ -335,6 +381,7 @@ async function ask() {
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ text }),
     });
+    if (requestId !== state.askRequest) return;
     box.innerHTML = '';
     box.append(el('span', 'intent', answer.intent ?? 'answer'));
     box.append(document.createTextNode(answer.reply ?? answer.error ?? ''));
@@ -348,6 +395,7 @@ async function ask() {
     }
     setStatus(answer.intent ?? 'answered', 'live');
   } catch (error) {
+    if (requestId !== state.askRequest) return;
     box.innerHTML = '';
     box.append(document.createTextNode(`Request failed: ${error.message}`));
     setStatus('offline', 'error');
@@ -356,14 +404,20 @@ async function ask() {
 
 /* ── wiring ────────────────────────────────────────────────── */
 
-function detectOnly() {
+async function detectOnly() {
   const text = $('source').value.trim();
   if (!text) return;
-  api(`/api/detect?text=${encodeURIComponent(text.slice(0, 2000))}`).then((guess) => {
-    if (!guess.code) return;
-    $('source-note').textContent = `${guess.name} ${Math.round(guess.confidence * 100)}%`;
-    setStatus(`${guess.name} · ${Math.round(guess.confidence * 100)}% via ${guess.method}`, 'live');
-  });
+  const requestId = ++state.detectRequest;
+  try {
+    const guess = await api(`/api/detect?text=${encodeURIComponent(text.slice(0, 2000))}`);
+    if (requestId !== state.detectRequest || !guess.code) return;
+    $('source-note').textContent = `${guess.name} · ${Math.round(guess.confidence * 100)}%`;
+    renderDetection(guess);
+    setStatus(guess.needsConfirmation ? `check ${guess.name} · ${Math.round(guess.confidence * 100)}%` : `${guess.name} · ${Math.round(guess.confidence * 100)}% via ${guess.method}`, guess.needsConfirmation ? 'busy' : 'live');
+  } catch (error) {
+    if (requestId !== state.detectRequest) return;
+    setStatus(`detect failed: ${error.message}`, 'error');
+  }
 }
 
 function swap() {
@@ -390,23 +444,60 @@ function swap() {
 }
 
 function initTabs() {
-  for (const tab of document.querySelectorAll('.tab')) {
-    tab.addEventListener('click', () => {
-      for (const other of document.querySelectorAll('.tab')) other.classList.toggle('is-on', other === tab);
-      for (const body of document.querySelectorAll('.pane-body')) {
-        body.classList.toggle('is-on', body.id === `tab-${tab.dataset.tab}`);
-      }
+  const tabs = [...document.querySelectorAll('.tab')];
+  const activate = (tab) => {
+    for (const other of tabs) {
+      const active = other === tab;
+      other.classList.toggle('is-on', active);
+      other.setAttribute('aria-selected', String(active));
+      other.tabIndex = active ? 0 : -1;
+    }
+    for (const body of document.querySelectorAll('.pane-body')) {
+      const active = body.id === `tab-${tab.dataset.tab}`;
+      body.classList.toggle('is-on', active);
+      body.hidden = !active;
+    }
+  };
+  for (const tab of tabs) {
+    tab.addEventListener('click', () => activate(tab));
+    tab.addEventListener('keydown', (event) => {
+      if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+      event.preventDefault();
+      const current = tabs.indexOf(tab);
+      const next = event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1
+        : (current + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+      activate(tabs[next]);
+      tabs[next].focus();
     });
   }
+  for (const body of document.querySelectorAll('.pane-body')) body.hidden = !body.classList.contains('is-on');
 }
 
 function initTheme() {
-  const saved = localStorage.getItem('netraindio-theme');
-  if (saved) document.documentElement.dataset.theme = saved;
+  const modes = ['system', 'dark', 'light'];
+  let mode = 'system';
+  try {
+    const saved = localStorage.getItem('netraindio-theme');
+    if (modes.includes(saved)) mode = saved;
+  } catch {
+    // Private browsing or locked storage: keep system mode without breaking boot.
+  }
+
+  const apply = () => {
+    document.documentElement.dataset.theme = mode;
+    const label = `Theme: ${mode}`;
+    $('theme-btn').setAttribute('aria-label', label);
+    $('theme-btn').title = `${label} · click to change`;
+    $('theme-btn').textContent = mode === 'system' ? '◐' : mode === 'dark' ? '☾' : '☀';
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.content = mode === 'light' ? '#fbfaf8' : '#08080a';
+  };
+
+  apply();
   $('theme-btn').addEventListener('click', () => {
-    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-    document.documentElement.dataset.theme = next;
-    localStorage.setItem('netraindio-theme', next);
+    mode = modes[(modes.indexOf(mode) + 1) % modes.length];
+    try { localStorage.setItem('netraindio-theme', mode); } catch { /* optional preference */ }
+    apply();
   });
 }
 
@@ -445,6 +536,9 @@ async function boot() {
   $('ask-btn').addEventListener('click', ask);
 
   $('clear-btn').addEventListener('click', () => {
+    state.translationRequest += 1;
+    state.busy = false;
+    $('translate-btn').disabled = false;
     $('source').value = '';
     $('source-count').textContent = '0 words';
     $('source-note').textContent = 'auto-detect';
@@ -453,6 +547,7 @@ async function boot() {
     renderMeter(null);
     renderUnknowns(null);
     renderLedger(null);
+    renderDetection(null);
     $('target-count').textContent = '';
     setStatus(`${state.languages.length} packs ready`, 'live');
     $('source').focus();
@@ -489,6 +584,7 @@ async function boot() {
 
   $('source-lang').addEventListener('change', () => {
     state.source = $('source-lang').value;
+    renderDetection(null);
     $('source-note').textContent = state.source === 'auto' ? 'auto-detect' : langName(state.source);
     if ($('source').value.trim()) translate();
   });
