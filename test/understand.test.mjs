@@ -65,7 +65,10 @@ test('a target is asked for when it is missing', () => {
 
 test('empty and unrecognised input get help, never a crash', () => {
   assert.equal(understand('').intent, 'empty');
-  assert.ok(['help', 'translate', 'greeting'].includes(understand('xyzzy').intent));
+  // English that names no language is not a translation request, and saying so is
+  // better than answering "In English: xyzzy".
+  assert.equal(understand('xyzzy').intent, 'unknown');
+  assert.match(understand('xyzzy').reply, /translate .* to /);
   assert.match(understand('help me').reply, /35 language packs/);
   assert.match(understand('help me').reply, /six are still templates/);
 });

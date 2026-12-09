@@ -1,6 +1,6 @@
 # Deploy
 
-Netraindio ships the same first-party translation engine and local agent to Cloudflare Workers and Cloudflare Pages. The language packs are **35 separate static JSON files** under `/packs/`; the app does not call an external translation API, model service or vendor SDK.
+Netraindio publishes to **one place: Cloudflare Pages**. There is no second deployment target, no `wrangler.toml` and no `*.workers.dev` address to keep in sync. The language packs are **35 separate static JSON files** under `/packs/`; the app does not call an external translation API, model service or vendor SDK.
 
 ## Build locally
 
@@ -8,7 +8,7 @@ Netraindio ships the same first-party translation engine and local agent to Clou
 npm run check
 ```
 
-This regenerates the language data, validates it, checks every pack's size and checksum, runs the test suite, builds the Worker bundle and builds the Pages directory. Outputs are written to `dist/`.
+This regenerates the language data, validates it, checks every pack's size and checksum, runs the test suite, builds the function bundle and builds the Pages directory. Outputs are written to `dist/`.
 
 ## Cloudflare Pages
 
@@ -21,7 +21,7 @@ Create or open the Pages project `netraindio` and configure:
 | Build output directory | `dist` |
 | Root directory | repository root |
 
-`npm run build:pages` regenerates the browser-native ESM engine under `public/engine/`, recursively copies `public/` (including all engine modules and `public/packs/*.json`) into `dist/`, then writes the advanced-mode `_worker.js`. The first-party browser engine performs translation locally; `/api/*` remains available as a same-code interface for other clients. The Worker handles `/api/*`; static files (including `/engine/*` and `/packs/*`) fall through to the Pages asset handler.
+`npm run build:pages` regenerates the browser-native ESM engine under `public/engine/`, recursively copies `public/` (including all engine modules and `public/packs/*.json`) into `dist/`, then writes the advanced-mode `_worker.js`. That filename is Pages' own convention: it is this repository's request handler (`pages/entry.js`, bundled by `scripts/build-bundle.mjs`), not a separate Worker service. It answers `/api/*`; static files (including `/engine/*` and `/packs/*`) fall through to the Pages asset handler.
 
 To publish manually:
 
@@ -30,30 +30,22 @@ npm run build:pages
 npx wrangler pages deploy dist --project-name netraindio
 ```
 
-## Cloudflare Workers
+## Publishing
 
-`wrangler.toml` declares the `public/` directory as the Worker's `ASSETS` binding. That serves the same HTML, CSS, JavaScript and separate `/packs/*.json` assets alongside the Worker API. The data tables used for synchronous local translation are compiled into the first-party engine; the separately published pack files are independently downloadable and cacheable.
+The Pages project is connected to this repository's `main` branch, so a push is a deploy: Pages runs `npm run build:pages` and publishes `dist/`. Nothing else needs to run, and no secret is required for that path.
 
-To publish manually:
+To publish by hand instead:
 
 ```bash
-npm run deploy
+npm run build:pages
+npx wrangler pages deploy dist --project-name netraindio   # npm run deploy:pages
 ```
 
-First time only, authenticate Wrangler with `npx wrangler login`. `npm run deploy` regenerates the language packs, rebuilds the single-file Worker and calls `wrangler deploy`.
+`npx wrangler login` once, or set `CLOUDFLARE_API_TOKEN`, if you use the manual path.
 
-## GitHub automatic deployment
+## Continuous integration
 
-`.github/workflows/ci.yml` runs the validation and build checks on pushes and pull requests. `.github/workflows/deploy.yml` runs the same full check on pushes to `main`, then publishes both Cloudflare surfaces **only when the two repository secrets are present**:
-
-- `CLOUDFLARE_API_TOKEN` — token with permission to edit Workers Scripts and Cloudflare Pages.
-- `CLOUDFLARE_ACCOUNT_ID` — the Cloudflare account identifier.
-
-Add them under GitHub repository **Settings → Secrets and variables → Actions**. The Pages project name in the workflow is `netraindio`. If the secrets are absent, tests and builds still run, but the deployment steps are explicitly skipped; a GitHub push by itself cannot authenticate to Cloudflare.
-
-The workflow deploys the Worker first and then Pages from the exact same checked-out revision. Use `workflow_dispatch` to run it manually after configuring the secrets.
-
-Without the two secrets the job still runs the full check and then reports a skip: Pages still publishes, because its own Git integration builds `main`; the Worker does not, and no `*.workers.dev` URL exists until it is deployed once.
+`.github/workflows/ci.yml` runs on every push and pull request: it rebuilds the packs, fails if a committed pack drifted, validates every pack, checks all 35 assets against their checksums and the 25 MiB limit, runs the test suite, then builds the bundle and the Pages directory. CI only reads the repository — it never publishes.
 
 ## Verify a deployment
 

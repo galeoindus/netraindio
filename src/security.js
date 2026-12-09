@@ -3,12 +3,12 @@
  *
  * Two places serve content, so both apply the same table:
  *
- *   worker/index.js   the API, the embedded page, and anything the assets
+ *   pages/entry.js    the API, the embedded page, and anything the assets
  *                     binding answers — headers are set on the Response itself
  *   public/_headers   static assets served by the platform's own asset layer
  *
  * A `_headers` file only covers static-asset responses, never a response the
- * Worker generates, which is why the table also lives here in code.
+ * function generates, which is why the table also lives here in code.
  *
  * The page loads nothing from another origin — no fonts, no analytics, no CDN —
  * so the policy can stay tight. `style-src` allows inline styles because the

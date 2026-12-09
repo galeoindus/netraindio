@@ -149,12 +149,21 @@ export function runAgent(request = {}) {
   if (translation && quality) {
     plan.push(step('verify-result', 'Verify translation result', `${quality.coveragePercent}% content coverage · ${quality.unknownCount} unknown item(s) · ${quality.warnings.length} warning(s)`, quality.passed ? 'done' : 'warning'));
   }
+  // A command the patterns did not understand is a failure, not a success with a
+  // polite sentence: the caller has to be able to tell the two apart.
+  const understoodIntent = ['translate', 'lookup', 'detect', 'languages', 'help', 'greeting'].includes(understood.intent);
+  const ok = understoodIntent && Boolean(understood.reply);
+  if (!ok) {
+    plan.push(step('interpret-failed', 'Interpret request', 'No local tool matches this command. Try “translate good morning to Tamil”, “detect नमस्ते”, “what is the Tamil word for water” or “which languages do you have”.', 'error'));
+  }
   return {
-    ok: true,
+    ok,
     agent: AGENT_BUILD,
     action: 'command',
-    intent: understood.intent ?? 'help',
-    answer: understood.reply ?? 'The local workbench could not interpret the request.',
+    intent: understood.intent ?? 'unknown',
+    answer: ok
+      ? (understood.reply ?? 'The local workbench could not interpret the request.')
+      : 'I could not run that as a task. Try “translate good morning to Tamil”, “detect नमस्ते”, “what is the Tamil word for water”, or “which languages do you have”.',
     result: translation ?? understood.lookup ?? understood.data ?? null,
     translation,
     quality,

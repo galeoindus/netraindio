@@ -73,6 +73,13 @@ function dropLanguageName(payload, text, found) {
     .trim();
 }
 
+/** English prose starts with a capital, even when the pack stores "i" in lower case. */
+function sentence(text) {
+  const clean = String(text ?? '').trim();
+  if (!clean) return clean;
+  return clean.charAt(0).toUpperCase() + clean.slice(1);
+}
+
 /** Every language as one readable line, for the "what do you have" answer. */
 export function languageLine() {
   const all = listLanguages();
@@ -102,10 +109,17 @@ export function understand(input) {
   const lower = text.toLowerCase();
   const found = findLanguage(text);
 
+  // Punctuation, symbols and emoji are not a question: say what to send instead of
+  // answering "???" with "In English: ???".
+  if (!/\p{L}/u.test(text)) {
+    return { intent: 'empty', reply: 'Send a word, a sentence, or a question like “translate water to Tamil”.', trace };
+  }
+
   // 1. What language is this?
-  if (/(?:what|which)\s+language\s+(?:is|am|does)|identify\s+(?:the\s+)?language|कौन सी भाषा है/iu.test(text)) {
+  const detectRequest = /^(?:detect|identify|which language is|what language is)\s*[:：]?\s+/iu.exec(text);
+  if (detectRequest || /(?:what|which)\s+language\s+(?:is|am|does)|identify\s+(?:the\s+)?language|कौन सी भाषा है/iu.test(text)) {
     const afterColon = text.split(/[:：]/).slice(1).join(':').trim();
-    const sample = afterColon || text;
+    const sample = afterColon || (detectRequest ? text.slice(detectRequest[0].length).trim() : '') || text;
     const guess = identify(sample);
     const reply = guess.confidence >= 0.5
       ? `That looks like ${guess.name} (${guess.native}), written in ${guess.scriptName ?? 'Latin'} script. Confidence ${Math.round(guess.confidence * 100)}%, decided by ${guess.method}.`
@@ -150,7 +164,27 @@ export function understand(input) {
   // 4. Translate: "translate X to Y", "say X in Y", "X को तमिल में क्या कहते हैं"
   const looksLikeTranslate = /(?:translate|अनुवाद|तर्जुमा|say\s+.+\s+in\s+|how do (?:you|i|we) say)/iu.test(text) || Boolean(found && hindiPayload(text));
   if (looksLikeTranslate || (found && found.pack.code !== 'en' && text.split(/\s+/).length > 1)) {
-    const payload = dropLanguageName(hindiPayload(text) || payloadOf(text, found) || text, text, found);
+    let payload = dropLanguageName(hindiPayload(text) || payloadOf(text, found) || text, text, found);
+    // "translate to Tamil" has no text in it. Translating the instruction itself is
+    // the kind of answer that makes a person distrust every other answer.
+    const instructionOnly = /^(?:please\s+)?(?:translate|convert|render|say|write|अनुवाद|बताओ|कहो)$/iu.test(payload ?? '');
+    if (instructionOnly) {
+      // "translate to Tamil" is missing the text; a bare "translate" is missing the
+      // target. Ask for the one that is missing instead of translating the verb.
+      return found
+        ? {
+          intent: 'translate',
+          reply: `What should I translate into ${found.pack.name}? Send the words too — for example “translate good morning to ${found.pack.name}”.`,
+          data: { needsPayload: true },
+          trace: [{ step: 'understand', label: 'Payload missing', detail: 'asked for the text to translate' }],
+        }
+        : {
+          intent: 'translate',
+          reply: 'Which language should I translate into? For example “translate water to Tamil”.',
+          data: { needsTarget: true },
+          trace: [{ step: 'understand', label: 'Target missing', detail: 'asked for the target language' }],
+        };
+    }
     if (!found) {
       const guess = identify(payload);
       return {
@@ -198,20 +232,31 @@ export function understand(input) {
       trace.push(...result.trace);
       return {
         intent: 'translate',
-        reply: `You wrote ${guess.name}. In English: ${result.output}`,
+        reply: `You wrote ${guess.name}. In English: ${sentence(result.output)}`,
         translation: result,
         trace,
       };
     }
   }
 
-  // 6. Fallback: treat it as something to translate into English.
+  // 6. English that names no language and asks for nothing: say so, and show the way.
+  const guessAgain = identify(text);
+  if (guessAgain.code === 'en') {
+    const sample = text.length > 60 ? `${text.slice(0, 57)}…` : text;
+    return {
+      intent: 'unknown',
+      reply: `That is already English. Tell me where it should go — “translate ${sample} to Tamil” — or ask “what is the Tamil word for water”.`,
+      trace: [{ step: 'understand', label: 'No task found', detail: 'text is already English and names no target' }],
+    };
+  }
+
+  // 7. Last resort: read it as text in some other language and give the English.
   const toEnglish = translate(text, { to: 'en' });
   if (toEnglish.ok && toEnglish.coverage > 0) {
     trace.push(...toEnglish.trace);
     return {
       intent: 'translate',
-      reply: `In English: ${toEnglish.output}`,
+      reply: `In English: ${sentence(toEnglish.output)}`,
       translation: toEnglish,
       trace,
     };

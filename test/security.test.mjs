@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 
 import { SECURITY_HEADERS, withSecurityHeaders } from '../src/security.js';
 import { createApp, handleApi } from '../src/server.js';
-import worker from '../worker/index.js';
+import entry from '../pages/entry.js';
 
 const app = createApp();
 
@@ -46,14 +46,14 @@ test('a preflight carries the headers as well as the CORS ones', async () => {
   assert.equal(response.headers.get('x-content-type-options'), 'nosniff');
 });
 
-test('the Worker adds the headers to whatever it returns', async () => {
-  const health = await worker.fetch(new Request('https://netraindio.test/api/health'), {});
+test('the published function adds the headers to whatever it returns', async () => {
+  const health = await entry.fetch(new Request('https://netraindio.test/api/health'), {});
   assert.equal(health.headers.get('x-frame-options'), 'DENY');
   assert.equal(health.headers.get('content-security-policy') !== null, true);
 
   // No assets binding and no embedded table in the test process: the 404 must
   // still be a hardened response, not a bare one.
-  const missing = await worker.fetch(new Request('https://netraindio.test/nope'), {});
+  const missing = await entry.fetch(new Request('https://netraindio.test/nope'), {});
   assert.equal(missing.status, 404);
   assert.equal(missing.headers.get('x-content-type-options'), 'nosniff');
 });

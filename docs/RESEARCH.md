@@ -24,7 +24,7 @@ What I did **not** take: finite-state transducers, constraint grammar, and the `
 
 Argos ships each language pair as a self-contained package and runs it with no network call, which is the same promise this repository makes. The lesson is about **packaging**, not about models: a translator is only offline if its data travels with it.
 
-Where that lives here: `scripts/build-worker.mjs` flattens every module into one Worker bundle, and `src/languages/packs.generated.js` is imported rather than fetched, so a cold request reads nothing from disk or network. `npm run check` fails the build if a bundle would declare the same name twice — the failure mode that produces a Worker which will not load.
+Where that lives here: `scripts/build-bundle.mjs` flattens every module into one function bundle, and `src/languages/packs.generated.js` is imported rather than fetched, so a cold request reads nothing from disk or network. `npm run check` fails the build if a bundle would declare the same name twice — the failure mode that produces a bundle which will not load.
 
 What I did **not** take: their model format, their neural inference path, or their package layout.
 

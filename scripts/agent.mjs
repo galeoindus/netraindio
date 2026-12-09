@@ -40,8 +40,13 @@ if (result.results?.length) {
     if (row.quality?.warnings?.length) console.log(`  Warnings: ${row.quality.warnings.join(' ')}`);
   }
 }
+// A detection or catalogue run has no answer sentence: print the fact, not the JSON.
+if (result.action === 'detect' && result.result) {
+  const guess = result.result;
+  console.log(`\n${guess.name} (${guess.native}) · ${Math.round(guess.confidence * 100)}% · ${guess.method}${guess.needsConfirmation ? ' · needs confirmation' : ''}`);
+}
 if (result.error) console.error(`\nError: ${result.error}`);
-if (!result.answer && !result.translation?.output && !result.results?.length && result.result) {
+if (!result.answer && !result.translation?.output && !result.results?.length && result.result && result.action !== 'detect') {
   console.log(JSON.stringify(result.result, null, 2));
 }
 if (!result.ok) process.exitCode = 1;

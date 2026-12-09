@@ -1,5 +1,5 @@
 /**
- * src/server.js — the HTTP surface, shared by the Cloudflare Worker and the local server.
+ * src/server.js — the HTTP surface, shared by the published site and the local server.
  *
  *   POST /api/translate      { text, from?, to }        the engine
  *   POST /api/ask            { text }                   plain-language request
@@ -189,7 +189,10 @@ export async function handleApi(request, app) {
       const term = (url.searchParams.get('term') ?? '').slice(0, 120);
       const to = url.searchParams.get('to') ?? '';
       if (!term) return json({ error: 'term is required' }, 400);
-      return json(lookup(term, to ? { to } : {}));
+      const result = lookup(term, to ? { to } : {});
+      // A word no pack can express, or a language code that does not exist, is a 404
+      // rather than a 200 with ok:false inside it.
+      return json(result, result.ok ? 200 : 404);
     }
 
     if (url.pathname === '/api/detect') {

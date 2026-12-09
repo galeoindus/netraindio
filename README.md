@@ -4,13 +4,11 @@
 
 # netraindio
 
-**netraindio is a self-hosted, offline-capable dictionary-and-rules translation system with its own local agentic workbench.** The browser, Worker, and terminal use the same first-party engine modules; browser translation runs locally without a translation API request. Thirty-five packs ship in this repository — including 29 with some vocabulary and six that are still templates. Each populated pack is keyed to the same concept ids. The engine identifies a likely source language, reads text against that pack, transfers concepts, and reports every word it could not translate. Shared-script ambiguity is shown instead of hidden.
+**netraindio is a self-hosted, offline-capable dictionary-and-rules translation system with its own local agentic workbench.** The browser, the published site and the terminal use the same first-party engine modules; browser translation runs locally without a translation API request. Thirty-five packs ship in this repository — including 29 with some vocabulary and six that are still templates. Each populated pack is keyed to the same concept ids. The engine identifies a likely source language, reads text against that pack, transfers concepts, and reports every word it could not translate. Shared-script ambiguity is shown instead of hidden.
 
 Zero npm runtime dependencies and no external translation API or vendor SDK. The language data, engine and interface are in this repository. Hosting and deployment may still incur charges from the chosen platform or account plan.
 
-**Live:** https://netraindio.pages.dev — Cloudflare Pages builds `main` on every push and publishes `dist/`, so that URL always serves the last commit.
-
-The same bundle can also run as a Cloudflare Worker: `wrangler.toml` binds `public/` as the Worker's assets, and `npm run deploy` publishes `worker/index.js` with it. That second surface is only published when the repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` exist — the deploy workflow skips it otherwise, and no Worker is published today.
+**Live:** https://netraindio.pages.dev — Cloudflare Pages builds `main` on every push and publishes `dist/`, so that URL always serves the last commit. It is the only deployment target: no `*.workers.dev` address, no second bundle to keep in sync.
 
 ---
 
@@ -164,13 +162,15 @@ curl -s localhost:8787/api/translate -H 'content-type: application/json' \
 
 ## Deploy
 
-Cloudflare Workers, one command:
+One site, one surface: **Cloudflare Pages**. The project builds `main` on every push and publishes `dist/`.
 
 ```bash
-npm run deploy            # rebuild packs → bundle → wrangler deploy
+npm run build:pages       # what Pages runs: packs → bundle → public/ → dist/
 ```
 
-The Worker serves the API and static page; the website itself runs the same local engine in the browser for fast/offline translation, while 35 language packs remain separate static assets under `/packs/`. The build rejects Worker bundles above 64 MiB uncompressed and individual Workers/Pages static assets above 25 MiB each. Packs are not padded to 25 MiB; each file contains only actual project data. See [docs/DEPLOY.md](docs/DEPLOY.md).
+There is no second deployment target and no `*.workers.dev` address. Pages loads `dist/_worker.js` in advanced mode — that file is this repository's own request handler (`pages/entry.js`, bundled), which answers `/api/*` and lets every other path fall through to the static files. The site itself runs the same local engine in the browser, and the 35 language packs stay separate static assets under `/packs/`.
+
+The build rejects a function bundle above 64 MiB uncompressed and any static asset above 25 MiB. Packs are not padded to 25 MiB; each file contains only actual project data. See [docs/DEPLOY.md](docs/DEPLOY.md).
 
 ## The mark
 
@@ -188,8 +188,8 @@ installed app, an iOS home screen, and the card that appears when the link is sh
 
 All of them are cut from one master artwork, so changing the logo means replacing that
 artwork and re-cutting the set — not editing nine files by hand. The small icons are also
-embedded in the Worker bundle (base64), so the page still shows its mark when the assets
-binding is not in play.
+embedded in the function bundle (base64), so the page still shows its mark even before a
+static asset is fetched.
 
 ## Repository map
 
@@ -201,7 +201,7 @@ src/translate/       engine (six steps), grammar and understand (plain-language 
 src/agent/           first-party local planner, tool selection, execution and verification
 src/server.js        the HTTP surface
 src/security.js      the response headers every surface sends
-worker/              Cloudflare Worker entry
+pages/                the Cloudflare Pages entry (`dist/_worker.js`)
 public/              the interface
 scripts/             pack builder, validator, size/checksum audit, bundler, dev server, translator CLI and agent CLI
 test/                packs, asset limits/checksums, NLP, engine, agent tools, intents, HTTP

@@ -46,7 +46,7 @@ jobs:
       - name: Run the complete test suite (builds and verifies browser engine)
         run: npm test
 
-      - name: Build the single-file Worker bundle
+      - name: Build the single-file Pages function bundle
         run: npm run build
 
       # The Pages deploy builds from this script. Nothing else exercises it, so a

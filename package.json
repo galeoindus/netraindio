@@ -10,9 +10,9 @@
     "indian-languages",
     "language-packs",
     "nlp",
-    "cloudflare-workers",
     "zero-dependencies",
-    "open-source"
+    "open-source",
+    "cloudflare-pages"
   ],
   "homepage": "https://github.com/galeoindus/netraindio",
   "repository": {
@@ -28,8 +28,7 @@
     "languages": "node scripts/build-languages.mjs",
     "validate": "node scripts/validate-languages.mjs",
     "check": "npm run languages && npm run validate && npm run audit --silent && npm test && npm run build && npm run build:pages",
-    "build": "node scripts/build-worker.mjs",
-    "deploy": "npm run languages && npm run build:browser && npm run build && npx wrangler deploy",
+    "build": "node scripts/build-bundle.mjs",
     "cli": "node scripts/translate.mjs",
     "build:pages": "node scripts/build-pages.mjs",
     "deploy:pages": "npm run build:pages && npx wrangler pages deploy dist --project-name netraindio",

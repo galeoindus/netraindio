@@ -74,7 +74,21 @@ export function tokenize(text) {
     last = start + surface.length;
   }
   if (last < clean.length) tokens.push(...punctuation(clean.slice(last), last));
-  return tokens;
+
+  // A joiner with nothing before it in this chunk still belongs to the token before
+  // it: the keycap in "1️⃣" and the tone in "👍🏽" are marks on one symbol.
+  const merged = [];
+  for (const token of tokens) {
+    const previous = merged[merged.length - 1];
+    const isMarkOnly = token.type === 'word' && /^\p{M}+$/u.test(token.surface);
+    if (previous && (isMarkOnly || (token.type === 'punct' && EMOJI_JOINER.test(token.surface[0])))) {
+      previous.surface += token.surface;
+      previous.end = token.end;
+      continue;
+    }
+    merged.push(token);
+  }
+  return merged;
 }
 
 
@@ -99,6 +113,7 @@ export function lookupKeyCased(text) {
 }
 
 const CJK_CHAR = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u;
+const EMOJI_JOINER = /[\u200d\ufe0e\ufe0f\u20e3\u{1f3fb}-\u{1f3ff}]/u;
 const noSpaceSegmenters = new Map();
 
 function segmenterFor(pack) {
@@ -198,10 +213,27 @@ export function tokenizeForPack(text, pack) {
 
 function punctuation(chunk, offset) {
   const out = [];
-  for (let i = 0; i < chunk.length; i += 1) {
-    const char = chunk[i];
-    if (/\s/.test(char)) continue;
-    out.push({ type: 'punct', surface: char, lower: char, start: offset + i, end: offset + i + 1 });
+  let cursor = 0;
+  // Iterate by code point: an emoji is one character in two UTF-16 units, and
+  // splitting it produced two half-surrogates in the output.
+  for (const char of chunk) {
+    const width = char.length;
+    if (/\s/.test(char)) {
+      cursor += width;
+      continue;
+    }
+    // A skin tone, a variation selector, a keycap or a joiner belongs to the symbol
+    // before it: "👋🏽" is one emoji, not an emoji and a swatch.
+    const previous = out[out.length - 1];
+    if (previous && EMOJI_JOINER.test(char)) {
+      previous.surface += char;
+      previous.lower += char;
+      previous.end += width;
+      cursor += width;
+      continue;
+    }
+    out.push({ type: 'punct', surface: char, lower: char, start: offset + cursor, end: offset + cursor + width });
+    cursor += width;
   }
   return out;
 }

@@ -1,13 +1,16 @@
 /**
- * netraindio — Cloudflare Worker entry point.
+ * pages/entry.js — the Cloudflare Pages entry point.
+ *
+ * Cloudflare Pages loads this file, bundled, as `dist/_worker.js`. It is the site's
+ * own request handler: the API here, the published files for everything else.
  *
  * The API is served by our own handler. Static files come from the assets binding
  * when the platform provides one; otherwise they are served from the map that
- * scripts/build-worker.mjs embeds, so the app cannot end up with a working page and
+ * scripts/build-bundle.mjs embeds, so the app cannot end up with a working page and
  * a dead API because of a routing setting.
  *
  * Every response leaves through withSecurityHeaders, because a `_headers` file
- * never reaches a response this Worker generates.
+ * never reaches a response this handler generates.
  */
 
 import { createApp, handleApi } from '../src/server.js';
@@ -46,7 +49,7 @@ export default {
     if (fromTable) return withSecurityHeaders(fromTable);
 
     // Per-language packs live as independent /packs/*.json static assets.
-    // Never inline them into the Worker script: Cloudflare measures each asset
+    // Never inline them into the function: the platform measures each asset
     // separately against its 25 MiB limit.
     if (env.ASSETS) return withSecurityHeaders(await env.ASSETS.fetch(request));
     return withSecurityHeaders(new Response('Not found', { status: 404 }));

@@ -15,16 +15,16 @@ rule it claims to obey.
 2. **Review in four lanes, in parallel.** Four read-only sub-agents, each
    returning findings with file, line, evidence and a proposed change.
    - **Defects** — the step ledger, the approval gate, subagent scheduling, the
-     event log, the dev server, the Worker routes, pack loading.
+     event log, the dev server, the published routes, pack loading.
    - **Security and dependencies** — prompt-injection paths in the workbench,
-     the Worker's request handling, secrets in the tree, stale minors, the
-     `wrangler.toml` surface.
+     the published request handling, secrets in the tree, stale minors, and
+     anything that would add a second deployment surface.
    - **Performance, SEO and accessibility** — bundle size against
      `docs/CAPACITY.md`, pack load time, keyboard access to the ledger, ARIA
      live regions, contrast.
    - **Docs, tests and code quality** — `docs/` accuracy against behaviour,
      tests that assert nothing, dead modules, duplicated logic between
-     `worker/` and `scripts/dev-server.mjs`.
+     `pages/entry.js` and `scripts/dev-server.mjs`.
 3. **Consolidate.** Merge, dedupe and rank by (severity × certainty) ÷ risk.
    Only a reproducible symptom or a named rule violation survives. Speculation
    is dropped, not committed.
@@ -35,7 +35,7 @@ rule it claims to obey.
    git diff --exit-code -- languages src/languages    # committed packs must match
    npm run validate                                   # schema, script, duplicates
    npm test                                           # the full suite
-   npm run build                                      # the single-file Worker bundle
+   npm run build                                      # the single-file function bundle
    npm run build:pages                                # the Pages directory
    ```
 
@@ -57,7 +57,7 @@ rule it claims to obey.
 ## Everything in the tree is in scope
 
 The review covers the whole repository, not only the place a fault was reported:
-HTML pages and templates, JavaScript modules, CSS, Python scripts, Worker and
+HTML pages and templates, JavaScript modules, CSS, Python scripts, the Pages entry and
 Pages Functions, YAML workflows, JSON data and language packs, Markdown docs,
 fonts, images and the rest of the assets, the service worker and its cache list,
 `sitemap.xml`, `robots.txt`, `_headers`, `_redirects`, and the folder layout. A
@@ -94,12 +94,12 @@ instead of claiming the inbox is clear.
 - Force-push, rewrite history, or delete a branch or a tag.
 - Merge a pull request, whatever its checks say.
 - Bump a dependency major without a passing full suite and a note in the body.
-- Add a runtime dependency to the Worker bundle; zero dependencies is the point.
+- Add a runtime dependency to the function bundle; zero dependencies is the point.
 - Hand-edit a generated pack instead of regenerating it.
 ## Google Search Console
 
-This repository publishes a Worker and has no Search Console property, so there
-is nothing to read there. If a property is registered for it later, the rules
+This repository publishes to Cloudflare Pages and has no Search Console property
+registered, so there is nothing to read there. If a property is registered for it later, the rules
 below apply unchanged: indexing and sitemap state are read each run, a crawl
 problem is reproduced locally, and the fix lands in this repository rather than
 in a Search Console setting.

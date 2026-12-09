@@ -11,7 +11,11 @@ const SHELL = [
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
-    await cache.addAll(SHELL);
+    // One missing file must not leave the site with no offline shell at all: try the
+    // whole list, then take what exists one by one.
+    await cache.addAll(SHELL).catch(async () => {
+      await Promise.all(SHELL.map((path) => cache.add(path).catch(() => {})));
+    });
     // Language JSON files are cached on first use by the fetch handler below.
     // Do not precache all 35: future packs may grow close to Cloudflare's per-file limit.
     await self.skipWaiting();
@@ -32,6 +36,19 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET' || url.origin !== self.location.origin || url.pathname.startsWith('/api/')) return;
   event.respondWith((async () => {
     const cache = await caches.open(CACHE_NAME);
+    // A page load goes to the network first, so a deploy is seen on the next visit;
+    // everything else is served from the cache and refreshed behind it.
+    if (request.mode === 'navigate') {
+      try {
+        const fresh = await fetch(request);
+        if (fresh.ok) await cache.put(request, fresh.clone());
+        return fresh;
+      } catch {
+        const fallback = (await cache.match(request)) ?? (await cache.match('/index.html'));
+        if (fallback) return fallback;
+        throw new Error('offline');
+      }
+    }
     const cached = await cache.match(request);
     if (cached) return cached;
     try {

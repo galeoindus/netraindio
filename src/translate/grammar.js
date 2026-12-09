@@ -90,6 +90,12 @@ export function applyGrammar(units, target) {
       }
 
       if (pending != null && CONTENT.has(unit.kind) && !(unit.kind === 'concept' && unit.pos === 'verb')) {
+        // "for my friend" marks the friend, not the "my": a possessive belongs to the
+        // noun after it, so the marker waits one unit.
+        if (unit.kind === 'concept' && unit.pos === 'poss') {
+          out.push(unit);
+          continue;
+        }
         out.push({ ...unit, marker: pending });
         pending = null;
         markers += 1;

@@ -1,10 +1,11 @@
 /**
  * scripts/build-pages.mjs — produce a Cloudflare Pages deployment directory.
  *
- *   dist/            the whole site: static files + _worker.js (advanced mode)
+ *   dist/            the whole site: static files + _worker.js (Pages advanced mode)
  *
- * Pages serves `_worker.js` for every request, so the same handler that runs on
- * Workers answers /api/* here, and static files fall through to env.ASSETS.
+ * `_worker.js` is the filename Cloudflare Pages loads for every request in advanced
+ * mode — it is the site's own API handler, not a separate Worker service. It answers
+ * /api/* and everything else falls through to the static assets.
  */
 
 import { mkdir, readFile, writeFile, readdir, copyFile, stat, rm } from 'node:fs/promises';
@@ -16,19 +17,19 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = resolve(ROOT, 'dist');
 const PUBLIC = resolve(ROOT, 'public');
 const MAX_PAGES_ASSET_BYTES = 25 * 1024 * 1024;
-const MAX_WORKER_BYTES = 64 * 1024 * 1024;
+const MAX_FUNCTION_BYTES = 64 * 1024 * 1024;
 
 // 1. Regenerate the packs from the concept table, so a deploy can never ship stale data.
 execFileSync(process.execPath, [resolve(ROOT, 'scripts/build-languages.mjs')], { stdio: 'inherit' });
 
 // 2. Build the single-file bundle.
-execFileSync(process.execPath, [resolve(ROOT, 'scripts/build-worker.mjs')], { stdio: 'inherit' });
+execFileSync(process.execPath, [resolve(ROOT, 'scripts/build-bundle.mjs')], { stdio: 'inherit' });
 
 // 2b. Publish the same first-party engine as browser ESM for local/offline execution.
 execFileSync(process.execPath, [resolve(ROOT, 'scripts/build-browser.mjs')], { stdio: 'inherit' });
 
 // 3. Lay out Pages recursively. The former shallow copy skipped nested /packs assets.
-const bundle = await readFile(join(DIST, 'worker.js'), 'utf8');
+const bundle = await readFile(join(DIST, 'bundle.js'), 'utf8');
 await rm(DIST, { recursive: true, force: true });
 await mkdir(DIST, { recursive: true });
 
@@ -53,11 +54,11 @@ async function copyTree(from, to, relative = '') {
 await copyTree(PUBLIC, DIST);
 
 const bundleBytes = Buffer.byteLength(bundle, 'utf8');
-if (bundleBytes > MAX_WORKER_BYTES) {
-  throw new Error(`Pages _worker.js is ${(bundleBytes / 1024 / 1024).toFixed(2)} MiB; Worker bundle guard is 64 MiB uncompressed.`);
+if (bundleBytes > MAX_FUNCTION_BYTES) {
+  throw new Error(`Pages _worker.js is ${(bundleBytes / 1024 / 1024).toFixed(2)} MiB; the platform guard is 64 MiB uncompressed.`);
 }
 await writeFile(join(DIST, '_worker.js'), bundle, 'utf8');
-// The bundle is emitted only as _worker.js; no public /worker.js copy is created.
+// The bundle is emitted only as _worker.js; nothing else is published from dist/.
 
 // Pages also wants a 404 page for unknown paths.
 await writeFile(
@@ -75,4 +76,4 @@ font-family:system-ui,sans-serif;text-align:center;padding:24px}a{color:#e0976d}
 );
 
 const packFiles = (await readdir(join(DIST, 'packs'))).filter((file) => file.endsWith('.json'));
-console.log(`dist/ ready for Pages: ${((await stat(join(DIST, '_worker.js'))).size / 1024 / 1024).toFixed(3)} MiB worker + ${packFiles.length - 1} language assets (each ≤25 MiB)`);
+console.log(`dist/ ready for Pages: ${((await stat(join(DIST, '_worker.js'))).size / 1024 / 1024).toFixed(3)} MiB function + ${packFiles.length - 1} language assets (each ≤25 MiB)`);

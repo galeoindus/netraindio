@@ -5,9 +5,9 @@ unit, not a reservation that must be padded to fill a hosting limit.
 
 ## The limits that apply
 
-The old 3 MB Free / 10 MB paid Worker-size figures are obsolete. Cloudflare's current
-Workers limits list a **64 MiB uncompressed Worker script size**. The limit applies to
-the complete deployed Worker bundle, not to each language independently. Cloudflare
+The old 3 MB Free / 10 MB paid script-size figures are obsolete. Cloudflare's current
+limits list a **64 MiB uncompressed script size** for the function bundle. The limit
+applies to the complete deployed bundle, not to each language independently. Cloudflare
 Pages separately documents a **25 MiB maximum for one static asset**.
 
 - Workers limits: <https://developers.cloudflare.com/workers/platform/limits/>
@@ -15,7 +15,7 @@ Pages separately documents a **25 MiB maximum for one static asset**.
 
 The build now checks both constraints before it can produce a deployment directory:
 
-- `scripts/build-worker.mjs` measures the UTF-8 byte count of the complete Worker bundle
+- `scripts/build-bundle.mjs` measures the UTF-8 byte count of the complete function bundle
   and fails above 64 MiB.
 - `scripts/build-languages.mjs` writes `public/packs/<code>.json` for every language, records each byte size and SHA-256 in `public/packs/manifest.json`, and fails if a pack exceeds 25 MiB.
 - `scripts/build-pages.mjs` recursively copies nested assets (including `/packs/`), fails if any static file exceeds 25 MiB, and rechecks the `_worker.js` bundle before writing it.
@@ -38,7 +38,7 @@ Each generated `languages/<code>.json` is independently inspectable, and its com
 
 ## Why language size is not the quality measure
 
-A 25 MiB file full of arbitrary strings is not a translation model. Packs are not padded to their limit: each contains only project data that actually exists. A 64 MiB Worker bundle is a separate deployment limit. Each lexicon entry
+A 25 MiB file full of arbitrary strings is not a translation model. Packs are not padded to their limit: each contains only project data that actually exists. The 64 MiB function bundle is a separate deployment limit. Each lexicon entry
 must map to the right concept; grammatical rules must be correct; and common forms,
 inflections, phrases and regional variants must be tested with fluent speakers. The
 engine therefore reports missing vocabulary rather than creating forms from a related
@@ -59,8 +59,8 @@ can be improved in layers without introducing a vendor API:
 
 ## Performance strategy
 
-The Worker is a single prebuilt module with generated language data. Per-language
-reverse indexes and CJK segmentation tries are built lazily and cached in the Worker
+The function is a single prebuilt module with generated language data. Per-language
+reverse indexes and CJK segmentation tries are built lazily and cached in the running
 isolate. The engine makes no external network request while translating. Keep the
 lexicon and grammar data inside the pack; do not fetch third-party language files at
 request time.

@@ -1,0 +1,106 @@
+/**
+ * test/defects.test.mjs — one test per defect that was found by reading the code.
+ *
+ * Each of these failed before the fix it names. They are kept together so the next
+ * reader can see what the code is protecting, not just what it happens to do.
+ */
+
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { translate, lookup } from '../src/translate/engine.js';
+import { understand } from '../src/translate/understand.js';
+import { runAgent } from '../src/agent/workbench.js';
+import { createApp, handleApi } from '../src/server.js';
+import { tokenize } from '../src/nlp/text.js';
+
+test('a same-language request returns the text it was given, not placeholders', () => {
+  // The URL is parked as ZQPROTECTA before analysis; the pass-through path used to
+  // return the parked text.
+  const url = translate('visit https://example.com now', { from: 'en', to: 'en' });
+  assert.equal(url.output, 'visit https://example.com now');
+  assert.equal(url.input, 'visit https://example.com now');
+  const mail = translate('mail me at a@b.co', { from: 'en', to: 'en' });
+  assert.equal(mail.output, 'mail me at a@b.co');
+});
+
+test('an emoji survives tokenising as one character, with a space around it', () => {
+  // Splitting by UTF-16 unit cut "🚰" in half and printed two broken surrogates.
+  assert.deepEqual(tokenize('water 🚰').map((token) => token.surface), ['water', '🚰']);
+  assert.equal(translate('water 🚰', { from: 'en', to: 'hi' }).output, 'पानी 🚰');
+  // A tone modifier, a keycap and a joiner belong to the symbol before them.
+  assert.deepEqual(tokenize('👋🏽 ok').map((token) => token.surface), ['👋🏽', 'ok']);
+  assert.deepEqual(tokenize('1️⃣ ok').map((token) => token.surface), ['1️⃣', 'ok']);
+});
+
+test('a case marker lands on the noun, not on the possessive in front of it', () => {
+  // "for my friend" was rendered "मेरा के लिए मित्र": the marker took the first
+  // content unit it saw.
+  const result = translate('water for my friend', { from: 'en', to: 'hi' });
+  assert.equal(result.output, 'पानी मेरा मित्र के लिए');
+  assert.ok(!result.output.includes('मेरा के लिए'));
+});
+
+test('a message with no letters is not translated back at the reader', () => {
+  assert.equal(understand('???').intent, 'empty');
+  assert.match(understand('???').reply, /Send a word/);
+  assert.equal(understand('🎉').intent, 'empty');
+});
+
+test('English with no target language says so instead of echoing itself', () => {
+  const answer = understand('water');
+  assert.equal(answer.intent, 'unknown');
+  assert.match(answer.reply, /already English/);
+  assert.doesNotMatch(answer.reply, /In English: water/);
+});
+
+test('"translate to Tamil" asks for the text, and a bare "translate" asks for the target', () => {
+  const withTarget = understand('translate to Tamil');
+  assert.equal(withTarget.data.needsPayload, true);
+  assert.match(withTarget.reply, /What should I translate/);
+
+  const bare = understand('translate');
+  assert.equal(bare.data.needsTarget, true);
+  assert.match(bare.reply, /Which language/);
+  assert.doesNotMatch(bare.reply, /translate translate/i);
+});
+
+test('"detect X" is a detection request, in the ask box and in the agent', () => {
+  assert.equal(understand('detect नमस्ते').intent, 'detect');
+  assert.equal(understand('identify Tamil text வணக்கம்').intent, 'detect');
+  const run = runAgent({ command: 'detect नमस्ते' });
+  assert.equal(run.ok, true);
+  assert.equal(run.intent, 'detect');
+});
+
+test('the agent reports a command it cannot run as a failure', () => {
+  const run = runAgent({ command: 'do something impossible' });
+  assert.equal(run.ok, false);
+  assert.match(run.answer, /could not run that/);
+  assert.ok(run.plan.some((step) => step.status === 'error'));
+});
+
+test('a lookup for a language that does not exist is a 404, not a 200', async () => {
+  const app = createApp();
+  const bad = await handleApi(new Request('https://x.test/api/lookup?term=water&to=zz'), app);
+  assert.equal(bad.status, 404);
+  const good = await handleApi(new Request('https://x.test/api/lookup?term=water&to=ta'), app);
+  assert.equal(good.status, 200);
+  assert.equal((await good.json()).rows[0].form, 'தண்ணீர்');
+});
+
+test('the offline shell installs even when one precached file is missing', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const sw = await readFile(new URL('../public/sw.js', import.meta.url), 'utf8');
+  // addAll rejects as a unit; the install has to fall back to adding what exists.
+  assert.match(sw, /cache\.addAll\(SHELL\)\.catch/);
+  assert.match(sw, /cache\.add\(path\)\.catch/);
+  // A page load must see a deploy on the next visit.
+  assert.match(sw, /request\.mode === 'navigate'/);
+  assert.match(sw, /const fresh = await fetch\(request\);\n        if \(fresh\.ok\) await cache\.put/);
+});
+
+test('a lookup still answers for a term every pack knows', () => {
+  const result = lookup('water', { to: 'hi' });
+  assert.equal(result.ok, true);
+  assert.equal(result.rows[0].form, 'पानी');
+});

@@ -458,10 +458,15 @@ function toDanda(text) {
     .replace(/\u0000(\d+)\u0000/g, (_, index) => parked[Number(index)]);
 }
 
+/** Punctuation that hugs the word before it; anything else is a symbol with its own space. */
+const TIGHT = new Set([...'.,!?;:।॥؟\'"”’)]}»…、。，！？：；']);
+
 function render(units, target) {
   let out = '';
   for (const unit of units) {
     if (unit.kind === 'punct') {
+      // "पानी🚰" is a defect, "पानी." is not: a symbol gets a space, punctuation does not.
+      if (!TIGHT.has(unit.surface) && out && !out.endsWith(' ')) out += ' ';
       out += unit.surface;
       continue;
     }
@@ -547,8 +552,13 @@ export function translate(text, options = {}) {
       sameLanguage: true,
       source: brief(source),
       target: brief(target),
-      input,
-      output: input,
+      input: raw,
+      // The text was parked span by span before analysis; put them back, or a
+      // same-language request would return "ZQPROTECTA" where the link was.
+      output: held.kept.reduce(
+        (text, value, index) => text.replaceAll(`ZQPROTECT${String.fromCharCode(65 + index)}`, value),
+        input,
+      ),
       coverage: 1,
       translated: 0,
       total: 0,

@@ -23,7 +23,7 @@ Two kinds of word sit deliberately outside the concept space, because they are n
 - `public/packs/manifest.json` — byte size, SHA-256, URL, status and 25 MiB validation per pack;
 - `src/languages/packs.generated.js` — the same pack data as an ES module imported by the local engine.
 
-Nothing is fetched at request time for translation: the Worker and the browser-native build import the same generated data. The browser uses the same engine locally, so translation does not need an `/api/translate` round-trip. Independent `/packs/<code>.json` files are optional downloads and are cached by the service worker on demand.
+Nothing is fetched at request time for translation: the published function and the browser-native build import the same generated data. The browser uses the same engine locally, so translation does not need an `/api/translate` round-trip. Independent `/packs/<code>.json` files are optional downloads and are cached by the service worker on demand.
 
 `scripts/validate-languages.mjs` is the gate: required fields, known script, every form inside the script its language declares, and a warning when two concepts share a surface form (legitimate for `वह` = he/she/that, suspicious anywhere else). CI fails on an error and reports the warnings.
 
