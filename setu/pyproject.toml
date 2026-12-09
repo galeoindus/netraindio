@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "setu-translate"
+version = "1.0.0"
+description = "Setu: an Indic translation engine with guards, glossary and a quality gate"
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.2",
+    "transformers==4.46.3",
+    "IndicTransToolkit>=1.0.3",
+    "sentencepiece>=0.1.99",
+    "protobuf>=3.20",
+    "accelerate>=0.26.0",
+    "einops>=0.7",
+    "huggingface_hub>=0.23",
+    "sacrebleu>=2.4",
+]
+
+[project.scripts]
+setu = "setu.cli:main"
+
+[tool.setuptools]
+packages = ["setu"]

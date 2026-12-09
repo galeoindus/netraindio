@@ -118,6 +118,27 @@ This is a dictionary-and-rules engine, not a neural one. It does not understand 
 
 Those limits are the honest boundary of the data in `languages/_concepts.json`. Every one of them lifts by adding rows to that table, not by changing the engine.
 
+## Setu — the neural engine beside the rules
+
+The rule engine transfers words you can inspect; it cannot invent a sentence it was never taught. `setu/` covers that case: a Python neural translation engine for the 22 scheduled Indian languages, CPU-only, no API key, and it keeps the same principle — nothing happens that you cannot see.
+
+It owns its pipeline around an open-weight IndicTrans2 checkpoint (MIT): a danda-aware segmenter, a guard layer that masks every number, rupee amount, date, link, email and handle before translation and restores it exactly, a glossary that turns terminology into a contract, and a quality gate that scores every segment for script purity, number fidelity, length, repetition and token leakage.
+
+| 16 business and government trap sentences | raw model | Setu |
+|---|---|---|
+| Numbers kept (Hindi / Tamil / Bengali) | 81.2% / 87.5% / 81.2% | 100% / 100% / 93.8% |
+| Glossary terms kept (Hindi) | 33.3% | 100% |
+| Round-trip chrF++ (Hindi / Tamil / Bengali) | 77.85 / 69.51 / 74.10 | 80.82 / 73.65 / 79.69 |
+
+```bash
+cd setu
+pip install -r requirements.txt
+python -m setu translate --text "The meeting is at 11 am." --src en --tgt ta
+python -m unittest discover -s tests -v
+```
+
+The design, the licence study (NLLB is CC-BY-NC and therefore excluded; IndicTrans2 is MIT, indicMT is Apache-2.0) and the known limits are in [`setu/README.md`](setu/README.md).
+
 ## Run it
 
 ```bash
@@ -209,6 +230,7 @@ public/              the interface
 scripts/             pack builder, validator, size/checksum audit, bundler, dev server, translator CLI and agent CLI
 test/                packs, asset limits/checksums, NLP, engine, agent tools, intents, HTTP
 docs/                architecture, languages, extending, research, capacity, deploy
+setu/                the neural engine — guards, glossary, quality gate, benchmark
 ```
 
 ## Licence

@@ -1,0 +1,51 @@
+{
+  "rows": 16,
+  "langs": {
+    "ta": {
+      "raw": {
+        "pass": {
+          "numbers": 14,
+          "links": 16,
+          "emails": 16,
+          "handles": 16,
+          "script": 16,
+          "no_leak": 16
+        },
+        "n": 16,
+        "pct": {
+          "numbers": 87.5,
+          "links": 100.0,
+          "emails": 100.0,
+          "handles": 100.0,
+          "script": 100.0,
+          "no_leak": 100.0
+        },
+        "sec": 94.5,
+        "roundtrip_chrf": 78.62,
+        "roundtrip_chrfpp": 69.51
+      },
+      "setu": {
+        "pass": {
+          "numbers": 16,
+          "links": 16,
+          "emails": 16,
+          "handles": 16,
+          "script": 16,
+          "no_leak": 16
+        },
+        "n": 16,
+        "pct": {
+          "numbers": 100.0,
+          "links": 100.0,
+          "emails": 100.0,
+          "handles": 100.0,
+          "script": 100.0,
+          "no_leak": 100.0
+        },
+        "sec": 125.2,
+        "roundtrip_chrf": 81.39,
+        "roundtrip_chrfpp": 73.65
+      }
+    }
+  }
+}
