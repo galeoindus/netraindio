@@ -1,4 +1,3 @@
-/* Generated from src/translate/engine.js by scripts/build-client.mjs — do not edit here. */
 /**
  * src/translate/engine.js — the translator.
  *
@@ -620,7 +619,7 @@ export function translate(text, options = {}) {
     notes.unshift(`Source-language detection is uncertain (${Math.round(detection.confidence * 100)}%). The text uses a shared script; the current guess is ${source.name}${alternatives.length ? `, with ${alternatives.join(', ')} also possible` : ''}. Choose the source language manually before relying on this result.`);
   }
   if (target.status === 'template') {
-    notes.push(`${target.name} is a template pack: the structure is wired in but no vocabulary has been contributed yet, so only numbers pass through.`);
+    notes.push(`${target.name} is a template pack: its language structure is present, but no approved vocabulary has been contributed. Unknown words and numerals are preserved in their source form; they are not translated.`);
   }
   if (target.status === 'partial') {
     notes.push(`${target.name} carries a partial vocabulary — treat the output as a draft for a speaker to check.`);

@@ -17,7 +17,25 @@ export const PACKS = {
     "punctuation": "fullstop",
     "status": "core",
     "region": "Pivot language of the system",
-    "version": 1,
+    "version": 3,
+    "schemaVersion": 1,
+    "packFormat": "netraindio.language-pack",
+    "engineVersion": "4.2.0",
+    "resourceState": "first-party-project-data",
+    "sources": [
+      {
+        "name": "Netraindio repository language tables",
+        "type": "first-party",
+        "files": [
+          "languages/_index.json",
+          "languages/_concepts.json",
+          "languages/_world.json",
+          "languages/_grammar.json",
+          "languages/_signals.json"
+        ],
+        "externalRuntimeDependency": false
+      }
+    ],
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
       "lexicon": 307,
@@ -860,6 +878,148 @@ export const PACKS = {
         "gen": "of"
       }
     },
+    "profile": {
+      "identity": {
+        "code": "en",
+        "name": "English",
+        "nativeName": "English",
+        "family": "Germanic",
+        "region": "Pivot language of the system",
+        "script": "Latn",
+        "direction": "ltr",
+        "wordOrder": "SVO"
+      },
+      "orthography": {
+        "primaryScript": "Latn",
+        "direction": "ltr",
+        "normalization": "NFC",
+        "punctuation": "fullstop",
+        "alternateScripts": [],
+        "abbreviationRules": {
+          "status": "not-implemented",
+          "entries": []
+        },
+        "orthographicVariants": {
+          "status": "not-implemented",
+          "entries": []
+        },
+        "reviewState": "primary-script-from-project-catalogue"
+      },
+      "alphabet": {
+        "status": "awaiting-first-party-language-review",
+        "unicodeScript": "Latn",
+        "graphemeInventory": [],
+        "note": "A reviewed grapheme/letter inventory has not yet been added to the first-party tables."
+      },
+      "phonology": {
+        "status": "not-implemented",
+        "phonemes": [],
+        "syllablePatterns": [],
+        "stressRules": [],
+        "toneRules": []
+      },
+      "tokenization": {
+        "strategy": "unicode-word-boundary",
+        "phraseMatching": "longest-first",
+        "unicodeNormalization": "NFC-plus-lookup-normalization",
+        "whitespaceRequired": true,
+        "trieBuiltAtRuntime": false,
+        "punctuationAware": true
+      },
+      "syntax": {
+        "canonicalWordOrder": "SVO",
+        "grammarRules": [
+          "dat",
+          "loc",
+          "abl",
+          "com",
+          "ben",
+          "gen"
+        ],
+        "grammarStatus": "project-rules-present",
+        "sentencePatterns": [],
+        "sentencePatternStatus": "awaiting-first-party-language-review"
+      },
+      "morphology": {
+        "status": "not-implemented",
+        "rules": [],
+        "inflections": [],
+        "derivations": [],
+        "agreement": [],
+        "note": "No morphology is generated or guessed. Add reviewed rules with native-speaker examples before enabling this section."
+      },
+      "semantics": {
+        "representation": "shared-first-party-concept-ids",
+        "conceptCount": 307,
+        "wordSenseDisambiguation": "not-implemented",
+        "semanticRoles": []
+      },
+      "transliteration": {
+        "nameSupport": "Netraindio first-party phonetic name transfer",
+        "generalTextTransliteration": "not-a-translation-mode",
+        "schemes": [],
+        "note": "Names may be carried into the target script; this does not imply general text transliteration support."
+      },
+      "languageIdentification": {
+        "signals": [
+          "the",
+          "is",
+          "are",
+          "was",
+          "were",
+          "with",
+          "from",
+          "because",
+          "what",
+          "where"
+        ],
+        "method": "script-plus-pack-vocabulary-and-signal-scoring",
+        "needsManualConfirmationWhenAmbiguous": true
+      },
+      "dialects": {
+        "status": "awaiting-first-party-language-review",
+        "variants": []
+      },
+      "stopwords": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "idioms": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "compounds": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "examples": {
+        "status": "not-implemented",
+        "sentencePairs": []
+      },
+      "content": {
+        "lexiconEntries": 307,
+        "phraseEntries": 29,
+        "numberEntries": 29,
+        "vocabularyStatus": "first-party-project-vocabulary",
+        "dataCompleteness": "partial-or-core-see-pack-status",
+        "idiomEntries": 0,
+        "compoundEntries": 0,
+        "sentencePairEntries": 0
+      },
+      "model": {
+        "engineType": "first-party-dictionary-and-rules",
+        "modelWeightsBundled": false,
+        "neuralInference": false,
+        "runtime": "Netraindio JavaScript engine",
+        "trainingCorpus": "not-included"
+      },
+      "quality": {
+        "unknownTerms": "preserved-and-reported",
+        "coverage": "measured-per-request",
+        "automaticFabrication": false,
+        "nativeSpeakerReview": "recommended-for-expansion"
+      }
+    },
     "lexicon": {
       "i": "I",
       "you": "you",
@@ -1243,7 +1403,25 @@ export const PACKS = {
     "punctuation": "danda",
     "status": "core",
     "region": "North India",
-    "version": 1,
+    "version": 3,
+    "schemaVersion": 1,
+    "packFormat": "netraindio.language-pack",
+    "engineVersion": "4.2.0",
+    "resourceState": "first-party-project-data",
+    "sources": [
+      {
+        "name": "Netraindio repository language tables",
+        "type": "first-party",
+        "files": [
+          "languages/_index.json",
+          "languages/_concepts.json",
+          "languages/_world.json",
+          "languages/_grammar.json",
+          "languages/_signals.json"
+        ],
+        "externalRuntimeDependency": false
+      }
+    ],
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
       "lexicon": 307,
@@ -1581,6 +1759,148 @@ export const PACKS = {
         "abl": "से",
         "com": "के साथ",
         "ben": "के लिए"
+      }
+    },
+    "profile": {
+      "identity": {
+        "code": "hi",
+        "name": "Hindi",
+        "nativeName": "हिन्दी",
+        "family": "Indo-Aryan",
+        "region": "North India",
+        "script": "Deva",
+        "direction": "ltr",
+        "wordOrder": "SOV"
+      },
+      "orthography": {
+        "primaryScript": "Deva",
+        "direction": "ltr",
+        "normalization": "NFC",
+        "punctuation": "danda",
+        "alternateScripts": [],
+        "abbreviationRules": {
+          "status": "not-implemented",
+          "entries": []
+        },
+        "orthographicVariants": {
+          "status": "not-implemented",
+          "entries": []
+        },
+        "reviewState": "primary-script-from-project-catalogue"
+      },
+      "alphabet": {
+        "status": "awaiting-first-party-language-review",
+        "unicodeScript": "Deva",
+        "graphemeInventory": [],
+        "note": "A reviewed grapheme/letter inventory has not yet been added to the first-party tables."
+      },
+      "phonology": {
+        "status": "not-implemented",
+        "phonemes": [],
+        "syllablePatterns": [],
+        "stressRules": [],
+        "toneRules": []
+      },
+      "tokenization": {
+        "strategy": "unicode-word-boundary",
+        "phraseMatching": "longest-first",
+        "unicodeNormalization": "NFC-plus-lookup-normalization",
+        "whitespaceRequired": true,
+        "trieBuiltAtRuntime": false,
+        "punctuationAware": true
+      },
+      "syntax": {
+        "canonicalWordOrder": "SOV",
+        "grammarRules": [
+          "dat",
+          "loc",
+          "abl",
+          "com",
+          "ben"
+        ],
+        "grammarStatus": "project-rules-present",
+        "sentencePatterns": [],
+        "sentencePatternStatus": "awaiting-first-party-language-review"
+      },
+      "morphology": {
+        "status": "not-implemented",
+        "rules": [],
+        "inflections": [],
+        "derivations": [],
+        "agreement": [],
+        "note": "No morphology is generated or guessed. Add reviewed rules with native-speaker examples before enabling this section."
+      },
+      "semantics": {
+        "representation": "shared-first-party-concept-ids",
+        "conceptCount": 307,
+        "wordSenseDisambiguation": "not-implemented",
+        "semanticRoles": []
+      },
+      "transliteration": {
+        "nameSupport": "Netraindio first-party phonetic name transfer",
+        "generalTextTransliteration": "not-a-translation-mode",
+        "schemes": [],
+        "note": "Names may be carried into the target script; this does not imply general text transliteration support."
+      },
+      "languageIdentification": {
+        "signals": [
+          "और",
+          "है",
+          "हैं",
+          "था",
+          "थी",
+          "में",
+          "को",
+          "से",
+          "नहीं",
+          "क्योंकि",
+          "लेकिन"
+        ],
+        "method": "script-plus-pack-vocabulary-and-signal-scoring",
+        "needsManualConfirmationWhenAmbiguous": true
+      },
+      "dialects": {
+        "status": "awaiting-first-party-language-review",
+        "variants": []
+      },
+      "stopwords": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "idioms": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "compounds": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "examples": {
+        "status": "not-implemented",
+        "sentencePairs": []
+      },
+      "content": {
+        "lexiconEntries": 307,
+        "phraseEntries": 29,
+        "numberEntries": 29,
+        "vocabularyStatus": "first-party-project-vocabulary",
+        "dataCompleteness": "partial-or-core-see-pack-status",
+        "idiomEntries": 0,
+        "compoundEntries": 0,
+        "sentencePairEntries": 0
+      },
+      "model": {
+        "engineType": "first-party-dictionary-and-rules",
+        "modelWeightsBundled": false,
+        "neuralInference": false,
+        "runtime": "Netraindio JavaScript engine",
+        "trainingCorpus": "not-included"
+      },
+      "quality": {
+        "unknownTerms": "preserved-and-reported",
+        "coverage": "measured-per-request",
+        "automaticFabrication": false,
+        "nativeSpeakerReview": "recommended-for-expansion"
       }
     },
     "lexicon": {
@@ -1966,7 +2286,25 @@ export const PACKS = {
     "punctuation": "danda",
     "status": "core",
     "region": "West Bengal, Tripura, Assam",
-    "version": 1,
+    "version": 3,
+    "schemaVersion": 1,
+    "packFormat": "netraindio.language-pack",
+    "engineVersion": "4.2.0",
+    "resourceState": "first-party-project-data",
+    "sources": [
+      {
+        "name": "Netraindio repository language tables",
+        "type": "first-party",
+        "files": [
+          "languages/_index.json",
+          "languages/_concepts.json",
+          "languages/_world.json",
+          "languages/_grammar.json",
+          "languages/_signals.json"
+        ],
+        "externalRuntimeDependency": false
+      }
+    ],
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
       "lexicon": 307,
@@ -2303,6 +2641,147 @@ export const PACKS = {
         "abl": "থেকে",
         "com": "সঙ্গে",
         "ben": "জন্য"
+      }
+    },
+    "profile": {
+      "identity": {
+        "code": "bn",
+        "name": "Bengali",
+        "nativeName": "বাংলা",
+        "family": "Indo-Aryan",
+        "region": "West Bengal, Tripura, Assam",
+        "script": "Beng",
+        "direction": "ltr",
+        "wordOrder": "SOV"
+      },
+      "orthography": {
+        "primaryScript": "Beng",
+        "direction": "ltr",
+        "normalization": "NFC",
+        "punctuation": "danda",
+        "alternateScripts": [],
+        "abbreviationRules": {
+          "status": "not-implemented",
+          "entries": []
+        },
+        "orthographicVariants": {
+          "status": "not-implemented",
+          "entries": []
+        },
+        "reviewState": "primary-script-from-project-catalogue"
+      },
+      "alphabet": {
+        "status": "awaiting-first-party-language-review",
+        "unicodeScript": "Beng",
+        "graphemeInventory": [],
+        "note": "A reviewed grapheme/letter inventory has not yet been added to the first-party tables."
+      },
+      "phonology": {
+        "status": "not-implemented",
+        "phonemes": [],
+        "syllablePatterns": [],
+        "stressRules": [],
+        "toneRules": []
+      },
+      "tokenization": {
+        "strategy": "unicode-word-boundary",
+        "phraseMatching": "longest-first",
+        "unicodeNormalization": "NFC-plus-lookup-normalization",
+        "whitespaceRequired": true,
+        "trieBuiltAtRuntime": false,
+        "punctuationAware": true
+      },
+      "syntax": {
+        "canonicalWordOrder": "SOV",
+        "grammarRules": [
+          "dat",
+          "loc",
+          "abl",
+          "com",
+          "ben"
+        ],
+        "grammarStatus": "project-rules-present",
+        "sentencePatterns": [],
+        "sentencePatternStatus": "awaiting-first-party-language-review"
+      },
+      "morphology": {
+        "status": "not-implemented",
+        "rules": [],
+        "inflections": [],
+        "derivations": [],
+        "agreement": [],
+        "note": "No morphology is generated or guessed. Add reviewed rules with native-speaker examples before enabling this section."
+      },
+      "semantics": {
+        "representation": "shared-first-party-concept-ids",
+        "conceptCount": 307,
+        "wordSenseDisambiguation": "not-implemented",
+        "semanticRoles": []
+      },
+      "transliteration": {
+        "nameSupport": "Netraindio first-party phonetic name transfer",
+        "generalTextTransliteration": "not-a-translation-mode",
+        "schemes": [],
+        "note": "Names may be carried into the target script; this does not imply general text transliteration support."
+      },
+      "languageIdentification": {
+        "signals": [
+          "এবং",
+          "হয়",
+          "হয়েছে",
+          "নেই",
+          "কেন",
+          "কিন্তু",
+          "থেকে",
+          "জন্য",
+          "আমি",
+          "তুমি"
+        ],
+        "method": "script-plus-pack-vocabulary-and-signal-scoring",
+        "needsManualConfirmationWhenAmbiguous": true
+      },
+      "dialects": {
+        "status": "awaiting-first-party-language-review",
+        "variants": []
+      },
+      "stopwords": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "idioms": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "compounds": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "examples": {
+        "status": "not-implemented",
+        "sentencePairs": []
+      },
+      "content": {
+        "lexiconEntries": 307,
+        "phraseEntries": 29,
+        "numberEntries": 29,
+        "vocabularyStatus": "first-party-project-vocabulary",
+        "dataCompleteness": "partial-or-core-see-pack-status",
+        "idiomEntries": 0,
+        "compoundEntries": 0,
+        "sentencePairEntries": 0
+      },
+      "model": {
+        "engineType": "first-party-dictionary-and-rules",
+        "modelWeightsBundled": false,
+        "neuralInference": false,
+        "runtime": "Netraindio JavaScript engine",
+        "trainingCorpus": "not-included"
+      },
+      "quality": {
+        "unknownTerms": "preserved-and-reported",
+        "coverage": "measured-per-request",
+        "automaticFabrication": false,
+        "nativeSpeakerReview": "recommended-for-expansion"
       }
     },
     "lexicon": {
@@ -2688,7 +3167,25 @@ export const PACKS = {
     "punctuation": "danda",
     "status": "core",
     "region": "Maharashtra",
-    "version": 1,
+    "version": 3,
+    "schemaVersion": 1,
+    "packFormat": "netraindio.language-pack",
+    "engineVersion": "4.2.0",
+    "resourceState": "first-party-project-data",
+    "sources": [
+      {
+        "name": "Netraindio repository language tables",
+        "type": "first-party",
+        "files": [
+          "languages/_index.json",
+          "languages/_concepts.json",
+          "languages/_world.json",
+          "languages/_grammar.json",
+          "languages/_signals.json"
+        ],
+        "externalRuntimeDependency": false
+      }
+    ],
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
       "lexicon": 307,
@@ -3025,6 +3522,147 @@ export const PACKS = {
         "abl": "पासून",
         "com": "सोबत",
         "ben": "साठी"
+      }
+    },
+    "profile": {
+      "identity": {
+        "code": "mr",
+        "name": "Marathi",
+        "nativeName": "मराठी",
+        "family": "Indo-Aryan",
+        "region": "Maharashtra",
+        "script": "Deva",
+        "direction": "ltr",
+        "wordOrder": "SOV"
+      },
+      "orthography": {
+        "primaryScript": "Deva",
+        "direction": "ltr",
+        "normalization": "NFC",
+        "punctuation": "danda",
+        "alternateScripts": [],
+        "abbreviationRules": {
+          "status": "not-implemented",
+          "entries": []
+        },
+        "orthographicVariants": {
+          "status": "not-implemented",
+          "entries": []
+        },
+        "reviewState": "primary-script-from-project-catalogue"
+      },
+      "alphabet": {
+        "status": "awaiting-first-party-language-review",
+        "unicodeScript": "Deva",
+        "graphemeInventory": [],
+        "note": "A reviewed grapheme/letter inventory has not yet been added to the first-party tables."
+      },
+      "phonology": {
+        "status": "not-implemented",
+        "phonemes": [],
+        "syllablePatterns": [],
+        "stressRules": [],
+        "toneRules": []
+      },
+      "tokenization": {
+        "strategy": "unicode-word-boundary",
+        "phraseMatching": "longest-first",
+        "unicodeNormalization": "NFC-plus-lookup-normalization",
+        "whitespaceRequired": true,
+        "trieBuiltAtRuntime": false,
+        "punctuationAware": true
+      },
+      "syntax": {
+        "canonicalWordOrder": "SOV",
+        "grammarRules": [
+          "dat",
+          "loc",
+          "abl",
+          "com",
+          "ben"
+        ],
+        "grammarStatus": "project-rules-present",
+        "sentencePatterns": [],
+        "sentencePatternStatus": "awaiting-first-party-language-review"
+      },
+      "morphology": {
+        "status": "not-implemented",
+        "rules": [],
+        "inflections": [],
+        "derivations": [],
+        "agreement": [],
+        "note": "No morphology is generated or guessed. Add reviewed rules with native-speaker examples before enabling this section."
+      },
+      "semantics": {
+        "representation": "shared-first-party-concept-ids",
+        "conceptCount": 307,
+        "wordSenseDisambiguation": "not-implemented",
+        "semanticRoles": []
+      },
+      "transliteration": {
+        "nameSupport": "Netraindio first-party phonetic name transfer",
+        "generalTextTransliteration": "not-a-translation-mode",
+        "schemes": [],
+        "note": "Names may be carried into the target script; this does not imply general text transliteration support."
+      },
+      "languageIdentification": {
+        "signals": [
+          "आणि",
+          "आहे",
+          "आहेत",
+          "मध्ये",
+          "नाही",
+          "म्हणून",
+          "माझे",
+          "तुम्ही",
+          "कसे",
+          "पण"
+        ],
+        "method": "script-plus-pack-vocabulary-and-signal-scoring",
+        "needsManualConfirmationWhenAmbiguous": true
+      },
+      "dialects": {
+        "status": "awaiting-first-party-language-review",
+        "variants": []
+      },
+      "stopwords": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "idioms": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "compounds": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "examples": {
+        "status": "not-implemented",
+        "sentencePairs": []
+      },
+      "content": {
+        "lexiconEntries": 307,
+        "phraseEntries": 29,
+        "numberEntries": 29,
+        "vocabularyStatus": "first-party-project-vocabulary",
+        "dataCompleteness": "partial-or-core-see-pack-status",
+        "idiomEntries": 0,
+        "compoundEntries": 0,
+        "sentencePairEntries": 0
+      },
+      "model": {
+        "engineType": "first-party-dictionary-and-rules",
+        "modelWeightsBundled": false,
+        "neuralInference": false,
+        "runtime": "Netraindio JavaScript engine",
+        "trainingCorpus": "not-included"
+      },
+      "quality": {
+        "unknownTerms": "preserved-and-reported",
+        "coverage": "measured-per-request",
+        "automaticFabrication": false,
+        "nativeSpeakerReview": "recommended-for-expansion"
       }
     },
     "lexicon": {
@@ -3410,7 +4048,25 @@ export const PACKS = {
     "punctuation": "fullstop",
     "status": "core",
     "region": "Tamil Nadu, Puducherry",
-    "version": 1,
+    "version": 3,
+    "schemaVersion": 1,
+    "packFormat": "netraindio.language-pack",
+    "engineVersion": "4.2.0",
+    "resourceState": "first-party-project-data",
+    "sources": [
+      {
+        "name": "Netraindio repository language tables",
+        "type": "first-party",
+        "files": [
+          "languages/_index.json",
+          "languages/_concepts.json",
+          "languages/_world.json",
+          "languages/_grammar.json",
+          "languages/_signals.json"
+        ],
+        "externalRuntimeDependency": false
+      }
+    ],
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
       "lexicon": 307,
@@ -3748,6 +4404,147 @@ export const PACKS = {
         "abl": "இருந்து",
         "com": "உடன்",
         "ben": "க்காக"
+      }
+    },
+    "profile": {
+      "identity": {
+        "code": "ta",
+        "name": "Tamil",
+        "nativeName": "தமிழ்",
+        "family": "Dravidian",
+        "region": "Tamil Nadu, Puducherry",
+        "script": "Taml",
+        "direction": "ltr",
+        "wordOrder": "SOV"
+      },
+      "orthography": {
+        "primaryScript": "Taml",
+        "direction": "ltr",
+        "normalization": "NFC",
+        "punctuation": "fullstop",
+        "alternateScripts": [],
+        "abbreviationRules": {
+          "status": "not-implemented",
+          "entries": []
+        },
+        "orthographicVariants": {
+          "status": "not-implemented",
+          "entries": []
+        },
+        "reviewState": "primary-script-from-project-catalogue"
+      },
+      "alphabet": {
+        "status": "awaiting-first-party-language-review",
+        "unicodeScript": "Taml",
+        "graphemeInventory": [],
+        "note": "A reviewed grapheme/letter inventory has not yet been added to the first-party tables."
+      },
+      "phonology": {
+        "status": "not-implemented",
+        "phonemes": [],
+        "syllablePatterns": [],
+        "stressRules": [],
+        "toneRules": []
+      },
+      "tokenization": {
+        "strategy": "unicode-word-boundary",
+        "phraseMatching": "longest-first",
+        "unicodeNormalization": "NFC-plus-lookup-normalization",
+        "whitespaceRequired": true,
+        "trieBuiltAtRuntime": false,
+        "punctuationAware": true
+      },
+      "syntax": {
+        "canonicalWordOrder": "SOV",
+        "grammarRules": [
+          "dat",
+          "loc",
+          "abl",
+          "com",
+          "ben"
+        ],
+        "grammarStatus": "project-rules-present",
+        "sentencePatterns": [],
+        "sentencePatternStatus": "awaiting-first-party-language-review"
+      },
+      "morphology": {
+        "status": "not-implemented",
+        "rules": [],
+        "inflections": [],
+        "derivations": [],
+        "agreement": [],
+        "note": "No morphology is generated or guessed. Add reviewed rules with native-speaker examples before enabling this section."
+      },
+      "semantics": {
+        "representation": "shared-first-party-concept-ids",
+        "conceptCount": 307,
+        "wordSenseDisambiguation": "not-implemented",
+        "semanticRoles": []
+      },
+      "transliteration": {
+        "nameSupport": "Netraindio first-party phonetic name transfer",
+        "generalTextTransliteration": "not-a-translation-mode",
+        "schemes": [],
+        "note": "Names may be carried into the target script; this does not imply general text transliteration support."
+      },
+      "languageIdentification": {
+        "signals": [
+          "மற்றும்",
+          "இருக்கிறது",
+          "இல்லை",
+          "என்று",
+          "எனக்கு",
+          "உங்கள்",
+          "ஆனால்",
+          "எங்கே",
+          "ஏன்",
+          "இது"
+        ],
+        "method": "script-plus-pack-vocabulary-and-signal-scoring",
+        "needsManualConfirmationWhenAmbiguous": true
+      },
+      "dialects": {
+        "status": "awaiting-first-party-language-review",
+        "variants": []
+      },
+      "stopwords": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "idioms": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "compounds": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "examples": {
+        "status": "not-implemented",
+        "sentencePairs": []
+      },
+      "content": {
+        "lexiconEntries": 307,
+        "phraseEntries": 29,
+        "numberEntries": 29,
+        "vocabularyStatus": "first-party-project-vocabulary",
+        "dataCompleteness": "partial-or-core-see-pack-status",
+        "idiomEntries": 0,
+        "compoundEntries": 0,
+        "sentencePairEntries": 0
+      },
+      "model": {
+        "engineType": "first-party-dictionary-and-rules",
+        "modelWeightsBundled": false,
+        "neuralInference": false,
+        "runtime": "Netraindio JavaScript engine",
+        "trainingCorpus": "not-included"
+      },
+      "quality": {
+        "unknownTerms": "preserved-and-reported",
+        "coverage": "measured-per-request",
+        "automaticFabrication": false,
+        "nativeSpeakerReview": "recommended-for-expansion"
       }
     },
     "lexicon": {
@@ -4133,7 +4930,25 @@ export const PACKS = {
     "punctuation": "fullstop",
     "status": "core",
     "region": "Andhra Pradesh, Telangana",
-    "version": 1,
+    "version": 3,
+    "schemaVersion": 1,
+    "packFormat": "netraindio.language-pack",
+    "engineVersion": "4.2.0",
+    "resourceState": "first-party-project-data",
+    "sources": [
+      {
+        "name": "Netraindio repository language tables",
+        "type": "first-party",
+        "files": [
+          "languages/_index.json",
+          "languages/_concepts.json",
+          "languages/_world.json",
+          "languages/_grammar.json",
+          "languages/_signals.json"
+        ],
+        "externalRuntimeDependency": false
+      }
+    ],
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
       "lexicon": 307,
@@ -4471,6 +5286,147 @@ export const PACKS = {
         "abl": "నుండి",
         "com": "తో",
         "ben": "కోసం"
+      }
+    },
+    "profile": {
+      "identity": {
+        "code": "te",
+        "name": "Telugu",
+        "nativeName": "తెలుగు",
+        "family": "Dravidian",
+        "region": "Andhra Pradesh, Telangana",
+        "script": "Telu",
+        "direction": "ltr",
+        "wordOrder": "SOV"
+      },
+      "orthography": {
+        "primaryScript": "Telu",
+        "direction": "ltr",
+        "normalization": "NFC",
+        "punctuation": "fullstop",
+        "alternateScripts": [],
+        "abbreviationRules": {
+          "status": "not-implemented",
+          "entries": []
+        },
+        "orthographicVariants": {
+          "status": "not-implemented",
+          "entries": []
+        },
+        "reviewState": "primary-script-from-project-catalogue"
+      },
+      "alphabet": {
+        "status": "awaiting-first-party-language-review",
+        "unicodeScript": "Telu",
+        "graphemeInventory": [],
+        "note": "A reviewed grapheme/letter inventory has not yet been added to the first-party tables."
+      },
+      "phonology": {
+        "status": "not-implemented",
+        "phonemes": [],
+        "syllablePatterns": [],
+        "stressRules": [],
+        "toneRules": []
+      },
+      "tokenization": {
+        "strategy": "unicode-word-boundary",
+        "phraseMatching": "longest-first",
+        "unicodeNormalization": "NFC-plus-lookup-normalization",
+        "whitespaceRequired": true,
+        "trieBuiltAtRuntime": false,
+        "punctuationAware": true
+      },
+      "syntax": {
+        "canonicalWordOrder": "SOV",
+        "grammarRules": [
+          "dat",
+          "loc",
+          "abl",
+          "com",
+          "ben"
+        ],
+        "grammarStatus": "project-rules-present",
+        "sentencePatterns": [],
+        "sentencePatternStatus": "awaiting-first-party-language-review"
+      },
+      "morphology": {
+        "status": "not-implemented",
+        "rules": [],
+        "inflections": [],
+        "derivations": [],
+        "agreement": [],
+        "note": "No morphology is generated or guessed. Add reviewed rules with native-speaker examples before enabling this section."
+      },
+      "semantics": {
+        "representation": "shared-first-party-concept-ids",
+        "conceptCount": 307,
+        "wordSenseDisambiguation": "not-implemented",
+        "semanticRoles": []
+      },
+      "transliteration": {
+        "nameSupport": "Netraindio first-party phonetic name transfer",
+        "generalTextTransliteration": "not-a-translation-mode",
+        "schemes": [],
+        "note": "Names may be carried into the target script; this does not imply general text transliteration support."
+      },
+      "languageIdentification": {
+        "signals": [
+          "మరియు",
+          "ఉంది",
+          "కాదు",
+          "లేదు",
+          "కోసం",
+          "నుండి",
+          "మీరు",
+          "ఎక్కడ",
+          "ఎందుకు",
+          "కానీ"
+        ],
+        "method": "script-plus-pack-vocabulary-and-signal-scoring",
+        "needsManualConfirmationWhenAmbiguous": true
+      },
+      "dialects": {
+        "status": "awaiting-first-party-language-review",
+        "variants": []
+      },
+      "stopwords": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "idioms": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "compounds": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "examples": {
+        "status": "not-implemented",
+        "sentencePairs": []
+      },
+      "content": {
+        "lexiconEntries": 307,
+        "phraseEntries": 29,
+        "numberEntries": 29,
+        "vocabularyStatus": "first-party-project-vocabulary",
+        "dataCompleteness": "partial-or-core-see-pack-status",
+        "idiomEntries": 0,
+        "compoundEntries": 0,
+        "sentencePairEntries": 0
+      },
+      "model": {
+        "engineType": "first-party-dictionary-and-rules",
+        "modelWeightsBundled": false,
+        "neuralInference": false,
+        "runtime": "Netraindio JavaScript engine",
+        "trainingCorpus": "not-included"
+      },
+      "quality": {
+        "unknownTerms": "preserved-and-reported",
+        "coverage": "measured-per-request",
+        "automaticFabrication": false,
+        "nativeSpeakerReview": "recommended-for-expansion"
       }
     },
     "lexicon": {
@@ -4856,7 +5812,25 @@ export const PACKS = {
     "punctuation": "fullstop",
     "status": "core",
     "region": "Karnataka",
-    "version": 1,
+    "version": 3,
+    "schemaVersion": 1,
+    "packFormat": "netraindio.language-pack",
+    "engineVersion": "4.2.0",
+    "resourceState": "first-party-project-data",
+    "sources": [
+      {
+        "name": "Netraindio repository language tables",
+        "type": "first-party",
+        "files": [
+          "languages/_index.json",
+          "languages/_concepts.json",
+          "languages/_world.json",
+          "languages/_grammar.json",
+          "languages/_signals.json"
+        ],
+        "externalRuntimeDependency": false
+      }
+    ],
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
       "lexicon": 307,
@@ -5194,6 +6168,147 @@ export const PACKS = {
         "abl": "ಇಂದ",
         "com": "ಜೊತೆ",
         "ben": "ಗಾಗಿ"
+      }
+    },
+    "profile": {
+      "identity": {
+        "code": "kn",
+        "name": "Kannada",
+        "nativeName": "ಕನ್ನಡ",
+        "family": "Dravidian",
+        "region": "Karnataka",
+        "script": "Knda",
+        "direction": "ltr",
+        "wordOrder": "SOV"
+      },
+      "orthography": {
+        "primaryScript": "Knda",
+        "direction": "ltr",
+        "normalization": "NFC",
+        "punctuation": "fullstop",
+        "alternateScripts": [],
+        "abbreviationRules": {
+          "status": "not-implemented",
+          "entries": []
+        },
+        "orthographicVariants": {
+          "status": "not-implemented",
+          "entries": []
+        },
+        "reviewState": "primary-script-from-project-catalogue"
+      },
+      "alphabet": {
+        "status": "awaiting-first-party-language-review",
+        "unicodeScript": "Knda",
+        "graphemeInventory": [],
+        "note": "A reviewed grapheme/letter inventory has not yet been added to the first-party tables."
+      },
+      "phonology": {
+        "status": "not-implemented",
+        "phonemes": [],
+        "syllablePatterns": [],
+        "stressRules": [],
+        "toneRules": []
+      },
+      "tokenization": {
+        "strategy": "unicode-word-boundary",
+        "phraseMatching": "longest-first",
+        "unicodeNormalization": "NFC-plus-lookup-normalization",
+        "whitespaceRequired": true,
+        "trieBuiltAtRuntime": false,
+        "punctuationAware": true
+      },
+      "syntax": {
+        "canonicalWordOrder": "SOV",
+        "grammarRules": [
+          "dat",
+          "loc",
+          "abl",
+          "com",
+          "ben"
+        ],
+        "grammarStatus": "project-rules-present",
+        "sentencePatterns": [],
+        "sentencePatternStatus": "awaiting-first-party-language-review"
+      },
+      "morphology": {
+        "status": "not-implemented",
+        "rules": [],
+        "inflections": [],
+        "derivations": [],
+        "agreement": [],
+        "note": "No morphology is generated or guessed. Add reviewed rules with native-speaker examples before enabling this section."
+      },
+      "semantics": {
+        "representation": "shared-first-party-concept-ids",
+        "conceptCount": 307,
+        "wordSenseDisambiguation": "not-implemented",
+        "semanticRoles": []
+      },
+      "transliteration": {
+        "nameSupport": "Netraindio first-party phonetic name transfer",
+        "generalTextTransliteration": "not-a-translation-mode",
+        "schemes": [],
+        "note": "Names may be carried into the target script; this does not imply general text transliteration support."
+      },
+      "languageIdentification": {
+        "signals": [
+          "ಮತ್ತು",
+          "ಇದೆ",
+          "ಇಲ್ಲ",
+          "ನೀವು",
+          "ನನ್ನ",
+          "ಅವರು",
+          "ಎಲ್ಲಿ",
+          "ಏಕೆ",
+          "ಆದರೆ",
+          "ಇಂದ"
+        ],
+        "method": "script-plus-pack-vocabulary-and-signal-scoring",
+        "needsManualConfirmationWhenAmbiguous": true
+      },
+      "dialects": {
+        "status": "awaiting-first-party-language-review",
+        "variants": []
+      },
+      "stopwords": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "idioms": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "compounds": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "examples": {
+        "status": "not-implemented",
+        "sentencePairs": []
+      },
+      "content": {
+        "lexiconEntries": 307,
+        "phraseEntries": 29,
+        "numberEntries": 29,
+        "vocabularyStatus": "first-party-project-vocabulary",
+        "dataCompleteness": "partial-or-core-see-pack-status",
+        "idiomEntries": 0,
+        "compoundEntries": 0,
+        "sentencePairEntries": 0
+      },
+      "model": {
+        "engineType": "first-party-dictionary-and-rules",
+        "modelWeightsBundled": false,
+        "neuralInference": false,
+        "runtime": "Netraindio JavaScript engine",
+        "trainingCorpus": "not-included"
+      },
+      "quality": {
+        "unknownTerms": "preserved-and-reported",
+        "coverage": "measured-per-request",
+        "automaticFabrication": false,
+        "nativeSpeakerReview": "recommended-for-expansion"
       }
     },
     "lexicon": {
@@ -5579,7 +6694,25 @@ export const PACKS = {
     "punctuation": "fullstop",
     "status": "core",
     "region": "Kerala, Lakshadweep",
-    "version": 1,
+    "version": 3,
+    "schemaVersion": 1,
+    "packFormat": "netraindio.language-pack",
+    "engineVersion": "4.2.0",
+    "resourceState": "first-party-project-data",
+    "sources": [
+      {
+        "name": "Netraindio repository language tables",
+        "type": "first-party",
+        "files": [
+          "languages/_index.json",
+          "languages/_concepts.json",
+          "languages/_world.json",
+          "languages/_grammar.json",
+          "languages/_signals.json"
+        ],
+        "externalRuntimeDependency": false
+      }
+    ],
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
       "lexicon": 307,
@@ -5917,6 +7050,147 @@ export const PACKS = {
         "abl": "നിന്ന്",
         "com": "കൂടെ",
         "ben": "വേണ്ടി"
+      }
+    },
+    "profile": {
+      "identity": {
+        "code": "ml",
+        "name": "Malayalam",
+        "nativeName": "മലയാളം",
+        "family": "Dravidian",
+        "region": "Kerala, Lakshadweep",
+        "script": "Mlym",
+        "direction": "ltr",
+        "wordOrder": "SOV"
+      },
+      "orthography": {
+        "primaryScript": "Mlym",
+        "direction": "ltr",
+        "normalization": "NFC",
+        "punctuation": "fullstop",
+        "alternateScripts": [],
+        "abbreviationRules": {
+          "status": "not-implemented",
+          "entries": []
+        },
+        "orthographicVariants": {
+          "status": "not-implemented",
+          "entries": []
+        },
+        "reviewState": "primary-script-from-project-catalogue"
+      },
+      "alphabet": {
+        "status": "awaiting-first-party-language-review",
+        "unicodeScript": "Mlym",
+        "graphemeInventory": [],
+        "note": "A reviewed grapheme/letter inventory has not yet been added to the first-party tables."
+      },
+      "phonology": {
+        "status": "not-implemented",
+        "phonemes": [],
+        "syllablePatterns": [],
+        "stressRules": [],
+        "toneRules": []
+      },
+      "tokenization": {
+        "strategy": "unicode-word-boundary",
+        "phraseMatching": "longest-first",
+        "unicodeNormalization": "NFC-plus-lookup-normalization",
+        "whitespaceRequired": true,
+        "trieBuiltAtRuntime": false,
+        "punctuationAware": true
+      },
+      "syntax": {
+        "canonicalWordOrder": "SOV",
+        "grammarRules": [
+          "dat",
+          "loc",
+          "abl",
+          "com",
+          "ben"
+        ],
+        "grammarStatus": "project-rules-present",
+        "sentencePatterns": [],
+        "sentencePatternStatus": "awaiting-first-party-language-review"
+      },
+      "morphology": {
+        "status": "not-implemented",
+        "rules": [],
+        "inflections": [],
+        "derivations": [],
+        "agreement": [],
+        "note": "No morphology is generated or guessed. Add reviewed rules with native-speaker examples before enabling this section."
+      },
+      "semantics": {
+        "representation": "shared-first-party-concept-ids",
+        "conceptCount": 307,
+        "wordSenseDisambiguation": "not-implemented",
+        "semanticRoles": []
+      },
+      "transliteration": {
+        "nameSupport": "Netraindio first-party phonetic name transfer",
+        "generalTextTransliteration": "not-a-translation-mode",
+        "schemes": [],
+        "note": "Names may be carried into the target script; this does not imply general text transliteration support."
+      },
+      "languageIdentification": {
+        "signals": [
+          "കൂടാതെ",
+          "ഉണ്ട്",
+          "അല്ല",
+          "ഇല്ല",
+          "നിങ്ങൾ",
+          "എന്റെ",
+          "എവിടെ",
+          "എന്തുകൊണ്ട്",
+          "പക്ഷേ",
+          "നിന്ന്"
+        ],
+        "method": "script-plus-pack-vocabulary-and-signal-scoring",
+        "needsManualConfirmationWhenAmbiguous": true
+      },
+      "dialects": {
+        "status": "awaiting-first-party-language-review",
+        "variants": []
+      },
+      "stopwords": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "idioms": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "compounds": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "examples": {
+        "status": "not-implemented",
+        "sentencePairs": []
+      },
+      "content": {
+        "lexiconEntries": 307,
+        "phraseEntries": 29,
+        "numberEntries": 29,
+        "vocabularyStatus": "first-party-project-vocabulary",
+        "dataCompleteness": "partial-or-core-see-pack-status",
+        "idiomEntries": 0,
+        "compoundEntries": 0,
+        "sentencePairEntries": 0
+      },
+      "model": {
+        "engineType": "first-party-dictionary-and-rules",
+        "modelWeightsBundled": false,
+        "neuralInference": false,
+        "runtime": "Netraindio JavaScript engine",
+        "trainingCorpus": "not-included"
+      },
+      "quality": {
+        "unknownTerms": "preserved-and-reported",
+        "coverage": "measured-per-request",
+        "automaticFabrication": false,
+        "nativeSpeakerReview": "recommended-for-expansion"
       }
     },
     "lexicon": {
@@ -6302,7 +7576,25 @@ export const PACKS = {
     "punctuation": "danda",
     "status": "core",
     "region": "Gujarat",
-    "version": 1,
+    "version": 3,
+    "schemaVersion": 1,
+    "packFormat": "netraindio.language-pack",
+    "engineVersion": "4.2.0",
+    "resourceState": "first-party-project-data",
+    "sources": [
+      {
+        "name": "Netraindio repository language tables",
+        "type": "first-party",
+        "files": [
+          "languages/_index.json",
+          "languages/_concepts.json",
+          "languages/_world.json",
+          "languages/_grammar.json",
+          "languages/_signals.json"
+        ],
+        "externalRuntimeDependency": false
+      }
+    ],
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
       "lexicon": 307,
@@ -6639,6 +7931,147 @@ export const PACKS = {
         "abl": "થી",
         "com": "સાથે",
         "ben": "માટે"
+      }
+    },
+    "profile": {
+      "identity": {
+        "code": "gu",
+        "name": "Gujarati",
+        "nativeName": "ગુજરાતી",
+        "family": "Indo-Aryan",
+        "region": "Gujarat",
+        "script": "Gujr",
+        "direction": "ltr",
+        "wordOrder": "SOV"
+      },
+      "orthography": {
+        "primaryScript": "Gujr",
+        "direction": "ltr",
+        "normalization": "NFC",
+        "punctuation": "danda",
+        "alternateScripts": [],
+        "abbreviationRules": {
+          "status": "not-implemented",
+          "entries": []
+        },
+        "orthographicVariants": {
+          "status": "not-implemented",
+          "entries": []
+        },
+        "reviewState": "primary-script-from-project-catalogue"
+      },
+      "alphabet": {
+        "status": "awaiting-first-party-language-review",
+        "unicodeScript": "Gujr",
+        "graphemeInventory": [],
+        "note": "A reviewed grapheme/letter inventory has not yet been added to the first-party tables."
+      },
+      "phonology": {
+        "status": "not-implemented",
+        "phonemes": [],
+        "syllablePatterns": [],
+        "stressRules": [],
+        "toneRules": []
+      },
+      "tokenization": {
+        "strategy": "unicode-word-boundary",
+        "phraseMatching": "longest-first",
+        "unicodeNormalization": "NFC-plus-lookup-normalization",
+        "whitespaceRequired": true,
+        "trieBuiltAtRuntime": false,
+        "punctuationAware": true
+      },
+      "syntax": {
+        "canonicalWordOrder": "SOV",
+        "grammarRules": [
+          "dat",
+          "loc",
+          "abl",
+          "com",
+          "ben"
+        ],
+        "grammarStatus": "project-rules-present",
+        "sentencePatterns": [],
+        "sentencePatternStatus": "awaiting-first-party-language-review"
+      },
+      "morphology": {
+        "status": "not-implemented",
+        "rules": [],
+        "inflections": [],
+        "derivations": [],
+        "agreement": [],
+        "note": "No morphology is generated or guessed. Add reviewed rules with native-speaker examples before enabling this section."
+      },
+      "semantics": {
+        "representation": "shared-first-party-concept-ids",
+        "conceptCount": 307,
+        "wordSenseDisambiguation": "not-implemented",
+        "semanticRoles": []
+      },
+      "transliteration": {
+        "nameSupport": "Netraindio first-party phonetic name transfer",
+        "generalTextTransliteration": "not-a-translation-mode",
+        "schemes": [],
+        "note": "Names may be carried into the target script; this does not imply general text transliteration support."
+      },
+      "languageIdentification": {
+        "signals": [
+          "અને",
+          "છે",
+          "નથી",
+          "માં",
+          "માટે",
+          "મારું",
+          "તમે",
+          "ક્યાં",
+          "શા માટે",
+          "પરંતુ"
+        ],
+        "method": "script-plus-pack-vocabulary-and-signal-scoring",
+        "needsManualConfirmationWhenAmbiguous": true
+      },
+      "dialects": {
+        "status": "awaiting-first-party-language-review",
+        "variants": []
+      },
+      "stopwords": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "idioms": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "compounds": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "examples": {
+        "status": "not-implemented",
+        "sentencePairs": []
+      },
+      "content": {
+        "lexiconEntries": 307,
+        "phraseEntries": 29,
+        "numberEntries": 29,
+        "vocabularyStatus": "first-party-project-vocabulary",
+        "dataCompleteness": "partial-or-core-see-pack-status",
+        "idiomEntries": 0,
+        "compoundEntries": 0,
+        "sentencePairEntries": 0
+      },
+      "model": {
+        "engineType": "first-party-dictionary-and-rules",
+        "modelWeightsBundled": false,
+        "neuralInference": false,
+        "runtime": "Netraindio JavaScript engine",
+        "trainingCorpus": "not-included"
+      },
+      "quality": {
+        "unknownTerms": "preserved-and-reported",
+        "coverage": "measured-per-request",
+        "automaticFabrication": false,
+        "nativeSpeakerReview": "recommended-for-expansion"
       }
     },
     "lexicon": {
@@ -7024,7 +8457,25 @@ export const PACKS = {
     "punctuation": "danda",
     "status": "core",
     "region": "Punjab",
-    "version": 1,
+    "version": 3,
+    "schemaVersion": 1,
+    "packFormat": "netraindio.language-pack",
+    "engineVersion": "4.2.0",
+    "resourceState": "first-party-project-data",
+    "sources": [
+      {
+        "name": "Netraindio repository language tables",
+        "type": "first-party",
+        "files": [
+          "languages/_index.json",
+          "languages/_concepts.json",
+          "languages/_world.json",
+          "languages/_grammar.json",
+          "languages/_signals.json"
+        ],
+        "externalRuntimeDependency": false
+      }
+    ],
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
       "lexicon": 307,
@@ -7361,6 +8812,147 @@ export const PACKS = {
         "abl": "ਤੋਂ",
         "com": "ਨਾਲ",
         "ben": "ਲਈ"
+      }
+    },
+    "profile": {
+      "identity": {
+        "code": "pa",
+        "name": "Punjabi",
+        "nativeName": "ਪੰਜਾਬੀ",
+        "family": "Indo-Aryan",
+        "region": "Punjab",
+        "script": "Guru",
+        "direction": "ltr",
+        "wordOrder": "SOV"
+      },
+      "orthography": {
+        "primaryScript": "Guru",
+        "direction": "ltr",
+        "normalization": "NFC",
+        "punctuation": "danda",
+        "alternateScripts": [],
+        "abbreviationRules": {
+          "status": "not-implemented",
+          "entries": []
+        },
+        "orthographicVariants": {
+          "status": "not-implemented",
+          "entries": []
+        },
+        "reviewState": "primary-script-from-project-catalogue"
+      },
+      "alphabet": {
+        "status": "awaiting-first-party-language-review",
+        "unicodeScript": "Guru",
+        "graphemeInventory": [],
+        "note": "A reviewed grapheme/letter inventory has not yet been added to the first-party tables."
+      },
+      "phonology": {
+        "status": "not-implemented",
+        "phonemes": [],
+        "syllablePatterns": [],
+        "stressRules": [],
+        "toneRules": []
+      },
+      "tokenization": {
+        "strategy": "unicode-word-boundary",
+        "phraseMatching": "longest-first",
+        "unicodeNormalization": "NFC-plus-lookup-normalization",
+        "whitespaceRequired": true,
+        "trieBuiltAtRuntime": false,
+        "punctuationAware": true
+      },
+      "syntax": {
+        "canonicalWordOrder": "SOV",
+        "grammarRules": [
+          "dat",
+          "loc",
+          "abl",
+          "com",
+          "ben"
+        ],
+        "grammarStatus": "project-rules-present",
+        "sentencePatterns": [],
+        "sentencePatternStatus": "awaiting-first-party-language-review"
+      },
+      "morphology": {
+        "status": "not-implemented",
+        "rules": [],
+        "inflections": [],
+        "derivations": [],
+        "agreement": [],
+        "note": "No morphology is generated or guessed. Add reviewed rules with native-speaker examples before enabling this section."
+      },
+      "semantics": {
+        "representation": "shared-first-party-concept-ids",
+        "conceptCount": 307,
+        "wordSenseDisambiguation": "not-implemented",
+        "semanticRoles": []
+      },
+      "transliteration": {
+        "nameSupport": "Netraindio first-party phonetic name transfer",
+        "generalTextTransliteration": "not-a-translation-mode",
+        "schemes": [],
+        "note": "Names may be carried into the target script; this does not imply general text transliteration support."
+      },
+      "languageIdentification": {
+        "signals": [
+          "ਅਤੇ",
+          "ਹੈ",
+          "ਨਹੀਂ",
+          "ਵਿੱਚ",
+          "ਨੂੰ",
+          "ਤੋਂ",
+          "ਤੁਸੀਂ",
+          "ਕਿੱਥੇ",
+          "ਕਿਉਂ",
+          "ਪਰ"
+        ],
+        "method": "script-plus-pack-vocabulary-and-signal-scoring",
+        "needsManualConfirmationWhenAmbiguous": true
+      },
+      "dialects": {
+        "status": "awaiting-first-party-language-review",
+        "variants": []
+      },
+      "stopwords": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "idioms": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "compounds": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "examples": {
+        "status": "not-implemented",
+        "sentencePairs": []
+      },
+      "content": {
+        "lexiconEntries": 307,
+        "phraseEntries": 29,
+        "numberEntries": 29,
+        "vocabularyStatus": "first-party-project-vocabulary",
+        "dataCompleteness": "partial-or-core-see-pack-status",
+        "idiomEntries": 0,
+        "compoundEntries": 0,
+        "sentencePairEntries": 0
+      },
+      "model": {
+        "engineType": "first-party-dictionary-and-rules",
+        "modelWeightsBundled": false,
+        "neuralInference": false,
+        "runtime": "Netraindio JavaScript engine",
+        "trainingCorpus": "not-included"
+      },
+      "quality": {
+        "unknownTerms": "preserved-and-reported",
+        "coverage": "measured-per-request",
+        "automaticFabrication": false,
+        "nativeSpeakerReview": "recommended-for-expansion"
       }
     },
     "lexicon": {
@@ -7746,7 +9338,25 @@ export const PACKS = {
     "punctuation": "danda",
     "status": "core",
     "region": "Odisha",
-    "version": 1,
+    "version": 3,
+    "schemaVersion": 1,
+    "packFormat": "netraindio.language-pack",
+    "engineVersion": "4.2.0",
+    "resourceState": "first-party-project-data",
+    "sources": [
+      {
+        "name": "Netraindio repository language tables",
+        "type": "first-party",
+        "files": [
+          "languages/_index.json",
+          "languages/_concepts.json",
+          "languages/_world.json",
+          "languages/_grammar.json",
+          "languages/_signals.json"
+        ],
+        "externalRuntimeDependency": false
+      }
+    ],
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
       "lexicon": 307,
@@ -8083,6 +9693,147 @@ export const PACKS = {
         "abl": "ରୁ",
         "com": "ସହ",
         "ben": "ପାଇଁ"
+      }
+    },
+    "profile": {
+      "identity": {
+        "code": "or",
+        "name": "Odia",
+        "nativeName": "ଓଡ଼ିଆ",
+        "family": "Indo-Aryan",
+        "region": "Odisha",
+        "script": "Orya",
+        "direction": "ltr",
+        "wordOrder": "SOV"
+      },
+      "orthography": {
+        "primaryScript": "Orya",
+        "direction": "ltr",
+        "normalization": "NFC",
+        "punctuation": "danda",
+        "alternateScripts": [],
+        "abbreviationRules": {
+          "status": "not-implemented",
+          "entries": []
+        },
+        "orthographicVariants": {
+          "status": "not-implemented",
+          "entries": []
+        },
+        "reviewState": "primary-script-from-project-catalogue"
+      },
+      "alphabet": {
+        "status": "awaiting-first-party-language-review",
+        "unicodeScript": "Orya",
+        "graphemeInventory": [],
+        "note": "A reviewed grapheme/letter inventory has not yet been added to the first-party tables."
+      },
+      "phonology": {
+        "status": "not-implemented",
+        "phonemes": [],
+        "syllablePatterns": [],
+        "stressRules": [],
+        "toneRules": []
+      },
+      "tokenization": {
+        "strategy": "unicode-word-boundary",
+        "phraseMatching": "longest-first",
+        "unicodeNormalization": "NFC-plus-lookup-normalization",
+        "whitespaceRequired": true,
+        "trieBuiltAtRuntime": false,
+        "punctuationAware": true
+      },
+      "syntax": {
+        "canonicalWordOrder": "SOV",
+        "grammarRules": [
+          "dat",
+          "loc",
+          "abl",
+          "com",
+          "ben"
+        ],
+        "grammarStatus": "project-rules-present",
+        "sentencePatterns": [],
+        "sentencePatternStatus": "awaiting-first-party-language-review"
+      },
+      "morphology": {
+        "status": "not-implemented",
+        "rules": [],
+        "inflections": [],
+        "derivations": [],
+        "agreement": [],
+        "note": "No morphology is generated or guessed. Add reviewed rules with native-speaker examples before enabling this section."
+      },
+      "semantics": {
+        "representation": "shared-first-party-concept-ids",
+        "conceptCount": 307,
+        "wordSenseDisambiguation": "not-implemented",
+        "semanticRoles": []
+      },
+      "transliteration": {
+        "nameSupport": "Netraindio first-party phonetic name transfer",
+        "generalTextTransliteration": "not-a-translation-mode",
+        "schemes": [],
+        "note": "Names may be carried into the target script; this does not imply general text transliteration support."
+      },
+      "languageIdentification": {
+        "signals": [
+          "ଏବଂ",
+          "ଅଛି",
+          "ନାହିଁ",
+          "ମୁଁ",
+          "ତୁମେ",
+          "କାହିଁକି",
+          "କେଉଁଠି",
+          "ପାଇଁ",
+          "କିନ୍ତୁ",
+          "ଠାରୁ"
+        ],
+        "method": "script-plus-pack-vocabulary-and-signal-scoring",
+        "needsManualConfirmationWhenAmbiguous": true
+      },
+      "dialects": {
+        "status": "awaiting-first-party-language-review",
+        "variants": []
+      },
+      "stopwords": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "idioms": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "compounds": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "examples": {
+        "status": "not-implemented",
+        "sentencePairs": []
+      },
+      "content": {
+        "lexiconEntries": 307,
+        "phraseEntries": 29,
+        "numberEntries": 29,
+        "vocabularyStatus": "first-party-project-vocabulary",
+        "dataCompleteness": "partial-or-core-see-pack-status",
+        "idiomEntries": 0,
+        "compoundEntries": 0,
+        "sentencePairEntries": 0
+      },
+      "model": {
+        "engineType": "first-party-dictionary-and-rules",
+        "modelWeightsBundled": false,
+        "neuralInference": false,
+        "runtime": "Netraindio JavaScript engine",
+        "trainingCorpus": "not-included"
+      },
+      "quality": {
+        "unknownTerms": "preserved-and-reported",
+        "coverage": "measured-per-request",
+        "automaticFabrication": false,
+        "nativeSpeakerReview": "recommended-for-expansion"
       }
     },
     "lexicon": {
@@ -8468,7 +10219,25 @@ export const PACKS = {
     "punctuation": "fullstop",
     "status": "core",
     "region": "Pan-India, official in several states",
-    "version": 1,
+    "version": 3,
+    "schemaVersion": 1,
+    "packFormat": "netraindio.language-pack",
+    "engineVersion": "4.2.0",
+    "resourceState": "first-party-project-data",
+    "sources": [
+      {
+        "name": "Netraindio repository language tables",
+        "type": "first-party",
+        "files": [
+          "languages/_index.json",
+          "languages/_concepts.json",
+          "languages/_world.json",
+          "languages/_grammar.json",
+          "languages/_signals.json"
+        ],
+        "externalRuntimeDependency": false
+      }
+    ],
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
       "lexicon": 307,
@@ -8805,6 +10574,147 @@ export const PACKS = {
         "abl": "سے",
         "com": "کے ساتھ",
         "ben": "کے لیے"
+      }
+    },
+    "profile": {
+      "identity": {
+        "code": "ur",
+        "name": "Urdu",
+        "nativeName": "اردو",
+        "family": "Indo-Aryan",
+        "region": "Pan-India, official in several states",
+        "script": "Arab",
+        "direction": "rtl",
+        "wordOrder": "SOV"
+      },
+      "orthography": {
+        "primaryScript": "Arab",
+        "direction": "rtl",
+        "normalization": "NFC",
+        "punctuation": "fullstop",
+        "alternateScripts": [],
+        "abbreviationRules": {
+          "status": "not-implemented",
+          "entries": []
+        },
+        "orthographicVariants": {
+          "status": "not-implemented",
+          "entries": []
+        },
+        "reviewState": "primary-script-from-project-catalogue"
+      },
+      "alphabet": {
+        "status": "awaiting-first-party-language-review",
+        "unicodeScript": "Arab",
+        "graphemeInventory": [],
+        "note": "A reviewed grapheme/letter inventory has not yet been added to the first-party tables."
+      },
+      "phonology": {
+        "status": "not-implemented",
+        "phonemes": [],
+        "syllablePatterns": [],
+        "stressRules": [],
+        "toneRules": []
+      },
+      "tokenization": {
+        "strategy": "unicode-word-boundary",
+        "phraseMatching": "longest-first",
+        "unicodeNormalization": "NFC-plus-lookup-normalization",
+        "whitespaceRequired": true,
+        "trieBuiltAtRuntime": false,
+        "punctuationAware": true
+      },
+      "syntax": {
+        "canonicalWordOrder": "SOV",
+        "grammarRules": [
+          "dat",
+          "loc",
+          "abl",
+          "com",
+          "ben"
+        ],
+        "grammarStatus": "project-rules-present",
+        "sentencePatterns": [],
+        "sentencePatternStatus": "awaiting-first-party-language-review"
+      },
+      "morphology": {
+        "status": "not-implemented",
+        "rules": [],
+        "inflections": [],
+        "derivations": [],
+        "agreement": [],
+        "note": "No morphology is generated or guessed. Add reviewed rules with native-speaker examples before enabling this section."
+      },
+      "semantics": {
+        "representation": "shared-first-party-concept-ids",
+        "conceptCount": 307,
+        "wordSenseDisambiguation": "not-implemented",
+        "semanticRoles": []
+      },
+      "transliteration": {
+        "nameSupport": "Netraindio first-party phonetic name transfer",
+        "generalTextTransliteration": "not-a-translation-mode",
+        "schemes": [],
+        "note": "Names may be carried into the target script; this does not imply general text transliteration support."
+      },
+      "languageIdentification": {
+        "signals": [
+          "میں",
+          "ہے",
+          "ہیں",
+          "نہیں",
+          "اور",
+          "سے",
+          "کو",
+          "لیے",
+          "لیکن",
+          "کیوں"
+        ],
+        "method": "script-plus-pack-vocabulary-and-signal-scoring",
+        "needsManualConfirmationWhenAmbiguous": true
+      },
+      "dialects": {
+        "status": "awaiting-first-party-language-review",
+        "variants": []
+      },
+      "stopwords": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "idioms": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "compounds": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "examples": {
+        "status": "not-implemented",
+        "sentencePairs": []
+      },
+      "content": {
+        "lexiconEntries": 307,
+        "phraseEntries": 29,
+        "numberEntries": 29,
+        "vocabularyStatus": "first-party-project-vocabulary",
+        "dataCompleteness": "partial-or-core-see-pack-status",
+        "idiomEntries": 0,
+        "compoundEntries": 0,
+        "sentencePairEntries": 0
+      },
+      "model": {
+        "engineType": "first-party-dictionary-and-rules",
+        "modelWeightsBundled": false,
+        "neuralInference": false,
+        "runtime": "Netraindio JavaScript engine",
+        "trainingCorpus": "not-included"
+      },
+      "quality": {
+        "unknownTerms": "preserved-and-reported",
+        "coverage": "measured-per-request",
+        "automaticFabrication": false,
+        "nativeSpeakerReview": "recommended-for-expansion"
       }
     },
     "lexicon": {
@@ -9190,7 +11100,25 @@ export const PACKS = {
     "punctuation": "danda",
     "status": "core",
     "region": "Assam",
-    "version": 1,
+    "version": 3,
+    "schemaVersion": 1,
+    "packFormat": "netraindio.language-pack",
+    "engineVersion": "4.2.0",
+    "resourceState": "first-party-project-data",
+    "sources": [
+      {
+        "name": "Netraindio repository language tables",
+        "type": "first-party",
+        "files": [
+          "languages/_index.json",
+          "languages/_concepts.json",
+          "languages/_world.json",
+          "languages/_grammar.json",
+          "languages/_signals.json"
+        ],
+        "externalRuntimeDependency": false
+      }
+    ],
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
       "lexicon": 307,
@@ -9527,6 +11455,147 @@ export const PACKS = {
         "abl": "পৰা",
         "com": "সৈতে",
         "ben": "বাবে"
+      }
+    },
+    "profile": {
+      "identity": {
+        "code": "as",
+        "name": "Assamese",
+        "nativeName": "অসমীয়া",
+        "family": "Indo-Aryan",
+        "region": "Assam",
+        "script": "Beng",
+        "direction": "ltr",
+        "wordOrder": "SOV"
+      },
+      "orthography": {
+        "primaryScript": "Beng",
+        "direction": "ltr",
+        "normalization": "NFC",
+        "punctuation": "danda",
+        "alternateScripts": [],
+        "abbreviationRules": {
+          "status": "not-implemented",
+          "entries": []
+        },
+        "orthographicVariants": {
+          "status": "not-implemented",
+          "entries": []
+        },
+        "reviewState": "primary-script-from-project-catalogue"
+      },
+      "alphabet": {
+        "status": "awaiting-first-party-language-review",
+        "unicodeScript": "Beng",
+        "graphemeInventory": [],
+        "note": "A reviewed grapheme/letter inventory has not yet been added to the first-party tables."
+      },
+      "phonology": {
+        "status": "not-implemented",
+        "phonemes": [],
+        "syllablePatterns": [],
+        "stressRules": [],
+        "toneRules": []
+      },
+      "tokenization": {
+        "strategy": "unicode-word-boundary",
+        "phraseMatching": "longest-first",
+        "unicodeNormalization": "NFC-plus-lookup-normalization",
+        "whitespaceRequired": true,
+        "trieBuiltAtRuntime": false,
+        "punctuationAware": true
+      },
+      "syntax": {
+        "canonicalWordOrder": "SOV",
+        "grammarRules": [
+          "dat",
+          "loc",
+          "abl",
+          "com",
+          "ben"
+        ],
+        "grammarStatus": "project-rules-present",
+        "sentencePatterns": [],
+        "sentencePatternStatus": "awaiting-first-party-language-review"
+      },
+      "morphology": {
+        "status": "not-implemented",
+        "rules": [],
+        "inflections": [],
+        "derivations": [],
+        "agreement": [],
+        "note": "No morphology is generated or guessed. Add reviewed rules with native-speaker examples before enabling this section."
+      },
+      "semantics": {
+        "representation": "shared-first-party-concept-ids",
+        "conceptCount": 307,
+        "wordSenseDisambiguation": "not-implemented",
+        "semanticRoles": []
+      },
+      "transliteration": {
+        "nameSupport": "Netraindio first-party phonetic name transfer",
+        "generalTextTransliteration": "not-a-translation-mode",
+        "schemes": [],
+        "note": "Names may be carried into the target script; this does not imply general text transliteration support."
+      },
+      "languageIdentification": {
+        "signals": [
+          "আৰু",
+          "আছে",
+          "নাই",
+          "মই",
+          "তুমি",
+          "কিয়",
+          "ক'ত",
+          "বাবে",
+          "কিন্তু",
+          "পৰা"
+        ],
+        "method": "script-plus-pack-vocabulary-and-signal-scoring",
+        "needsManualConfirmationWhenAmbiguous": true
+      },
+      "dialects": {
+        "status": "awaiting-first-party-language-review",
+        "variants": []
+      },
+      "stopwords": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "idioms": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "compounds": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "examples": {
+        "status": "not-implemented",
+        "sentencePairs": []
+      },
+      "content": {
+        "lexiconEntries": 307,
+        "phraseEntries": 29,
+        "numberEntries": 29,
+        "vocabularyStatus": "first-party-project-vocabulary",
+        "dataCompleteness": "partial-or-core-see-pack-status",
+        "idiomEntries": 0,
+        "compoundEntries": 0,
+        "sentencePairEntries": 0
+      },
+      "model": {
+        "engineType": "first-party-dictionary-and-rules",
+        "modelWeightsBundled": false,
+        "neuralInference": false,
+        "runtime": "Netraindio JavaScript engine",
+        "trainingCorpus": "not-included"
+      },
+      "quality": {
+        "unknownTerms": "preserved-and-reported",
+        "coverage": "measured-per-request",
+        "automaticFabrication": false,
+        "nativeSpeakerReview": "recommended-for-expansion"
       }
     },
     "lexicon": {
@@ -9912,7 +11981,25 @@ export const PACKS = {
     "punctuation": "danda",
     "status": "core",
     "region": "Sikkim, Darjeeling hills",
-    "version": 1,
+    "version": 3,
+    "schemaVersion": 1,
+    "packFormat": "netraindio.language-pack",
+    "engineVersion": "4.2.0",
+    "resourceState": "first-party-project-data",
+    "sources": [
+      {
+        "name": "Netraindio repository language tables",
+        "type": "first-party",
+        "files": [
+          "languages/_index.json",
+          "languages/_concepts.json",
+          "languages/_world.json",
+          "languages/_grammar.json",
+          "languages/_signals.json"
+        ],
+        "externalRuntimeDependency": false
+      }
+    ],
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
       "lexicon": 307,
@@ -10249,6 +12336,147 @@ export const PACKS = {
         "abl": "बाट",
         "com": "सँग",
         "ben": "लागि"
+      }
+    },
+    "profile": {
+      "identity": {
+        "code": "ne",
+        "name": "Nepali",
+        "nativeName": "नेपाली",
+        "family": "Indo-Aryan",
+        "region": "Sikkim, Darjeeling hills",
+        "script": "Deva",
+        "direction": "ltr",
+        "wordOrder": "SOV"
+      },
+      "orthography": {
+        "primaryScript": "Deva",
+        "direction": "ltr",
+        "normalization": "NFC",
+        "punctuation": "danda",
+        "alternateScripts": [],
+        "abbreviationRules": {
+          "status": "not-implemented",
+          "entries": []
+        },
+        "orthographicVariants": {
+          "status": "not-implemented",
+          "entries": []
+        },
+        "reviewState": "primary-script-from-project-catalogue"
+      },
+      "alphabet": {
+        "status": "awaiting-first-party-language-review",
+        "unicodeScript": "Deva",
+        "graphemeInventory": [],
+        "note": "A reviewed grapheme/letter inventory has not yet been added to the first-party tables."
+      },
+      "phonology": {
+        "status": "not-implemented",
+        "phonemes": [],
+        "syllablePatterns": [],
+        "stressRules": [],
+        "toneRules": []
+      },
+      "tokenization": {
+        "strategy": "unicode-word-boundary",
+        "phraseMatching": "longest-first",
+        "unicodeNormalization": "NFC-plus-lookup-normalization",
+        "whitespaceRequired": true,
+        "trieBuiltAtRuntime": false,
+        "punctuationAware": true
+      },
+      "syntax": {
+        "canonicalWordOrder": "SOV",
+        "grammarRules": [
+          "dat",
+          "loc",
+          "abl",
+          "com",
+          "ben"
+        ],
+        "grammarStatus": "project-rules-present",
+        "sentencePatterns": [],
+        "sentencePatternStatus": "awaiting-first-party-language-review"
+      },
+      "morphology": {
+        "status": "not-implemented",
+        "rules": [],
+        "inflections": [],
+        "derivations": [],
+        "agreement": [],
+        "note": "No morphology is generated or guessed. Add reviewed rules with native-speaker examples before enabling this section."
+      },
+      "semantics": {
+        "representation": "shared-first-party-concept-ids",
+        "conceptCount": 307,
+        "wordSenseDisambiguation": "not-implemented",
+        "semanticRoles": []
+      },
+      "transliteration": {
+        "nameSupport": "Netraindio first-party phonetic name transfer",
+        "generalTextTransliteration": "not-a-translation-mode",
+        "schemes": [],
+        "note": "Names may be carried into the target script; this does not imply general text transliteration support."
+      },
+      "languageIdentification": {
+        "signals": [
+          "र",
+          "छ",
+          "छन्",
+          "होइन",
+          "लाई",
+          "बाट",
+          "तपाईं",
+          "किन",
+          "कहाँ",
+          "तर"
+        ],
+        "method": "script-plus-pack-vocabulary-and-signal-scoring",
+        "needsManualConfirmationWhenAmbiguous": true
+      },
+      "dialects": {
+        "status": "awaiting-first-party-language-review",
+        "variants": []
+      },
+      "stopwords": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "idioms": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "compounds": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "examples": {
+        "status": "not-implemented",
+        "sentencePairs": []
+      },
+      "content": {
+        "lexiconEntries": 307,
+        "phraseEntries": 29,
+        "numberEntries": 29,
+        "vocabularyStatus": "first-party-project-vocabulary",
+        "dataCompleteness": "partial-or-core-see-pack-status",
+        "idiomEntries": 0,
+        "compoundEntries": 0,
+        "sentencePairEntries": 0
+      },
+      "model": {
+        "engineType": "first-party-dictionary-and-rules",
+        "modelWeightsBundled": false,
+        "neuralInference": false,
+        "runtime": "Netraindio JavaScript engine",
+        "trainingCorpus": "not-included"
+      },
+      "quality": {
+        "unknownTerms": "preserved-and-reported",
+        "coverage": "measured-per-request",
+        "automaticFabrication": false,
+        "nativeSpeakerReview": "recommended-for-expansion"
       }
     },
     "lexicon": {
@@ -10634,7 +12862,25 @@ export const PACKS = {
     "punctuation": "danda",
     "status": "core",
     "region": "Classical language",
-    "version": 1,
+    "version": 3,
+    "schemaVersion": 1,
+    "packFormat": "netraindio.language-pack",
+    "engineVersion": "4.2.0",
+    "resourceState": "first-party-project-data",
+    "sources": [
+      {
+        "name": "Netraindio repository language tables",
+        "type": "first-party",
+        "files": [
+          "languages/_index.json",
+          "languages/_concepts.json",
+          "languages/_world.json",
+          "languages/_grammar.json",
+          "languages/_signals.json"
+        ],
+        "externalRuntimeDependency": false
+      }
+    ],
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
       "lexicon": 307,
@@ -10968,6 +13214,144 @@ export const PACKS = {
       "post": {
         "com": "सह",
         "ben": "कृते"
+      }
+    },
+    "profile": {
+      "identity": {
+        "code": "sa",
+        "name": "Sanskrit",
+        "nativeName": "संस्कृतम्",
+        "family": "Indo-Aryan",
+        "region": "Classical language",
+        "script": "Deva",
+        "direction": "ltr",
+        "wordOrder": "SOV"
+      },
+      "orthography": {
+        "primaryScript": "Deva",
+        "direction": "ltr",
+        "normalization": "NFC",
+        "punctuation": "danda",
+        "alternateScripts": [],
+        "abbreviationRules": {
+          "status": "not-implemented",
+          "entries": []
+        },
+        "orthographicVariants": {
+          "status": "not-implemented",
+          "entries": []
+        },
+        "reviewState": "primary-script-from-project-catalogue"
+      },
+      "alphabet": {
+        "status": "awaiting-first-party-language-review",
+        "unicodeScript": "Deva",
+        "graphemeInventory": [],
+        "note": "A reviewed grapheme/letter inventory has not yet been added to the first-party tables."
+      },
+      "phonology": {
+        "status": "not-implemented",
+        "phonemes": [],
+        "syllablePatterns": [],
+        "stressRules": [],
+        "toneRules": []
+      },
+      "tokenization": {
+        "strategy": "unicode-word-boundary",
+        "phraseMatching": "longest-first",
+        "unicodeNormalization": "NFC-plus-lookup-normalization",
+        "whitespaceRequired": true,
+        "trieBuiltAtRuntime": false,
+        "punctuationAware": true
+      },
+      "syntax": {
+        "canonicalWordOrder": "SOV",
+        "grammarRules": [
+          "com",
+          "ben"
+        ],
+        "grammarStatus": "project-rules-present",
+        "sentencePatterns": [],
+        "sentencePatternStatus": "awaiting-first-party-language-review"
+      },
+      "morphology": {
+        "status": "not-implemented",
+        "rules": [],
+        "inflections": [],
+        "derivations": [],
+        "agreement": [],
+        "note": "No morphology is generated or guessed. Add reviewed rules with native-speaker examples before enabling this section."
+      },
+      "semantics": {
+        "representation": "shared-first-party-concept-ids",
+        "conceptCount": 307,
+        "wordSenseDisambiguation": "not-implemented",
+        "semanticRoles": []
+      },
+      "transliteration": {
+        "nameSupport": "Netraindio first-party phonetic name transfer",
+        "generalTextTransliteration": "not-a-translation-mode",
+        "schemes": [],
+        "note": "Names may be carried into the target script; this does not imply general text transliteration support."
+      },
+      "languageIdentification": {
+        "signals": [
+          "च",
+          "अस्ति",
+          "भवति",
+          "नमः",
+          "किम्",
+          "कुत्र",
+          "अहम्",
+          "त्वम्",
+          "न",
+          "एव"
+        ],
+        "method": "script-plus-pack-vocabulary-and-signal-scoring",
+        "needsManualConfirmationWhenAmbiguous": true
+      },
+      "dialects": {
+        "status": "awaiting-first-party-language-review",
+        "variants": []
+      },
+      "stopwords": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "idioms": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "compounds": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "examples": {
+        "status": "not-implemented",
+        "sentencePairs": []
+      },
+      "content": {
+        "lexiconEntries": 307,
+        "phraseEntries": 28,
+        "numberEntries": 29,
+        "vocabularyStatus": "first-party-project-vocabulary",
+        "dataCompleteness": "partial-or-core-see-pack-status",
+        "idiomEntries": 0,
+        "compoundEntries": 0,
+        "sentencePairEntries": 0
+      },
+      "model": {
+        "engineType": "first-party-dictionary-and-rules",
+        "modelWeightsBundled": false,
+        "neuralInference": false,
+        "runtime": "Netraindio JavaScript engine",
+        "trainingCorpus": "not-included"
+      },
+      "quality": {
+        "unknownTerms": "preserved-and-reported",
+        "coverage": "measured-per-request",
+        "automaticFabrication": false,
+        "nativeSpeakerReview": "recommended-for-expansion"
       }
     },
     "lexicon": {
@@ -11352,7 +13736,25 @@ export const PACKS = {
     "punctuation": "danda",
     "status": "partial",
     "region": "Bihar, Jharkhand",
-    "version": 1,
+    "version": 3,
+    "schemaVersion": 1,
+    "packFormat": "netraindio.language-pack",
+    "engineVersion": "4.2.0",
+    "resourceState": "first-party-project-data",
+    "sources": [
+      {
+        "name": "Netraindio repository language tables",
+        "type": "first-party",
+        "files": [
+          "languages/_index.json",
+          "languages/_concepts.json",
+          "languages/_world.json",
+          "languages/_grammar.json",
+          "languages/_signals.json"
+        ],
+        "externalRuntimeDependency": false
+      }
+    ],
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
       "lexicon": 307,
@@ -11687,6 +14089,145 @@ export const PACKS = {
         "abl": "सँ",
         "com": "सँगे",
         "ben": "लेल"
+      }
+    },
+    "profile": {
+      "identity": {
+        "code": "mai",
+        "name": "Maithili",
+        "nativeName": "मैथिली",
+        "family": "Indo-Aryan",
+        "region": "Bihar, Jharkhand",
+        "script": "Deva",
+        "direction": "ltr",
+        "wordOrder": "SOV"
+      },
+      "orthography": {
+        "primaryScript": "Deva",
+        "direction": "ltr",
+        "normalization": "NFC",
+        "punctuation": "danda",
+        "alternateScripts": [],
+        "abbreviationRules": {
+          "status": "not-implemented",
+          "entries": []
+        },
+        "orthographicVariants": {
+          "status": "not-implemented",
+          "entries": []
+        },
+        "reviewState": "primary-script-from-project-catalogue"
+      },
+      "alphabet": {
+        "status": "awaiting-first-party-language-review",
+        "unicodeScript": "Deva",
+        "graphemeInventory": [],
+        "note": "A reviewed grapheme/letter inventory has not yet been added to the first-party tables."
+      },
+      "phonology": {
+        "status": "not-implemented",
+        "phonemes": [],
+        "syllablePatterns": [],
+        "stressRules": [],
+        "toneRules": []
+      },
+      "tokenization": {
+        "strategy": "unicode-word-boundary",
+        "phraseMatching": "longest-first",
+        "unicodeNormalization": "NFC-plus-lookup-normalization",
+        "whitespaceRequired": true,
+        "trieBuiltAtRuntime": false,
+        "punctuationAware": true
+      },
+      "syntax": {
+        "canonicalWordOrder": "SOV",
+        "grammarRules": [
+          "dat",
+          "loc",
+          "abl",
+          "com",
+          "ben"
+        ],
+        "grammarStatus": "project-rules-present",
+        "sentencePatterns": [],
+        "sentencePatternStatus": "awaiting-first-party-language-review"
+      },
+      "morphology": {
+        "status": "not-implemented",
+        "rules": [],
+        "inflections": [],
+        "derivations": [],
+        "agreement": [],
+        "note": "No morphology is generated or guessed. Add reviewed rules with native-speaker examples before enabling this section."
+      },
+      "semantics": {
+        "representation": "shared-first-party-concept-ids",
+        "conceptCount": 307,
+        "wordSenseDisambiguation": "not-implemented",
+        "semanticRoles": []
+      },
+      "transliteration": {
+        "nameSupport": "Netraindio first-party phonetic name transfer",
+        "generalTextTransliteration": "not-a-translation-mode",
+        "schemes": [],
+        "note": "Names may be carried into the target script; this does not imply general text transliteration support."
+      },
+      "languageIdentification": {
+        "signals": [
+          "अछि",
+          "नहि",
+          "हमर",
+          "अहाँ",
+          "किएक",
+          "कतय",
+          "आब",
+          "मुदा"
+        ],
+        "method": "script-plus-pack-vocabulary-and-signal-scoring",
+        "needsManualConfirmationWhenAmbiguous": true
+      },
+      "dialects": {
+        "status": "awaiting-first-party-language-review",
+        "variants": []
+      },
+      "stopwords": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "idioms": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "compounds": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "examples": {
+        "status": "not-implemented",
+        "sentencePairs": []
+      },
+      "content": {
+        "lexiconEntries": 307,
+        "phraseEntries": 8,
+        "numberEntries": 11,
+        "vocabularyStatus": "first-party-project-vocabulary",
+        "dataCompleteness": "partial-or-core-see-pack-status",
+        "idiomEntries": 0,
+        "compoundEntries": 0,
+        "sentencePairEntries": 0
+      },
+      "model": {
+        "engineType": "first-party-dictionary-and-rules",
+        "modelWeightsBundled": false,
+        "neuralInference": false,
+        "runtime": "Netraindio JavaScript engine",
+        "trainingCorpus": "not-included"
+      },
+      "quality": {
+        "unknownTerms": "preserved-and-reported",
+        "coverage": "measured-per-request",
+        "automaticFabrication": false,
+        "nativeSpeakerReview": "recommended-for-expansion"
       }
     },
     "lexicon": {
@@ -12033,7 +14574,25 @@ export const PACKS = {
     "punctuation": "danda",
     "status": "partial",
     "region": "Goa, coastal Karnataka, Kerala",
-    "version": 1,
+    "version": 3,
+    "schemaVersion": 1,
+    "packFormat": "netraindio.language-pack",
+    "engineVersion": "4.2.0",
+    "resourceState": "first-party-project-data",
+    "sources": [
+      {
+        "name": "Netraindio repository language tables",
+        "type": "first-party",
+        "files": [
+          "languages/_index.json",
+          "languages/_concepts.json",
+          "languages/_world.json",
+          "languages/_grammar.json",
+          "languages/_signals.json"
+        ],
+        "externalRuntimeDependency": false
+      }
+    ],
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
       "lexicon": 307,
@@ -12368,6 +14927,145 @@ export const PACKS = {
         "abl": "सावन",
         "com": "वांगडा",
         "ben": "खातीर"
+      }
+    },
+    "profile": {
+      "identity": {
+        "code": "kok",
+        "name": "Konkani",
+        "nativeName": "कोंकणी",
+        "family": "Indo-Aryan",
+        "region": "Goa, coastal Karnataka, Kerala",
+        "script": "Deva",
+        "direction": "ltr",
+        "wordOrder": "SOV"
+      },
+      "orthography": {
+        "primaryScript": "Deva",
+        "direction": "ltr",
+        "normalization": "NFC",
+        "punctuation": "danda",
+        "alternateScripts": [],
+        "abbreviationRules": {
+          "status": "not-implemented",
+          "entries": []
+        },
+        "orthographicVariants": {
+          "status": "not-implemented",
+          "entries": []
+        },
+        "reviewState": "primary-script-from-project-catalogue"
+      },
+      "alphabet": {
+        "status": "awaiting-first-party-language-review",
+        "unicodeScript": "Deva",
+        "graphemeInventory": [],
+        "note": "A reviewed grapheme/letter inventory has not yet been added to the first-party tables."
+      },
+      "phonology": {
+        "status": "not-implemented",
+        "phonemes": [],
+        "syllablePatterns": [],
+        "stressRules": [],
+        "toneRules": []
+      },
+      "tokenization": {
+        "strategy": "unicode-word-boundary",
+        "phraseMatching": "longest-first",
+        "unicodeNormalization": "NFC-plus-lookup-normalization",
+        "whitespaceRequired": true,
+        "trieBuiltAtRuntime": false,
+        "punctuationAware": true
+      },
+      "syntax": {
+        "canonicalWordOrder": "SOV",
+        "grammarRules": [
+          "dat",
+          "loc",
+          "abl",
+          "com",
+          "ben"
+        ],
+        "grammarStatus": "project-rules-present",
+        "sentencePatterns": [],
+        "sentencePatternStatus": "awaiting-first-party-language-review"
+      },
+      "morphology": {
+        "status": "not-implemented",
+        "rules": [],
+        "inflections": [],
+        "derivations": [],
+        "agreement": [],
+        "note": "No morphology is generated or guessed. Add reviewed rules with native-speaker examples before enabling this section."
+      },
+      "semantics": {
+        "representation": "shared-first-party-concept-ids",
+        "conceptCount": 307,
+        "wordSenseDisambiguation": "not-implemented",
+        "semanticRoles": []
+      },
+      "transliteration": {
+        "nameSupport": "Netraindio first-party phonetic name transfer",
+        "generalTextTransliteration": "not-a-translation-mode",
+        "schemes": [],
+        "note": "Names may be carried into the target script; this does not imply general text transliteration support."
+      },
+      "languageIdentification": {
+        "signals": [
+          "आनी",
+          "आसा",
+          "म्हाका",
+          "तूं",
+          "आमकां",
+          "किदें",
+          "खंय",
+          "पूण"
+        ],
+        "method": "script-plus-pack-vocabulary-and-signal-scoring",
+        "needsManualConfirmationWhenAmbiguous": true
+      },
+      "dialects": {
+        "status": "awaiting-first-party-language-review",
+        "variants": []
+      },
+      "stopwords": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "idioms": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "compounds": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "examples": {
+        "status": "not-implemented",
+        "sentencePairs": []
+      },
+      "content": {
+        "lexiconEntries": 307,
+        "phraseEntries": 8,
+        "numberEntries": 11,
+        "vocabularyStatus": "first-party-project-vocabulary",
+        "dataCompleteness": "partial-or-core-see-pack-status",
+        "idiomEntries": 0,
+        "compoundEntries": 0,
+        "sentencePairEntries": 0
+      },
+      "model": {
+        "engineType": "first-party-dictionary-and-rules",
+        "modelWeightsBundled": false,
+        "neuralInference": false,
+        "runtime": "Netraindio JavaScript engine",
+        "trainingCorpus": "not-included"
+      },
+      "quality": {
+        "unknownTerms": "preserved-and-reported",
+        "coverage": "measured-per-request",
+        "automaticFabrication": false,
+        "nativeSpeakerReview": "recommended-for-expansion"
       }
     },
     "lexicon": {
@@ -12714,7 +15412,25 @@ export const PACKS = {
     "punctuation": "danda",
     "status": "template",
     "region": "Jammu",
-    "version": 1,
+    "version": 3,
+    "schemaVersion": 1,
+    "packFormat": "netraindio.language-pack",
+    "engineVersion": "4.2.0",
+    "resourceState": "awaiting-first-party-language-review",
+    "sources": [
+      {
+        "name": "Netraindio repository language tables",
+        "type": "first-party",
+        "files": [
+          "languages/_index.json",
+          "languages/_concepts.json",
+          "languages/_world.json",
+          "languages/_grammar.json",
+          "languages/_signals.json"
+        ],
+        "externalRuntimeDependency": false
+      }
+    ],
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
       "lexicon": 0,
@@ -12725,6 +15441,130 @@ export const PACKS = {
     "signals": [],
     "pos": {},
     "grammar": null,
+    "profile": {
+      "identity": {
+        "code": "doi",
+        "name": "Dogri",
+        "nativeName": "डोगरी",
+        "family": "Indo-Aryan",
+        "region": "Jammu",
+        "script": "Deva",
+        "direction": "ltr",
+        "wordOrder": "SOV"
+      },
+      "orthography": {
+        "primaryScript": "Deva",
+        "direction": "ltr",
+        "normalization": "NFC",
+        "punctuation": "danda",
+        "alternateScripts": [],
+        "abbreviationRules": {
+          "status": "not-implemented",
+          "entries": []
+        },
+        "orthographicVariants": {
+          "status": "not-implemented",
+          "entries": []
+        },
+        "reviewState": "primary-script-from-project-catalogue"
+      },
+      "alphabet": {
+        "status": "awaiting-first-party-language-review",
+        "unicodeScript": "Deva",
+        "graphemeInventory": [],
+        "note": "A reviewed grapheme/letter inventory has not yet been added to the first-party tables."
+      },
+      "phonology": {
+        "status": "not-implemented",
+        "phonemes": [],
+        "syllablePatterns": [],
+        "stressRules": [],
+        "toneRules": []
+      },
+      "tokenization": {
+        "strategy": "unicode-word-boundary",
+        "phraseMatching": "longest-first",
+        "unicodeNormalization": "NFC-plus-lookup-normalization",
+        "whitespaceRequired": true,
+        "trieBuiltAtRuntime": false,
+        "punctuationAware": true
+      },
+      "syntax": {
+        "canonicalWordOrder": "SOV",
+        "grammarRules": [],
+        "grammarStatus": "no-verified-rules",
+        "sentencePatterns": [],
+        "sentencePatternStatus": "awaiting-first-party-language-review"
+      },
+      "morphology": {
+        "status": "not-implemented",
+        "rules": [],
+        "inflections": [],
+        "derivations": [],
+        "agreement": [],
+        "note": "No morphology is generated or guessed. Add reviewed rules with native-speaker examples before enabling this section."
+      },
+      "semantics": {
+        "representation": "shared-first-party-concept-ids",
+        "conceptCount": 0,
+        "wordSenseDisambiguation": "not-implemented",
+        "semanticRoles": []
+      },
+      "transliteration": {
+        "nameSupport": "Netraindio first-party phonetic name transfer",
+        "generalTextTransliteration": "not-a-translation-mode",
+        "schemes": [],
+        "note": "Names may be carried into the target script; this does not imply general text transliteration support."
+      },
+      "languageIdentification": {
+        "signals": [],
+        "method": "script-plus-pack-vocabulary-and-signal-scoring",
+        "needsManualConfirmationWhenAmbiguous": true
+      },
+      "dialects": {
+        "status": "awaiting-first-party-language-review",
+        "variants": []
+      },
+      "stopwords": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "idioms": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "compounds": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "examples": {
+        "status": "not-implemented",
+        "sentencePairs": []
+      },
+      "content": {
+        "lexiconEntries": 0,
+        "phraseEntries": 0,
+        "numberEntries": 0,
+        "vocabularyStatus": "awaiting-first-party-language-review",
+        "dataCompleteness": "metadata-schema-only",
+        "idiomEntries": 0,
+        "compoundEntries": 0,
+        "sentencePairEntries": 0
+      },
+      "model": {
+        "engineType": "first-party-dictionary-and-rules",
+        "modelWeightsBundled": false,
+        "neuralInference": false,
+        "runtime": "Netraindio JavaScript engine",
+        "trainingCorpus": "not-included"
+      },
+      "quality": {
+        "unknownTerms": "preserved-and-reported",
+        "coverage": "measured-per-request",
+        "automaticFabrication": false,
+        "nativeSpeakerReview": "required-before-translation-claims"
+      }
+    },
     "lexicon": {},
     "phrases": {},
     "numbers": {}
@@ -12740,7 +15580,25 @@ export const PACKS = {
     "punctuation": "fullstop",
     "status": "template",
     "region": "Sindhi diaspora",
-    "version": 1,
+    "version": 3,
+    "schemaVersion": 1,
+    "packFormat": "netraindio.language-pack",
+    "engineVersion": "4.2.0",
+    "resourceState": "awaiting-first-party-language-review",
+    "sources": [
+      {
+        "name": "Netraindio repository language tables",
+        "type": "first-party",
+        "files": [
+          "languages/_index.json",
+          "languages/_concepts.json",
+          "languages/_world.json",
+          "languages/_grammar.json",
+          "languages/_signals.json"
+        ],
+        "externalRuntimeDependency": false
+      }
+    ],
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
       "lexicon": 0,
@@ -12751,6 +15609,130 @@ export const PACKS = {
     "signals": [],
     "pos": {},
     "grammar": null,
+    "profile": {
+      "identity": {
+        "code": "sd",
+        "name": "Sindhi",
+        "nativeName": "سنڌي",
+        "family": "Indo-Aryan",
+        "region": "Sindhi diaspora",
+        "script": "Arab",
+        "direction": "rtl",
+        "wordOrder": "SOV"
+      },
+      "orthography": {
+        "primaryScript": "Arab",
+        "direction": "rtl",
+        "normalization": "NFC",
+        "punctuation": "fullstop",
+        "alternateScripts": [],
+        "abbreviationRules": {
+          "status": "not-implemented",
+          "entries": []
+        },
+        "orthographicVariants": {
+          "status": "not-implemented",
+          "entries": []
+        },
+        "reviewState": "primary-script-from-project-catalogue"
+      },
+      "alphabet": {
+        "status": "awaiting-first-party-language-review",
+        "unicodeScript": "Arab",
+        "graphemeInventory": [],
+        "note": "A reviewed grapheme/letter inventory has not yet been added to the first-party tables."
+      },
+      "phonology": {
+        "status": "not-implemented",
+        "phonemes": [],
+        "syllablePatterns": [],
+        "stressRules": [],
+        "toneRules": []
+      },
+      "tokenization": {
+        "strategy": "unicode-word-boundary",
+        "phraseMatching": "longest-first",
+        "unicodeNormalization": "NFC-plus-lookup-normalization",
+        "whitespaceRequired": true,
+        "trieBuiltAtRuntime": false,
+        "punctuationAware": true
+      },
+      "syntax": {
+        "canonicalWordOrder": "SOV",
+        "grammarRules": [],
+        "grammarStatus": "no-verified-rules",
+        "sentencePatterns": [],
+        "sentencePatternStatus": "awaiting-first-party-language-review"
+      },
+      "morphology": {
+        "status": "not-implemented",
+        "rules": [],
+        "inflections": [],
+        "derivations": [],
+        "agreement": [],
+        "note": "No morphology is generated or guessed. Add reviewed rules with native-speaker examples before enabling this section."
+      },
+      "semantics": {
+        "representation": "shared-first-party-concept-ids",
+        "conceptCount": 0,
+        "wordSenseDisambiguation": "not-implemented",
+        "semanticRoles": []
+      },
+      "transliteration": {
+        "nameSupport": "Netraindio first-party phonetic name transfer",
+        "generalTextTransliteration": "not-a-translation-mode",
+        "schemes": [],
+        "note": "Names may be carried into the target script; this does not imply general text transliteration support."
+      },
+      "languageIdentification": {
+        "signals": [],
+        "method": "script-plus-pack-vocabulary-and-signal-scoring",
+        "needsManualConfirmationWhenAmbiguous": true
+      },
+      "dialects": {
+        "status": "awaiting-first-party-language-review",
+        "variants": []
+      },
+      "stopwords": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "idioms": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "compounds": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "examples": {
+        "status": "not-implemented",
+        "sentencePairs": []
+      },
+      "content": {
+        "lexiconEntries": 0,
+        "phraseEntries": 0,
+        "numberEntries": 0,
+        "vocabularyStatus": "awaiting-first-party-language-review",
+        "dataCompleteness": "metadata-schema-only",
+        "idiomEntries": 0,
+        "compoundEntries": 0,
+        "sentencePairEntries": 0
+      },
+      "model": {
+        "engineType": "first-party-dictionary-and-rules",
+        "modelWeightsBundled": false,
+        "neuralInference": false,
+        "runtime": "Netraindio JavaScript engine",
+        "trainingCorpus": "not-included"
+      },
+      "quality": {
+        "unknownTerms": "preserved-and-reported",
+        "coverage": "measured-per-request",
+        "automaticFabrication": false,
+        "nativeSpeakerReview": "required-before-translation-claims"
+      }
+    },
     "lexicon": {},
     "phrases": {},
     "numbers": {}
@@ -12766,7 +15748,25 @@ export const PACKS = {
     "punctuation": "fullstop",
     "status": "template",
     "region": "Kashmir valley",
-    "version": 1,
+    "version": 3,
+    "schemaVersion": 1,
+    "packFormat": "netraindio.language-pack",
+    "engineVersion": "4.2.0",
+    "resourceState": "awaiting-first-party-language-review",
+    "sources": [
+      {
+        "name": "Netraindio repository language tables",
+        "type": "first-party",
+        "files": [
+          "languages/_index.json",
+          "languages/_concepts.json",
+          "languages/_world.json",
+          "languages/_grammar.json",
+          "languages/_signals.json"
+        ],
+        "externalRuntimeDependency": false
+      }
+    ],
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
       "lexicon": 0,
@@ -12777,6 +15777,130 @@ export const PACKS = {
     "signals": [],
     "pos": {},
     "grammar": null,
+    "profile": {
+      "identity": {
+        "code": "ks",
+        "name": "Kashmiri",
+        "nativeName": "کٲشُر",
+        "family": "Dardic",
+        "region": "Kashmir valley",
+        "script": "Arab",
+        "direction": "rtl",
+        "wordOrder": "SOV"
+      },
+      "orthography": {
+        "primaryScript": "Arab",
+        "direction": "rtl",
+        "normalization": "NFC",
+        "punctuation": "fullstop",
+        "alternateScripts": [],
+        "abbreviationRules": {
+          "status": "not-implemented",
+          "entries": []
+        },
+        "orthographicVariants": {
+          "status": "not-implemented",
+          "entries": []
+        },
+        "reviewState": "primary-script-from-project-catalogue"
+      },
+      "alphabet": {
+        "status": "awaiting-first-party-language-review",
+        "unicodeScript": "Arab",
+        "graphemeInventory": [],
+        "note": "A reviewed grapheme/letter inventory has not yet been added to the first-party tables."
+      },
+      "phonology": {
+        "status": "not-implemented",
+        "phonemes": [],
+        "syllablePatterns": [],
+        "stressRules": [],
+        "toneRules": []
+      },
+      "tokenization": {
+        "strategy": "unicode-word-boundary",
+        "phraseMatching": "longest-first",
+        "unicodeNormalization": "NFC-plus-lookup-normalization",
+        "whitespaceRequired": true,
+        "trieBuiltAtRuntime": false,
+        "punctuationAware": true
+      },
+      "syntax": {
+        "canonicalWordOrder": "SOV",
+        "grammarRules": [],
+        "grammarStatus": "no-verified-rules",
+        "sentencePatterns": [],
+        "sentencePatternStatus": "awaiting-first-party-language-review"
+      },
+      "morphology": {
+        "status": "not-implemented",
+        "rules": [],
+        "inflections": [],
+        "derivations": [],
+        "agreement": [],
+        "note": "No morphology is generated or guessed. Add reviewed rules with native-speaker examples before enabling this section."
+      },
+      "semantics": {
+        "representation": "shared-first-party-concept-ids",
+        "conceptCount": 0,
+        "wordSenseDisambiguation": "not-implemented",
+        "semanticRoles": []
+      },
+      "transliteration": {
+        "nameSupport": "Netraindio first-party phonetic name transfer",
+        "generalTextTransliteration": "not-a-translation-mode",
+        "schemes": [],
+        "note": "Names may be carried into the target script; this does not imply general text transliteration support."
+      },
+      "languageIdentification": {
+        "signals": [],
+        "method": "script-plus-pack-vocabulary-and-signal-scoring",
+        "needsManualConfirmationWhenAmbiguous": true
+      },
+      "dialects": {
+        "status": "awaiting-first-party-language-review",
+        "variants": []
+      },
+      "stopwords": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "idioms": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "compounds": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "examples": {
+        "status": "not-implemented",
+        "sentencePairs": []
+      },
+      "content": {
+        "lexiconEntries": 0,
+        "phraseEntries": 0,
+        "numberEntries": 0,
+        "vocabularyStatus": "awaiting-first-party-language-review",
+        "dataCompleteness": "metadata-schema-only",
+        "idiomEntries": 0,
+        "compoundEntries": 0,
+        "sentencePairEntries": 0
+      },
+      "model": {
+        "engineType": "first-party-dictionary-and-rules",
+        "modelWeightsBundled": false,
+        "neuralInference": false,
+        "runtime": "Netraindio JavaScript engine",
+        "trainingCorpus": "not-included"
+      },
+      "quality": {
+        "unknownTerms": "preserved-and-reported",
+        "coverage": "measured-per-request",
+        "automaticFabrication": false,
+        "nativeSpeakerReview": "required-before-translation-claims"
+      }
+    },
     "lexicon": {},
     "phrases": {},
     "numbers": {}
@@ -12792,7 +15916,25 @@ export const PACKS = {
     "punctuation": "fullstop",
     "status": "template",
     "region": "Manipur",
-    "version": 1,
+    "version": 3,
+    "schemaVersion": 1,
+    "packFormat": "netraindio.language-pack",
+    "engineVersion": "4.2.0",
+    "resourceState": "awaiting-first-party-language-review",
+    "sources": [
+      {
+        "name": "Netraindio repository language tables",
+        "type": "first-party",
+        "files": [
+          "languages/_index.json",
+          "languages/_concepts.json",
+          "languages/_world.json",
+          "languages/_grammar.json",
+          "languages/_signals.json"
+        ],
+        "externalRuntimeDependency": false
+      }
+    ],
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
       "lexicon": 0,
@@ -12803,6 +15945,130 @@ export const PACKS = {
     "signals": [],
     "pos": {},
     "grammar": null,
+    "profile": {
+      "identity": {
+        "code": "mni",
+        "name": "Manipuri",
+        "nativeName": "মৈতৈলোন্",
+        "family": "Sino-Tibetan",
+        "region": "Manipur",
+        "script": "Beng",
+        "direction": "ltr",
+        "wordOrder": "SOV"
+      },
+      "orthography": {
+        "primaryScript": "Beng",
+        "direction": "ltr",
+        "normalization": "NFC",
+        "punctuation": "fullstop",
+        "alternateScripts": [],
+        "abbreviationRules": {
+          "status": "not-implemented",
+          "entries": []
+        },
+        "orthographicVariants": {
+          "status": "not-implemented",
+          "entries": []
+        },
+        "reviewState": "primary-script-from-project-catalogue"
+      },
+      "alphabet": {
+        "status": "awaiting-first-party-language-review",
+        "unicodeScript": "Beng",
+        "graphemeInventory": [],
+        "note": "A reviewed grapheme/letter inventory has not yet been added to the first-party tables."
+      },
+      "phonology": {
+        "status": "not-implemented",
+        "phonemes": [],
+        "syllablePatterns": [],
+        "stressRules": [],
+        "toneRules": []
+      },
+      "tokenization": {
+        "strategy": "unicode-word-boundary",
+        "phraseMatching": "longest-first",
+        "unicodeNormalization": "NFC-plus-lookup-normalization",
+        "whitespaceRequired": true,
+        "trieBuiltAtRuntime": false,
+        "punctuationAware": true
+      },
+      "syntax": {
+        "canonicalWordOrder": "SOV",
+        "grammarRules": [],
+        "grammarStatus": "no-verified-rules",
+        "sentencePatterns": [],
+        "sentencePatternStatus": "awaiting-first-party-language-review"
+      },
+      "morphology": {
+        "status": "not-implemented",
+        "rules": [],
+        "inflections": [],
+        "derivations": [],
+        "agreement": [],
+        "note": "No morphology is generated or guessed. Add reviewed rules with native-speaker examples before enabling this section."
+      },
+      "semantics": {
+        "representation": "shared-first-party-concept-ids",
+        "conceptCount": 0,
+        "wordSenseDisambiguation": "not-implemented",
+        "semanticRoles": []
+      },
+      "transliteration": {
+        "nameSupport": "Netraindio first-party phonetic name transfer",
+        "generalTextTransliteration": "not-a-translation-mode",
+        "schemes": [],
+        "note": "Names may be carried into the target script; this does not imply general text transliteration support."
+      },
+      "languageIdentification": {
+        "signals": [],
+        "method": "script-plus-pack-vocabulary-and-signal-scoring",
+        "needsManualConfirmationWhenAmbiguous": true
+      },
+      "dialects": {
+        "status": "awaiting-first-party-language-review",
+        "variants": []
+      },
+      "stopwords": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "idioms": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "compounds": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "examples": {
+        "status": "not-implemented",
+        "sentencePairs": []
+      },
+      "content": {
+        "lexiconEntries": 0,
+        "phraseEntries": 0,
+        "numberEntries": 0,
+        "vocabularyStatus": "awaiting-first-party-language-review",
+        "dataCompleteness": "metadata-schema-only",
+        "idiomEntries": 0,
+        "compoundEntries": 0,
+        "sentencePairEntries": 0
+      },
+      "model": {
+        "engineType": "first-party-dictionary-and-rules",
+        "modelWeightsBundled": false,
+        "neuralInference": false,
+        "runtime": "Netraindio JavaScript engine",
+        "trainingCorpus": "not-included"
+      },
+      "quality": {
+        "unknownTerms": "preserved-and-reported",
+        "coverage": "measured-per-request",
+        "automaticFabrication": false,
+        "nativeSpeakerReview": "required-before-translation-claims"
+      }
+    },
     "lexicon": {},
     "phrases": {},
     "numbers": {}
@@ -12818,7 +16084,25 @@ export const PACKS = {
     "punctuation": "danda",
     "status": "template",
     "region": "Bodoland, Assam",
-    "version": 1,
+    "version": 3,
+    "schemaVersion": 1,
+    "packFormat": "netraindio.language-pack",
+    "engineVersion": "4.2.0",
+    "resourceState": "awaiting-first-party-language-review",
+    "sources": [
+      {
+        "name": "Netraindio repository language tables",
+        "type": "first-party",
+        "files": [
+          "languages/_index.json",
+          "languages/_concepts.json",
+          "languages/_world.json",
+          "languages/_grammar.json",
+          "languages/_signals.json"
+        ],
+        "externalRuntimeDependency": false
+      }
+    ],
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
       "lexicon": 0,
@@ -12829,6 +16113,130 @@ export const PACKS = {
     "signals": [],
     "pos": {},
     "grammar": null,
+    "profile": {
+      "identity": {
+        "code": "brx",
+        "name": "Bodo",
+        "nativeName": "बर’",
+        "family": "Sino-Tibetan",
+        "region": "Bodoland, Assam",
+        "script": "Deva",
+        "direction": "ltr",
+        "wordOrder": "SOV"
+      },
+      "orthography": {
+        "primaryScript": "Deva",
+        "direction": "ltr",
+        "normalization": "NFC",
+        "punctuation": "danda",
+        "alternateScripts": [],
+        "abbreviationRules": {
+          "status": "not-implemented",
+          "entries": []
+        },
+        "orthographicVariants": {
+          "status": "not-implemented",
+          "entries": []
+        },
+        "reviewState": "primary-script-from-project-catalogue"
+      },
+      "alphabet": {
+        "status": "awaiting-first-party-language-review",
+        "unicodeScript": "Deva",
+        "graphemeInventory": [],
+        "note": "A reviewed grapheme/letter inventory has not yet been added to the first-party tables."
+      },
+      "phonology": {
+        "status": "not-implemented",
+        "phonemes": [],
+        "syllablePatterns": [],
+        "stressRules": [],
+        "toneRules": []
+      },
+      "tokenization": {
+        "strategy": "unicode-word-boundary",
+        "phraseMatching": "longest-first",
+        "unicodeNormalization": "NFC-plus-lookup-normalization",
+        "whitespaceRequired": true,
+        "trieBuiltAtRuntime": false,
+        "punctuationAware": true
+      },
+      "syntax": {
+        "canonicalWordOrder": "SOV",
+        "grammarRules": [],
+        "grammarStatus": "no-verified-rules",
+        "sentencePatterns": [],
+        "sentencePatternStatus": "awaiting-first-party-language-review"
+      },
+      "morphology": {
+        "status": "not-implemented",
+        "rules": [],
+        "inflections": [],
+        "derivations": [],
+        "agreement": [],
+        "note": "No morphology is generated or guessed. Add reviewed rules with native-speaker examples before enabling this section."
+      },
+      "semantics": {
+        "representation": "shared-first-party-concept-ids",
+        "conceptCount": 0,
+        "wordSenseDisambiguation": "not-implemented",
+        "semanticRoles": []
+      },
+      "transliteration": {
+        "nameSupport": "Netraindio first-party phonetic name transfer",
+        "generalTextTransliteration": "not-a-translation-mode",
+        "schemes": [],
+        "note": "Names may be carried into the target script; this does not imply general text transliteration support."
+      },
+      "languageIdentification": {
+        "signals": [],
+        "method": "script-plus-pack-vocabulary-and-signal-scoring",
+        "needsManualConfirmationWhenAmbiguous": true
+      },
+      "dialects": {
+        "status": "awaiting-first-party-language-review",
+        "variants": []
+      },
+      "stopwords": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "idioms": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "compounds": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "examples": {
+        "status": "not-implemented",
+        "sentencePairs": []
+      },
+      "content": {
+        "lexiconEntries": 0,
+        "phraseEntries": 0,
+        "numberEntries": 0,
+        "vocabularyStatus": "awaiting-first-party-language-review",
+        "dataCompleteness": "metadata-schema-only",
+        "idiomEntries": 0,
+        "compoundEntries": 0,
+        "sentencePairEntries": 0
+      },
+      "model": {
+        "engineType": "first-party-dictionary-and-rules",
+        "modelWeightsBundled": false,
+        "neuralInference": false,
+        "runtime": "Netraindio JavaScript engine",
+        "trainingCorpus": "not-included"
+      },
+      "quality": {
+        "unknownTerms": "preserved-and-reported",
+        "coverage": "measured-per-request",
+        "automaticFabrication": false,
+        "nativeSpeakerReview": "required-before-translation-claims"
+      }
+    },
     "lexicon": {},
     "phrases": {},
     "numbers": {}
@@ -12844,7 +16252,25 @@ export const PACKS = {
     "punctuation": "fullstop",
     "status": "template",
     "region": "Jharkhand, West Bengal, Odisha",
-    "version": 1,
+    "version": 3,
+    "schemaVersion": 1,
+    "packFormat": "netraindio.language-pack",
+    "engineVersion": "4.2.0",
+    "resourceState": "awaiting-first-party-language-review",
+    "sources": [
+      {
+        "name": "Netraindio repository language tables",
+        "type": "first-party",
+        "files": [
+          "languages/_index.json",
+          "languages/_concepts.json",
+          "languages/_world.json",
+          "languages/_grammar.json",
+          "languages/_signals.json"
+        ],
+        "externalRuntimeDependency": false
+      }
+    ],
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
       "lexicon": 0,
@@ -12855,6 +16281,130 @@ export const PACKS = {
     "signals": [],
     "pos": {},
     "grammar": null,
+    "profile": {
+      "identity": {
+        "code": "sat",
+        "name": "Santali",
+        "nativeName": "ᱥᱟᱱᱛᱟᱲᱤ",
+        "family": "Austroasiatic",
+        "region": "Jharkhand, West Bengal, Odisha",
+        "script": "Olck",
+        "direction": "ltr",
+        "wordOrder": "SOV"
+      },
+      "orthography": {
+        "primaryScript": "Olck",
+        "direction": "ltr",
+        "normalization": "NFC",
+        "punctuation": "fullstop",
+        "alternateScripts": [],
+        "abbreviationRules": {
+          "status": "not-implemented",
+          "entries": []
+        },
+        "orthographicVariants": {
+          "status": "not-implemented",
+          "entries": []
+        },
+        "reviewState": "primary-script-from-project-catalogue"
+      },
+      "alphabet": {
+        "status": "awaiting-first-party-language-review",
+        "unicodeScript": "Olck",
+        "graphemeInventory": [],
+        "note": "A reviewed grapheme/letter inventory has not yet been added to the first-party tables."
+      },
+      "phonology": {
+        "status": "not-implemented",
+        "phonemes": [],
+        "syllablePatterns": [],
+        "stressRules": [],
+        "toneRules": []
+      },
+      "tokenization": {
+        "strategy": "unicode-word-boundary",
+        "phraseMatching": "longest-first",
+        "unicodeNormalization": "NFC-plus-lookup-normalization",
+        "whitespaceRequired": true,
+        "trieBuiltAtRuntime": false,
+        "punctuationAware": true
+      },
+      "syntax": {
+        "canonicalWordOrder": "SOV",
+        "grammarRules": [],
+        "grammarStatus": "no-verified-rules",
+        "sentencePatterns": [],
+        "sentencePatternStatus": "awaiting-first-party-language-review"
+      },
+      "morphology": {
+        "status": "not-implemented",
+        "rules": [],
+        "inflections": [],
+        "derivations": [],
+        "agreement": [],
+        "note": "No morphology is generated or guessed. Add reviewed rules with native-speaker examples before enabling this section."
+      },
+      "semantics": {
+        "representation": "shared-first-party-concept-ids",
+        "conceptCount": 0,
+        "wordSenseDisambiguation": "not-implemented",
+        "semanticRoles": []
+      },
+      "transliteration": {
+        "nameSupport": "Netraindio first-party phonetic name transfer",
+        "generalTextTransliteration": "not-a-translation-mode",
+        "schemes": [],
+        "note": "Names may be carried into the target script; this does not imply general text transliteration support."
+      },
+      "languageIdentification": {
+        "signals": [],
+        "method": "script-plus-pack-vocabulary-and-signal-scoring",
+        "needsManualConfirmationWhenAmbiguous": true
+      },
+      "dialects": {
+        "status": "awaiting-first-party-language-review",
+        "variants": []
+      },
+      "stopwords": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "idioms": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "compounds": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "examples": {
+        "status": "not-implemented",
+        "sentencePairs": []
+      },
+      "content": {
+        "lexiconEntries": 0,
+        "phraseEntries": 0,
+        "numberEntries": 0,
+        "vocabularyStatus": "awaiting-first-party-language-review",
+        "dataCompleteness": "metadata-schema-only",
+        "idiomEntries": 0,
+        "compoundEntries": 0,
+        "sentencePairEntries": 0
+      },
+      "model": {
+        "engineType": "first-party-dictionary-and-rules",
+        "modelWeightsBundled": false,
+        "neuralInference": false,
+        "runtime": "Netraindio JavaScript engine",
+        "trainingCorpus": "not-included"
+      },
+      "quality": {
+        "unknownTerms": "preserved-and-reported",
+        "coverage": "measured-per-request",
+        "automaticFabrication": false,
+        "nativeSpeakerReview": "required-before-translation-claims"
+      }
+    },
     "lexicon": {},
     "phrases": {},
     "numbers": {}
@@ -12870,7 +16420,25 @@ export const PACKS = {
     "punctuation": "fullstop",
     "status": "partial",
     "region": "Spain, Latin America",
-    "version": 1,
+    "version": 3,
+    "schemaVersion": 1,
+    "packFormat": "netraindio.language-pack",
+    "engineVersion": "4.2.0",
+    "resourceState": "first-party-project-data",
+    "sources": [
+      {
+        "name": "Netraindio repository language tables",
+        "type": "first-party",
+        "files": [
+          "languages/_index.json",
+          "languages/_concepts.json",
+          "languages/_world.json",
+          "languages/_grammar.json",
+          "languages/_signals.json"
+        ],
+        "externalRuntimeDependency": false
+      }
+    ],
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
       "lexicon": 86,
@@ -12986,6 +16554,147 @@ export const PACKS = {
         "abl": "de",
         "com": "con",
         "ben": "para"
+      }
+    },
+    "profile": {
+      "identity": {
+        "code": "es",
+        "name": "Spanish",
+        "nativeName": "Español",
+        "family": "Romance",
+        "region": "Spain, Latin America",
+        "script": "Latn",
+        "direction": "ltr",
+        "wordOrder": "SVO"
+      },
+      "orthography": {
+        "primaryScript": "Latn",
+        "direction": "ltr",
+        "normalization": "NFC",
+        "punctuation": "fullstop",
+        "alternateScripts": [],
+        "abbreviationRules": {
+          "status": "not-implemented",
+          "entries": []
+        },
+        "orthographicVariants": {
+          "status": "not-implemented",
+          "entries": []
+        },
+        "reviewState": "primary-script-from-project-catalogue"
+      },
+      "alphabet": {
+        "status": "awaiting-first-party-language-review",
+        "unicodeScript": "Latn",
+        "graphemeInventory": [],
+        "note": "A reviewed grapheme/letter inventory has not yet been added to the first-party tables."
+      },
+      "phonology": {
+        "status": "not-implemented",
+        "phonemes": [],
+        "syllablePatterns": [],
+        "stressRules": [],
+        "toneRules": []
+      },
+      "tokenization": {
+        "strategy": "unicode-word-boundary",
+        "phraseMatching": "longest-first",
+        "unicodeNormalization": "NFC-plus-lookup-normalization",
+        "whitespaceRequired": true,
+        "trieBuiltAtRuntime": false,
+        "punctuationAware": true
+      },
+      "syntax": {
+        "canonicalWordOrder": "SVO",
+        "grammarRules": [
+          "dat",
+          "loc",
+          "abl",
+          "com",
+          "ben"
+        ],
+        "grammarStatus": "project-rules-present",
+        "sentencePatterns": [],
+        "sentencePatternStatus": "awaiting-first-party-language-review"
+      },
+      "morphology": {
+        "status": "not-implemented",
+        "rules": [],
+        "inflections": [],
+        "derivations": [],
+        "agreement": [],
+        "note": "No morphology is generated or guessed. Add reviewed rules with native-speaker examples before enabling this section."
+      },
+      "semantics": {
+        "representation": "shared-first-party-concept-ids",
+        "conceptCount": 86,
+        "wordSenseDisambiguation": "not-implemented",
+        "semanticRoles": []
+      },
+      "transliteration": {
+        "nameSupport": "Netraindio first-party phonetic name transfer",
+        "generalTextTransliteration": "not-a-translation-mode",
+        "schemes": [],
+        "note": "Names may be carried into the target script; this does not imply general text transliteration support."
+      },
+      "languageIdentification": {
+        "signals": [
+          "el",
+          "la",
+          "los",
+          "las",
+          "y",
+          "que",
+          "con",
+          "para",
+          "está",
+          "porque"
+        ],
+        "method": "script-plus-pack-vocabulary-and-signal-scoring",
+        "needsManualConfirmationWhenAmbiguous": true
+      },
+      "dialects": {
+        "status": "awaiting-first-party-language-review",
+        "variants": []
+      },
+      "stopwords": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "idioms": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "compounds": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "examples": {
+        "status": "not-implemented",
+        "sentencePairs": []
+      },
+      "content": {
+        "lexiconEntries": 86,
+        "phraseEntries": 8,
+        "numberEntries": 11,
+        "vocabularyStatus": "first-party-project-vocabulary",
+        "dataCompleteness": "partial-or-core-see-pack-status",
+        "idiomEntries": 0,
+        "compoundEntries": 0,
+        "sentencePairEntries": 0
+      },
+      "model": {
+        "engineType": "first-party-dictionary-and-rules",
+        "modelWeightsBundled": false,
+        "neuralInference": false,
+        "runtime": "Netraindio JavaScript engine",
+        "trainingCorpus": "not-included"
+      },
+      "quality": {
+        "unknownTerms": "preserved-and-reported",
+        "coverage": "measured-per-request",
+        "automaticFabrication": false,
+        "nativeSpeakerReview": "recommended-for-expansion"
       }
     },
     "lexicon": {
@@ -13111,7 +16820,25 @@ export const PACKS = {
     "punctuation": "fullstop",
     "status": "partial",
     "region": "France, francophone Africa, Canada",
-    "version": 1,
+    "version": 3,
+    "schemaVersion": 1,
+    "packFormat": "netraindio.language-pack",
+    "engineVersion": "4.2.0",
+    "resourceState": "first-party-project-data",
+    "sources": [
+      {
+        "name": "Netraindio repository language tables",
+        "type": "first-party",
+        "files": [
+          "languages/_index.json",
+          "languages/_concepts.json",
+          "languages/_world.json",
+          "languages/_grammar.json",
+          "languages/_signals.json"
+        ],
+        "externalRuntimeDependency": false
+      }
+    ],
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
       "lexicon": 86,
@@ -13227,6 +16954,147 @@ export const PACKS = {
         "abl": "de",
         "com": "avec",
         "ben": "pour"
+      }
+    },
+    "profile": {
+      "identity": {
+        "code": "fr",
+        "name": "French",
+        "nativeName": "Français",
+        "family": "Romance",
+        "region": "France, francophone Africa, Canada",
+        "script": "Latn",
+        "direction": "ltr",
+        "wordOrder": "SVO"
+      },
+      "orthography": {
+        "primaryScript": "Latn",
+        "direction": "ltr",
+        "normalization": "NFC",
+        "punctuation": "fullstop",
+        "alternateScripts": [],
+        "abbreviationRules": {
+          "status": "not-implemented",
+          "entries": []
+        },
+        "orthographicVariants": {
+          "status": "not-implemented",
+          "entries": []
+        },
+        "reviewState": "primary-script-from-project-catalogue"
+      },
+      "alphabet": {
+        "status": "awaiting-first-party-language-review",
+        "unicodeScript": "Latn",
+        "graphemeInventory": [],
+        "note": "A reviewed grapheme/letter inventory has not yet been added to the first-party tables."
+      },
+      "phonology": {
+        "status": "not-implemented",
+        "phonemes": [],
+        "syllablePatterns": [],
+        "stressRules": [],
+        "toneRules": []
+      },
+      "tokenization": {
+        "strategy": "unicode-word-boundary",
+        "phraseMatching": "longest-first",
+        "unicodeNormalization": "NFC-plus-lookup-normalization",
+        "whitespaceRequired": true,
+        "trieBuiltAtRuntime": false,
+        "punctuationAware": true
+      },
+      "syntax": {
+        "canonicalWordOrder": "SVO",
+        "grammarRules": [
+          "dat",
+          "loc",
+          "abl",
+          "com",
+          "ben"
+        ],
+        "grammarStatus": "project-rules-present",
+        "sentencePatterns": [],
+        "sentencePatternStatus": "awaiting-first-party-language-review"
+      },
+      "morphology": {
+        "status": "not-implemented",
+        "rules": [],
+        "inflections": [],
+        "derivations": [],
+        "agreement": [],
+        "note": "No morphology is generated or guessed. Add reviewed rules with native-speaker examples before enabling this section."
+      },
+      "semantics": {
+        "representation": "shared-first-party-concept-ids",
+        "conceptCount": 86,
+        "wordSenseDisambiguation": "not-implemented",
+        "semanticRoles": []
+      },
+      "transliteration": {
+        "nameSupport": "Netraindio first-party phonetic name transfer",
+        "generalTextTransliteration": "not-a-translation-mode",
+        "schemes": [],
+        "note": "Names may be carried into the target script; this does not imply general text transliteration support."
+      },
+      "languageIdentification": {
+        "signals": [
+          "le",
+          "la",
+          "les",
+          "et",
+          "que",
+          "avec",
+          "pour",
+          "est",
+          "sont",
+          "mais"
+        ],
+        "method": "script-plus-pack-vocabulary-and-signal-scoring",
+        "needsManualConfirmationWhenAmbiguous": true
+      },
+      "dialects": {
+        "status": "awaiting-first-party-language-review",
+        "variants": []
+      },
+      "stopwords": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "idioms": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "compounds": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "examples": {
+        "status": "not-implemented",
+        "sentencePairs": []
+      },
+      "content": {
+        "lexiconEntries": 86,
+        "phraseEntries": 8,
+        "numberEntries": 11,
+        "vocabularyStatus": "first-party-project-vocabulary",
+        "dataCompleteness": "partial-or-core-see-pack-status",
+        "idiomEntries": 0,
+        "compoundEntries": 0,
+        "sentencePairEntries": 0
+      },
+      "model": {
+        "engineType": "first-party-dictionary-and-rules",
+        "modelWeightsBundled": false,
+        "neuralInference": false,
+        "runtime": "Netraindio JavaScript engine",
+        "trainingCorpus": "not-included"
+      },
+      "quality": {
+        "unknownTerms": "preserved-and-reported",
+        "coverage": "measured-per-request",
+        "automaticFabrication": false,
+        "nativeSpeakerReview": "recommended-for-expansion"
       }
     },
     "lexicon": {
@@ -13352,7 +17220,25 @@ export const PACKS = {
     "punctuation": "fullstop",
     "status": "partial",
     "region": "Germany, Austria, Switzerland",
-    "version": 1,
+    "version": 3,
+    "schemaVersion": 1,
+    "packFormat": "netraindio.language-pack",
+    "engineVersion": "4.2.0",
+    "resourceState": "first-party-project-data",
+    "sources": [
+      {
+        "name": "Netraindio repository language tables",
+        "type": "first-party",
+        "files": [
+          "languages/_index.json",
+          "languages/_concepts.json",
+          "languages/_world.json",
+          "languages/_grammar.json",
+          "languages/_signals.json"
+        ],
+        "externalRuntimeDependency": false
+      }
+    ],
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
       "lexicon": 86,
@@ -13468,6 +17354,147 @@ export const PACKS = {
         "abl": "von",
         "com": "mit",
         "ben": "für"
+      }
+    },
+    "profile": {
+      "identity": {
+        "code": "de",
+        "name": "German",
+        "nativeName": "Deutsch",
+        "family": "Germanic",
+        "region": "Germany, Austria, Switzerland",
+        "script": "Latn",
+        "direction": "ltr",
+        "wordOrder": "SVO"
+      },
+      "orthography": {
+        "primaryScript": "Latn",
+        "direction": "ltr",
+        "normalization": "NFC",
+        "punctuation": "fullstop",
+        "alternateScripts": [],
+        "abbreviationRules": {
+          "status": "not-implemented",
+          "entries": []
+        },
+        "orthographicVariants": {
+          "status": "not-implemented",
+          "entries": []
+        },
+        "reviewState": "primary-script-from-project-catalogue"
+      },
+      "alphabet": {
+        "status": "awaiting-first-party-language-review",
+        "unicodeScript": "Latn",
+        "graphemeInventory": [],
+        "note": "A reviewed grapheme/letter inventory has not yet been added to the first-party tables."
+      },
+      "phonology": {
+        "status": "not-implemented",
+        "phonemes": [],
+        "syllablePatterns": [],
+        "stressRules": [],
+        "toneRules": []
+      },
+      "tokenization": {
+        "strategy": "unicode-word-boundary",
+        "phraseMatching": "longest-first",
+        "unicodeNormalization": "NFC-plus-lookup-normalization",
+        "whitespaceRequired": true,
+        "trieBuiltAtRuntime": false,
+        "punctuationAware": true
+      },
+      "syntax": {
+        "canonicalWordOrder": "SVO",
+        "grammarRules": [
+          "dat",
+          "loc",
+          "abl",
+          "com",
+          "ben"
+        ],
+        "grammarStatus": "project-rules-present",
+        "sentencePatterns": [],
+        "sentencePatternStatus": "awaiting-first-party-language-review"
+      },
+      "morphology": {
+        "status": "not-implemented",
+        "rules": [],
+        "inflections": [],
+        "derivations": [],
+        "agreement": [],
+        "note": "No morphology is generated or guessed. Add reviewed rules with native-speaker examples before enabling this section."
+      },
+      "semantics": {
+        "representation": "shared-first-party-concept-ids",
+        "conceptCount": 86,
+        "wordSenseDisambiguation": "not-implemented",
+        "semanticRoles": []
+      },
+      "transliteration": {
+        "nameSupport": "Netraindio first-party phonetic name transfer",
+        "generalTextTransliteration": "not-a-translation-mode",
+        "schemes": [],
+        "note": "Names may be carried into the target script; this does not imply general text transliteration support."
+      },
+      "languageIdentification": {
+        "signals": [
+          "der",
+          "die",
+          "das",
+          "und",
+          "nicht",
+          "mit",
+          "für",
+          "ist",
+          "sind",
+          "weil"
+        ],
+        "method": "script-plus-pack-vocabulary-and-signal-scoring",
+        "needsManualConfirmationWhenAmbiguous": true
+      },
+      "dialects": {
+        "status": "awaiting-first-party-language-review",
+        "variants": []
+      },
+      "stopwords": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "idioms": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "compounds": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "examples": {
+        "status": "not-implemented",
+        "sentencePairs": []
+      },
+      "content": {
+        "lexiconEntries": 86,
+        "phraseEntries": 8,
+        "numberEntries": 11,
+        "vocabularyStatus": "first-party-project-vocabulary",
+        "dataCompleteness": "partial-or-core-see-pack-status",
+        "idiomEntries": 0,
+        "compoundEntries": 0,
+        "sentencePairEntries": 0
+      },
+      "model": {
+        "engineType": "first-party-dictionary-and-rules",
+        "modelWeightsBundled": false,
+        "neuralInference": false,
+        "runtime": "Netraindio JavaScript engine",
+        "trainingCorpus": "not-included"
+      },
+      "quality": {
+        "unknownTerms": "preserved-and-reported",
+        "coverage": "measured-per-request",
+        "automaticFabrication": false,
+        "nativeSpeakerReview": "recommended-for-expansion"
       }
     },
     "lexicon": {
@@ -13593,7 +17620,25 @@ export const PACKS = {
     "punctuation": "fullstop",
     "status": "partial",
     "region": "Italy",
-    "version": 1,
+    "version": 3,
+    "schemaVersion": 1,
+    "packFormat": "netraindio.language-pack",
+    "engineVersion": "4.2.0",
+    "resourceState": "first-party-project-data",
+    "sources": [
+      {
+        "name": "Netraindio repository language tables",
+        "type": "first-party",
+        "files": [
+          "languages/_index.json",
+          "languages/_concepts.json",
+          "languages/_world.json",
+          "languages/_grammar.json",
+          "languages/_signals.json"
+        ],
+        "externalRuntimeDependency": false
+      }
+    ],
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
       "lexicon": 86,
@@ -13709,6 +17754,147 @@ export const PACKS = {
         "abl": "da",
         "com": "con",
         "ben": "per"
+      }
+    },
+    "profile": {
+      "identity": {
+        "code": "it",
+        "name": "Italian",
+        "nativeName": "Italiano",
+        "family": "Romance",
+        "region": "Italy",
+        "script": "Latn",
+        "direction": "ltr",
+        "wordOrder": "SVO"
+      },
+      "orthography": {
+        "primaryScript": "Latn",
+        "direction": "ltr",
+        "normalization": "NFC",
+        "punctuation": "fullstop",
+        "alternateScripts": [],
+        "abbreviationRules": {
+          "status": "not-implemented",
+          "entries": []
+        },
+        "orthographicVariants": {
+          "status": "not-implemented",
+          "entries": []
+        },
+        "reviewState": "primary-script-from-project-catalogue"
+      },
+      "alphabet": {
+        "status": "awaiting-first-party-language-review",
+        "unicodeScript": "Latn",
+        "graphemeInventory": [],
+        "note": "A reviewed grapheme/letter inventory has not yet been added to the first-party tables."
+      },
+      "phonology": {
+        "status": "not-implemented",
+        "phonemes": [],
+        "syllablePatterns": [],
+        "stressRules": [],
+        "toneRules": []
+      },
+      "tokenization": {
+        "strategy": "unicode-word-boundary",
+        "phraseMatching": "longest-first",
+        "unicodeNormalization": "NFC-plus-lookup-normalization",
+        "whitespaceRequired": true,
+        "trieBuiltAtRuntime": false,
+        "punctuationAware": true
+      },
+      "syntax": {
+        "canonicalWordOrder": "SVO",
+        "grammarRules": [
+          "dat",
+          "loc",
+          "abl",
+          "com",
+          "ben"
+        ],
+        "grammarStatus": "project-rules-present",
+        "sentencePatterns": [],
+        "sentencePatternStatus": "awaiting-first-party-language-review"
+      },
+      "morphology": {
+        "status": "not-implemented",
+        "rules": [],
+        "inflections": [],
+        "derivations": [],
+        "agreement": [],
+        "note": "No morphology is generated or guessed. Add reviewed rules with native-speaker examples before enabling this section."
+      },
+      "semantics": {
+        "representation": "shared-first-party-concept-ids",
+        "conceptCount": 86,
+        "wordSenseDisambiguation": "not-implemented",
+        "semanticRoles": []
+      },
+      "transliteration": {
+        "nameSupport": "Netraindio first-party phonetic name transfer",
+        "generalTextTransliteration": "not-a-translation-mode",
+        "schemes": [],
+        "note": "Names may be carried into the target script; this does not imply general text transliteration support."
+      },
+      "languageIdentification": {
+        "signals": [
+          "il",
+          "lo",
+          "gli",
+          "e",
+          "che",
+          "con",
+          "per",
+          "sono",
+          "non",
+          "ma"
+        ],
+        "method": "script-plus-pack-vocabulary-and-signal-scoring",
+        "needsManualConfirmationWhenAmbiguous": true
+      },
+      "dialects": {
+        "status": "awaiting-first-party-language-review",
+        "variants": []
+      },
+      "stopwords": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "idioms": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "compounds": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "examples": {
+        "status": "not-implemented",
+        "sentencePairs": []
+      },
+      "content": {
+        "lexiconEntries": 86,
+        "phraseEntries": 8,
+        "numberEntries": 11,
+        "vocabularyStatus": "first-party-project-vocabulary",
+        "dataCompleteness": "partial-or-core-see-pack-status",
+        "idiomEntries": 0,
+        "compoundEntries": 0,
+        "sentencePairEntries": 0
+      },
+      "model": {
+        "engineType": "first-party-dictionary-and-rules",
+        "modelWeightsBundled": false,
+        "neuralInference": false,
+        "runtime": "Netraindio JavaScript engine",
+        "trainingCorpus": "not-included"
+      },
+      "quality": {
+        "unknownTerms": "preserved-and-reported",
+        "coverage": "measured-per-request",
+        "automaticFabrication": false,
+        "nativeSpeakerReview": "recommended-for-expansion"
       }
     },
     "lexicon": {
@@ -13834,7 +18020,25 @@ export const PACKS = {
     "punctuation": "fullstop",
     "status": "partial",
     "region": "Brazil, Portugal",
-    "version": 1,
+    "version": 3,
+    "schemaVersion": 1,
+    "packFormat": "netraindio.language-pack",
+    "engineVersion": "4.2.0",
+    "resourceState": "first-party-project-data",
+    "sources": [
+      {
+        "name": "Netraindio repository language tables",
+        "type": "first-party",
+        "files": [
+          "languages/_index.json",
+          "languages/_concepts.json",
+          "languages/_world.json",
+          "languages/_grammar.json",
+          "languages/_signals.json"
+        ],
+        "externalRuntimeDependency": false
+      }
+    ],
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
       "lexicon": 86,
@@ -13950,6 +18154,147 @@ export const PACKS = {
         "abl": "de",
         "com": "com",
         "ben": "para"
+      }
+    },
+    "profile": {
+      "identity": {
+        "code": "pt",
+        "name": "Portuguese",
+        "nativeName": "Português",
+        "family": "Romance",
+        "region": "Brazil, Portugal",
+        "script": "Latn",
+        "direction": "ltr",
+        "wordOrder": "SVO"
+      },
+      "orthography": {
+        "primaryScript": "Latn",
+        "direction": "ltr",
+        "normalization": "NFC",
+        "punctuation": "fullstop",
+        "alternateScripts": [],
+        "abbreviationRules": {
+          "status": "not-implemented",
+          "entries": []
+        },
+        "orthographicVariants": {
+          "status": "not-implemented",
+          "entries": []
+        },
+        "reviewState": "primary-script-from-project-catalogue"
+      },
+      "alphabet": {
+        "status": "awaiting-first-party-language-review",
+        "unicodeScript": "Latn",
+        "graphemeInventory": [],
+        "note": "A reviewed grapheme/letter inventory has not yet been added to the first-party tables."
+      },
+      "phonology": {
+        "status": "not-implemented",
+        "phonemes": [],
+        "syllablePatterns": [],
+        "stressRules": [],
+        "toneRules": []
+      },
+      "tokenization": {
+        "strategy": "unicode-word-boundary",
+        "phraseMatching": "longest-first",
+        "unicodeNormalization": "NFC-plus-lookup-normalization",
+        "whitespaceRequired": true,
+        "trieBuiltAtRuntime": false,
+        "punctuationAware": true
+      },
+      "syntax": {
+        "canonicalWordOrder": "SVO",
+        "grammarRules": [
+          "dat",
+          "loc",
+          "abl",
+          "com",
+          "ben"
+        ],
+        "grammarStatus": "project-rules-present",
+        "sentencePatterns": [],
+        "sentencePatternStatus": "awaiting-first-party-language-review"
+      },
+      "morphology": {
+        "status": "not-implemented",
+        "rules": [],
+        "inflections": [],
+        "derivations": [],
+        "agreement": [],
+        "note": "No morphology is generated or guessed. Add reviewed rules with native-speaker examples before enabling this section."
+      },
+      "semantics": {
+        "representation": "shared-first-party-concept-ids",
+        "conceptCount": 86,
+        "wordSenseDisambiguation": "not-implemented",
+        "semanticRoles": []
+      },
+      "transliteration": {
+        "nameSupport": "Netraindio first-party phonetic name transfer",
+        "generalTextTransliteration": "not-a-translation-mode",
+        "schemes": [],
+        "note": "Names may be carried into the target script; this does not imply general text transliteration support."
+      },
+      "languageIdentification": {
+        "signals": [
+          "o",
+          "a",
+          "os",
+          "as",
+          "e",
+          "que",
+          "com",
+          "para",
+          "não",
+          "está"
+        ],
+        "method": "script-plus-pack-vocabulary-and-signal-scoring",
+        "needsManualConfirmationWhenAmbiguous": true
+      },
+      "dialects": {
+        "status": "awaiting-first-party-language-review",
+        "variants": []
+      },
+      "stopwords": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "idioms": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "compounds": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "examples": {
+        "status": "not-implemented",
+        "sentencePairs": []
+      },
+      "content": {
+        "lexiconEntries": 86,
+        "phraseEntries": 8,
+        "numberEntries": 11,
+        "vocabularyStatus": "first-party-project-vocabulary",
+        "dataCompleteness": "partial-or-core-see-pack-status",
+        "idiomEntries": 0,
+        "compoundEntries": 0,
+        "sentencePairEntries": 0
+      },
+      "model": {
+        "engineType": "first-party-dictionary-and-rules",
+        "modelWeightsBundled": false,
+        "neuralInference": false,
+        "runtime": "Netraindio JavaScript engine",
+        "trainingCorpus": "not-included"
+      },
+      "quality": {
+        "unknownTerms": "preserved-and-reported",
+        "coverage": "measured-per-request",
+        "automaticFabrication": false,
+        "nativeSpeakerReview": "recommended-for-expansion"
       }
     },
     "lexicon": {
@@ -14075,7 +18420,25 @@ export const PACKS = {
     "punctuation": "fullstop",
     "status": "partial",
     "region": "Russia, Central Asia",
-    "version": 1,
+    "version": 3,
+    "schemaVersion": 1,
+    "packFormat": "netraindio.language-pack",
+    "engineVersion": "4.2.0",
+    "resourceState": "first-party-project-data",
+    "sources": [
+      {
+        "name": "Netraindio repository language tables",
+        "type": "first-party",
+        "files": [
+          "languages/_index.json",
+          "languages/_concepts.json",
+          "languages/_world.json",
+          "languages/_grammar.json",
+          "languages/_signals.json"
+        ],
+        "externalRuntimeDependency": false
+      }
+    ],
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
       "lexicon": 86,
@@ -14191,6 +18554,147 @@ export const PACKS = {
         "abl": "из",
         "com": "с",
         "ben": "для"
+      }
+    },
+    "profile": {
+      "identity": {
+        "code": "ru",
+        "name": "Russian",
+        "nativeName": "Русский",
+        "family": "Slavic",
+        "region": "Russia, Central Asia",
+        "script": "Cyrl",
+        "direction": "ltr",
+        "wordOrder": "SVO"
+      },
+      "orthography": {
+        "primaryScript": "Cyrl",
+        "direction": "ltr",
+        "normalization": "NFC",
+        "punctuation": "fullstop",
+        "alternateScripts": [],
+        "abbreviationRules": {
+          "status": "not-implemented",
+          "entries": []
+        },
+        "orthographicVariants": {
+          "status": "not-implemented",
+          "entries": []
+        },
+        "reviewState": "primary-script-from-project-catalogue"
+      },
+      "alphabet": {
+        "status": "awaiting-first-party-language-review",
+        "unicodeScript": "Cyrl",
+        "graphemeInventory": [],
+        "note": "A reviewed grapheme/letter inventory has not yet been added to the first-party tables."
+      },
+      "phonology": {
+        "status": "not-implemented",
+        "phonemes": [],
+        "syllablePatterns": [],
+        "stressRules": [],
+        "toneRules": []
+      },
+      "tokenization": {
+        "strategy": "unicode-word-boundary",
+        "phraseMatching": "longest-first",
+        "unicodeNormalization": "NFC-plus-lookup-normalization",
+        "whitespaceRequired": true,
+        "trieBuiltAtRuntime": false,
+        "punctuationAware": true
+      },
+      "syntax": {
+        "canonicalWordOrder": "SVO",
+        "grammarRules": [
+          "dat",
+          "loc",
+          "abl",
+          "com",
+          "ben"
+        ],
+        "grammarStatus": "project-rules-present",
+        "sentencePatterns": [],
+        "sentencePatternStatus": "awaiting-first-party-language-review"
+      },
+      "morphology": {
+        "status": "not-implemented",
+        "rules": [],
+        "inflections": [],
+        "derivations": [],
+        "agreement": [],
+        "note": "No morphology is generated or guessed. Add reviewed rules with native-speaker examples before enabling this section."
+      },
+      "semantics": {
+        "representation": "shared-first-party-concept-ids",
+        "conceptCount": 86,
+        "wordSenseDisambiguation": "not-implemented",
+        "semanticRoles": []
+      },
+      "transliteration": {
+        "nameSupport": "Netraindio first-party phonetic name transfer",
+        "generalTextTransliteration": "not-a-translation-mode",
+        "schemes": [],
+        "note": "Names may be carried into the target script; this does not imply general text transliteration support."
+      },
+      "languageIdentification": {
+        "signals": [
+          "и",
+          "в",
+          "не",
+          "что",
+          "это",
+          "на",
+          "с",
+          "как",
+          "но",
+          "для"
+        ],
+        "method": "script-plus-pack-vocabulary-and-signal-scoring",
+        "needsManualConfirmationWhenAmbiguous": true
+      },
+      "dialects": {
+        "status": "awaiting-first-party-language-review",
+        "variants": []
+      },
+      "stopwords": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "idioms": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "compounds": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "examples": {
+        "status": "not-implemented",
+        "sentencePairs": []
+      },
+      "content": {
+        "lexiconEntries": 86,
+        "phraseEntries": 8,
+        "numberEntries": 11,
+        "vocabularyStatus": "first-party-project-vocabulary",
+        "dataCompleteness": "partial-or-core-see-pack-status",
+        "idiomEntries": 0,
+        "compoundEntries": 0,
+        "sentencePairEntries": 0
+      },
+      "model": {
+        "engineType": "first-party-dictionary-and-rules",
+        "modelWeightsBundled": false,
+        "neuralInference": false,
+        "runtime": "Netraindio JavaScript engine",
+        "trainingCorpus": "not-included"
+      },
+      "quality": {
+        "unknownTerms": "preserved-and-reported",
+        "coverage": "measured-per-request",
+        "automaticFabrication": false,
+        "nativeSpeakerReview": "recommended-for-expansion"
       }
     },
     "lexicon": {
@@ -14316,7 +18820,25 @@ export const PACKS = {
     "punctuation": "fullstop",
     "status": "partial",
     "region": "MENA region",
-    "version": 1,
+    "version": 3,
+    "schemaVersion": 1,
+    "packFormat": "netraindio.language-pack",
+    "engineVersion": "4.2.0",
+    "resourceState": "first-party-project-data",
+    "sources": [
+      {
+        "name": "Netraindio repository language tables",
+        "type": "first-party",
+        "files": [
+          "languages/_index.json",
+          "languages/_concepts.json",
+          "languages/_world.json",
+          "languages/_grammar.json",
+          "languages/_signals.json"
+        ],
+        "externalRuntimeDependency": false
+      }
+    ],
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
       "lexicon": 86,
@@ -14432,6 +18954,147 @@ export const PACKS = {
         "abl": "من",
         "com": "مع",
         "ben": "لأجل"
+      }
+    },
+    "profile": {
+      "identity": {
+        "code": "ar",
+        "name": "Arabic",
+        "nativeName": "العربية",
+        "family": "Semitic",
+        "region": "MENA region",
+        "script": "Arab",
+        "direction": "rtl",
+        "wordOrder": "VSO"
+      },
+      "orthography": {
+        "primaryScript": "Arab",
+        "direction": "rtl",
+        "normalization": "NFC",
+        "punctuation": "fullstop",
+        "alternateScripts": [],
+        "abbreviationRules": {
+          "status": "not-implemented",
+          "entries": []
+        },
+        "orthographicVariants": {
+          "status": "not-implemented",
+          "entries": []
+        },
+        "reviewState": "primary-script-from-project-catalogue"
+      },
+      "alphabet": {
+        "status": "awaiting-first-party-language-review",
+        "unicodeScript": "Arab",
+        "graphemeInventory": [],
+        "note": "A reviewed grapheme/letter inventory has not yet been added to the first-party tables."
+      },
+      "phonology": {
+        "status": "not-implemented",
+        "phonemes": [],
+        "syllablePatterns": [],
+        "stressRules": [],
+        "toneRules": []
+      },
+      "tokenization": {
+        "strategy": "unicode-word-boundary",
+        "phraseMatching": "longest-first",
+        "unicodeNormalization": "NFC-plus-lookup-normalization",
+        "whitespaceRequired": true,
+        "trieBuiltAtRuntime": false,
+        "punctuationAware": true
+      },
+      "syntax": {
+        "canonicalWordOrder": "VSO",
+        "grammarRules": [
+          "dat",
+          "loc",
+          "abl",
+          "com",
+          "ben"
+        ],
+        "grammarStatus": "project-rules-present",
+        "sentencePatterns": [],
+        "sentencePatternStatus": "awaiting-first-party-language-review"
+      },
+      "morphology": {
+        "status": "not-implemented",
+        "rules": [],
+        "inflections": [],
+        "derivations": [],
+        "agreement": [],
+        "note": "No morphology is generated or guessed. Add reviewed rules with native-speaker examples before enabling this section."
+      },
+      "semantics": {
+        "representation": "shared-first-party-concept-ids",
+        "conceptCount": 86,
+        "wordSenseDisambiguation": "not-implemented",
+        "semanticRoles": []
+      },
+      "transliteration": {
+        "nameSupport": "Netraindio first-party phonetic name transfer",
+        "generalTextTransliteration": "not-a-translation-mode",
+        "schemes": [],
+        "note": "Names may be carried into the target script; this does not imply general text transliteration support."
+      },
+      "languageIdentification": {
+        "signals": [
+          "في",
+          "على",
+          "هذا",
+          "هذه",
+          "الذي",
+          "التي",
+          "لا",
+          "لكن",
+          "لماذا",
+          "أين"
+        ],
+        "method": "script-plus-pack-vocabulary-and-signal-scoring",
+        "needsManualConfirmationWhenAmbiguous": true
+      },
+      "dialects": {
+        "status": "awaiting-first-party-language-review",
+        "variants": []
+      },
+      "stopwords": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "idioms": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "compounds": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "examples": {
+        "status": "not-implemented",
+        "sentencePairs": []
+      },
+      "content": {
+        "lexiconEntries": 86,
+        "phraseEntries": 8,
+        "numberEntries": 11,
+        "vocabularyStatus": "first-party-project-vocabulary",
+        "dataCompleteness": "partial-or-core-see-pack-status",
+        "idiomEntries": 0,
+        "compoundEntries": 0,
+        "sentencePairEntries": 0
+      },
+      "model": {
+        "engineType": "first-party-dictionary-and-rules",
+        "modelWeightsBundled": false,
+        "neuralInference": false,
+        "runtime": "Netraindio JavaScript engine",
+        "trainingCorpus": "not-included"
+      },
+      "quality": {
+        "unknownTerms": "preserved-and-reported",
+        "coverage": "measured-per-request",
+        "automaticFabrication": false,
+        "nativeSpeakerReview": "recommended-for-expansion"
       }
     },
     "lexicon": {
@@ -14557,7 +19220,25 @@ export const PACKS = {
     "punctuation": "fullstop",
     "status": "partial",
     "region": "China, Singapore",
-    "version": 1,
+    "version": 3,
+    "schemaVersion": 1,
+    "packFormat": "netraindio.language-pack",
+    "engineVersion": "4.2.0",
+    "resourceState": "first-party-project-data",
+    "sources": [
+      {
+        "name": "Netraindio repository language tables",
+        "type": "first-party",
+        "files": [
+          "languages/_index.json",
+          "languages/_concepts.json",
+          "languages/_world.json",
+          "languages/_grammar.json",
+          "languages/_signals.json"
+        ],
+        "externalRuntimeDependency": false
+      }
+    ],
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
       "lexicon": 86,
@@ -14686,6 +19367,147 @@ export const PACKS = {
         "ben": "为"
       }
     },
+    "profile": {
+      "identity": {
+        "code": "zh",
+        "name": "Chinese",
+        "nativeName": "中文",
+        "family": "Sino-Tibetan",
+        "region": "China, Singapore",
+        "script": "Hans",
+        "direction": "ltr",
+        "wordOrder": "SVO"
+      },
+      "orthography": {
+        "primaryScript": "Hans",
+        "direction": "ltr",
+        "normalization": "NFC",
+        "punctuation": "fullstop",
+        "alternateScripts": [],
+        "abbreviationRules": {
+          "status": "not-implemented",
+          "entries": []
+        },
+        "orthographicVariants": {
+          "status": "not-implemented",
+          "entries": []
+        },
+        "reviewState": "primary-script-from-project-catalogue"
+      },
+      "alphabet": {
+        "status": "awaiting-first-party-language-review",
+        "unicodeScript": "Hans",
+        "graphemeInventory": [],
+        "note": "A reviewed grapheme/letter inventory has not yet been added to the first-party tables."
+      },
+      "phonology": {
+        "status": "not-implemented",
+        "phonemes": [],
+        "syllablePatterns": [],
+        "stressRules": [],
+        "toneRules": []
+      },
+      "tokenization": {
+        "strategy": "longest-dictionary-match",
+        "phraseMatching": "longest-first",
+        "unicodeNormalization": "NFC-plus-lookup-normalization",
+        "whitespaceRequired": false,
+        "trieBuiltAtRuntime": true,
+        "punctuationAware": true
+      },
+      "syntax": {
+        "canonicalWordOrder": "SVO",
+        "grammarRules": [
+          "dat",
+          "loc",
+          "abl",
+          "com",
+          "ben"
+        ],
+        "grammarStatus": "project-rules-present",
+        "sentencePatterns": [],
+        "sentencePatternStatus": "awaiting-first-party-language-review"
+      },
+      "morphology": {
+        "status": "not-implemented",
+        "rules": [],
+        "inflections": [],
+        "derivations": [],
+        "agreement": [],
+        "note": "No morphology is generated or guessed. Add reviewed rules with native-speaker examples before enabling this section."
+      },
+      "semantics": {
+        "representation": "shared-first-party-concept-ids",
+        "conceptCount": 86,
+        "wordSenseDisambiguation": "not-implemented",
+        "semanticRoles": []
+      },
+      "transliteration": {
+        "nameSupport": "Netraindio first-party phonetic name transfer",
+        "generalTextTransliteration": "not-a-translation-mode",
+        "schemes": [],
+        "note": "Names may be carried into the target script; this does not imply general text transliteration support."
+      },
+      "languageIdentification": {
+        "signals": [
+          "的",
+          "了",
+          "在",
+          "和",
+          "不",
+          "是",
+          "吗",
+          "为什么",
+          "哪里",
+          "我们"
+        ],
+        "method": "script-plus-pack-vocabulary-and-signal-scoring",
+        "needsManualConfirmationWhenAmbiguous": true
+      },
+      "dialects": {
+        "status": "awaiting-first-party-language-review",
+        "variants": []
+      },
+      "stopwords": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "idioms": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "compounds": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "examples": {
+        "status": "not-implemented",
+        "sentencePairs": []
+      },
+      "content": {
+        "lexiconEntries": 86,
+        "phraseEntries": 8,
+        "numberEntries": 11,
+        "vocabularyStatus": "first-party-project-vocabulary",
+        "dataCompleteness": "partial-or-core-see-pack-status",
+        "idiomEntries": 0,
+        "compoundEntries": 0,
+        "sentencePairEntries": 0
+      },
+      "model": {
+        "engineType": "first-party-dictionary-and-rules",
+        "modelWeightsBundled": false,
+        "neuralInference": false,
+        "runtime": "Netraindio JavaScript engine",
+        "trainingCorpus": "not-included"
+      },
+      "quality": {
+        "unknownTerms": "preserved-and-reported",
+        "coverage": "measured-per-request",
+        "automaticFabrication": false,
+        "nativeSpeakerReview": "recommended-for-expansion"
+      }
+    },
     "lexicon": {
       "i": "我",
       "you": "你",
@@ -14809,7 +19631,25 @@ export const PACKS = {
     "punctuation": "fullstop",
     "status": "partial",
     "region": "Japan",
-    "version": 1,
+    "version": 3,
+    "schemaVersion": 1,
+    "packFormat": "netraindio.language-pack",
+    "engineVersion": "4.2.0",
+    "resourceState": "first-party-project-data",
+    "sources": [
+      {
+        "name": "Netraindio repository language tables",
+        "type": "first-party",
+        "files": [
+          "languages/_index.json",
+          "languages/_concepts.json",
+          "languages/_world.json",
+          "languages/_grammar.json",
+          "languages/_signals.json"
+        ],
+        "externalRuntimeDependency": false
+      }
+    ],
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
       "lexicon": 86,
@@ -14938,6 +19778,147 @@ export const PACKS = {
         "ben": "のために"
       }
     },
+    "profile": {
+      "identity": {
+        "code": "ja",
+        "name": "Japanese",
+        "nativeName": "日本語",
+        "family": "Japonic",
+        "region": "Japan",
+        "script": "Jpan",
+        "direction": "ltr",
+        "wordOrder": "SOV"
+      },
+      "orthography": {
+        "primaryScript": "Jpan",
+        "direction": "ltr",
+        "normalization": "NFC",
+        "punctuation": "fullstop",
+        "alternateScripts": [],
+        "abbreviationRules": {
+          "status": "not-implemented",
+          "entries": []
+        },
+        "orthographicVariants": {
+          "status": "not-implemented",
+          "entries": []
+        },
+        "reviewState": "primary-script-from-project-catalogue"
+      },
+      "alphabet": {
+        "status": "awaiting-first-party-language-review",
+        "unicodeScript": "Jpan",
+        "graphemeInventory": [],
+        "note": "A reviewed grapheme/letter inventory has not yet been added to the first-party tables."
+      },
+      "phonology": {
+        "status": "not-implemented",
+        "phonemes": [],
+        "syllablePatterns": [],
+        "stressRules": [],
+        "toneRules": []
+      },
+      "tokenization": {
+        "strategy": "longest-dictionary-match",
+        "phraseMatching": "longest-first",
+        "unicodeNormalization": "NFC-plus-lookup-normalization",
+        "whitespaceRequired": false,
+        "trieBuiltAtRuntime": true,
+        "punctuationAware": true
+      },
+      "syntax": {
+        "canonicalWordOrder": "SOV",
+        "grammarRules": [
+          "dat",
+          "loc",
+          "abl",
+          "com",
+          "ben"
+        ],
+        "grammarStatus": "project-rules-present",
+        "sentencePatterns": [],
+        "sentencePatternStatus": "awaiting-first-party-language-review"
+      },
+      "morphology": {
+        "status": "not-implemented",
+        "rules": [],
+        "inflections": [],
+        "derivations": [],
+        "agreement": [],
+        "note": "No morphology is generated or guessed. Add reviewed rules with native-speaker examples before enabling this section."
+      },
+      "semantics": {
+        "representation": "shared-first-party-concept-ids",
+        "conceptCount": 86,
+        "wordSenseDisambiguation": "not-implemented",
+        "semanticRoles": []
+      },
+      "transliteration": {
+        "nameSupport": "Netraindio first-party phonetic name transfer",
+        "generalTextTransliteration": "not-a-translation-mode",
+        "schemes": [],
+        "note": "Names may be carried into the target script; this does not imply general text transliteration support."
+      },
+      "languageIdentification": {
+        "signals": [
+          "は",
+          "が",
+          "を",
+          "に",
+          "です",
+          "ます",
+          "から",
+          "そして",
+          "なぜ",
+          "どこ"
+        ],
+        "method": "script-plus-pack-vocabulary-and-signal-scoring",
+        "needsManualConfirmationWhenAmbiguous": true
+      },
+      "dialects": {
+        "status": "awaiting-first-party-language-review",
+        "variants": []
+      },
+      "stopwords": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "idioms": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "compounds": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "examples": {
+        "status": "not-implemented",
+        "sentencePairs": []
+      },
+      "content": {
+        "lexiconEntries": 86,
+        "phraseEntries": 8,
+        "numberEntries": 11,
+        "vocabularyStatus": "first-party-project-vocabulary",
+        "dataCompleteness": "partial-or-core-see-pack-status",
+        "idiomEntries": 0,
+        "compoundEntries": 0,
+        "sentencePairEntries": 0
+      },
+      "model": {
+        "engineType": "first-party-dictionary-and-rules",
+        "modelWeightsBundled": false,
+        "neuralInference": false,
+        "runtime": "Netraindio JavaScript engine",
+        "trainingCorpus": "not-included"
+      },
+      "quality": {
+        "unknownTerms": "preserved-and-reported",
+        "coverage": "measured-per-request",
+        "automaticFabrication": false,
+        "nativeSpeakerReview": "recommended-for-expansion"
+      }
+    },
     "lexicon": {
       "i": "私",
       "you": "あなた",
@@ -15061,7 +20042,25 @@ export const PACKS = {
     "punctuation": "fullstop",
     "status": "partial",
     "region": "Korea",
-    "version": 1,
+    "version": 3,
+    "schemaVersion": 1,
+    "packFormat": "netraindio.language-pack",
+    "engineVersion": "4.2.0",
+    "resourceState": "first-party-project-data",
+    "sources": [
+      {
+        "name": "Netraindio repository language tables",
+        "type": "first-party",
+        "files": [
+          "languages/_index.json",
+          "languages/_concepts.json",
+          "languages/_world.json",
+          "languages/_grammar.json",
+          "languages/_signals.json"
+        ],
+        "externalRuntimeDependency": false
+      }
+    ],
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
       "lexicon": 86,
@@ -15191,6 +20190,147 @@ export const PACKS = {
         "ben": "위해"
       }
     },
+    "profile": {
+      "identity": {
+        "code": "ko",
+        "name": "Korean",
+        "nativeName": "한국어",
+        "family": "Koreanic",
+        "region": "Korea",
+        "script": "Kore",
+        "direction": "ltr",
+        "wordOrder": "SOV"
+      },
+      "orthography": {
+        "primaryScript": "Kore",
+        "direction": "ltr",
+        "normalization": "NFC",
+        "punctuation": "fullstop",
+        "alternateScripts": [],
+        "abbreviationRules": {
+          "status": "not-implemented",
+          "entries": []
+        },
+        "orthographicVariants": {
+          "status": "not-implemented",
+          "entries": []
+        },
+        "reviewState": "primary-script-from-project-catalogue"
+      },
+      "alphabet": {
+        "status": "awaiting-first-party-language-review",
+        "unicodeScript": "Kore",
+        "graphemeInventory": [],
+        "note": "A reviewed grapheme/letter inventory has not yet been added to the first-party tables."
+      },
+      "phonology": {
+        "status": "not-implemented",
+        "phonemes": [],
+        "syllablePatterns": [],
+        "stressRules": [],
+        "toneRules": []
+      },
+      "tokenization": {
+        "strategy": "unicode-word-boundary",
+        "phraseMatching": "longest-first",
+        "unicodeNormalization": "NFC-plus-lookup-normalization",
+        "whitespaceRequired": true,
+        "trieBuiltAtRuntime": false,
+        "punctuationAware": true
+      },
+      "syntax": {
+        "canonicalWordOrder": "SOV",
+        "grammarRules": [
+          "dat",
+          "loc",
+          "abl",
+          "com",
+          "ben"
+        ],
+        "grammarStatus": "project-rules-present",
+        "sentencePatterns": [],
+        "sentencePatternStatus": "awaiting-first-party-language-review"
+      },
+      "morphology": {
+        "status": "not-implemented",
+        "rules": [],
+        "inflections": [],
+        "derivations": [],
+        "agreement": [],
+        "note": "No morphology is generated or guessed. Add reviewed rules with native-speaker examples before enabling this section."
+      },
+      "semantics": {
+        "representation": "shared-first-party-concept-ids",
+        "conceptCount": 86,
+        "wordSenseDisambiguation": "not-implemented",
+        "semanticRoles": []
+      },
+      "transliteration": {
+        "nameSupport": "Netraindio first-party phonetic name transfer",
+        "generalTextTransliteration": "not-a-translation-mode",
+        "schemes": [],
+        "note": "Names may be carried into the target script; this does not imply general text transliteration support."
+      },
+      "languageIdentification": {
+        "signals": [
+          "은",
+          "는",
+          "이",
+          "가",
+          "을",
+          "를",
+          "그리고",
+          "입니다",
+          "아니",
+          "왜"
+        ],
+        "method": "script-plus-pack-vocabulary-and-signal-scoring",
+        "needsManualConfirmationWhenAmbiguous": true
+      },
+      "dialects": {
+        "status": "awaiting-first-party-language-review",
+        "variants": []
+      },
+      "stopwords": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "idioms": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "compounds": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "examples": {
+        "status": "not-implemented",
+        "sentencePairs": []
+      },
+      "content": {
+        "lexiconEntries": 86,
+        "phraseEntries": 8,
+        "numberEntries": 11,
+        "vocabularyStatus": "first-party-project-vocabulary",
+        "dataCompleteness": "partial-or-core-see-pack-status",
+        "idiomEntries": 0,
+        "compoundEntries": 0,
+        "sentencePairEntries": 0
+      },
+      "model": {
+        "engineType": "first-party-dictionary-and-rules",
+        "modelWeightsBundled": false,
+        "neuralInference": false,
+        "runtime": "Netraindio JavaScript engine",
+        "trainingCorpus": "not-included"
+      },
+      "quality": {
+        "unknownTerms": "preserved-and-reported",
+        "coverage": "measured-per-request",
+        "automaticFabrication": false,
+        "nativeSpeakerReview": "recommended-for-expansion"
+      }
+    },
     "lexicon": {
       "i": "나",
       "you": "너",
@@ -15314,7 +20454,25 @@ export const PACKS = {
     "punctuation": "fullstop",
     "status": "partial",
     "region": "Indonesia",
-    "version": 1,
+    "version": 3,
+    "schemaVersion": 1,
+    "packFormat": "netraindio.language-pack",
+    "engineVersion": "4.2.0",
+    "resourceState": "first-party-project-data",
+    "sources": [
+      {
+        "name": "Netraindio repository language tables",
+        "type": "first-party",
+        "files": [
+          "languages/_index.json",
+          "languages/_concepts.json",
+          "languages/_world.json",
+          "languages/_grammar.json",
+          "languages/_signals.json"
+        ],
+        "externalRuntimeDependency": false
+      }
+    ],
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
       "lexicon": 86,
@@ -15430,6 +20588,147 @@ export const PACKS = {
         "abl": "dari",
         "com": "dengan",
         "ben": "untuk"
+      }
+    },
+    "profile": {
+      "identity": {
+        "code": "id",
+        "name": "Indonesian",
+        "nativeName": "Bahasa Indonesia",
+        "family": "Austronesian",
+        "region": "Indonesia",
+        "script": "Latn",
+        "direction": "ltr",
+        "wordOrder": "SVO"
+      },
+      "orthography": {
+        "primaryScript": "Latn",
+        "direction": "ltr",
+        "normalization": "NFC",
+        "punctuation": "fullstop",
+        "alternateScripts": [],
+        "abbreviationRules": {
+          "status": "not-implemented",
+          "entries": []
+        },
+        "orthographicVariants": {
+          "status": "not-implemented",
+          "entries": []
+        },
+        "reviewState": "primary-script-from-project-catalogue"
+      },
+      "alphabet": {
+        "status": "awaiting-first-party-language-review",
+        "unicodeScript": "Latn",
+        "graphemeInventory": [],
+        "note": "A reviewed grapheme/letter inventory has not yet been added to the first-party tables."
+      },
+      "phonology": {
+        "status": "not-implemented",
+        "phonemes": [],
+        "syllablePatterns": [],
+        "stressRules": [],
+        "toneRules": []
+      },
+      "tokenization": {
+        "strategy": "unicode-word-boundary",
+        "phraseMatching": "longest-first",
+        "unicodeNormalization": "NFC-plus-lookup-normalization",
+        "whitespaceRequired": true,
+        "trieBuiltAtRuntime": false,
+        "punctuationAware": true
+      },
+      "syntax": {
+        "canonicalWordOrder": "SVO",
+        "grammarRules": [
+          "dat",
+          "loc",
+          "abl",
+          "com",
+          "ben"
+        ],
+        "grammarStatus": "project-rules-present",
+        "sentencePatterns": [],
+        "sentencePatternStatus": "awaiting-first-party-language-review"
+      },
+      "morphology": {
+        "status": "not-implemented",
+        "rules": [],
+        "inflections": [],
+        "derivations": [],
+        "agreement": [],
+        "note": "No morphology is generated or guessed. Add reviewed rules with native-speaker examples before enabling this section."
+      },
+      "semantics": {
+        "representation": "shared-first-party-concept-ids",
+        "conceptCount": 86,
+        "wordSenseDisambiguation": "not-implemented",
+        "semanticRoles": []
+      },
+      "transliteration": {
+        "nameSupport": "Netraindio first-party phonetic name transfer",
+        "generalTextTransliteration": "not-a-translation-mode",
+        "schemes": [],
+        "note": "Names may be carried into the target script; this does not imply general text transliteration support."
+      },
+      "languageIdentification": {
+        "signals": [
+          "yang",
+          "dan",
+          "di",
+          "ini",
+          "itu",
+          "tidak",
+          "untuk",
+          "dengan",
+          "adalah",
+          "karena"
+        ],
+        "method": "script-plus-pack-vocabulary-and-signal-scoring",
+        "needsManualConfirmationWhenAmbiguous": true
+      },
+      "dialects": {
+        "status": "awaiting-first-party-language-review",
+        "variants": []
+      },
+      "stopwords": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "idioms": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "compounds": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "examples": {
+        "status": "not-implemented",
+        "sentencePairs": []
+      },
+      "content": {
+        "lexiconEntries": 86,
+        "phraseEntries": 8,
+        "numberEntries": 11,
+        "vocabularyStatus": "first-party-project-vocabulary",
+        "dataCompleteness": "partial-or-core-see-pack-status",
+        "idiomEntries": 0,
+        "compoundEntries": 0,
+        "sentencePairEntries": 0
+      },
+      "model": {
+        "engineType": "first-party-dictionary-and-rules",
+        "modelWeightsBundled": false,
+        "neuralInference": false,
+        "runtime": "Netraindio JavaScript engine",
+        "trainingCorpus": "not-included"
+      },
+      "quality": {
+        "unknownTerms": "preserved-and-reported",
+        "coverage": "measured-per-request",
+        "automaticFabrication": false,
+        "nativeSpeakerReview": "recommended-for-expansion"
       }
     },
     "lexicon": {
@@ -15555,7 +20854,25 @@ export const PACKS = {
     "punctuation": "fullstop",
     "status": "partial",
     "region": "Türkiye, Cyprus",
-    "version": 1,
+    "version": 3,
+    "schemaVersion": 1,
+    "packFormat": "netraindio.language-pack",
+    "engineVersion": "4.2.0",
+    "resourceState": "first-party-project-data",
+    "sources": [
+      {
+        "name": "Netraindio repository language tables",
+        "type": "first-party",
+        "files": [
+          "languages/_index.json",
+          "languages/_concepts.json",
+          "languages/_world.json",
+          "languages/_grammar.json",
+          "languages/_signals.json"
+        ],
+        "externalRuntimeDependency": false
+      }
+    ],
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
       "lexicon": 86,
@@ -15671,6 +20988,147 @@ export const PACKS = {
         "abl": "den",
         "com": "ile",
         "ben": "için"
+      }
+    },
+    "profile": {
+      "identity": {
+        "code": "tr",
+        "name": "Turkish",
+        "nativeName": "Türkçe",
+        "family": "Turkic",
+        "region": "Türkiye, Cyprus",
+        "script": "Latn",
+        "direction": "ltr",
+        "wordOrder": "SOV"
+      },
+      "orthography": {
+        "primaryScript": "Latn",
+        "direction": "ltr",
+        "normalization": "NFC",
+        "punctuation": "fullstop",
+        "alternateScripts": [],
+        "abbreviationRules": {
+          "status": "not-implemented",
+          "entries": []
+        },
+        "orthographicVariants": {
+          "status": "not-implemented",
+          "entries": []
+        },
+        "reviewState": "primary-script-from-project-catalogue"
+      },
+      "alphabet": {
+        "status": "awaiting-first-party-language-review",
+        "unicodeScript": "Latn",
+        "graphemeInventory": [],
+        "note": "A reviewed grapheme/letter inventory has not yet been added to the first-party tables."
+      },
+      "phonology": {
+        "status": "not-implemented",
+        "phonemes": [],
+        "syllablePatterns": [],
+        "stressRules": [],
+        "toneRules": []
+      },
+      "tokenization": {
+        "strategy": "unicode-word-boundary",
+        "phraseMatching": "longest-first",
+        "unicodeNormalization": "NFC-plus-lookup-normalization",
+        "whitespaceRequired": true,
+        "trieBuiltAtRuntime": false,
+        "punctuationAware": true
+      },
+      "syntax": {
+        "canonicalWordOrder": "SOV",
+        "grammarRules": [
+          "dat",
+          "loc",
+          "abl",
+          "com",
+          "ben"
+        ],
+        "grammarStatus": "project-rules-present",
+        "sentencePatterns": [],
+        "sentencePatternStatus": "awaiting-first-party-language-review"
+      },
+      "morphology": {
+        "status": "not-implemented",
+        "rules": [],
+        "inflections": [],
+        "derivations": [],
+        "agreement": [],
+        "note": "No morphology is generated or guessed. Add reviewed rules with native-speaker examples before enabling this section."
+      },
+      "semantics": {
+        "representation": "shared-first-party-concept-ids",
+        "conceptCount": 86,
+        "wordSenseDisambiguation": "not-implemented",
+        "semanticRoles": []
+      },
+      "transliteration": {
+        "nameSupport": "Netraindio first-party phonetic name transfer",
+        "generalTextTransliteration": "not-a-translation-mode",
+        "schemes": [],
+        "note": "Names may be carried into the target script; this does not imply general text transliteration support."
+      },
+      "languageIdentification": {
+        "signals": [
+          "ve",
+          "bir",
+          "bu",
+          "değil",
+          "için",
+          "ben",
+          "sen",
+          "ile",
+          "çok",
+          "ama"
+        ],
+        "method": "script-plus-pack-vocabulary-and-signal-scoring",
+        "needsManualConfirmationWhenAmbiguous": true
+      },
+      "dialects": {
+        "status": "awaiting-first-party-language-review",
+        "variants": []
+      },
+      "stopwords": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "idioms": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "compounds": {
+        "status": "not-implemented",
+        "entries": []
+      },
+      "examples": {
+        "status": "not-implemented",
+        "sentencePairs": []
+      },
+      "content": {
+        "lexiconEntries": 86,
+        "phraseEntries": 8,
+        "numberEntries": 11,
+        "vocabularyStatus": "first-party-project-vocabulary",
+        "dataCompleteness": "partial-or-core-see-pack-status",
+        "idiomEntries": 0,
+        "compoundEntries": 0,
+        "sentencePairEntries": 0
+      },
+      "model": {
+        "engineType": "first-party-dictionary-and-rules",
+        "modelWeightsBundled": false,
+        "neuralInference": false,
+        "runtime": "Netraindio JavaScript engine",
+        "trainingCorpus": "not-included"
+      },
+      "quality": {
+        "unknownTerms": "preserved-and-reported",
+        "coverage": "measured-per-request",
+        "automaticFabrication": false,
+        "nativeSpeakerReview": "recommended-for-expansion"
       }
     },
     "lexicon": {

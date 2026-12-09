@@ -37,3 +37,8 @@ npm test              # the engine, the names, the grammar
 | an English synonym the engine should understand | `_english.json` | `npm run languages` |
 
 A missing cell is a real gap, and the engine reports it in the result instead of inventing a form. That is the point of the design: coverage you can read, not coverage you have to trust.
+
+
+## Independent static files
+
+`npm run languages` also writes `public/packs/<code>.json` and `public/packs/manifest.json`. The per-language file is compact, independently cacheable, contains the complete Netraindio pack schema, and is validated against Cloudflare's 25 MiB individual static asset maximum. Files are not padded to 25 MiB. Six template files contain the same schema sections but intentionally have no fabricated lexical forms.

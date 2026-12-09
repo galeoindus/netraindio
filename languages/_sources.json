@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "purpose": "First-party data provenance for Netraindio language packs.",
+    "rule": "The shipped packs are built only from tables maintained in this repository. No third-party dictionary, corpus, translation model, remote API or vendor runtime is imported. A future contribution must be added to the repository source tables and reviewed before it becomes active."
+  }
+}

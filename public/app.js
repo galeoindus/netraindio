@@ -1,69 +1,19 @@
 /**
  * public/app.js — the interface.
  *
- * Everything it shows comes from the API: the packs list, the concept space, and the
- * per-request pipeline trace. No translation logic lives here, so the browser and the
- * terminal cannot disagree about what the engine did.
+ * Translation, language detection and agent tasks run through the same first-party
+ * engine modules in the browser. The static API remains available for other clients,
+ * but the interactive site does not require a network round-trip to translate.
  */
+
+import { translate as translateLocal } from './engine/translate/engine.js';
+import { understand as understandLocal } from './engine/translate/understand.js';
+import { identify as identifyLocal } from './engine/nlp/identify.js';
+import { detectScript, SCRIPT_NAMES } from './engine/nlp/script.js';
+import { listLanguages, PACKS, getPack } from './engine/languages/registry.js';
+import { runAgent as runLocalAgent, agentCapabilities as localAgentCapabilities } from './engine/agent/workbench.js';
 
 const $ = (id) => document.getElementById(id);
-
-/* ── the engine, in the tab ───────────────────────────────────
- * The modules the API runs are published under /engine/, so the page can run the
- * same translate() itself. When they load, no text is sent anywhere and the app
- * keeps working with no network at all. When they do not, every call falls back
- * to the API and behaves exactly as it did before.
- */
-let engine = null;
-
-async function loadEngine() {
-  try {
-    const [translateModule, registry, identify, script] = await Promise.all([
-      import('/engine/translate/engine.js'),
-      import('/engine/languages/registry.js'),
-      import('/engine/nlp/identify.js'),
-      import('/engine/nlp/script.js'),
-    ]);
-    engine = {
-      translate: translateModule.translate,
-      lookup: translateModule.lookup,
-      listLanguages: registry.listLanguages,
-      getPack: registry.getPack,
-      PACKS: registry.PACKS,
-      identify: identify.identify,
-      detectScript: script.detectScript,
-    };
-    return true;
-  } catch {
-    engine = null;
-    return false;
-  }
-}
-
-/** The concept space, read from the English pack the same way /api/concepts does. */
-function localConcepts() {
-  const english = engine.PACKS.en;
-  const packs = Object.keys(engine.PACKS);
-  const concepts = Object.entries(english.lexicon).map(([id, word]) => ({
-    id,
-    english: word,
-    pos: english.pos?.[id] ?? null,
-    languages: packs.filter((code) => engine.PACKS[code].lexicon[id]).length,
-  }));
-  return { concepts, total: concepts.length };
-}
-
-/** The same counters /api/health reports, computed from the packs on the device. */
-function localCatalogue() {
-  const all = engine.listLanguages();
-  return {
-    languages: all.length,
-    core: all.filter((language) => language.status === 'core').length,
-    partial: all.filter((language) => language.status === 'partial').length,
-    template: all.filter((language) => language.status === 'template').length,
-    words: all.reduce((sum, language) => sum + language.stats.lexicon, 0),
-  };
-}
 
 const state = {
   languages: [],
@@ -74,6 +24,8 @@ const state = {
   translationRequest: 0,
   askRequest: 0,
   detectRequest: 0,
+  agentRequest: 0,
+  packManifest: new Map(),
 };
 
 /* ── small helpers ─────────────────────────────────────────── */
@@ -175,8 +127,11 @@ function renderPacks(filter = '') {
         `${language.stats.lexicon} concepts · ${language.stats.phrases} phrases · ${language.status}`,
       ),
     );
-    const packLink = el('a', 'pack-download', 'JSON');
-    packLink.href = `/api/language/${encodeURIComponent(language.code)}?full=1`;
+    const packAsset = state.packManifest.get(language.code);
+    const packMiB = packAsset ? `${packAsset.mib.toFixed(3)} MiB` : 'JSON';
+    const packLink = el('a', 'pack-download', `JSON · ${packMiB}`);
+    packLink.href = `/packs/${encodeURIComponent(language.code)}.json`;
+    packLink.download = `${language.code}.json`;
     packLink.target = '_blank';
     packLink.rel = 'noopener';
     packLink.title = `Open the complete ${language.name} language pack`;
@@ -198,20 +153,18 @@ function renderPacks(filter = '') {
 
 /* ── concepts list ─────────────────────────────────────────── */
 
-async function loadConcepts() {
-  const data = engine ? localConcepts() : await api('/api/concepts');
+function loadConcepts() {
   const list = $('concept-list');
   list.innerHTML = '';
-  if (!data.concepts) {
-    list.append(el('li', 'ledger-empty', 'Could not load the concept space.'));
-    return;
-  }
-  for (const concept of data.concepts) {
+  const english = getPack('en');
+  const packs = Object.values(PACKS);
+  for (const [id, form] of Object.entries(english.lexicon)) {
     const item = el('li');
-    item.append(el('span', 'c-en', concept.english));
-    item.append(el('span', 'c-pos', concept.pos ?? ''));
-    item.append(el('span', 'c-count', `${concept.languages} langs`));
-    item.title = `concept id: ${concept.id}`;
+    item.append(el('span', 'c-en', form));
+    item.append(el('span', 'c-pos', english.pos[id] ?? ''));
+    const covered = packs.reduce((count, pack) => count + (pack.lexicon[id] ? 1 : 0), 0);
+    item.append(el('span', 'c-count', `${covered} langs`));
+    item.title = `concept id: ${id}`;
     list.append(item);
   }
 }
@@ -383,14 +336,7 @@ async function translate() {
   setStatus('translating', 'busy');
 
   try {
-    const options = { from: $('source-lang').value, to: $('target-lang').value };
-    const result = engine
-      ? engine.translate(text, options)
-      : await api('/api/translate', {
-          method: 'POST',
-          headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ text, ...options }),
-        });
+    const result = translateLocal(text, { from: $('source-lang').value, to: $('target-lang').value });
     if (requestId !== state.translationRequest) return;
 
     state.lastResult = result;
@@ -402,7 +348,7 @@ async function translate() {
     $('target-count').textContent = result.ok ? `${wordCount(result.output)} words out` : '';
 
     if (result.ok) {
-      setStatus(`${result.source.name} → ${result.target.name}`, 'live');
+      setStatus(`${result.source.name} → ${result.target.name} · ${result.ms ?? 0} ms`, 'live');
       if ($('source-lang').value === 'auto') {
         $('source-note').textContent = result.detection?.needsConfirmation
           ? `check ${result.source.name} · ${Math.round((result.detection.confidence ?? 0) * 100)}%`
@@ -436,11 +382,7 @@ async function ask() {
   setStatus('thinking', 'busy');
 
   try {
-    const answer = await api('/api/ask', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ text }),
-    });
+    const answer = understandLocal(text);
     if (requestId !== state.askRequest) return;
     box.innerHTML = '';
     box.append(el('span', 'intent', answer.intent ?? 'answer'));
@@ -468,15 +410,10 @@ async function detectOnly() {
   const text = $('source').value.trim();
   if (!text) return;
   const requestId = ++state.detectRequest;
-  const sample = text.slice(0, 2000);
   try {
-    const guess = engine
-      ? (() => {
-          const found = engine.identify(sample);
-          const script = engine.detectScript(sample);
-          return { ...found, scriptName: script.scriptName ?? found.scriptName ?? null, scriptShare: Number(script.share.toFixed(2)) };
-        })()
-      : await api(`/api/detect?text=${encodeURIComponent(sample)}`);
+    const sample = text.slice(0, 2000);
+    const guess = { ...identifyLocal(sample), ...detectScript(sample) };
+    guess.scriptName = guess.scriptName ?? SCRIPT_NAMES[guess.script] ?? null;
     if (requestId !== state.detectRequest || !guess.code) return;
     $('source-note').textContent = `${guess.name} · ${Math.round(guess.confidence * 100)}%`;
     renderDetection(guess);
@@ -508,6 +445,86 @@ function swap() {
   $('source-count').textContent = `${wordCount($('source').value)} words`;
   renderPacks($('pack-search').value);
   if (outputText) translate();
+}
+
+
+function renderAgentResponse(data) {
+  const answer = $('agent-answer');
+  const resultBox = $('agent-result');
+  const planList = $('agent-plan');
+  answer.innerHTML = '';
+  planList.innerHTML = '';
+  answer.hidden = false;
+  resultBox.hidden = false;
+
+  const summary = data.answer ?? data.error ?? data.result?.error ?? 'Task finished.';
+  answer.append(el('p', 'agent-answer-text', summary));
+  const translated = data.translation?.output ?? data.result?.output;
+  if (translated) {
+    const output = el('p', 'agent-translation', translated);
+    output.dir = data.translation?.target?.direction === 'rtl' ? 'rtl' : 'auto';
+    answer.append(output);
+  }
+  if (data.translation?.coverage != null) {
+    const pct = Math.round(data.translation.coverage * 100);
+    answer.append(el('span', 'agent-coverage', `Translation coverage · ${pct}%`));
+  }
+  for (const step of data.plan ?? []) {
+    const item = el('li', `agent-step is-${step.status ?? 'done'}`);
+    item.append(el('strong', null, step.label ?? step.id ?? 'Tool'));
+    item.append(el('span', null, step.detail ?? 'Local tool executed.'));
+    planList.append(item);
+  }
+  if (!data.plan?.length) planList.append(el('li', 'ledger-empty', 'No execution steps were returned.'));
+}
+
+async function runAgentTask() {
+  const command = $('agent-command').value.trim();
+  if (!command) {
+    $('agent-command').focus();
+    $('agent-answer').hidden = false;
+    $('agent-answer').textContent = 'Write an instruction first.';
+    return;
+  }
+  const requestId = ++state.agentRequest;
+  const button = $('agent-run');
+  button.disabled = true;
+  button.textContent = 'Working…';
+  setStatus('local agent running', 'busy');
+  try {
+    const data = runLocalAgent({ action: 'command', command });
+    if (requestId !== state.agentRequest) return;
+    renderAgentResponse(data);
+    setStatus(data.ok ? 'local agent complete' : 'agent needs input', data.ok ? 'live' : 'error');
+  } catch (error) {
+    if (requestId !== state.agentRequest) return;
+    renderAgentResponse({ ok: false, error: `Local agent request failed: ${error.message}`, plan: [] });
+    setStatus('agent unavailable', 'error');
+  } finally {
+    if (requestId === state.agentRequest) {
+      button.disabled = false;
+      button.textContent = 'Run task';
+    }
+  }
+}
+
+async function loadPackManifest() {
+  try {
+    const manifest = await api('/packs/manifest.json');
+    state.packManifest = new Map((manifest.packs ?? []).map((pack) => [pack.code, pack]));
+  } catch {
+    state.packManifest = new Map();
+  }
+}
+
+async function loadAgentCapabilities() {
+  try {
+    const capabilities = localAgentCapabilities();
+    const tools = (capabilities.tools ?? []).join(' · ');
+    $('agent-capabilities').textContent = `${capabilities.name} · ${capabilities.mode} · ${tools}`;
+  } catch {
+    $('agent-capabilities').textContent = 'Local agent tool registry unavailable.';
+  }
 }
 
 function initTabs() {
@@ -568,31 +585,28 @@ function initTheme() {
   });
 }
 
+function registerOfflineWorker() {
+  if (!('serviceWorker' in navigator)) return;
+  navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {
+    // Local translation remains available while online even if browser caching is disabled.
+  });
+}
+
 async function boot() {
   initTheme();
   initTabs();
+  registerOfflineWorker();
+  await Promise.all([loadPackManifest(), loadAgentCapabilities()]);
 
-  // Load the engine first: with it, the catalogue and the concept space come from
-  // the packs on the device and the app never needs the API to start.
-  await loadEngine();
-
-  const health = engine
-    ? { catalogue: localCatalogue(), engine: 'netraindio/4.2', local: true }
-    : await api('/api/health').catch(() => ({}));
-  if (health.catalogue) {
-    const { languages, core, words } = health.catalogue;
-    $('foot-stats').textContent = `${languages} packs · ${core} with a core vocabulary · ${words} concept forms · engine ${health.engine}`;
-    setStatus(`${languages} packs ready`, 'live');
-  }
-
-  const data = engine
-    ? { languages: engine.listLanguages() }
-    : await api('/api/languages').catch(() => ({ languages: [] }));
-  state.languages = data.languages ?? [];
+  state.languages = listLanguages();
   if (!state.languages.length) {
     setStatus('no packs', 'error');
     return;
   }
+  const core = state.languages.filter((language) => language.status === 'core').length;
+  const words = state.languages.reduce((sum, language) => sum + language.stats.lexicon, 0);
+  $('foot-stats').textContent = `${state.languages.length} packs · ${core} core · ${words} concept forms · local engine 4.2.0`;
+  setStatus(`${state.languages.length} packs · local engine ready`, 'live');
 
   const english = state.languages.find((language) => language.code === 'en');
   const hindi = state.languages.find((language) => language.code === 'hi');
@@ -609,6 +623,10 @@ async function boot() {
   $('swap-btn').addEventListener('click', swap);
   $('detect-btn').addEventListener('click', detectOnly);
   $('ask-btn').addEventListener('click', ask);
+  $('agent-form').addEventListener('submit', (event) => { event.preventDefault(); runAgentTask(); });
+  $('agent-command').addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) { event.preventDefault(); runAgentTask(); }
+  });
 
   $('clear-btn').addEventListener('click', () => {
     state.translationRequest += 1;
@@ -671,12 +689,6 @@ async function boot() {
   });
 
   $('pack-search').addEventListener('input', (event) => renderPacks(event.target.value));
-
-  // The shell and the engine are cached, so a reload with no network still opens
-  // the app and still translates. Failure is silent: the page works without it.
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('/sw.js').catch(() => {});
-  }
 
   // A first example, so the page is never an empty box.
   $('source').value = 'good morning my friend';

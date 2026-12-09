@@ -17,8 +17,9 @@ The build now checks both constraints before it can produce a deployment directo
 
 - `scripts/build-worker.mjs` measures the UTF-8 byte count of the complete Worker bundle
   and fails above 64 MiB.
-- `scripts/build-pages.mjs` fails if any static file exceeds 25 MiB and rechecks the
-  `_worker.js` bundle before writing it.
+- `scripts/build-languages.mjs` writes `public/packs/<code>.json` for every language, records each byte size and SHA-256 in `public/packs/manifest.json`, and fails if a pack exceeds 25 MiB.
+- `scripts/build-pages.mjs` recursively copies nested assets (including `/packs/`), fails if any static file exceeds 25 MiB, and rechecks the `_worker.js` bundle before writing it.
+- `test/pack-assets.test.mjs` checks all 35 files, their manifest sizes, checksums and schemas.
 
 These checks are safety rails. They do not mean every language should consume 64 MiB.
 Filling a pack with duplicated words, guessed translations or padding would make the
@@ -28,24 +29,22 @@ site slower and lower quality without adding useful language coverage.
 
 - 35 language packs total.
 - 15 `core` packs and 14 `partial` packs contain vocabulary.
-- 6 `template` packs currently have no concept vocabulary; they provide metadata and
-  a place for native-speaker contributions, not full translation coverage.
+- 6 `template` packs currently have no concept vocabulary. They now include the same full schema sections as the other packs (identity, orthography, alphabet status, phonology status, tokenization, syntax, morphology, semantics, transliteration, language identification, dialects, stopwords, idioms, compounds, examples, model/runtime details, quality, grammar, lexicon, phrases and numbers), but they are still not usable for meaningful translation until native-speaker-reviewed content is added.
 - The shared concept table has 307 concepts. Pack-specific phrase, number, grammar,
   variant and language-identification data are stored alongside the pack.
 
-Each generated `languages/<code>.json` is independently inspectable. The complete
-runtime pack can also be fetched from `/api/language/<code>?full=1`. The default
+Each generated `languages/<code>.json` is independently inspectable, and its compact static counterpart is published at `/packs/<code>.json`. `/packs/manifest.json` contains the URL, byte count, checksum and size-limit status for every pack. The complete runtime pack can also be fetched from `/api/language/<code>?full=1`. The default
 `/api/language/<code>` response stays small and returns a summary/sample.
 
 ## Why language size is not the quality measure
 
-A 64 MiB file full of arbitrary strings is not a translation model. Each lexicon entry
+A 25 MiB file full of arbitrary strings is not a translation model. Packs are not padded to their limit: each contains only project data that actually exists. A 64 MiB Worker bundle is a separate deployment limit. Each lexicon entry
 must map to the right concept; grammatical rules must be correct; and common forms,
 inflections, phrases and regional variants must be tested with fluent speakers. The
 engine therefore reports missing vocabulary rather than creating forms from a related
 language or guessing at an unknown word.
 
-The current engine is a local dictionary-and-rules translator, not a neural model. It
+The shipped engine and language tables are first-party repository assets; there are no imported dictionary/corpus files or runtime translation-service dependencies. The current engine is a local dictionary-and-rules translator, not a neural model. It
 can be improved in layers without introducing a vendor API:
 
 1. Add reviewed entries to `languages/_concepts.json` and phrases to the phrase table.

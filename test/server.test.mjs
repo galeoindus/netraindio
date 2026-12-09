@@ -30,7 +30,9 @@ test('health reports the catalogue', async () => {
   assert.equal(response.status, 200);
   assert.equal(data.ok, true);
   assert.equal(data.catalogue.languages, 35);
-  assert.equal(data.kind, 'translator');
+  assert.equal(data.kind, 'first-party-agentic-translation-workbench');
+  assert.equal(data.engine, 'netraindio/4.2.0');
+  assert.equal(data.packAssets.independentFiles, 35);
 });
 
 test('the language list carries coverage for every pack', async () => {
@@ -125,4 +127,21 @@ test('a complete language pack can be fetched independently', async () => {
   assert.ok(data.lexicon.water);
   assert.ok(data.grammar);
   assert.ok(Array.isArray(data.signals));
+});
+
+
+test('agent capabilities are exposed by the API', async () => {
+  const data = await (await get('/api/agent/capabilities')).json();
+  assert.equal(data.externalModel, false);
+  assert.equal(data.remoteTranslationApi, false);
+  assert.ok(data.tools.includes('translate'));
+});
+
+test('agent endpoint executes a local plain-language translation task', async () => {
+  const response = await post('/api/agent', { action: 'command', command: 'say thank you in Tamil' });
+  const data = await response.json();
+  assert.equal(response.status, 200);
+  assert.equal(data.intent, 'translate');
+  assert.match(data.answer, /நன்றி/);
+  assert.ok(data.plan.length > 0);
 });

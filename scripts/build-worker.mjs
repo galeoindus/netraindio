@@ -27,6 +27,7 @@ const MODULES = [
   'src/translate/grammar.js',
   'src/translate/engine.js',
   'src/translate/understand.js',
+  'src/agent/workbench.js',
   'src/server.js',
   'worker/index.js',
 ];

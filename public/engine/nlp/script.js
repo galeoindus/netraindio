@@ -1,4 +1,3 @@
-/* Generated from src/nlp/script.js by scripts/build-client.mjs — do not edit here. */
 /**
  * src/nlp/script.js — which writing system is this, and where does each character live.
  *

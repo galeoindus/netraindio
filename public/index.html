@@ -146,6 +146,7 @@
       <button class="tab is-on" id="tab-button-pipeline" role="tab" aria-selected="true" aria-controls="tab-pipeline" tabindex="0" data-tab="pipeline">Pipeline</button>
       <button class="tab" id="tab-button-packs" role="tab" aria-selected="false" aria-controls="tab-packs" tabindex="-1" data-tab="packs">Packs</button>
       <button class="tab" id="tab-button-concepts" role="tab" aria-selected="false" aria-controls="tab-concepts" tabindex="-1" data-tab="concepts">Concepts</button>
+      <button class="tab" id="tab-button-workbench" role="tab" aria-selected="false" aria-controls="tab-workbench" tabindex="-1" data-tab="workbench">Agent workbench</button>
     </div>
 
     <div class="pane-body is-on" id="tab-pipeline" role="tabpanel" aria-labelledby="tab-button-pipeline" tabindex="0">
@@ -166,6 +167,28 @@
     <div class="pane-body" id="tab-concepts" role="tabpanel" aria-labelledby="tab-button-concepts" tabindex="0">
       <p class="fine">Every pack is keyed by the same concept ids, so translation moves through concepts rather than through English words.</p>
       <ul class="concept-list" id="concept-list"><li class="ledger-empty">loading…</li></ul>
+    </div>
+
+    <div class="pane-body" id="tab-workbench" role="tabpanel" aria-labelledby="tab-button-workbench" tabindex="0">
+      <div class="agent-head">
+        <p class="eyebrow">FIRST-PARTY · LOCAL TOOLS</p>
+        <h2>Agentic workbench</h2>
+        <p class="fine">Give Netraindio a task in plain language. Its local planner selects its own translator, language detector or dictionary tools, then shows the steps and warnings.</p>
+      </div>
+      <form id="agent-form" class="agent-form">
+        <label for="agent-command">Your instruction</label>
+        <textarea id="agent-command" rows="4" maxlength="2000" spellcheck="false" placeholder="Translate नमस्ते to Tamil · detect the language of नमस्ते · find water in Bengali"></textarea>
+        <div class="agent-form-foot">
+          <span class="fine">No external model · no API key · max 2,000 characters</span>
+          <button class="primary" id="agent-run" type="submit">Run task</button>
+        </div>
+      </form>
+      <div id="agent-answer" class="agent-answer" aria-live="polite" hidden></div>
+      <div class="agent-result" id="agent-result" hidden>
+        <h3>Local execution plan</h3>
+        <ol class="agent-plan" id="agent-plan"></ol>
+      </div>
+      <div class="agent-capabilities" id="agent-capabilities">Loading local tools…</div>
     </div>
   </aside>
 </main>

@@ -1,4 +1,3 @@
-/* Generated from src/languages/registry.js by scripts/build-client.mjs — do not edit here. */
 /**
  * src/languages/registry.js — the one place that knows which packs exist.
  *

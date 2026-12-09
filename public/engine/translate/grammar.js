@@ -1,4 +1,3 @@
-/* Generated from src/translate/grammar.js by scripts/build-client.mjs — do not edit here. */
 /**
  * src/translate/grammar.js — the small amount of grammar a word list cannot carry.
  *

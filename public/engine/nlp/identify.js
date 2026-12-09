@@ -1,4 +1,3 @@
-/* Generated from src/nlp/identify.js by scripts/build-client.mjs — do not edit here. */
 /**
  * src/nlp/identify.js — source-language detection driven by the local language packs.
  *

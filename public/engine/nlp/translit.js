@@ -1,4 +1,3 @@
-/* Generated from src/nlp/translit.js by scripts/build-client.mjs — do not edit here. */
 /**
  * src/nlp/translit.js — carry a name across scripts without translating it.
  *

@@ -1,4 +1,3 @@
-/* Generated from src/nlp/names.js by scripts/build-client.mjs — do not edit here. */
 /**
  * src/nlp/names.js — recognise a name, and carry it into the target script.
  *

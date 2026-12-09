@@ -1,7 +1,7 @@
 {
   "name": "netraindio",
   "version": "4.2.0",
-  "description": "netraindio — an offline-first dictionary-and-rules translation system with 35 language packs. The engine runs in the browser, the API is the fallback, and every step of the translation is inspectable. Zero runtime dependencies.",
+  "description": "Netraindio — a first-party offline translation engine with 35 independent language packs, local NLP, grammar tools and an inspectable agentic workbench.",
   "type": "module",
   "license": "MIT",
   "author": "Bhola Kumar",
@@ -27,14 +27,17 @@
     "test": "node --test",
     "languages": "node scripts/build-languages.mjs",
     "validate": "node scripts/validate-languages.mjs",
-    "check": "npm run languages && npm run build:client && npm run validate && npm run audit --silent && npm test",
+    "check": "npm run languages && npm run validate && npm run audit --silent && npm test && npm run build && npm run build:pages",
     "build": "node scripts/build-worker.mjs",
-    "build:client": "node scripts/build-client.mjs",
-    "deploy": "npm run languages && npm run build:client && npm run build && npx wrangler deploy",
+    "deploy": "npm run languages && npm run build:browser && npm run build && npx wrangler deploy",
     "cli": "node scripts/translate.mjs",
-    "build:pages": "npm run build:client && node scripts/build-pages.mjs",
+    "build:pages": "node scripts/build-pages.mjs",
     "deploy:pages": "npm run build:pages && npx wrangler pages deploy dist --project-name netraindio",
-    "audit": "node scripts/audit-coverage.mjs"
+    "audit": "node scripts/audit-coverage.mjs",
+    "agent": "node scripts/agent.mjs",
+    "prestart": "npm run languages && npm run build:browser",
+    "build:browser": "node scripts/build-browser.mjs",
+    "pretest": "npm run build:browser"
   },
   "dependencies": {},
   "devDependencies": {}

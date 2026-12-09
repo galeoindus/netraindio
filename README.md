@@ -4,13 +4,11 @@
 
 # netraindio
 
-**netraindio is a self-hosted, offline-first dictionary-and-rules translation system.** Thirty-five packs ship in this repository — including 29 with some vocabulary and six that are still templates. Each populated pack is keyed to the same concept ids. The engine identifies a likely source language, reads text against that pack, transfers concepts, and reports every word it could not translate. Shared-script ambiguity is shown instead of hidden.
+**netraindio is a self-hosted, offline-capable dictionary-and-rules translation system with its own local agentic workbench.** The browser, Worker, and terminal use the same first-party engine modules; browser translation runs locally without a translation API request. Thirty-five packs ship in this repository — including 29 with some vocabulary and six that are still templates. Each populated pack is keyed to the same concept ids. The engine identifies a likely source language, reads text against that pack, transfers concepts, and reports every word it could not translate. Shared-script ambiguity is shown instead of hidden.
 
 Zero npm runtime dependencies and no external translation API or vendor SDK. The language data, engine and interface are in this repository. Hosting and deployment may still incur charges from the chosen platform or account plan.
 
 **Live:** https://netraindio.pages.dev — published from `main` on every push. The same bundle also runs as a Worker (`https://netraindio.bholaero1980.workers.dev`) when `npm run deploy` is run.
-
-**The engine runs in your browser.** The page imports the same modules the API runs, from `/engine/`, so a translation is computed on your device: no request, no text sent anywhere, and it keeps working with the network off. A service worker caches the shell and the engine on first visit. The API is still there — it is the fallback when the modules cannot load, and the surface every other client uses.
 
 ---
 
@@ -29,6 +27,7 @@ Three ways in:
 | **Translate** — pick two languages and type | `good morning my friend` → Hindi |
 | **Ask** — say what you want in words | `translate thank you to Bengali`, `what is the Tamil word for water`, `what language is this: नमस्ते`, `which languages do you have` |
 | **API / CLI** | `POST /api/translate` · `node scripts/translate.mjs "water" --to ta` |
+| **Agent workbench** | `POST /api/agent` · `npm run agent -- "translate good morning to Tamil"` |
 
 ## Why it is built this way
 
@@ -43,7 +42,7 @@ A translation you cannot inspect is a translation you cannot correct. So the eng
 | **reorder** | Verb-final targets get the verb moved to the clause end; a verb-final source moves its verb out of the end for English |
 | **render** | Joined in the target script, with a danda instead of a full stop where the language uses one |
 
-The result carries coverage and the exact list of words the target pack could not express alongside the trace. Chinese and Japanese unspaced text is segmented with a pack-specific dictionary trie. Diacritics and Unicode compatibility variants are normalised for lookup while the original text is retained for display. The system never invents a form. An unknown word stays in the source language, is marked in the output, and is listed with the reason — `concept "blockchain" is not in the Hindi pack`.
+The result carries coverage and the exact list of words the target pack could not express alongside the trace. The first-party agentic workbench can interpret a bounded natural-language command, select the local tools, execute translation/detection/lookup, and return a verifiable plan. Chinese and Japanese unspaced text is segmented with a pack-specific dictionary trie. Diacritics and Unicode compatibility variants are normalised for lookup while the original text is retained for display. The system never invents a form. An unknown word stays in the source language, is marked in the output, and is listed with the reason — `concept "blockchain" is not in the Hindi pack`.
 
 ## Names are not vocabulary
 
@@ -74,7 +73,7 @@ A language with no entry in that file is translated word by word, and the result
 
 ## The language packs
 
-`languages/_concepts.json` is one table: 307 concepts — pronouns, possessives, family, body, animals, colours, food, nature, time, places, house, clothing, work, 56 verbs, 34 adjectives, question words, conjunctions, function words — with a form for every language that can vouch for one. `scripts/build-languages.mjs` expands it into one pack per language, plus the modules the runtime imports.
+`languages/_concepts.json` is one table: 307 concepts — pronouns, possessives, family, body, animals, colours, food, nature, time, places, house, clothing, work, 56 verbs, 34 adjectives, question words, conjunctions, function words — with a form for every language that can vouch for one. `scripts/build-languages.mjs` expands it into one pack per language, plus the modules the runtime imports and a compact static asset for each language.
 
 ```
 languages/_index.json       one row per language: script, family, word order, status
@@ -83,13 +82,15 @@ languages/_names.json       one roman spelling per person and place (214 people,
 languages/_grammar.json     copula and case markers, per language
 languages/_signals.json     language-ID clues only, not translation entries
         │
-        ├── languages/hi.json … languages/en.json     the packs, committed
+        ├── languages/hi.json … languages/en.json     readable source exports
+        ├── public/packs/<code>.json                   35 separate downloadable assets
+        ├── public/packs/manifest.json                 sizes, checksums and limit status
         ├── src/languages/packs.generated.js          what the engine imports
         ├── src/languages/names.generated.js          the gazetteer, keyed for lookup
         └── src/languages/grammar.generated.js        copula and case markers, keyed by language
 ```
 
-Nothing is hand-edited twice: the four source files are the truth, and everything under `src/languages/*.generated.js` is written by the build. `npm run check` rebuilds, validates and audits before the tests run.
+Nothing is hand-edited twice: the source tables are the truth, and everything under `src/languages/*.generated.js`, `languages/<code>.json` and `public/packs/` is written by the build. `npm run check` rebuilds, validates and audits before the tests run.
 
 Coverage is stated, not implied:
 
@@ -97,9 +98,9 @@ Coverage is stated, not implied:
 |---|---|---|
 | `core` | all 86 core concepts, extended vocabulary, number forms and grammar | Hindi, Bengali, Marathi, Tamil, Telugu, Kannada, Malayalam, Gujarati, Punjabi, Odia, Urdu, Assamese, Nepali, Sanskrit, English |
 | `partial` | Seed vocabulary with reduced coverage | Maithili, Konkani and 12 world languages |
-| `template` | Structure wired in, **no vocabulary yet** — only numbers pass through | Dogri, Sindhi, Kashmiri, Manipuri, Bodo, Santali |
+| `template` | Full pack schema and language metadata, but **no approved vocabulary yet**; source text is preserved rather than translated | Dogri, Sindhi, Kashmiri, Manipuri, Bodo, Santali |
 
-A template pack is not a broken pack; it is a slot with the script, word order, punctuation and API surface already in place, waiting for a native speaker to fill the table. `npm run validate` checks that every form sits in the script its language declares — a Bengali word cannot hide in a Devanagari pack.
+A template pack is not a broken pack; it carries the same explicit sections for script, alphabet, phonology, syntax, morphology, semantics, transliteration, dialects, stopwords, idioms, compounds, examples, model/runtime status and quality checks. Its real vocabulary and language-specific rules still require reviewed first-party entries from fluent speakers. `npm run validate` checks that every form sits in the script its language declares — a Bengali word cannot hide in a Devanagari pack.
 
 ## What it cannot do
 
@@ -122,18 +123,17 @@ cd netraindio
 npm start                 # → http://127.0.0.1:8787
 ```
 
-No install step — there are no dependencies.
+No install step — there are no runtime or development dependencies. `npm start` prepares the browser engine before opening the local site. The browser service worker caches the app and local engine; individual language download files are cached on demand.
 
 ```bash
-npm test                  # regression tests for packs, NLP, CJK segmentation, engine, API, security and the web shell
+npm test                  # regression tests for packs, NLP, CJK segmentation, engine, API and security
 npm run validate          # schema, script and duplicate checks on every pack
 npm run languages         # rebuild packs after editing _concepts.json
-npm run build:client      # re-publish src/ to public/engine/ for the browser
 npm run cli -- "water" --to ta
 npm run cli -- --ask "what is the Tamil word for water"
+npm run agent -- "translate good morning to Tamil"
+npm run agent -- --action detect --text "नमस्ते"
 ```
-
-`public/engine/` is generated and committed. It is a byte-for-byte copy of `src/nlp`, `src/languages` and `src/translate` with a one-line banner, so the page and the API cannot disagree; CI rebuilds it and fails if the committed copy drifted.
 
 ## API
 
@@ -149,6 +149,10 @@ curl -s localhost:8787/api/translate -H 'content-type: application/json' \
 | `GET /api/languages` | every pack with its coverage |
 | `GET /api/language/:code` | one pack summary and sample |
 | `GET /api/language/:code?full=1` | complete pack JSON: lexicon, phrases, grammar, variants and detection signals |
+| `GET /packs/:code.json` | compact independent language asset (downloadable) |
+| `GET /packs/manifest.json` | all language pack URLs, sizes, checksums and statuses |
+| `POST /api/agent` | run a bounded local agent task with plan and verification trace |
+| `GET /api/agent/capabilities` | local agent tool registry and limits |
 | `GET /api/lookup?term=water&to=ta` | the word for a concept, or the forms of a name |
 | `GET /api/names?q=bho` | the name gazetteer |
 | `GET /api/grammar` | copula and case markers per language |
@@ -161,10 +165,10 @@ curl -s localhost:8787/api/translate -H 'content-type: application/json' \
 Cloudflare Workers, one command:
 
 ```bash
-npm run deploy            # rebuild packs → publish engine → bundle → wrangler deploy
+npm run deploy            # rebuild packs → bundle → wrangler deploy
 ```
 
-The Worker serves the API and the static page from one bundle, so the app cannot end up with a working page and a dead API. The build rejects Worker bundles above 64 MiB uncompressed and Pages static assets above 25 MiB each; those are platform limits, not per-language quotas. See [docs/DEPLOY.md](docs/DEPLOY.md).
+The Worker serves the API and static page; the website itself runs the same local engine in the browser for fast/offline translation, while 35 language packs remain separate static assets under `/packs/`. The build rejects Worker bundles above 64 MiB uncompressed and individual Workers/Pages static assets above 25 MiB each. Packs are not padded to 25 MiB; each file contains only actual project data. See [docs/DEPLOY.md](docs/DEPLOY.md).
 
 ## The mark
 
@@ -192,14 +196,13 @@ languages/           the data — index, concept table, name gazetteer, grammar,
 src/nlp/             script detection, tokenising, identification, names, transliteration
 src/languages/       registry (what exists, what it covers) + generated packs
 src/translate/       engine (six steps), grammar and understand (plain-language requests)
+src/agent/           first-party local planner, tool selection, execution and verification
 src/server.js        the HTTP surface
 src/security.js      the response headers every surface sends
 worker/              Cloudflare Worker entry
 public/              the interface
-public/engine/       the same engine modules, published for the browser (generated)
-public/sw.js         the service worker: offline shell and engine cache
-scripts/             pack builder, validator, coverage audit, bundler, client publisher, dev server, CLI
-test/                packs, NLP, engine, intents, HTTP, web shell
+scripts/             pack builder, validator, size/checksum audit, bundler, dev server, translator CLI and agent CLI
+test/                packs, asset limits/checksums, NLP, engine, agent tools, intents, HTTP
 docs/                architecture, languages, extending, research, capacity, deploy
 ```
 

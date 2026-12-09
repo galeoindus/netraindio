@@ -45,6 +45,9 @@ export default {
     const fromTable = embedded(request);
     if (fromTable) return withSecurityHeaders(fromTable);
 
+    // Per-language packs live as independent /packs/*.json static assets.
+    // Never inline them into the Worker script: Cloudflare measures each asset
+    // separately against its 25 MiB limit.
     if (env.ASSETS) return withSecurityHeaders(await env.ASSETS.fetch(request));
     return withSecurityHeaders(new Response('Not found', { status: 404 }));
   },

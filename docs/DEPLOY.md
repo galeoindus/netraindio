@@ -1,115 +1,69 @@
 # Deploy
 
-One Worker serves both the API and the page, from one bundle. That is deliberate: the most common failure in a project like this is a deployed page whose API is not there.
+Netraindio ships the same first-party translation engine and local agent to Cloudflare Workers and Cloudflare Pages. The language packs are **35 separate static JSON files** under `/packs/`; the app does not call an external translation API, model service or vendor SDK.
 
-## Cloudflare Pages (the live site)
+## Build locally
 
-**https://netraindio.pages.dev** — project `netraindio`, built from this repository.
+```bash
+npm run check
+```
 
-The project was created with an **empty build command and no output directory**, so
-Pages was publishing the repository root: `README.md`, `src/` and `public/` as loose
-files, with no `_worker.js` and therefore no API. Every request to `/api/*` was a 404.
+This regenerates the language data, validates it, checks every pack's size and checksum, runs the test suite, builds the Worker bundle and builds the Pages directory. Outputs are written to `dist/`.
 
-It is now configured as:
+## Cloudflare Pages
+
+Create or open the Pages project `netraindio` and configure:
 
 | Setting | Value |
 |---|---|
+| Framework preset | None |
 | Build command | `npm run build:pages` |
 | Build output directory | `dist` |
-| Root directory | *(repository root)* |
+| Root directory | repository root |
 
-Security headers are sent twice over, because two layers answer requests:
-`public/_headers` covers static assets served by the asset layer, and
-`src/security.js` sets the same table on every response the Worker builds — a
-`_headers` file never reaches a response a Worker generates.
+`npm run build:pages` regenerates the browser-native ESM engine under `public/engine/`, recursively copies `public/` (including all engine modules and `public/packs/*.json`) into `dist/`, then writes the advanced-mode `_worker.js`. The first-party browser engine performs translation locally; `/api/*` remains available as a same-code interface for other clients. The Worker handles `/api/*`; static files (including `/engine/*` and `/packs/*`) fall through to the Pages asset handler.
 
-`npm run build:pages` regenerates the packs, publishes the engine to `public/engine/`
-for the browser, bundles the engine into `dist/_worker.js` (Pages advanced mode) and
-copies the static tree beside it, plus a `404.html`. Pages then routes every request
-through that worker: `/api/*` is answered by the engine, and static files fall through
-to the asset handler.
-
-To publish by hand instead of by push:
+To publish manually:
 
 ```bash
 npm run build:pages
 npx wrangler pages deploy dist --project-name netraindio
 ```
 
-## Where else it is published
+## Cloudflare Workers
 
-**https://netraindio.bholaero1980.workers.dev** — Worker `netraindio`, account `b416a8a9dfc940e61b28938c132052f5`, deployed at 100% traffic with the `workers.dev` route enabled.
+`wrangler.toml` declares the `public/` directory as the Worker's `ASSETS` binding. That serves the same HTML, CSS, JavaScript and separate `/packs/*.json` assets alongside the Worker API. The data tables used for synchronous local translation are compiled into the first-party engine; the separately published pack files are independently downloadable and cacheable.
 
-Two things were wrong before that and are worth knowing:
-
-1. The repository has **no `CLOUDFLARE_API_TOKEN` / `CLOUDFLARE_ACCOUNT_ID` secrets**, so `.github/workflows/deploy.yml` skipped on every push — the job reports success because it deliberately does not fail without credentials, which makes a skipped deploy look like a successful one.
-2. The account had **no Worker at all**, and `workers.dev` was **disabled** for the script, so even a correct upload would have answered nothing.
-
-To make a push publish automatically, pick one:
-
-- **Add the two repository secrets** (Settings → Secrets and variables → Actions): `CLOUDFLARE_API_TOKEN` (Workers Scripts: Edit) and `CLOUDFLARE_ACCOUNT_ID`. The existing workflow then deploys on every push to `main`.
-- **Connect Workers Builds** to the GitHub repository once in the Cloudflare dashboard, with build command `npm run languages && npm run build` and deploy command `npx wrangler deploy`.
-
-Until one of those exists, publish by hand with the two commands below.
-
-## Cloudflare Workers (a second home, published by hand)
-
-The Worker is the same bundle Pages serves. `.github/workflows/deploy.yml` will
-publish it on a push to `main`, but only when the repository holds
-`CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`; without them the job prints a
-notice and skips rather than failing, so a push updates the Pages site and leaves
-this one alone. `npm run deploy` publishes it from a machine that is logged in.
+To publish manually:
 
 ```bash
 npm run deploy
 ```
 
-That runs, in order:
+First time only, authenticate Wrangler with `npx wrangler login`. `npm run deploy` regenerates the language packs, rebuilds the single-file Worker and calls `wrangler deploy`.
 
-1. `npm run languages` — regenerate every pack from the concept table;
-2. `npm run build` — flatten `src/` + `worker/` into `dist/worker.js` with the packs and the static files embedded;
-3. `npx wrangler deploy` — publish.
+## GitHub automatic deployment
 
-First time only:
+`.github/workflows/ci.yml` runs the validation and build checks on pushes and pull requests. `.github/workflows/deploy.yml` runs the same full check on pushes to `main`, then publishes both Cloudflare surfaces **only when the two repository secrets are present**:
 
-```bash
-npx wrangler login
-```
+- `CLOUDFLARE_API_TOKEN` — token with permission to edit Workers Scripts and Cloudflare Pages.
+- `CLOUDFLARE_ACCOUNT_ID` — the Cloudflare account identifier.
 
-`wrangler.toml` needs no AI binding, no KV, no R2 and no secrets. The whole system is the bundle.
+Add them under GitHub repository **Settings → Secrets and variables → Actions**. The Pages project name in the workflow is `netraindio`. If the secrets are absent, tests and builds still run, but the deployment steps are explicitly skipped; a GitHub push by itself cannot authenticate to Cloudflare.
 
-### What the bundle contains
+The workflow deploys the Worker first and then Pages from the exact same checked-out revision. Use `workflow_dispatch` to run it manually after configuring the secrets.
 
-`scripts/build-worker.mjs` concatenates the modules in dependency order (they have unique top-level names, so stripping `import`/`export` is exact) and appends the contents of `public/` as an asset table. `worker/index.js` serves `/api/*` through `src/server.js` and everything else from that table, falling back to the `ASSETS` binding when the platform provides one.
-
-### Verify after deploying
+## Verify a deployment
 
 ```bash
-curl -s https://<your-worker>.workers.dev/api/health | head -20
-curl -s https://<your-worker>.workers.dev/api/translate \
-  -H 'content-type: application/json' -d '{"text":"good morning","to":"ta"}'
+curl -s https://<your-host>/api/health
+curl -s https://<your-host>/packs/manifest.json
+curl -s https://<your-host>/packs/hi.json
+curl -s https://<your-host>/api/agent/capabilities
 ```
 
-`/api/health` should report `"kind": "translator"` and a catalogue of 35 packs.
+The health response identifies the engine as `netraindio/4.2.0` and reports the 35 independent language assets. The manifest records every pack's URL, byte size, SHA-256 checksum, language status and per-file size validation.
 
-## Anywhere else
+## Rollback
 
-The API is a single exported handler and the page is static, so the system also runs as:
-
-- **A local server** — `npm start` (port 8787, no dependencies).
-- **Any Node host** — import `createApp` and `handleApi` from `src/server.js`.
-- **Any static host + a function** — publish `public/` as static files and route `/api/*` to the same handler. Nothing in the engine touches the filesystem or the network at request time.
-
-## Continuous integration
-
-`.github/workflows/ci.yml` runs on every push and pull request:
-
-1. rebuild the packs and **fail if the committed files drifted** from `_concepts.json`;
-2. validate every pack (schema, script ranges, duplicate surface forms);
-3. run the test suite on Node 22 and 24;
-4. build the Worker bundle, so a bundling break is caught before deploy;
-5. build the Pages directory, so the publish path is exercised on every push.
-
-## Rolling back
-
-The packs are data and the engine is code, so the two roll back independently. Revert a pack commit to restore vocabulary without touching the pipeline; revert an engine commit to restore behaviour with the data intact.
+Revert the Git commit and redeploy. Language content is generated from `languages/`; do not hand-edit `languages/<code>.json` or `public/packs/*.json`, because the next build overwrites them.

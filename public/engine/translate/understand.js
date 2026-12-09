@@ -1,4 +1,3 @@
-/* Generated from src/translate/understand.js by scripts/build-client.mjs — do not edit here. */
 /**
  * src/translate/understand.js — read what the person asked for, then answer it.
  *

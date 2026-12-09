@@ -7,7 +7,7 @@
  * Workers answers /api/* here, and static files fall through to env.ASSETS.
  */
 
-import { mkdir, readFile, writeFile, readdir, copyFile, unlink, stat } from 'node:fs/promises';
+import { mkdir, readFile, writeFile, readdir, copyFile, stat, rm } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
@@ -24,37 +24,40 @@ execFileSync(process.execPath, [resolve(ROOT, 'scripts/build-languages.mjs')], {
 // 2. Build the single-file bundle.
 execFileSync(process.execPath, [resolve(ROOT, 'scripts/build-worker.mjs')], { stdio: 'inherit' });
 
-// 3. Lay out the Pages directory: static assets beside _worker.js.
-//    public/engine/ is a directory, so the copy walks the tree rather than one level.
+// 2b. Publish the same first-party engine as browser ESM for local/offline execution.
+execFileSync(process.execPath, [resolve(ROOT, 'scripts/build-browser.mjs')], { stdio: 'inherit' });
+
+// 3. Lay out Pages recursively. The former shallow copy skipped nested /packs assets.
+const bundle = await readFile(join(DIST, 'worker.js'), 'utf8');
+await rm(DIST, { recursive: true, force: true });
 await mkdir(DIST, { recursive: true });
-async function copyTree(from, to, prefix = '') {
+
+async function copyTree(from, to, relative = '') {
+  await mkdir(to, { recursive: true });
   for (const entry of await readdir(from, { withFileTypes: true })) {
     if (entry.name.endsWith('.map')) continue;
     const source = join(from, entry.name);
-    const target = join(to, entry.name);
-    const label = `${prefix}${entry.name}`;
+    const destination = join(to, entry.name);
+    const childRelative = relative ? `${relative}/${entry.name}` : entry.name;
     if (entry.isDirectory()) {
-      await mkdir(target, { recursive: true });
-      await copyTree(source, target, `${label}/`);
+      await copyTree(source, destination, childRelative);
       continue;
     }
     const { size } = await stat(source);
     if (size > MAX_PAGES_ASSET_BYTES) {
-      throw new Error(`Pages asset ${label} is ${(size / 1024 / 1024).toFixed(2)} MiB; maximum per static asset is 25 MiB.`);
+      throw new Error(`Pages asset ${childRelative} is ${(size / 1024 / 1024).toFixed(2)} MiB; maximum per static asset is 25 MiB.`);
     }
-    await copyFile(source, target);
+    await copyFile(source, destination);
   }
 }
 await copyTree(PUBLIC, DIST);
 
-const bundle = await readFile(join(DIST, 'worker.js'), 'utf8');
 const bundleBytes = Buffer.byteLength(bundle, 'utf8');
 if (bundleBytes > MAX_WORKER_BYTES) {
   throw new Error(`Pages _worker.js is ${(bundleBytes / 1024 / 1024).toFixed(2)} MiB; Worker bundle guard is 64 MiB uncompressed.`);
 }
 await writeFile(join(DIST, '_worker.js'), bundle, 'utf8');
-// The bundle is the worker, not a download: it must not also sit at /worker.js.
-await unlink(join(DIST, 'worker.js'));
+// The bundle is emitted only as _worker.js; no public /worker.js copy is created.
 
 // Pages also wants a 404 page for unknown paths.
 await writeFile(
@@ -71,4 +74,5 @@ font-family:system-ui,sans-serif;text-align:center;padding:24px}a{color:#e0976d}
   'utf8',
 );
 
-console.log(`dist/ ready for Pages: ${((await stat(join(DIST, '_worker.js'))).size / 1024 / 1024).toFixed(3)} MiB worker + static assets (each ≤25 MiB)`);
+const packFiles = (await readdir(join(DIST, 'packs'))).filter((file) => file.endsWith('.json'));
+console.log(`dist/ ready for Pages: ${((await stat(join(DIST, '_worker.js'))).size / 1024 / 1024).toFixed(3)} MiB worker + ${packFiles.length - 1} language assets (each ≤25 MiB)`);

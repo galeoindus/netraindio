@@ -1,15 +1,9 @@
-# Publish netraindio to Cloudflare Workers.
+# Publish both Cloudflare surfaces from the same tested source revision.
+# Required repository secrets:
+#   CLOUDFLARE_API_TOKEN   Workers Scripts: Edit + Cloudflare Pages: Edit
+#   CLOUDFLARE_ACCOUNT_ID  the Cloudflare account id
 #
-# `wrangler deploy` creates the Worker on the first run, so a fresh Cloudflare
-# account needs no project step here — only credentials. There is no AI binding,
-# no KV and no R2: the language packs are inside the bundle.
-#
-# Needs two repository secrets:
-#   CLOUDFLARE_API_TOKEN   a token with "Workers Scripts: Edit"
-#   CLOUDFLARE_ACCOUNT_ID  the account id on the Workers & Pages page
-#
-# Without them the job skips instead of failing.
-
+# Without credentials the build still runs and the deploy step reports a clear skip.
 name: deploy
 
 on:
@@ -21,12 +15,13 @@ permissions:
   contents: read
 
 concurrency:
-  group: deploy-worker
+  group: deploy-netraindio
   cancel-in-progress: true
 
 jobs:
-  worker:
+  build-and-publish:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
         with:
@@ -36,8 +31,8 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Do we have Cloudflare credentials?
-        id: check
+      - name: Check Cloudflare credentials
+        id: credentials
         env:
           TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -46,20 +41,24 @@ jobs:
             echo "ready=true" >> "$GITHUB_OUTPUT"
           else
             echo "ready=false" >> "$GITHUB_OUTPUT"
-            echo "::notice title=Deploy skipped::Add CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID to publish on every push."
+            echo "::notice title=Deploy skipped::Add CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID. The Pages deployment and Worker deployment both require the token."
           fi
 
-      - name: Rebuild the packs and the single-file worker
-        if: steps.check.outputs.ready == 'true'
-        run: |
-          npm run languages
-          npm run validate
-          npm run build
+      - name: Rebuild, validate, test and build both deployment targets
+        run: npm run check
 
-      - name: Publish to Cloudflare Workers
-        if: steps.check.outputs.ready == 'true'
+      - name: Publish Cloudflare Worker and its static language assets
+        if: steps.credentials.outputs.ready == 'true'
         uses: cloudflare/wrangler-action@v4
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: deploy
+
+      - name: Publish Cloudflare Pages and the 35 independent language assets
+        if: steps.credentials.outputs.ready == 'true'
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name netraindio

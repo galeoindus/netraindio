@@ -18,10 +18,12 @@ Two kinds of word sit deliberately outside the concept space, because they are n
 
 `languages/_index.json` holds the per-language facts (script, family, word order, punctuation, status). `languages/_concepts.json` holds the vocabulary. The build script crosses them and writes:
 
-- `languages/<code>.json` — a pack a person can read and a reviewer can diff;
-- `src/languages/packs.generated.js` — the same data as an ES module, imported at runtime.
+- `languages/<code>.json` — a readable source export per language;
+- `public/packs/<code>.json` — a compact, independently cacheable static asset per language;
+- `public/packs/manifest.json` — byte size, SHA-256, URL, status and 25 MiB validation per pack;
+- `src/languages/packs.generated.js` — the same pack data as an ES module imported by the local engine.
 
-Nothing is fetched at request time, so a cold Worker has every language already in memory.
+Nothing is fetched at request time for translation: the Worker and the browser-native build import the same generated data. The browser uses the same engine locally, so translation does not need an `/api/translate` round-trip. Independent `/packs/<code>.json` files are optional downloads and are cached by the service worker on demand.
 
 `scripts/validate-languages.mjs` is the gate: required fields, known script, every form inside the script its language declares, and a warning when two concepts share a surface form (legitimate for `वह` = he/she/that, suspicious anywhere else). CI fails on an error and reports the warnings.
 
@@ -60,20 +62,14 @@ Two signals, cheapest first:
 
 When there is no vocabulary evidence at all, the function returns `method: "script-default"` and a confidence below 0.5 — it says it is guessing instead of sounding sure. `GET /api/detect` exposes the same numbers.
 
-## 6. The same engine in the tab (`scripts/build-client.mjs`, `public/sw.js`)
+## 6. First-party agentic workbench (`src/agent/workbench.js`)
 
-A second implementation of the pipeline would eventually disagree with the first one, and the disagreement would be invisible until a user saw two different answers. So the page does not get a second implementation: `npm run build:client` copies `src/nlp`, `src/languages` and `src/translate` to `public/engine/` byte for byte, with a one-line banner, and the page imports them.
+The workbench is a deterministic local orchestrator, not a remote LLM wrapper. It interprets a command, plans a bounded task, selects repository-owned tools (translation, identification, lookup, catalogue and pack inspection), verifies coverage and reports warnings. Its API is `/api/agent`; `/api/agent/capabilities` publishes the local tool registry. The terminal and browser use the exact same module through `npm run agent -- "..."` and `/engine/agent/workbench.js`. No external model, translation API, vendor SDK, API key or third-party runtime package is used. All active vocabulary comes from the repository's own language tables.
 
-That makes three things true at once:
+It is agentic in the sense of plan → tool selection → execution → result verification. It is not generative intelligence: arbitrary text understanding still depends on the first-party patterns, dictionaries and rules currently shipped. No remote LLM is silently substituted when a command is not understood.
 
-1. **Nothing leaves the device.** `translate()` runs in the tab; there is no request to intercept and no text to log.
-2. **It works with the network off.** `public/sw.js` precaches the shell and the engine on first visit. A navigation is network-first with the cached shell as the fallback, an API GET is network-first with its last good response as the fallback, and every other asset is cache-first and refreshed in the background.
-3. **The API is not a second-class path.** If the modules fail to load — an old cached asset, a browser without module support — every call falls back to `/api/translate` exactly as before, and the catalogue comes from `/api/languages`.
+The independent pack schema records identity, orthography, alphabet, phonology, tokenization, syntax, morphology, semantics, transliteration, language-identification signals, dialects, stopwords, idioms, compounds, sentence examples, model/runtime declaration, content counts, coverage and review state. A field marked `not-implemented` or `awaiting-reviewed-native-vocabulary` is deliberately explicit; no synthetic morphology or dictionary entries are inserted. Every `/packs/<code>.json` file is compact, separately downloadable, checksummed in `manifest.json`, and checked against the 25 MiB Cloudflare per-asset maximum.
 
-`public/engine/` is committed so a deploy needs no build step, and CI rebuilds it and fails on any drift, the same guard the generated language packs have.
-
-## What was removed, and why
-
-This repository used to be an agentic workbench: a kernel, an event log, tool registry, subagents, a plan gate and three model backends. All of it is gone. A translating system that answers from its own data does not need a planner, an approval gate or a model binding — keeping them would have been weight that never fires. The parts worth keeping were the habits: a trace for every step, a trust footer that admits what was not done, and a single generated bundle for deployment.
+The six template packs (Dogri, Sindhi, Kashmiri, Manipuri, Bodo and Santali) now carry the same full schema as the other languages, including their script and metadata. Their lexicons remain empty until real entries are reviewed and added to the project tables. A schema-complete file is not the same thing as a translation-complete language.
 
 `docs/LANGUAGES.md` covers the data model in detail. `docs/EXTENDING.md` is the how-to for adding a language or a word.

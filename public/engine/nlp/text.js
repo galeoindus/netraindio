@@ -1,4 +1,3 @@
-/* Generated from src/nlp/text.js by scripts/build-client.mjs — do not edit here. */
 /**
  * src/nlp/text.js — normalise, split and tokenise. No dependencies, no surprises.
  *

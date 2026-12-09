@@ -19,6 +19,7 @@ import { getPack, listLanguages, summarise, PACKS } from './languages/registry.j
 import { NAMES } from './nlp/names.js';
 import { GRAMMAR } from './languages/grammar.generated.js';
 import { SECURITY_HEADERS } from './security.js';
+import { runAgent, agentCapabilities } from './agent/workbench.js';
 
 const MAX_TEXT = 2000;
 const WINDOW_MS = 60_000;
@@ -105,11 +106,13 @@ export async function handleApi(request, app) {
     if (url.pathname === '/api/health') {
       return json({
         ok: true,
-        engine: 'netraindio/4.2',
-        kind: 'translator',
+        engine: 'netraindio/4.2.0',
+        kind: 'first-party-agentic-translation-workbench',
         startedAt: app.started,
         catalogue: catalogue(),
-        runtime: ['concept-space', 'phrase-match', 'name-transliteration', 'copula-and-case-markers', 'verb-final-reorder', 'coverage-report'],
+        runtime: ['concept-space', 'phrase-match', 'name-transliteration', 'copula-and-case-markers', 'verb-final-reorder', 'coverage-report', 'local-agent-planner', 'tool-verification', 'browser-local-execution', 'offline-shell-cache', 'independent-language-assets'],
+        agent: agentCapabilities(),
+        packAssets: { path: '/packs/{code}.json', maxAssetBytes: 25 * 1024 * 1024, independentFiles: 35 },
         pivot: 'concept ids (English is one pack, not a required hop)',
       });
     }
@@ -138,6 +141,19 @@ export async function handleApi(request, app) {
 
     if (url.pathname === '/api/languages') {
       return json({ languages: listLanguages() });
+    }
+
+    if (url.pathname === '/api/agent/capabilities') {
+      return json(agentCapabilities());
+    }
+
+    if (url.pathname === '/api/agent') {
+      if (request.method !== 'POST') return json({ error: 'Use POST with a local agent task.' }, 405);
+      const payload = await body(request);
+      if (payload === TOO_LARGE) return json({ error: `Body must be under ${MAX_BODY} bytes.` }, 413);
+      if (!payload) return json({ error: 'Body must be JSON.' }, 400);
+      const result = runAgent(payload);
+      return json(result, result.ok ? 200 : 400);
     }
 
     if (url.pathname.startsWith('/api/language/')) {
