@@ -23,7 +23,8 @@
         "languages/_concepts.json",
         "languages/_world.json",
         "languages/_grammar.json",
-        "languages/_signals.json"
+        "languages/_signals.json",
+        "languages/_variants.json"
       ],
       "externalRuntimeDependency": false
     }
@@ -489,16 +490,17 @@
   "grammar": {
     "copula": "입니다",
     "sourceParticles": {
+      "에": "dat",
+      "에서": "loc",
+      "부터": "abl",
+      "와": "com",
+      "위해": "ben",
       "은": null,
       "는": null,
       "이": null,
       "가": null,
       "을": null,
-      "를": null,
-      "에": "dat",
-      "에서": "loc",
-      "부터": "abl",
-      "와": "com"
+      "를": null
     },
     "post": {
       "dat": "에",

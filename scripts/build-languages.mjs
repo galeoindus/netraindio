@@ -32,6 +32,7 @@ const index = JSON.parse(await readFile(resolve(LANG_DIR, '_index.json'), 'utf8'
 const table = JSON.parse(await readFile(resolve(LANG_DIR, '_concepts.json'), 'utf8'));
 const world = JSON.parse(await readFile(resolve(LANG_DIR, '_world.json'), 'utf8'));
 const english = JSON.parse(await readFile(resolve(LANG_DIR, '_english.json'), 'utf8'));
+const variants = JSON.parse(await readFile(resolve(LANG_DIR, '_variants.json'), 'utf8'));
 const names = JSON.parse(await readFile(resolve(LANG_DIR, '_names.json'), 'utf8'));
 const grammar = JSON.parse(await readFile(resolve(LANG_DIR, '_grammar.json'), 'utf8'));
 const signals = JSON.parse(await readFile(resolve(LANG_DIR, '_signals.json'), 'utf8'));
@@ -169,6 +170,27 @@ function buildProfile(meta, lexicon, phrases, numbers, languageGrammar, language
   };
 }
 
+/** Surface variants for one language: a second spelling, a synonym, an inflection. */
+function variantsFor(code) {
+  const out = {};
+  for (const [concept, forms] of Object.entries(variants.variants ?? {})) {
+    const list = forms[code];
+    if (!list) continue;
+    const parts = list.split('|').map((form) => form.trim()).filter(Boolean);
+    if (parts.length) out[concept] = parts;
+  }
+  return Object.keys(out).length ? out : undefined;
+}
+
+/** A case marker the source language writes is a role the engine can carry across. */
+function sourceParticlesFor(rule) {
+  const out = {};
+  for (const [role, marker] of Object.entries(rule?.post ?? {})) {
+    if (marker && !out[marker]) out[marker] = role;
+  }
+  return Object.keys(out).length ? out : undefined;
+}
+
 function buildPack(meta) {
 
   const lexicon = {};
@@ -214,13 +236,21 @@ function buildPack(meta) {
     packFormat: 'netraindio.language-pack',
     engineVersion: packageMeta.version,
     resourceState: meta.status === 'template' ? 'awaiting-first-party-language-review' : 'first-party-project-data',
-    sources: [{ name: 'Netraindio repository language tables', type: 'first-party', files: ['languages/_index.json', 'languages/_concepts.json', 'languages/_world.json', 'languages/_grammar.json', 'languages/_signals.json'], externalRuntimeDependency: false }],
+    sources: [{ name: 'Netraindio repository language tables', type: 'first-party', files: ['languages/_index.json', 'languages/_concepts.json', 'languages/_world.json', 'languages/_grammar.json', 'languages/_signals.json', 'languages/_variants.json'], externalRuntimeDependency: false }],
     generated: 'scripts/build-languages.mjs — edit languages/_concepts.json, not this file',
     stats: { lexicon: Object.keys(lexicon).length, phrases: Object.keys(phrases).length, numbers: Object.keys(numbers).length, signals: (signals.languages[meta.code] ?? []).length },
     signals: signals.languages[meta.code] ?? [],
     pos,
-    variants: meta.code === 'en' ? english.variants : undefined,
-    grammar: grammar.languages[meta.code] ?? null,
+    variants: meta.code === 'en' ? english.variants : variantsFor(meta.code),
+    grammar: (() => {
+      const rule = grammar.languages[meta.code];
+      if (!rule) return null;
+      // The marker a language writes after a noun is also the marker a reader types:
+      // giving it a role lets "घर में" come back as "in the house".
+      // A curated list wins: Japanese marks は / が / を as "particle, no role" on
+      // purpose, and a derived table must not turn them into unknown words.
+      return { ...rule, sourceParticles: { ...sourceParticlesFor(rule), ...(rule.sourceParticles ?? {}) } };
+    })(),
     profile: buildProfile(meta, lexicon, phrases, numbers, grammar.languages[meta.code] ?? null, signals.languages[meta.code] ?? []),
     lexicon,
     phrases,

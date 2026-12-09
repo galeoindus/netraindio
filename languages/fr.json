@@ -23,7 +23,8 @@
         "languages/_concepts.json",
         "languages/_world.json",
         "languages/_grammar.json",
-        "languages/_signals.json"
+        "languages/_signals.json",
+        "languages/_variants.json"
       ],
       "externalRuntimeDependency": false
     }
@@ -500,6 +501,13 @@
       "abl": "de",
       "com": "avec",
       "ben": "pour"
+    },
+    "sourceParticles": {
+      "à": "dat",
+      "dans": "loc",
+      "de": "abl",
+      "avec": "com",
+      "pour": "ben"
     }
   },
   "profile": {

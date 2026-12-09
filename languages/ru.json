@@ -23,7 +23,8 @@
         "languages/_concepts.json",
         "languages/_world.json",
         "languages/_grammar.json",
-        "languages/_signals.json"
+        "languages/_signals.json",
+        "languages/_variants.json"
       ],
       "externalRuntimeDependency": false
     }
@@ -496,6 +497,13 @@
       "abl": "из",
       "com": "с",
       "ben": "для"
+    },
+    "sourceParticles": {
+      "к": "dat",
+      "в": "loc",
+      "из": "abl",
+      "с": "com",
+      "для": "ben"
     }
   },
   "profile": {

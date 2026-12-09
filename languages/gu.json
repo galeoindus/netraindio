@@ -23,7 +23,8 @@
         "languages/_concepts.json",
         "languages/_world.json",
         "languages/_grammar.json",
-        "languages/_signals.json"
+        "languages/_signals.json",
+        "languages/_variants.json"
       ],
       "externalRuntimeDependency": false
     }
@@ -493,6 +494,13 @@
       "abl": "થી",
       "com": "સાથે",
       "ben": "માટે"
+    },
+    "sourceParticles": {
+      "ને": "dat",
+      "માં": "loc",
+      "થી": "abl",
+      "સાથે": "com",
+      "માટે": "ben"
     }
   },
   "profile": {

@@ -25,7 +25,12 @@ export const GRAMMAR = {
       "abl": "से",
       "com": "के साथ",
       "ben": "के लिए"
-    }
+    },
+    "copulas": [
+      "है",
+      "हैं",
+      "हूँ"
+    ]
   },
   "bn": {
     "copula": "",
@@ -35,7 +40,12 @@ export const GRAMMAR = {
       "abl": "থেকে",
       "com": "সঙ্গে",
       "ben": "জন্য"
-    }
+    },
+    "copulas": [
+      "হয়",
+      "হন",
+      "হই"
+    ]
   },
   "mr": {
     "copula": "आहे",
@@ -45,7 +55,12 @@ export const GRAMMAR = {
       "abl": "पासून",
       "com": "सोबत",
       "ben": "साठी"
-    }
+    },
+    "copulas": [
+      "आहे",
+      "आहेत",
+      "आहेस"
+    ]
   },
   "gu": {
     "copula": "છે",
@@ -125,7 +140,12 @@ export const GRAMMAR = {
       "abl": "سے",
       "com": "کے ساتھ",
       "ben": "کے لیے"
-    }
+    },
+    "copulas": [
+      "ہے",
+      "ہیں",
+      "ہوں"
+    ]
   },
   "sa": {
     "copula": "अस्ति",

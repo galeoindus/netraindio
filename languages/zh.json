@@ -23,7 +23,8 @@
         "languages/_concepts.json",
         "languages/_world.json",
         "languages/_grammar.json",
-        "languages/_signals.json"
+        "languages/_signals.json",
+        "languages/_variants.json"
       ],
       "externalRuntimeDependency": false
     }
@@ -490,15 +491,16 @@
   "grammar": {
     "copula": "是",
     "sourceParticles": {
+      "到": "dat",
+      "在": "loc",
+      "从": "abl",
+      "和": "com",
+      "为": "ben",
       "的": null,
       "了": null,
       "吗": null,
       "呢": null,
-      "着": null,
-      "在": "loc",
-      "从": "abl",
-      "到": "dat",
-      "和": "com"
+      "着": null
     },
     "post": {
       "dat": "到",

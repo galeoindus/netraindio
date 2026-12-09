@@ -23,7 +23,8 @@
         "languages/_concepts.json",
         "languages/_world.json",
         "languages/_grammar.json",
-        "languages/_signals.json"
+        "languages/_signals.json",
+        "languages/_variants.json"
       ],
       "externalRuntimeDependency": false
     }
@@ -489,14 +490,15 @@
   "grammar": {
     "copula": "です",
     "sourceParticles": {
-      "は": null,
-      "が": null,
-      "を": null,
       "に": "dat",
-      "へ": "dat",
       "で": "loc",
       "から": "abl",
       "と": "com",
+      "のために": "ben",
+      "は": null,
+      "が": null,
+      "を": null,
+      "へ": "dat",
       "の": "gen"
     },
     "post": {

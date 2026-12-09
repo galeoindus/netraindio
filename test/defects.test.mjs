@@ -136,3 +136,38 @@ test('every populated pack answers the whole concept table', async () => {
   }
   assert.deepEqual(thin, []);
 });
+
+/* ── variants, endings and the marker a source writes ──────── */
+
+test('a synonym or second spelling resolves to its concept', () => {
+  // जल and पानी are the same concept; मकान and घर are the same house.
+  assert.equal(translate('जल', { from: 'hi', to: 'en' }).output, 'water');
+  assert.equal(translate('मकान', { from: 'hi', to: 'en' }).output, 'house');
+  assert.equal(translate('दोस्त', { from: 'hi', to: 'en' }).output, 'friend');
+  assert.equal(translate('நீர்', { from: 'ta', to: 'en' }).output, 'water');
+});
+
+test('an inflected word is read through its dictionary form', () => {
+  // A reader types the plural; the pack holds the singular.
+  assert.equal(translate('घरों', { from: 'hi', to: 'en' }).output, 'house');
+  assert.equal(translate('किताबें', { from: 'hi', to: 'en' }).output, 'book');
+  assert.equal(translate('लड़कियों', { from: 'hi', to: 'en' }).output, 'girl');
+  assert.equal(translate('மரங்கள்', { from: 'ta', to: 'en' }).output, 'tree');
+  assert.equal(translate('വീടുകൾ', { from: 'ml', to: 'en' }).output, 'house');
+  // And it says so, rather than pretending the pack listed that shape.
+  assert.ok(translate('घरों', { from: 'hi', to: 'en' }).notes.some((note) => /case or plural/.test(note)));
+});
+
+test('the copula is grammar even when a variant lists it as "be"', () => {
+  assert.equal(translate('मेरा नाम भोला है', { from: 'hi', to: 'en' }).output, 'my name is Bhola');
+  assert.equal(translate('पानी है', { from: 'hi', to: 'en' }).output, 'water is');
+});
+
+test('a marker the source writes comes back as a preposition', () => {
+  // Hindi writes the locative after the noun; English puts "in" before it.
+  assert.equal(translate('वह घर में है', { from: 'hi', to: 'en' }).output, 'he is in house');
+  // Japanese particles with no role (は, が, を) stay silent and are not unknown words.
+  const ja = translate('私は水を飲む', { to: 'en' });
+  assert.equal(ja.output, 'I drink water');
+  assert.equal(ja.unknown.length, 0);
+});

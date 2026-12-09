@@ -42,7 +42,7 @@ const CONTENT = new Set(['concept', 'name', 'phrase', 'number']);
  * @param {object} target   the target pack
  * @returns {{units:Array, copula:boolean, markers:number, note:string|null}}
  */
-export function applyGrammar(units, target) {
+export function applyGrammar(units, target, source = null) {
   const grammar = grammarOf(target);
   const out = [];
   let pending = null; // a preposition waiting for the noun it belongs to
@@ -76,9 +76,27 @@ export function applyGrammar(units, target) {
       }
 
       if (unit.kind === 'prep' || unit.kind === 'particle') {
-        // Only a language with a marker table can place it; otherwise the preposition
-        // stays dropped, exactly as before.
-        if (unit.role && grammar?.post?.[unit.role]) pending = unit.role;
+        // A marker table places it after the noun; English has none and puts the
+        // preposition in front, so a Hindi "घर में" still comes back as "in house"
+        // rather than losing the meaning.
+        if (unit.role && (grammar?.post?.[unit.role] || (target.code === 'en' && PREPOSITION[unit.role]))) {
+          // In a verb-final language the marker follows the noun it marks (घर में), so
+          // it attaches backwards; in English it precedes the noun (in the house), so
+          // it waits for the next content unit.
+          if (source?.wordOrder === 'SOV') {
+            for (let back = out.length - 1; back >= 0; back -= 1) {
+              const previous = out[back];
+              if (previous.kind === 'punct') continue;
+              if (CONTENT.has(previous.kind) && !(previous.kind === 'concept' && previous.pos === 'verb')) {
+                out[back] = { ...previous, marker: unit.role };
+                markers += 1;
+              }
+              break;
+            }
+          } else {
+            pending = unit.role;
+          }
+        }
         continue;
       }
 
@@ -114,11 +132,17 @@ export function applyGrammar(units, target) {
   };
 }
 
+/** The English word for a role, used when the target is English and has no markers. */
+const PREPOSITION = { dat: 'to', loc: 'in', abl: 'from', com: 'with', ben: 'for', gen: 'of' };
+
 /** How the marker is written for one target: joined, after the noun, or before it. */
 export function placeMarker(surface, role, target) {
   const grammar = grammarOf(target);
   const marker = grammar?.post?.[role];
-  if (!marker) return surface;
+  if (!marker) {
+    const preposition = target.code === 'en' ? PREPOSITION[role] : null;
+    return preposition ? `${preposition} ${surface}` : surface;
+  }
   if (target.wordOrder === 'SOV') return grammar.join ? `${surface}${marker}` : `${surface} ${marker}`;
   return `${marker} ${surface}`;
 }

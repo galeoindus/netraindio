@@ -81,6 +81,7 @@ languages/_concepts.json    one row per concept, with a form per language
 languages/_names.json       one roman spelling per person and place (214 people, 140 places)
 languages/_grammar.json     copula and case markers, per language
 languages/_signals.json     language-ID clues only, not translation entries
+languages/_variants.json    second spellings, synonyms and inflected shapes, as input aliases
         │
         ├── languages/hi.json … languages/en.json     readable source exports
         ├── public/packs/<code>.json                   35 separate downloadable assets
@@ -89,6 +90,8 @@ languages/_signals.json     language-ID clues only, not translation entries
         ├── src/languages/names.generated.js          the gazetteer, keyed for lookup
         └── src/languages/grammar.generated.js        copula and case markers, keyed by language
 ```
+
+`languages/_variants.json` is what makes a real reader's text match: a second spelling (माँ / माता), a common synonym (घर / मकान) and the shape a word arrives in when it is inflected (खाया, घरों). A variant is an input alias only — the pack still writes its own form — so adding one cannot change an output, only widen what is understood.
 
 Nothing is hand-edited twice: the source tables are the truth, and everything under `src/languages/*.generated.js`, `languages/<code>.json` and `public/packs/` is written by the build. `npm run check` rebuilds, validates and audits before the tests run.
 
@@ -106,7 +109,7 @@ A template pack is not a broken pack; it carries the same explicit sections for 
 
 This is a dictionary-and-rules engine, not a neural one. It does not understand arbitrary prose the way a trained translation model does, and it says so on every result:
 
-- **No inflection.** You get dictionary forms: `मैं किताब पढ़ना`, not `मैं किताब पढ़ता हूँ`. Case markers, verb agreement and gender are not applied.
+- **No inflection on the way out.** You get dictionary forms: `मैं किताब पढ़ना`, not `मैं किताब पढ़ता हूँ`. Case markers, verb agreement and gender are not applied. On the way *in*, a case or plural ending is stripped and the dictionary form is used (घरों → घर, வீடுகள் → வீடு), and the result says when that happened.
 - **No word-sense disambiguation.** Hindi `वह` is he, she and that; one form comes back.
 - **A fixed vocabulary.** Anything outside the packs stays in the source and is reported. Long sentences will be partly translated.
 - **No romanised-language parsing.** Romanised Hindi (`paani`) is not understood as Hindi vocabulary — send Devanagari.

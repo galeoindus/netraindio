@@ -23,7 +23,8 @@
         "languages/_concepts.json",
         "languages/_world.json",
         "languages/_grammar.json",
-        "languages/_signals.json"
+        "languages/_signals.json",
+        "languages/_variants.json"
       ],
       "externalRuntimeDependency": false
     }
@@ -492,6 +493,13 @@
       "abl": "ಇಂದ",
       "com": "ಜೊತೆ",
       "ben": "ಗಾಗಿ"
+    },
+    "sourceParticles": {
+      "ಗೆ": "dat",
+      "ನಲ್ಲಿ": "loc",
+      "ಇಂದ": "abl",
+      "ಜೊತೆ": "com",
+      "ಗಾಗಿ": "ben"
     }
   },
   "profile": {

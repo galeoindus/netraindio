@@ -109,9 +109,14 @@ function packIndex(pack) {
   }
 
   // The copula a pack writes is a word a speaker types: "है", "আছে", "ہے".
+  const copulaForms = new Set(
+    [pack.grammar?.copula, ...(pack.grammar?.copulas ?? [])]
+      .filter(Boolean)
+      .map(lookupKey),
+  );
   const copula = pack.grammar?.copula ? lookupKey(pack.grammar.copula) : null;
 
-  const index = { bySurface, bySurfaceCased, byPhrase, byNumber, copula };
+  const index = { bySurface, bySurfaceCased, byPhrase, byNumber, copula, copulaForms };
   indexCache.set(pack.code, index);
   return index;
 }
@@ -125,6 +130,73 @@ function inflections(word) {
   if (word.length > 3 && word.endsWith('es')) out.push(word.slice(0, -2));
   if (word.length > 2 && word.endsWith('s') && !word.endsWith('ss')) out.push(word.slice(0, -1));
   return out;
+}
+
+/**
+ * Case and plural endings, per script, longest first, each with the vowel the stem
+ * ends on once the ending comes off.
+ *
+ * A dictionary holds dictionary forms; a reader types घरों, किताबें, மரங்கள். Without
+ * this the engine calls those unknown and reports 0% on a sentence it could almost
+ * read. It tries the base form — once, conservatively — and only succeeds when the
+ * stripped word is one the pack already has. Nothing is invented: an ending that
+ * does not lead to a known word changes nothing, and the result says when it helped.
+ */
+const AFFIXES = {
+  Deva: [['ियों', ['ी']], ['ियाँ', ['ी']], ['ों', ['ा', 'ी', '']], ['ें', ['ा', '']], ['ीं', ['ी']], ['े', ['ा', '']], ['ी', ['ा']], ['ो', ['ा']], ['ा', ['']]],
+  Beng: [['গুলোর', ['']], ['গুলো', ['']], ['দের', ['']], ['ের', ['']], ['ায়', ['']], ['টি', ['']], ['টা', ['']], ['রা', ['']], ['ে', ['া', '']], ['র', ['']]],
+  Guru: [['ਾਂ', ['ਾ', '']], ['ੇ', ['ਾ', '']], ['ੀ', ['ਾ']], ['ਨੂੰ', ['']], ['ਵਿੱਚ', ['']], ['ਤੋਂ', ['']]],
+  Gujr: [['નું', ['']], ['ની', ['']], ['નો', ['']], ['માં', ['']], ['થી', ['']], ['ો', ['']], ['ે', ['']], ['ી', ['']]],
+  Orya: [['ଗୁଡ଼ିକ', ['']], ['ମାନଙ୍କ', ['']], ['ରେ', ['']], ['କୁ', ['']], ['ର', ['']], ['େ', ['']]],
+  Taml: [['ங்கள்', ['']], ['கள்', ['']], ['க்கு', ['']], ['யில்', ['']], ['ில்', ['']], ['ுடன்', ['']], ['ோடு', ['']], ['ின்', ['']], ['ை', ['']], ['ஐ', ['']]],
+  Telu: [['ాలలో', ['ం']], ['ాలను', ['ం']], ['ాలకు', ['ం']], ['ాలు', ['ం']], ['లలో', ['']], ['లను', ['']], ['లకు', ['']], ['లు', ['ం', '']], ['లో', ['ం', '']], ['కి', ['']], ['ను', ['ం', '']], ['తో', ['']]],
+  Knda: [['ಗಳಲ್ಲಿ', ['']], ['ಗಳಿಗೆ', ['']], ['ಗಳು', ['']], ['ದಲ್ಲಿ', ['']], ['ಕ್ಕೆ', ['']], ['ನ್ನು', ['']], ['ಿಂದ', ['']], ['ಗೆ', ['']]],
+  Mlym: [['കളിൽ', ['']], ['കളുടെ', ['']], ['കൾ', ['്', '']], ['യിൽ', ['']], ['ക്ക്', ['']], ['ന്റെ', ['']], ['ഇൽ', ['']], ['ഉടെ', ['']]],
+  Arab: [['وں', ['']], ['یں', ['']], ['ات', ['ہ', '']], ['ے', ['ہ', '']], ['ں', ['']]],
+};
+
+/**
+ * A nasal that changes class when a plural arrives: Tamil மரம் → மரங்கள், where the
+ * ம் becomes the ங் that belongs to the க in கள். Trying the other nasals of the
+ * script recovers the dictionary form without a full sandhi engine.
+ */
+const NASAL_SWAP = {
+  Taml: ['ம்', 'ங்', 'ஞ்', 'ண்', 'ந்', 'ன்'],
+  Mlym: ['ം', 'ങ', 'ഞ', 'ണ', 'ന'],
+  Knda: ['ಂ', 'ಙ', 'ಞ', 'ಣ', 'ನ'],
+  Telu: ['ం', 'ఙ', 'ఞ', 'ణ', 'న'],
+  Deva: ['ं', 'ङ', 'ञ', 'ण', 'न', 'म्'],
+  Beng: ['ং', 'ঙ', 'ঞ', 'ণ', 'ন'],
+};
+
+/** A dependent vowel sign, which a plural sometimes replaces with a final consonant. */
+const VOWEL_SIGN = /[\u093e-\u094c\u09be-\u09cc\u0a3e-\u0a4c\u0abe-\u0acc\u0b3e-\u0b4c\u0bbe-\u0bcc\u0c3e-\u0c4c\u0cbe-\u0ccc\u0d3e-\u0d4c\u0d57\u0d62-\u0d63]/u;
+
+/** The base form a surface might be an inflection of, or null. */
+function stemFor(word, pack, bySurface) {
+  const endings = AFFIXES[pack.script];
+  if (!endings) return null;
+  const key = lookupKey(word);
+  for (const [ending, tails] of endings) {
+    const suffix = lookupKey(ending);
+    if (!suffix || !key.endsWith(suffix)) continue;
+    const stem = key.slice(0, key.length - suffix.length);
+    if (stem.length < 2) continue;
+    // The stem may keep its vowel (घर + ों) or lose it to the ending (വീടു + കൾ → വീട്).
+    const bare = VOWEL_SIGN.test(stem.slice(-1)) ? stem.slice(0, -1) : stem;
+    const candidates = [stem, ...tails.map((tail) => stem + tail), ...tails.map((tail) => bare + tail)];
+    // மரங + ம் → மரம்: a nasal that changed class when the plural was added.
+    const nasals = NASAL_SWAP[pack.script] ?? [];
+    for (const nasal of nasals) {
+      if (!stem.endsWith(nasal)) continue;
+      const head = stem.slice(0, stem.length - nasal.length);
+      for (const other of nasals) candidates.push(head + other);
+    }
+    for (const candidate of candidates) {
+      if (bySurface.has(candidate)) return { stem: candidate, id: bySurface.get(candidate) };
+    }
+  }
+  return null;
 }
 
 /** English plurals the lexicon does not list: "books" → "book". */
@@ -209,6 +281,15 @@ export function analyse(text, pack) {
       continue;
     }
 
+    // The copula is grammar, not vocabulary. It has to be recognised before a
+    // dictionary hit, or a variant that lists "be" (है) turns "मेरा नाम भोला है" into
+    // "my name be Bhola" instead of "my name is Bhola".
+    if (index.copulaForms.has(tokenKey) || (pack.code === 'en' && COPULA_FORMS.has(token.lower))) {
+      units.push({ kind: 'copula', surface: token.surface });
+      i += 1;
+      continue;
+    }
+
     // Exact case first: "Essen" is the German noun, "essen" the verb.
     const casedHit = index.bySurfaceCased.get(lookupKeyCased(token.surface));
     if (casedHit !== undefined || index.bySurface.has(tokenKey)) {
@@ -223,12 +304,6 @@ export function analyse(text, pack) {
         }
       }
       units.push({ kind: 'concept', id, pos: pack.pos?.[id] ?? null, surface: token.surface, plural: false });
-      i += 1;
-      continue;
-    }
-
-    if (index.copula && tokenKey === index.copula) {
-      units.push({ kind: 'copula', surface: token.surface });
       i += 1;
       continue;
     }
@@ -298,6 +373,14 @@ export function analyse(text, pack) {
     const capitalised = /^[A-Z]/.test(token.surface);
     if (looksLikeName(token.surface, sentenceInitial) || (capitalised && script === 'Latn') || (afterNameCue && token.type === 'word')) {
       units.push({ kind: 'name', surface: token.surface, roman: romanOf(token.surface, script), type: 'person' });
+      i += 1;
+      continue;
+    }
+
+    // A case or plural ending: घरों → घर, மரங்கள் → மரம்.
+    const stemmed = stemFor(token.surface, pack, index.bySurface);
+    if (stemmed) {
+      units.push({ kind: 'concept', id: stemmed.id, pos: pack.pos?.[stemmed.id] ?? null, surface: token.surface, plural: true, via: 'affix' });
       i += 1;
       continue;
     }
@@ -398,7 +481,9 @@ function reorderForTarget(units, target, source) {
         const second = rest.filter((unit) => unit.kind !== 'punct')[1];
         if (first?.kind === 'concept' && first.pos === 'poss' && second) subject = 2;
         const positions = rest.map((unit, index) => (unit.kind === 'punct' ? -1 : index)).filter((index) => index >= 0);
-        const at = positions[Math.min(subject, positions.length - 1)] ?? rest.length;
+        // After the subject when there is one, at the end when the clause is a bare
+        // predicate: "पानी है" is "water is", not "is water".
+        const at = subject < positions.length ? positions[subject] : rest.length;
         rest.splice(at, 0, verb);
         clause = rest;
         moved = true;
@@ -600,7 +685,7 @@ export function translate(text, options = {}) {
   });
 
   // 3. Grammar: copula and case markers
-  const grammar = applyGrammar(units, target);
+  const grammar = applyGrammar(units, target, source);
   const markerCount = grammar.markers;
   trace.push({
     step: 'grammar',
@@ -701,6 +786,10 @@ export function translate(text, options = {}) {
   }
   if (target.status === 'partial') {
     notes.push(`${target.name} carries a partial vocabulary — treat the output as a draft for a speaker to check.`);
+  }
+  const affixed = grammar.units.filter((unit) => unit.via === 'affix').length;
+  if (affixed) {
+    notes.push(`${affixed} word${affixed === 1 ? '' : 's'} were matched after dropping a case or plural ending (घरों → घर); the pack's dictionary form is what came out.`);
   }
   if (names.length) {
     notes.push(`Names are not translated: ${names.map((name) => `${name.surface} → ${name.form}`).join(', ')}. Each one keeps its sound and changes only its script.`);
