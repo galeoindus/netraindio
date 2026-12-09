@@ -63,7 +63,6 @@
   <div class="brand">
     <img class="mark" src="/logo-96.png" alt="" width="32" height="32" decoding="async" />
     <span class="wordmark">netraindio</span>
-    <span class="tag">translating system</span>
   </div>
   <div class="status" role="status" aria-live="polite">
     <span class="dot" id="status-dot"></span>
@@ -81,8 +80,8 @@
   <section class="work">
 
     <div class="hero">
-      <h1>Translate across 35 language packs.</h1>
-      <p>Local language packs and a visible translation pipeline. 29 packs have vocabulary; six are templates awaiting reviewed contributions. Ambiguous language detection is flagged instead of silently guessed.</p>
+      <h1>Translate between 35 language packs, on your own device.</h1>
+      <p>Nothing is sent anywhere. Every step is shown, including the words a pack cannot say. 29 packs carry vocabulary; six are templates waiting for reviewed contributions.</p>
     </div>
 
     <div class="detect-notice" id="detect-notice" role="status" aria-live="polite" hidden></div>
@@ -115,7 +114,7 @@
           <button class="icon-btn" id="copy-btn" type="button" title="Copy the translation">copy</button>
         </div>
         <div class="output" id="output" aria-live="polite" dir="auto">
-          <p class="placeholder">The translation appears here, with what the packs could and could not cover.</p>
+          <p class="placeholder">The translation appears here.</p>
         </div>
         <div class="pane-foot">
           <div class="meter" id="meter" hidden>
@@ -129,14 +128,14 @@
 
     <div class="actions">
       <button class="primary" id="translate-btn" type="button">Translate <kbd>⏎</kbd></button>
-      <span class="hint" id="hint">Local packs · uncertain detection flagged · coverage shown</span>
+      <span class="hint" id="hint">Runs on this device · no text leaves it</span>
     </div>
 
     <div class="unknowns" id="unknowns" hidden></div>
 
     <!-- ── ask ─────────────────────────────────────────────── -->
     <div class="ask">
-      <label class="ask-label" for="ask-input">Or ask in plain words</label>
+      <label class="ask-label" for="ask-input">Ask in plain words</label>
       <div class="ask-row">
         <input id="ask-input" type="text" maxlength="500" autocomplete="off"
           placeholder="translate good morning to Tamil · what is the Tamil word for water · what language is this: नमस्ते" />
@@ -177,21 +176,21 @@
 
     <div class="pane-body" id="tab-workbench" role="tabpanel" aria-labelledby="tab-button-workbench" tabindex="0">
       <div class="agent-head">
-        <p class="eyebrow">FIRST-PARTY · LOCAL TOOLS</p>
-        <h2>Agentic workbench</h2>
+        <p class="eyebrow">local tools · no external model</p>
+        <h2>Agent workbench</h2>
         <p class="fine">Give Netraindio a task in plain language. Its local planner selects its own translator, language detector or dictionary tools, then shows the steps and warnings.</p>
       </div>
       <form id="agent-form" class="agent-form">
         <label for="agent-command">Your instruction</label>
         <textarea id="agent-command" rows="4" maxlength="2000" spellcheck="false" placeholder="Translate नमस्ते to Tamil · detect the language of नमस्ते · find water in Bengali"></textarea>
         <div class="agent-form-foot">
-          <span class="fine">No external model · no API key · max 2,000 characters</span>
+          <span class="fine">No API key · up to 2,000 characters</span>
           <button class="primary" id="agent-run" type="submit">Run task</button>
         </div>
       </form>
       <div id="agent-answer" class="agent-answer" aria-live="polite" hidden></div>
       <div class="agent-result" id="agent-result" hidden>
-        <h3>Local execution plan</h3>
+        <h3>Execution plan</h3>
         <ol class="agent-plan" id="agent-plan"></ol>
       </div>
       <div class="agent-capabilities" id="agent-capabilities">Loading local tools…</div>

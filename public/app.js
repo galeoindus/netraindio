@@ -121,16 +121,10 @@ function renderPacks(filter = '') {
     fill.style.width = `${Math.min(100, (language.stats.lexicon / MAX_COVERAGE) * 100)}%`;
     bar.append(fill);
     meta.append(bar);
-    meta.append(
-      el(
-        'span',
-        null,
-        `${language.stats.lexicon} concepts · ${language.stats.phrases} phrases · ${language.status}`,
-      ),
-    );
+    meta.append(el('span', 'pack-stat', `${language.stats.lexicon} concepts · ${language.status}`));
     const packAsset = state.packManifest.get(language.code);
     const packMiB = packAsset ? `${packAsset.mib.toFixed(3)} MiB` : 'JSON';
-    const packLink = el('a', 'pack-download', `JSON · ${packMiB}`);
+    const packLink = el('a', 'pack-download', packMiB);
     packLink.href = `/packs/${encodeURIComponent(language.code)}.json`;
     packLink.download = `${language.code}.json`;
     packLink.target = '_blank';
@@ -172,6 +166,23 @@ function loadConcepts() {
 
 /* ── translation ───────────────────────────────────────────── */
 
+/**
+ * What the source note says. In auto mode it reports the detection; with a chosen
+ * source it reports the pack, the way the target pane already does, so the note
+ * never repeats the language the select is showing.
+ */
+function updateSourceNote() {
+  const code = $('source-lang').value;
+  if (code === 'auto') {
+    $('source-note').textContent = 'auto-detect';
+    return;
+  }
+  const pack = state.languages.find((language) => language.code === code);
+  $('source-note').textContent = pack
+    ? `${pack.script} · ${pack.wordOrder} · ${pack.stats.lexicon} concepts`
+    : '';
+}
+
 function updateTargetNote() {
   const pack = state.languages.find((language) => language.code === $('target-lang').value);
   state.target = $('target-lang').value;
@@ -194,6 +205,18 @@ function renderDetection(detection) {
     return;
   }
 
+  // The pane already prints "English · 97%" beside the language, so a confident
+  // auto-detection needs no banner. A banner is for the two cases that need an
+  // answer: a detection the packs are unsure of, and a chosen source the text
+  // disagrees with.
+  const chosen = $('source-lang').value;
+  const disagrees = chosen !== 'auto' && chosen !== detection.code;
+  if (chosen === 'auto' && !detection.needsConfirmation) {
+    notice.hidden = true;
+    notice.className = 'detect-notice';
+    return;
+  }
+
   notice.hidden = false;
   const percent = Math.round((detection.confidence ?? 0) * 100);
   const heading = detection.needsConfirmation
@@ -211,8 +234,7 @@ function renderDetection(detection) {
   notice.append(el('span', null, detail));
 
   // Detection is only useful if it can be acted on: one click sets the source pack.
-  const chosen = $('source-lang').value;
-  if (detection.code && chosen !== detection.code) {
+  if (disagrees) {
     const adopt = el('button', 'detect-adopt', `Use ${detection.name}`);
     adopt.type = 'button';
     adopt.addEventListener('click', () => {
@@ -364,9 +386,10 @@ function renderLedger(result) {
     return;
   }
 
-  for (const step of result.trace ?? []) {
+  for (const [index, step] of (result.trace ?? []).entries()) {
     const item = el('li', 'is-done');
-    item.append(el('span', 'step-name', step.step));
+    item.append(el('span', 'step-index', String(index + 1).padStart(2, '0')));
+    item.append(el('span', 'step-name', step.label ?? step.step));
     item.append(el('span', 'step-detail', step.detail));
     ledger.append(item);
   }
@@ -414,6 +437,8 @@ async function translate() {
         $('source-note').textContent = result.detection?.needsConfirmation
           ? `check ${result.source.name} · ${Math.round((result.detection.confidence ?? 0) * 100)}%`
           : `${result.source.name} · ${Math.round((result.detection?.confidence ?? 1) * 100)}%`;
+      } else {
+        updateSourceNote();
       }
     } else {
       setStatus(result.error ?? 'failed', 'error');
@@ -666,7 +691,7 @@ async function boot() {
   }
   const core = state.languages.filter((language) => language.status === 'core').length;
   const words = state.languages.reduce((sum, language) => sum + language.stats.lexicon, 0);
-  $('foot-stats').textContent = `${state.languages.length} packs · ${core} core · ${words} concept forms · local engine 4.3.1`;
+  $('foot-stats').textContent = `${state.languages.length} packs · ${core} core · ${words.toLocaleString('en-IN')} concept forms · engine 4.3.1`;
   setStatus(`${state.languages.length} packs · local engine ready`, 'live');
 
   const english = state.languages.find((language) => language.code === 'en');
@@ -744,7 +769,7 @@ async function boot() {
     state.source = $('source-lang').value;
     renderDetection(null);
     // The select already names the language; repeating it beside itself is noise.
-    $('source-note').textContent = state.source === 'auto' ? 'auto-detect' : '';
+    updateSourceNote();
     if ($('source').value.trim()) translate();
   });
 
