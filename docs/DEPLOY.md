@@ -53,6 +53,8 @@ Add them under GitHub repository **Settings → Secrets and variables → Action
 
 The workflow deploys the Worker first and then Pages from the exact same checked-out revision. Use `workflow_dispatch` to run it manually after configuring the secrets.
 
+Without the two secrets the job still runs the full check and then reports a skip: Pages still publishes, because its own Git integration builds `main`; the Worker does not, and no `*.workers.dev` URL exists until it is deployed once.
+
 ## Verify a deployment
 
 ```bash

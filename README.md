@@ -8,7 +8,9 @@
 
 Zero npm runtime dependencies and no external translation API or vendor SDK. The language data, engine and interface are in this repository. Hosting and deployment may still incur charges from the chosen platform or account plan.
 
-**Live:** https://netraindio.pages.dev — published from `main` on every push. The same bundle also runs as a Worker (`https://netraindio.bholaero1980.workers.dev`) when `npm run deploy` is run.
+**Live:** https://netraindio.pages.dev — Cloudflare Pages builds `main` on every push and publishes `dist/`, so that URL always serves the last commit.
+
+The same bundle can also run as a Cloudflare Worker: `wrangler.toml` binds `public/` as the Worker's assets, and `npm run deploy` publishes `worker/index.js` with it. That second surface is only published when the repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` exist — the deploy workflow skips it otherwise, and no Worker is published today.
 
 ---
 
