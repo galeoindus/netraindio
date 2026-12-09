@@ -22,6 +22,8 @@ const INDEX = new Map();
 for (const [key, entry] of Object.entries(NAMES.people)) {
   INDEX.set(key, entry);
   INDEX.set(entry.roman, entry); // "bholaa" finds the entry as surely as "bhola"
+  // A name already written in its own script finds its own entry: ராகுல் → Rahul.
+  for (const form of Object.values(entry.forms ?? {})) INDEX.set(String(form).toLowerCase(), entry);
 }
 for (const [key, entry] of Object.entries(NAMES.places)) {
   INDEX.set(key, entry);
@@ -38,7 +40,14 @@ const CUES = new Set([
 ]);
 
 export function knownName(word) {
-  return INDEX.get(String(word ?? '').trim().toLowerCase()) ?? null;
+  const key = String(word ?? '').trim().toLowerCase();
+  if (!key) return null;
+  // The reverse transliteration writes the inherent final "a" out ("raahula"), so a
+  // name read back out of a script has to find its own entry both ways.
+  return INDEX.get(key)
+    ?? INDEX.get(key.replace(/a$/, ''))
+    ?? INDEX.get(`${key}a`)
+    ?? null;
 }
 
 /** Is the word a cue that a name follows? */

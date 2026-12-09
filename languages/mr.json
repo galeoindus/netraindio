@@ -31,9 +31,9 @@
   "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
   "stats": {
     "lexicon": 307,
-    "phrases": 29,
+    "phrases": 36,
     "numbers": 29,
-    "signals": 10
+    "signals": 20
   },
   "signals": [
     "आणि",
@@ -45,7 +45,17 @@
     "माझे",
     "तुम्ही",
     "कसे",
-    "पण"
+    "पण",
+    "नमस्कार",
+    "धन्यवाद",
+    "सुप्रभात",
+    "होय",
+    "मी",
+    "आम्ही",
+    "ते",
+    "खूप",
+    "पाणी",
+    "घर"
   ],
   "pos": {
     "i": "pron",
@@ -458,7 +468,17 @@
         "माझे",
         "तुम्ही",
         "कसे",
-        "पण"
+        "पण",
+        "नमस्कार",
+        "धन्यवाद",
+        "सुप्रभात",
+        "होय",
+        "मी",
+        "आम्ही",
+        "ते",
+        "खूप",
+        "पाणी",
+        "घर"
       ],
       "method": "script-plus-pack-vocabulary-and-signal-scoring",
       "needsManualConfirmationWhenAmbiguous": true
@@ -485,7 +505,7 @@
     },
     "content": {
       "lexiconEntries": 307,
-      "phraseEntries": 29,
+      "phraseEntries": 36,
       "numberEntries": 29,
       "vocabularyStatus": "first-party-project-vocabulary",
       "dataCompleteness": "partial-or-core-see-pack-status",
@@ -845,7 +865,14 @@
     "no problem": "हरकत नाही",
     "i need water": "मला पाणी हवे",
     "see you tomorrow": "उद्या भेटू",
-    "what is this": "हे काय आहे"
+    "what is this": "हे काय आहे",
+    "want": "हवे असणे",
+    "jump": "उडी मारणे",
+    "stand": "उभे राहणे",
+    "close": "बंद करणे",
+    "buy": "खरेदी करणे",
+    "think": "विचार करणे",
+    "help": "मदत करणे"
   },
   "numbers": {
     "0": "शून्य",

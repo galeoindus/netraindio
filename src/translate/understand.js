@@ -182,6 +182,14 @@ export function understand(input) {
     };
   }
 
+  if (/^(?:hi|hello|hey|namaste|नमस्ते|नमस्कार|வணக்கம்|నమస్కారం|নমস্কার)(?=\s|$|[^\p{L}\p{M}])/iu.test(lower)) {
+    return {
+      intent: 'greeting',
+      reply: `Hello. ${HELP.split('\n\n')[0]} ${HELP.split('\n\n')[1]}`,
+      trace: [{ step: 'understand', label: 'Greeting', detail: 'offered the two entry points' }],
+    };
+  }
+
   // 5. Bare text: translate it into English if it is not English, otherwise say hello.
   const guess = identify(text);
   if (guess.code !== 'en' && guess.confidence >= 0.5) {
@@ -195,14 +203,6 @@ export function understand(input) {
         trace,
       };
     }
-  }
-
-  if (/^(?:hi|hello|hey|namaste|नमस्ते|नमस्कार|வணக்கம்|నమస్కారం|নমস্কার)(?=\s|$|[^\p{L}\p{M}])/iu.test(lower)) {
-    return {
-      intent: 'greeting',
-      reply: `Hello. ${HELP.split('\n\n')[0]} ${HELP.split('\n\n')[1]}`,
-      trace: [{ step: 'understand', label: 'Greeting', detail: 'offered the two entry points' }],
-    };
   }
 
   // 6. Fallback: treat it as something to translate into English.

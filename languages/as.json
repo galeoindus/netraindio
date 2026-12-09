@@ -31,9 +31,9 @@
   "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
   "stats": {
     "lexicon": 307,
-    "phrases": 29,
+    "phrases": 40,
     "numbers": 29,
-    "signals": 10
+    "signals": 21
   },
   "signals": [
     "আৰু",
@@ -45,7 +45,18 @@
     "ক'ত",
     "বাবে",
     "কিন্তু",
-    "পৰা"
+    "পৰা",
+    "নমস্কাৰ",
+    "ধন্যবাদ",
+    "শুভ ৰাতিপুৱা",
+    "হয়",
+    "নহয়",
+    "আপুনি",
+    "আমি",
+    "তেওঁলোক",
+    "বৰ",
+    "পানী",
+    "ঘৰ"
   ],
   "pos": {
     "i": "pron",
@@ -458,7 +469,18 @@
         "ক'ত",
         "বাবে",
         "কিন্তু",
-        "পৰা"
+        "পৰা",
+        "নমস্কাৰ",
+        "ধন্যবাদ",
+        "শুভ ৰাতিপুৱা",
+        "হয়",
+        "নহয়",
+        "আপুনি",
+        "আমি",
+        "তেওঁলোক",
+        "বৰ",
+        "পানী",
+        "ঘৰ"
       ],
       "method": "script-plus-pack-vocabulary-and-signal-scoring",
       "needsManualConfirmationWhenAmbiguous": true
@@ -485,7 +507,7 @@
     },
     "content": {
       "lexiconEntries": 307,
-      "phraseEntries": 29,
+      "phraseEntries": 40,
       "numberEntries": 29,
       "vocabularyStatus": "first-party-project-vocabulary",
       "dataCompleteness": "partial-or-core-see-pack-status",
@@ -845,7 +867,18 @@
     "no problem": "একো নাই",
     "i need water": "মোক পানী লাগে",
     "see you tomorrow": "কাইলৈ লগ পাম",
-    "what is this": "এইটো কি"
+    "what is this": "এইটো কি",
+    "drink": "পান কৰা",
+    "please": "অনুগ্ৰহ কৰি",
+    "walk": "খোজ কাঢ়া",
+    "jump": "জাঁপ দিয়া",
+    "stand": "থিয় হোৱা",
+    "close": "বন্ধ কৰা",
+    "remember": "মনত ৰখা",
+    "help": "সহায় কৰা",
+    "wait": "বাট চোৱা",
+    "meet": "লগ ধৰা",
+    "carry": "নিয়া যোৱা"
   },
   "numbers": {
     "0": "শূন্য",

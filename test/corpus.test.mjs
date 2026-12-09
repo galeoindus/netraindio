@@ -61,9 +61,11 @@ test('a phrase is one unit, not four words', () => {
   assert.equal(result.output, 'உங்களை சந்தித்ததில் மகிழ்ச்சி');
 });
 
-test('every core pack carries all 29 phrases', () => {
+test('every core pack carries all 29 phrases, plus the multi-word concepts', () => {
   for (const code of ['hi', 'bn', 'mr', 'ta', 'te', 'kn', 'ml', 'gu', 'pa', 'or', 'ur', 'ne']) {
-    assert.equal(Object.keys(getPack(code).phrases).length, 29, code);
+    // A concept whose form is more than one word ("बंद करना", "how many") is matched
+    // as a phrase too, so the count is 29 plus those. It can never be fewer.
+    assert.ok(Object.keys(getPack(code).phrases).length >= 29, code);
   }
 });
 

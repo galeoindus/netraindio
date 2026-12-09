@@ -52,6 +52,7 @@ const TABLE = {
       sh: 'श', S: 'ष', s: 'स', h: 'ह',
     },
     virama: '्', anusvara: 'ं', candrabindu: 'ँ', visarga: 'ः',
+    nasal: 'anusvara',
     finalVirama: false,
   },
 
@@ -68,6 +69,7 @@ const TABLE = {
       sh: 'শ', S: 'ষ', s: 'স', h: 'হ',
     },
     virama: '্', anusvara: 'ং', candrabindu: 'ঁ', visarga: 'ঃ',
+    nasal: 'conjunct',
     finalVirama: false,
   },
 
@@ -84,6 +86,7 @@ const TABLE = {
       sh: 'ਸ਼', S: 'ਸ਼', s: 'ਸ', h: 'ਹ',
     },
     virama: '੍', anusvara: 'ੰ', candrabindu: 'ਁ', visarga: 'ਃ',
+    nasal: 'anusvara',
     finalVirama: false,
   },
 
@@ -100,6 +103,7 @@ const TABLE = {
       sh: 'શ', S: 'ષ', s: 'સ', h: 'હ',
     },
     virama: '્', anusvara: 'ં', candrabindu: 'ઁ', visarga: 'ઃ',
+    nasal: 'anusvara',
     finalVirama: false,
   },
 
@@ -116,6 +120,7 @@ const TABLE = {
       sh: 'ଶ', S: 'ଷ', s: 'ସ', h: 'ହ',
     },
     virama: '୍', anusvara: 'ଂ', candrabindu: 'ଁ', visarga: 'ଃ',
+    nasal: 'anusvara',
     finalVirama: false,
   },
 
@@ -132,6 +137,8 @@ const TABLE = {
       sh: 'ஷ', S: 'ஷ', s: 'ஸ', h: 'ஹ',
     },
     virama: '்', anusvara: 'ம்', candrabindu: '', visarga: 'ஃ',
+    nasal: 'conjunct',
+
   },
 
   Telu: {
@@ -147,6 +154,8 @@ const TABLE = {
       sh: 'శ', S: 'ష', s: 'స', h: 'హ',
     },
     virama: '్', anusvara: 'ం', candrabindu: 'ఁ', visarga: 'ః',
+    nasal: 'anusvara',
+
   },
 
   Knda: {
@@ -162,6 +171,8 @@ const TABLE = {
       sh: 'ಶ', S: 'ಷ', s: 'ಸ', h: 'ಹ',
     },
     virama: '್', anusvara: 'ಂ', candrabindu: 'ಁ', visarga: 'ಃ',
+    nasal: 'anusvara',
+
   },
 
   Mlym: {
@@ -177,6 +188,8 @@ const TABLE = {
       sh: 'ശ', S: 'ഷ', s: 'സ', h: 'ഹ',
     },
     virama: '്', anusvara: 'ം', candrabindu: '', visarga: 'ഃ',
+    nasal: 'conjunct',
+
   },
 
   /**
@@ -197,6 +210,8 @@ const TABLE = {
       sh: 'ش', S: 'ص', s: 'س', h: 'ہ',
     },
     virama: '', anusvara: 'ں', candrabindu: '', visarga: '',
+    nasal: 'anusvara',
+
   },
 };
 
@@ -205,6 +220,21 @@ export const WRITABLE = Object.keys(TABLE);
 
 /** A capital M marks anusvara, so "tamiLnaaDu" and "siMdhaaniyaa" both read true. */
 const ALIAS = { c: 'k', q: 'k', x: 'ks', w: 'v', f: 'ph', z: 'j' };
+
+/**
+ * The nasal a script writes before a stop of a given class. Tamil, Bengali and
+ * Malayalam write the conjunct (காந்தி, গান্ধী, ഗാന്ധി); Devanagari, Telugu,
+ * Kannada and the rest write the anusvara (गांधी, గాంధీ, ಗಾಂಧಿ). One rule per
+ * script, not one rule for all of them — "gaandhii" is three different words
+ * depending on which script has to write it.
+ */
+const NASAL_CLASS = {
+  k: 'ng', kh: 'ng', g: 'ng', gh: 'ng',
+  ch: 'ny', chh: 'ny', j: 'ny', jh: 'ny',
+  T: 'N', Th: 'N', D: 'N', Dh: 'N',
+  t: 'n', th: 'n', d: 'n', dh: 'n',
+  p: 'm', ph: 'm', b: 'm', bh: 'm',
+};
 
 /** Longest key first, so "chh" wins over "ch" and "ch" over "c". */
 const ROMAN_KEYS = [...CONSONANTS, ...VOWELS]
@@ -271,10 +301,17 @@ export function toScript(word, script) {
         out += unit.key;
         continue;
       }
-      // A nasal before a stop of another class is anusvara: "sanjay" → संजय.
-      if ((unit.key === 'n' || unit.key === 'm') && next?.type === 'cons' && NASAL_BEFORE.has(next.key) && table.anusvara) {
-        out += table.anusvara;
-        continue;
+      // A nasal before a stop is written the way this script writes it: anusvara
+      // (संजय) or the class nasal with a virama (காந்தி).
+      if ((unit.key === 'n' || unit.key === 'm') && next?.type === 'cons' && NASAL_BEFORE.has(next.key)) {
+        if (table.nasal === 'conjunct' && table.cons[NASAL_CLASS[next.key]]) {
+          out += table.cons[NASAL_CLASS[next.key]] + table.virama;
+          continue;
+        }
+        if (table.anusvara) {
+          out += table.anusvara;
+          continue;
+        }
       }
       out += glyph;
       if (next?.type === 'vowel' && next.key === 'a') {

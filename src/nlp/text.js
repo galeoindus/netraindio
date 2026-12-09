@@ -47,7 +47,9 @@ export function splitSentences(text) {
 }
 
 // A number keeps its decimal point: 3.5 is one token, not three.
-const WORD = /\p{N}+(?:\.\p{N}+)*|[\p{L}\p{M}]+/gu;
+// An apostrophe inside a word belongs to the word: Assamese ক’ব, English don't.
+// Splitting there turned a real dictionary entry into two unmatched fragments.
+const WORD = /\p{N}+(?:\.\p{N}+)*|[\p{L}\p{M}]+(?:['\u2010\u2011-][\p{L}\p{M}]+)*/gu;
 
 /**
  * Tokenise into words, numbers and punctuation.
@@ -82,9 +84,17 @@ export function tokenize(text) {
  * vocalised Arabic input compare consistently without changing displayed text.
  */
 export function lookupKey(text) {
+  return lookupKeyCased(text).toLowerCase();
+}
+
+/**
+ * The same key without case folding. German writes "Essen" (food) and "essen"
+ * (to eat) as two words, and English writes "May" and "may": a dictionary that
+ * lowercases everything cannot tell them apart, so an exact-case match wins first.
+ */
+export function lookupKeyCased(text) {
   return normalize(text)
     .normalize('NFKC')
-    .toLowerCase()
     .replace(/[\u064b-\u065f\u0670\u06d6-\u06ed\u0640]/gu, '');
 }
 

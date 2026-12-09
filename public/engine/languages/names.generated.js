@@ -10,1072 +10,1510 @@ export const NAMES = {
     "bhola": {
       "roman": "bholaa",
       "latin": "Bhola",
-      "type": "person"
+      "type": "person",
+      "forms": {
+        "ta": "போலா",
+        "bn": "ভোলা",
+        "ur": "بھولا"
+      }
     },
     "rahul": {
       "roman": "raahul",
       "latin": "Rahul",
-      "type": "person"
+      "type": "person",
+      "forms": {
+        "ta": "ராகுல்",
+        "bn": "রাহুল",
+        "ur": "راہول",
+        "ml": "രാഹുൽ",
+        "te": "రాహుల్",
+        "kn": "ರಾಹುಲ್",
+        "gu": "રાહુલ",
+        "pa": "ਰਾਹੁਲ"
+      }
     },
     "ramesh": {
       "roman": "ramesh",
       "latin": "Ramesh",
-      "type": "person"
+      "type": "person",
+      "forms": {
+        "ta": "ரமேஷ்",
+        "bn": "রমেশ",
+        "ur": "رمیش",
+        "ml": "രമേഷ്",
+        "te": "రమేష్",
+        "kn": "ರಮೇಶ್",
+        "gu": "રમેશ",
+        "pa": "ਰਮੇਸ਼"
+      }
     },
     "ram": {
       "roman": "raama",
       "latin": "Ram",
-      "type": "person"
+      "type": "person",
+      "forms": {
+        "ta": "ராம்",
+        "bn": "রাম",
+        "ur": "رام"
+      }
     },
     "shyam": {
       "roman": "shyaama",
       "latin": "Shyam",
-      "type": "person"
+      "type": "person",
+      "forms": {
+        "ta": "ஷ்யாம்",
+        "bn": "শ্যাম",
+        "ur": "شیام"
+      }
     },
     "mohan": {
       "roman": "mohana",
       "latin": "Mohan",
-      "type": "person"
+      "type": "person",
+      "forms": {
+        "ta": "மோகன்",
+        "bn": "মোহন",
+        "ur": "موہن"
+      }
     },
     "sohan": {
       "roman": "sohana",
       "latin": "Sohan",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "suresh": {
       "roman": "suresh",
       "latin": "Suresh",
-      "type": "person"
+      "type": "person",
+      "forms": {
+        "ta": "சுரேஷ்",
+        "bn": "সুরেশ",
+        "ur": "سریش"
+      }
     },
     "rajesh": {
       "roman": "raajesh",
       "latin": "Rajesh",
-      "type": "person"
+      "type": "person",
+      "forms": {
+        "ta": "ராஜேஷ்",
+        "bn": "রাজেশ",
+        "ur": "راجیش"
+      }
     },
     "mukesh": {
       "roman": "mukesh",
       "latin": "Mukesh",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "dinesh": {
       "roman": "dinesh",
       "latin": "Dinesh",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "mahesh": {
       "roman": "mahesh",
       "latin": "Mahesh",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "naresh": {
       "roman": "naresh",
       "latin": "Naresh",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "ganesh": {
       "roman": "gaNesha",
       "latin": "Ganesh",
-      "type": "person"
+      "type": "person",
+      "forms": {
+        "ta": "கணேஷ்",
+        "bn": "গণেশ",
+        "ur": "گنیش"
+      }
     },
     "amit": {
       "roman": "amita",
       "latin": "Amit",
-      "type": "person"
+      "type": "person",
+      "forms": {
+        "ta": "அமித்",
+        "bn": "অমিত",
+        "ur": "امیت",
+        "ml": "അമിത്",
+        "te": "అమిత్",
+        "kn": "ಅಮಿತ್",
+        "gu": "અમિત",
+        "pa": "ਅਮਿਤ"
+      }
     },
     "sumit": {
       "roman": "sumita",
       "latin": "Sumit",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "anil": {
       "roman": "anila",
       "latin": "Anil",
-      "type": "person"
+      "type": "person",
+      "forms": {
+        "ta": "அனில்",
+        "bn": "অনিল",
+        "ur": "انیل"
+      }
     },
     "sunil": {
       "roman": "sunila",
       "latin": "Sunil",
-      "type": "person"
+      "type": "person",
+      "forms": {
+        "ta": "சுனில்",
+        "bn": "সুনিল",
+        "ur": "سنیل"
+      }
     },
     "rajiv": {
       "roman": "raajiiva",
       "latin": "Rajiv",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "sanjay": {
       "roman": "sanjaya",
       "latin": "Sanjay",
-      "type": "person"
+      "type": "person",
+      "forms": {
+        "ta": "சஞ்சய்",
+        "bn": "সঞ্জয়",
+        "ur": "سنجے",
+        "ml": "സഞ്ജയ്",
+        "te": "సంజయ్",
+        "kn": "ಸಂಜಯ್",
+        "gu": "સંજય",
+        "pa": "ਸੰਜੇ"
+      }
     },
     "vijay": {
       "roman": "vijaya",
       "latin": "Vijay",
-      "type": "person"
+      "type": "person",
+      "forms": {
+        "ta": "விஜய்",
+        "bn": "বিজয়",
+        "ur": "وجے"
+      }
     },
     "ajay": {
       "roman": "ajaya",
       "latin": "Ajay",
-      "type": "person"
+      "type": "person",
+      "forms": {
+        "ta": "அஜய்",
+        "bn": "অজয়",
+        "ur": "اجے"
+      }
     },
     "arjun": {
       "roman": "arjuna",
       "latin": "Arjun",
-      "type": "person"
+      "type": "person",
+      "forms": {
+        "ta": "அர்ஜுன்",
+        "bn": "অর্জুন",
+        "ur": "ارجن"
+      }
     },
     "karan": {
       "roman": "karaNa",
       "latin": "Karan",
-      "type": "person"
+      "type": "person",
+      "forms": {
+        "ta": "கரண்",
+        "bn": "করণ",
+        "ur": "کرن"
+      }
     },
     "arun": {
       "roman": "aruNa",
       "latin": "Arun",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "varun": {
       "roman": "varuNa",
       "latin": "Varun",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "tarun": {
       "roman": "taruNa",
       "latin": "Tarun",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "nikhil": {
       "roman": "nikhila",
       "latin": "Nikhil",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "rohit": {
       "roman": "rohita",
       "latin": "Rohit",
-      "type": "person"
+      "type": "person",
+      "forms": {
+        "ta": "ரோஹித்",
+        "bn": "রোহিত",
+        "ur": "روہت"
+      }
     },
     "rakesh": {
       "roman": "raakesh",
       "latin": "Rakesh",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "ashok": {
       "roman": "ashoka",
       "latin": "Ashok",
-      "type": "person"
+      "type": "person",
+      "forms": {
+        "ta": "அசோக்",
+        "bn": "অশোক",
+        "ur": "اشوک"
+      }
     },
     "anand": {
       "roman": "aananda",
       "latin": "Anand",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "prakash": {
       "roman": "prakaasha",
       "latin": "Prakash",
-      "type": "person"
+      "type": "person",
+      "forms": {
+        "ta": "பிரகாஷ்",
+        "bn": "প্রকাশ",
+        "ur": "پرکاش"
+      }
     },
     "deepak": {
       "roman": "diipaka",
       "latin": "Deepak",
-      "type": "person"
+      "type": "person",
+      "forms": {
+        "ta": "தீபக்",
+        "bn": "দীপক",
+        "ur": "دیپک"
+      }
     },
     "vinod": {
       "roman": "vinoda",
       "latin": "Vinod",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "manoj": {
       "roman": "manoja",
       "latin": "Manoj",
-      "type": "person"
+      "type": "person",
+      "forms": {
+        "ta": "மனோஜ்",
+        "bn": "মনোজ",
+        "ur": "منوج"
+      }
     },
     "sanjeev": {
       "roman": "sanjiiva",
       "latin": "Sanjeev",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "pankaj": {
       "roman": "pankaja",
       "latin": "Pankaj",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "pradeep": {
       "roman": "pradiipa",
       "latin": "Pradeep",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "naveen": {
       "roman": "naviina",
       "latin": "Naveen",
-      "type": "person"
+      "type": "person",
+      "forms": {
+        "ta": "நவீன்",
+        "bn": "নবীন",
+        "ur": "نوین"
+      }
     },
     "kiran": {
       "roman": "kiraNa",
       "latin": "Kiran",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "vikram": {
-      "roman": "vikraama",
+      "roman": "vikrama",
       "latin": "Vikram",
-      "type": "person"
+      "type": "person",
+      "forms": {
+        "ta": "விக்ரம்",
+        "bn": "বিক্রম",
+        "ur": "وکرم",
+        "ml": "വിക്രം",
+        "te": "విక్రమ్",
+        "kn": "ವಿಕ್ರಮ್",
+        "gu": "વિક્રમ",
+        "pa": "ਵਿਕਰਮ"
+      }
     },
     "ravi": {
       "roman": "ravi",
       "latin": "Ravi",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "shankar": {
-      "roman": "shankara",
+      "roman": "shaNkara",
       "latin": "Shankar",
-      "type": "person"
+      "type": "person",
+      "forms": {
+        "ta": "சங்கர்",
+        "bn": "শঙ্কর",
+        "ur": "شنکر"
+      }
     },
     "krishna": {
-      "roman": "kRuSNa",
+      "roman": "kRSNa",
       "latin": "Krishna",
-      "type": "person"
+      "type": "person",
+      "forms": {
+        "ta": "கிருஷ்ணா",
+        "bn": "কৃষ্ণ",
+        "ur": "کرشن",
+        "ml": "കൃഷ്ണ",
+        "te": "కృష్ణ",
+        "kn": "ಕೃಷ್ಣ",
+        "gu": "કૃષ્ણ",
+        "pa": "ਕ੍ਰਿਸ਼ਨ",
+        "hi": "कृष्ण",
+        "mr": "कृष्ण",
+        "ne": "कृष्ण",
+        "or": "କୃଷ୍ଣ",
+        "as": "কৃষ্ণ",
+        "sa": "कृष्णः",
+        "mai": "कृष्ण",
+        "kok": "कृष्ण"
+      }
     },
     "gopal": {
       "roman": "gopaala",
       "latin": "Gopal",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "govind": {
       "roman": "govinda",
       "latin": "Govind",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "hari": {
       "roman": "hari",
       "latin": "Hari",
-      "type": "person"
+      "type": "person",
+      "forms": {
+        "ta": "ஹரி",
+        "bn": "হরি",
+        "ur": "ہری"
+      }
     },
     "priya": {
       "roman": "priyaa",
       "latin": "Priya",
-      "type": "person"
+      "type": "person",
+      "forms": {
+        "ta": "பிரியா",
+        "bn": "প্রিয়া",
+        "ur": "پریا",
+        "ml": "പ്രിയ",
+        "te": "ప్రియ",
+        "kn": "ಪ್ರಿಯಾ",
+        "gu": "પ્રિયા",
+        "pa": "ਪ੍ਰਿਯਾ"
+      }
     },
     "sita": {
       "roman": "siitaa",
       "latin": "Sita",
-      "type": "person"
+      "type": "person",
+      "forms": {
+        "ta": "சீதா",
+        "bn": "সীতা",
+        "ur": "سیتا",
+        "ml": "സീത",
+        "te": "సీత",
+        "kn": "ಸೀತಾ",
+        "gu": "સીતા",
+        "pa": "ਸੀਤਾ"
+      }
     },
     "geeta": {
       "roman": "giitaa",
       "latin": "Geeta",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "gita": {
       "roman": "giitaa",
       "latin": "Gita",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "sunita": {
       "roman": "suniitaa",
       "latin": "Sunita",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "kavita": {
       "roman": "kavitaa",
       "latin": "Kavita",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "anita": {
-      "roman": "anitaa",
+      "roman": "aniitaa",
       "latin": "Anita",
-      "type": "person"
+      "type": "person",
+      "forms": {
+        "ta": "அனிதா",
+        "bn": "অনিতা",
+        "ur": "انیتا",
+        "ml": "അനിത",
+        "te": "అనిత",
+        "kn": "ಅನಿತಾ",
+        "gu": "અનિતા",
+        "pa": "ਅਨੀਤਾ"
+      }
     },
     "meena": {
       "roman": "miinaa",
       "latin": "Meena",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "rekha": {
       "roman": "rekhaa",
       "latin": "Rekha",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "pooja": {
       "roman": "puujaa",
       "latin": "Pooja",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "neha": {
       "roman": "nehaa",
       "latin": "Neha",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "nisha": {
       "roman": "nishaa",
       "latin": "Nisha",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "rita": {
       "roman": "riitaa",
       "latin": "Rita",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "lakshmi": {
-      "roman": "lakSmii",
+      "roman": "lakShmii",
       "latin": "Lakshmi",
-      "type": "person"
+      "type": "person",
+      "forms": {
+        "ta": "லட்சுமி",
+        "bn": "লক্ষ্মী",
+        "ur": "لکشمی"
+      }
     },
     "saraswati": {
       "roman": "sarasvatii",
       "latin": "Saraswati",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "parvati": {
       "roman": "paarvatii",
       "latin": "Parvati",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "radha": {
       "roman": "raadhaa",
       "latin": "Radha",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "asha": {
       "roman": "aashaa",
       "latin": "Asha",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "usha": {
       "roman": "uSaa",
       "latin": "Usha",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "manisha": {
       "roman": "manishaa",
       "latin": "Manisha",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "shweta": {
       "roman": "shvetaa",
       "latin": "Shweta",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "sneha": {
       "roman": "snehaa",
       "latin": "Sneha",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "divya": {
       "roman": "divyaa",
       "latin": "Divya",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "aarti": {
       "roman": "aartii",
       "latin": "Aarti",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "savita": {
       "roman": "savitaa",
       "latin": "Savita",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "kamla": {
       "roman": "kamalaa",
       "latin": "Kamla",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "shanti": {
       "roman": "shaanti",
       "latin": "Shanti",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "maya": {
       "roman": "maayaa",
       "latin": "Maya",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "rani": {
       "roman": "raanii",
       "latin": "Rani",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "kumar": {
       "roman": "kumaara",
       "latin": "Kumar",
-      "type": "person"
+      "type": "person",
+      "forms": {
+        "ta": "குமார்",
+        "bn": "কুমার",
+        "ur": "کمار",
+        "ml": "കുമാർ",
+        "te": "కుమార్",
+        "kn": "ಕುಮಾರ್",
+        "gu": "કુમાર",
+        "pa": "ਕੁਮਾਰ"
+      }
     },
     "sharma": {
       "roman": "sharmaa",
       "latin": "Sharma",
-      "type": "person"
+      "type": "person",
+      "forms": {
+        "ta": "சர்மா",
+        "bn": "শর্মা",
+        "ur": "شرما",
+        "ml": "ശർമ്മ",
+        "te": "శర్మ",
+        "kn": "ಶರ್ಮ",
+        "gu": "શર્મા",
+        "pa": "ਸ਼ਰਮਾ"
+      }
     },
     "verma": {
       "roman": "varmaa",
       "latin": "Verma",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "gupta": {
       "roman": "guptaa",
       "latin": "Gupta",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "singh": {
       "roman": "singha",
       "latin": "Singh",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "yadav": {
       "roman": "yaadava",
       "latin": "Yadav",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "mishra": {
       "roman": "mishraa",
       "latin": "Mishra",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "tiwari": {
       "roman": "tivaarii",
       "latin": "Tiwari",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "pandey": {
       "roman": "paaNDeya",
       "latin": "Pandey",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "chauhan": {
       "roman": "chauhaana",
       "latin": "Chauhan",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "patel": {
       "roman": "paTela",
       "latin": "Patel",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "das": {
       "roman": "daasa",
       "latin": "Das",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "roy": {
       "roman": "raaya",
       "latin": "Roy",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "bose": {
       "roman": "basu",
       "latin": "Bose",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "ghosh": {
       "roman": "ghoSa",
       "latin": "Ghosh",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "sen": {
       "roman": "sena",
       "latin": "Sen",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "khan": {
       "roman": "khaana",
       "latin": "Khan",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "ahmed": {
       "roman": "ahameda",
       "latin": "Ahmed",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "ali": {
       "roman": "ali",
       "latin": "Ali",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "gurpreet": {
       "roman": "gurpriita",
       "latin": "Gurpreet",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "harpreet": {
       "roman": "harpriita",
       "latin": "Harpreet",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "manpreet": {
       "roman": "manpriita",
       "latin": "Manpreet",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "jaspreet": {
       "roman": "jaspriita",
       "latin": "Jaspreet",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "amandeep": {
       "roman": "amandiipa",
       "latin": "Amandeep",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "simran": {
       "roman": "simarana",
       "latin": "Simran",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "harjit": {
       "roman": "harjiita",
       "latin": "Harjit",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "baljit": {
       "roman": "baljiita",
       "latin": "Baljit",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "kuldeep": {
       "roman": "kuldiipa",
       "latin": "Kuldeep",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "aarav": {
       "roman": "aarava",
       "latin": "Aarav",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "vivaan": {
       "roman": "vivaana",
       "latin": "Vivaan",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "aditya": {
       "roman": "aaditya",
       "latin": "Aditya",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "vihaan": {
       "roman": "vihaana",
       "latin": "Vihaan",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "reyansh": {
       "roman": "reyaansha",
       "latin": "Reyansh",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "karthik": {
-      "roman": "kaarthika",
+      "roman": "kaartika",
       "latin": "Karthik",
-      "type": "person"
+      "type": "person",
+      "forms": {
+        "ta": "கார்த்திக்",
+        "bn": "কার্তিক",
+        "ur": "کارتک"
+      }
     },
     "ishaan": {
       "roman": "ishaan",
       "latin": "Ishaan",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "advik": {
       "roman": "advika",
       "latin": "Advik",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "rudra": {
       "roman": "rudra",
       "latin": "Rudra",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "kabir": {
       "roman": "kabiira",
       "latin": "Kabir",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "aryan": {
       "roman": "aaryan",
       "latin": "Aryan",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "dhruv": {
       "roman": "dhruva",
       "latin": "Dhruv",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "krish": {
       "roman": "kRS",
       "latin": "Krish",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "rishabh": {
       "roman": "riSabha",
       "latin": "Rishabh",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "samar": {
       "roman": "samara",
       "latin": "Samar",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "yash": {
       "roman": "yasha",
       "latin": "Yash",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "siddharth": {
       "roman": "siddhaartha",
       "latin": "Siddharth",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "abhishek": {
       "roman": "abhiSeka",
       "latin": "Abhishek",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "manish": {
       "roman": "manisha",
       "latin": "Manish",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "rajat": {
       "roman": "raajata",
       "latin": "Rajat",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "gaurav": {
       "roman": "gaurava",
       "latin": "Gaurav",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "saurabh": {
       "roman": "saurabha",
       "latin": "Saurabh",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "vishal": {
       "roman": "vishaala",
       "latin": "Vishal",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "ashish": {
       "roman": "aashiSa",
       "latin": "Ashish",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "pranav": {
       "roman": "praNava",
       "latin": "Pranav",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "shubham": {
       "roman": "shubhama",
       "latin": "Shubham",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "mohit": {
       "roman": "mohita",
       "latin": "Mohit",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "rohan": {
       "roman": "rohana",
       "latin": "Rohan",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "harsh": {
       "roman": "harSa",
       "latin": "Harsh",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "sameer": {
       "roman": "samiira",
       "latin": "Sameer",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "aadhya": {
       "roman": "aadhyaa",
       "latin": "Aadhya",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "ananya": {
       "roman": "ananyaa",
       "latin": "Ananya",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "diya": {
       "roman": "diyaa",
       "latin": "Diya",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "ishita": {
       "roman": "iSitaa",
       "latin": "Ishita",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "kritika": {
       "roman": "kritikaa",
       "latin": "Kritika",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "meera": {
       "roman": "miiraa",
       "latin": "Meera",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "nandini": {
       "roman": "nandinii",
       "latin": "Nandini",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "pari": {
       "roman": "parii",
       "latin": "Pari",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "riya": {
       "roman": "riyaa",
       "latin": "Riya",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "saanvi": {
       "roman": "saanvii",
       "latin": "Saanvi",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "tanvi": {
       "roman": "tanvii",
       "latin": "Tanvi",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "trisha": {
       "roman": "trishaa",
       "latin": "Trisha",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "vanya": {
       "roman": "vanyaa",
       "latin": "Vanya",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "zara": {
       "roman": "zaaraa",
       "latin": "Zara",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "aisha": {
       "roman": "aaishaa",
       "latin": "Aisha",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "fatima": {
       "roman": "faatimaa",
       "latin": "Fatima",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "kavya": {
       "roman": "kaavyaa",
       "latin": "Kavya",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "madhu": {
       "roman": "madhu",
       "latin": "Madhu",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "nalini": {
       "roman": "nalinii",
       "latin": "Nalini",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "pallavi": {
       "roman": "pallavii",
       "latin": "Pallavi",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "poonam": {
       "roman": "puunama",
       "latin": "Poonam",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "preeti": {
       "roman": "priiti",
       "latin": "Preeti",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "rupa": {
       "roman": "ruupaa",
       "latin": "Rupa",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "sandhya": {
       "roman": "sandhyaa",
       "latin": "Sandhya",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "seema": {
       "roman": "siimaa",
       "latin": "Seema",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "shalini": {
       "roman": "shalinii",
       "latin": "Shalini",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "shreya": {
       "roman": "shreyaa",
       "latin": "Shreya",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "sonal": {
       "roman": "sonala",
       "latin": "Sonal",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "sunaina": {
       "roman": "sunainaa",
       "latin": "Sunaina",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "swati": {
       "roman": "svaati",
       "latin": "Swati",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "uma": {
       "roman": "umaa",
       "latin": "Uma",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "vidya": {
       "roman": "vidyaa",
       "latin": "Vidya",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "yamini": {
       "roman": "yaminii",
       "latin": "Yamini",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "anjali": {
       "roman": "anjali",
       "latin": "Anjali",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "bhavna": {
       "roman": "bhaavanaa",
       "latin": "Bhavna",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "agarwal": {
       "roman": "agaravaala",
       "latin": "Agarwal",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "bhatt": {
       "roman": "bhaTTa",
       "latin": "Bhatt",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "chandra": {
       "roman": "chandra",
       "latin": "Chandra",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "chopra": {
       "roman": "chopraa",
       "latin": "Chopra",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "deshmukh": {
       "roman": "deshamukha",
       "latin": "Deshmukh",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "dubey": {
       "roman": "dubeya",
       "latin": "Dubey",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "gandhi": {
       "roman": "gaandhii",
       "latin": "Gandhi",
-      "type": "person"
+      "type": "person",
+      "forms": {
+        "ta": "காந்தி",
+        "bn": "গান্ধী",
+        "ur": "گاندھی",
+        "ml": "ഗാന്ധി",
+        "te": "గాంధీ",
+        "kn": "ಗಾಂಧಿ",
+        "gu": "ગાંધી",
+        "pa": "ਗਾਂਧੀ"
+      }
     },
     "garg": {
       "roman": "garga",
       "latin": "Garg",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "goyal": {
       "roman": "goyala",
       "latin": "Goyal",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "iyer": {
       "roman": "aiyar",
       "latin": "Iyer",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "jain": {
       "roman": "jaina",
       "latin": "Jain",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "joshi": {
       "roman": "joshii",
       "latin": "Joshi",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "kapoor": {
       "roman": "kapuura",
       "latin": "Kapoor",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "khanna": {
       "roman": "khannaa",
       "latin": "Khanna",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "kulkarni": {
       "roman": "kulakarNii",
       "latin": "Kulkarni",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "lal": {
       "roman": "laala",
       "latin": "Lal",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "malhotra": {
       "roman": "malhotraa",
       "latin": "Malhotra",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "mehta": {
       "roman": "mehataa",
       "latin": "Mehta",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "nair": {
       "roman": "naayara",
       "latin": "Nair",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "naidu": {
       "roman": "naayuDu",
       "latin": "Naidu",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "narayan": {
       "roman": "naaraayaNa",
       "latin": "Narayan",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "pandit": {
       "roman": "paNDita",
       "latin": "Pandit",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "pillai": {
       "roman": "pillaai",
       "latin": "Pillai",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "rao": {
       "roman": "raavu",
       "latin": "Rao",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "rathore": {
       "roman": "rathaura",
       "latin": "Rathore",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "reddy": {
       "roman": "reDDii",
       "latin": "Reddy",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "saini": {
       "roman": "sainii",
       "latin": "Saini",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "saxena": {
       "roman": "saxenaa",
       "latin": "Saxena",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "sethi": {
       "roman": "sethii",
       "latin": "Sethi",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "shah": {
       "roman": "shaaha",
       "latin": "Shah",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "shetty": {
       "roman": "sheTTii",
       "latin": "Shetty",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "srivastava": {
       "roman": "shriivastaava",
       "latin": "Srivastava",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "thakur": {
       "roman": "Thaakura",
       "latin": "Thakur",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "tripathi": {
       "roman": "tripaaThii",
       "latin": "Tripathi",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "upadhyay": {
       "roman": "upaadhyaaya",
       "latin": "Upadhyay",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "varma": {
       "roman": "varmaa",
       "latin": "Varma",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "venkatesh": {
       "roman": "venkaTesha",
       "latin": "Venkatesh",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "vyas": {
       "roman": "vyaasa",
       "latin": "Vyas",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "wagh": {
       "roman": "vaagha",
       "latin": "Wagh",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "zaidi": {
       "roman": "zaidii",
       "latin": "Zaidi",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "singhania": {
       "roman": "siMdhaaniyaa",
       "latin": "Singhania",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "birla": {
       "roman": "biralaa",
       "latin": "Birla",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "tata": {
       "roman": "taaTaa",
       "latin": "Tata",
-      "type": "person"
+      "type": "person",
+      "forms": {}
     },
     "ambani": {
       "roman": "ambaani",
       "latin": "Ambani",
-      "type": "person"
+      "type": "person",
+      "forms": {}
+    },
+    "nehru": {
+      "roman": "neharuu",
+      "latin": "Nehru",
+      "type": "person",
+      "forms": {
+        "hi": "नेहरू",
+        "ta": "நேரு",
+        "bn": "নেহরু",
+        "ur": "نہرو",
+        "ml": "നെഹ്‌റു",
+        "te": "నెహ్రూ",
+        "kn": "ನೆಹರು",
+        "gu": "નેહરુ",
+        "pa": "ਨਹਿਰੂ"
+      }
     }
   },
   "places": {
@@ -2242,6 +2680,178 @@ export const NAMES = {
       "latin": "Nigeria",
       "type": "place",
       "forms": {}
+    },
+    "london": {
+      "roman": "landana",
+      "latin": "London",
+      "type": "place",
+      "forms": {
+        "hi": "लंदन",
+        "mr": "लंडन",
+        "bn": "লন্ডন",
+        "gu": "લંડન",
+        "pa": "ਲੰਡਨ",
+        "or": "ଲଣ୍ଡନ",
+        "as": "লণ্ডন",
+        "ne": "लन्डन",
+        "ur": "لندن",
+        "ta": "லண்டன்",
+        "te": "లండన్",
+        "kn": "ಲಂಡನ್",
+        "ml": "ലണ്ടൻ",
+        "es": "Londres",
+        "fr": "Londres",
+        "de": "London",
+        "it": "Londra",
+        "pt": "Londres",
+        "ru": "Лондон",
+        "ar": "لندن",
+        "zh": "伦敦",
+        "ja": "ロンドン",
+        "ko": "런던",
+        "id": "London",
+        "tr": "Londra"
+      }
+    },
+    "paris": {
+      "roman": "paariisa",
+      "latin": "Paris",
+      "type": "place",
+      "forms": {
+        "hi": "पेरिस",
+        "bn": "প্যারিস",
+        "ta": "பாரிஸ்",
+        "te": "పారిస్",
+        "kn": "ಪ್ಯಾರಿಸ್",
+        "ml": "പാരീസ്",
+        "gu": "પેરિસ",
+        "pa": "ਪੈਰਿਸ",
+        "ur": "پیرس",
+        "es": "París",
+        "fr": "Paris",
+        "de": "Paris",
+        "it": "Parigi",
+        "pt": "Paris",
+        "ru": "Париж",
+        "ar": "باريس",
+        "zh": "巴黎",
+        "ja": "パリ",
+        "ko": "파리",
+        "id": "Paris",
+        "tr": "Paris"
+      }
+    },
+    "dubai": {
+      "roman": "dubai",
+      "latin": "Dubai",
+      "type": "place",
+      "forms": {
+        "hi": "दुबई",
+        "bn": "দুবাই",
+        "ta": "துபாய்",
+        "te": "దుబాయ్",
+        "kn": "ದುಬೈ",
+        "ml": "ദുബായ്",
+        "gu": "દુબઈ",
+        "pa": "ਦੁਬਈ",
+        "ur": "دبئی",
+        "ar": "دبي",
+        "ru": "Дубай",
+        "zh": "迪拜",
+        "ja": "ドバイ",
+        "ko": "두바이",
+        "es": "Dubái",
+        "fr": "Dubaï",
+        "de": "Dubai",
+        "it": "Dubai",
+        "pt": "Dubai",
+        "id": "Dubai",
+        "tr": "Dubai"
+      }
+    },
+    "tokyo": {
+      "roman": "tokiyo",
+      "latin": "Tokyo",
+      "type": "place",
+      "forms": {
+        "hi": "टोक्यो",
+        "bn": "টোকিও",
+        "ta": "டோக்கியோ",
+        "te": "టోక్యో",
+        "kn": "ಟೋಕಿಯೋ",
+        "ml": "ടോക്കിയോ",
+        "gu": "ટોક્યો",
+        "pa": "ਟੋਕੀਓ",
+        "ur": "ٹوکیو",
+        "ar": "طوكيو",
+        "ru": "Токио",
+        "zh": "东京",
+        "ja": "東京",
+        "ko": "도쿄",
+        "es": "Tokio",
+        "fr": "Tokyo",
+        "de": "Tokio",
+        "it": "Tokyo",
+        "pt": "Tóquio",
+        "id": "Tokyo",
+        "tr": "Tokyo"
+      }
+    },
+    "moscow": {
+      "roman": "mosko",
+      "latin": "Moscow",
+      "type": "place",
+      "forms": {
+        "hi": "मॉस्को",
+        "bn": "মস্কো",
+        "ta": "மாஸ்கோ",
+        "te": "మాస్కో",
+        "kn": "ಮಾಸ್ಕೋ",
+        "ml": "മോസ്കോ",
+        "gu": "મોસ્કો",
+        "pa": "ਮਾਸਕੋ",
+        "ur": "ماسکو",
+        "ar": "موسكو",
+        "ru": "Москва",
+        "zh": "莫斯科",
+        "ja": "モスクワ",
+        "ko": "모스크바",
+        "es": "Moscú",
+        "fr": "Moscou",
+        "de": "Moskau",
+        "it": "Mosca",
+        "pt": "Moscou",
+        "id": "Moskwa",
+        "tr": "Moskova"
+      }
+    },
+    "newyork": {
+      "roman": "niyuuyorka",
+      "latin": "Newyork",
+      "type": "place",
+      "forms": {
+        "hi": "न्यूयॉर्क",
+        "bn": "নিউ ইয়র্ক",
+        "ta": "நியூயார்க்",
+        "te": "న్యూయార్క్",
+        "kn": "ನ್ಯೂಯಾರ್ಕ್",
+        "ml": "ന്യൂയോർക്ക്",
+        "gu": "ન્યુયોર્ક",
+        "pa": "ਨਿਊਯਾਰਕ",
+        "ur": "نیویارک",
+        "ar": "نيويورك",
+        "ru": "Нью-Йорк",
+        "zh": "纽约",
+        "ja": "ニューヨーク",
+        "ko": "뉴욕",
+        "es": "Nueva York",
+        "fr": "New York",
+        "de": "New York",
+        "it": "New York",
+        "pt": "Nova York",
+        "id": "New York",
+        "tr": "New York"
+      }
     }
   }
 };

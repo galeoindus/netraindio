@@ -548,6 +548,22 @@ kbd {
 .detect-notice.is-warning { border-left-color: var(--warn); }
 .detect-notice.is-clear { border-left-color: var(--ok); }
 
+/* Detection you can act on: the alternative is one click away, not advice. */
+.detect-adopt {
+  align-self: flex-start;
+  margin-top: 4px;
+  font-family: var(--mono);
+  font-size: 11px;
+  padding: 5px 11px;
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 120ms ease, color 120ms ease;
+}
+.detect-adopt:hover { border-color: var(--accent); color: var(--accent); }
+
 :where(button, a, input, select, textarea, [tabindex]):focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;

@@ -31,7 +31,7 @@
   "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
   "stats": {
     "lexicon": 307,
-    "phrases": 8,
+    "phrases": 14,
     "numbers": 11,
     "signals": 8
   },
@@ -481,7 +481,7 @@
     },
     "content": {
       "lexiconEntries": 307,
-      "phraseEntries": 8,
+      "phraseEntries": 14,
       "numberEntries": 11,
       "vocabularyStatus": "first-party-project-vocabulary",
       "dataCompleteness": "partial-or-core-see-pack-status",
@@ -820,7 +820,13 @@
     "what is your name": "अहाँक नाम की अछि",
     "i love you": "हम अहाँ सँ प्रेम करै छी",
     "i do not know": "हमरा नहि बुझाइ",
-    "welcome": "स्वागत"
+    "welcome": "स्वागत",
+    "stand": "ठाढ़ रहब",
+    "close": "बन्द करब",
+    "remember": "याद करब",
+    "help": "मदति करब",
+    "wait": "इंतजार करब",
+    "carry": "ले जाब"
   },
   "numbers": {
     "0": "शून्य",

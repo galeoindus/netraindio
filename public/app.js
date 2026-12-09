@@ -24,6 +24,7 @@ const state = {
   translationRequest: 0,
   askRequest: 0,
   detectRequest: 0,
+  detectTimer: null,
   agentRequest: 0,
   packManifest: new Map(),
 };
@@ -193,6 +194,7 @@ function renderDetection(detection) {
     return;
   }
 
+  notice.hidden = false;
   const percent = Math.round((detection.confidence ?? 0) * 100);
   const heading = detection.needsConfirmation
     ? `Language check needed · ${percent}% confidence`
@@ -204,9 +206,48 @@ function renderDetection(detection) {
   if (detection.needsConfirmation) {
     const alternatives = (detection.alternatives ?? []).slice(0, 3)
       .map((item) => item.name).filter((name) => name && name !== detection.name);
-    detail = `The script can belong to more than one language. Best match: ${detection.name}. ${alternatives.length ? `Also possible: ${alternatives.join(', ')}. ` : ''}Choose the source language manually before relying on this translation.`;
+    detail = `The script can belong to more than one language. Best match: ${detection.name}. ${alternatives.length ? `Also possible: ${alternatives.join(', ')}. ` : ''}Pick one and the translation follows it.`;
   }
   notice.append(el('span', null, detail));
+
+  // Detection is only useful if it can be acted on: one click sets the source pack.
+  const chosen = $('source-lang').value;
+  if (detection.code && chosen !== detection.code) {
+    const adopt = el('button', 'detect-adopt', `Use ${detection.name}`);
+    adopt.type = 'button';
+    adopt.addEventListener('click', () => {
+      $('source-lang').value = detection.code;
+      state.source = detection.code;
+      $('source-note').textContent = detection.name;
+      translate();
+    });
+    notice.append(adopt);
+  }
+}
+
+/**
+ * The engine can find that the chosen source cannot read the text but another pack
+ * can. That is one click, not a lecture: show the alternative and let the reader
+ * take it.
+ */
+function renderSuggestion(result) {
+  const notice = $('detect-notice');
+  if (!result?.suggestion) return;
+  const { code, name } = result.suggestion;
+  notice.hidden = false;
+  notice.className = 'detect-notice is-warning';
+  notice.innerHTML = '';
+  notice.append(el('strong', null, `This text does not look like ${result.source?.name ?? 'the chosen source'}`));
+  notice.append(el('span', null, `${name} reads this text. Use it as the source?`));
+  const adopt = el('button', 'detect-adopt', `Read as ${name}`);
+  adopt.type = 'button';
+  adopt.addEventListener('click', () => {
+    $('source-lang').value = code;
+    state.source = code;
+    $('source-note').textContent = name;
+    translate();
+  });
+  notice.append(adopt);
 }
 
 function renderOutput(result) {
@@ -244,8 +285,22 @@ function renderOutput(result) {
 
 function renderMeter(result) {
   const meter = $('meter');
+  if (result?.ok && result.sameLanguage) {
+    meter.hidden = false;
+    $('meter-fill').style.width = '100%';
+    $('meter-text').textContent = 'same language · nothing to transfer';
+    meter.className = 'meter';
+    return;
+  }
   if (!result || !result.ok || !result.total) {
     meter.hidden = true;
+    return;
+  }
+  if (result.sameLanguage) {
+    meter.hidden = false;
+    $('meter-fill').style.width = '100%';
+    $('meter-text').textContent = 'same language · nothing to transfer';
+    meter.className = 'meter';
     return;
   }
   meter.hidden = false;
@@ -345,6 +400,7 @@ async function translate() {
     renderUnknowns(result);
     renderLedger(result);
     renderDetection(result.detection ?? null);
+    renderSuggestion(result);
     $('target-count').textContent = result.ok ? `${wordCount(result.output)} words out` : '';
 
     if (result.ok) {
@@ -659,6 +715,10 @@ async function boot() {
 
   $('source').addEventListener('input', () => {
     $('source-count').textContent = `${wordCount($('source').value)} words`;
+    if ($('source-lang').value === 'auto') {
+      clearTimeout(state.detectTimer);
+      state.detectTimer = setTimeout(detectOnly, 260);
+    }
   });
 
   $('source').addEventListener('keydown', (event) => {
@@ -678,7 +738,8 @@ async function boot() {
   $('source-lang').addEventListener('change', () => {
     state.source = $('source-lang').value;
     renderDetection(null);
-    $('source-note').textContent = state.source === 'auto' ? 'auto-detect' : langName(state.source);
+    // The select already names the language; repeating it beside itself is noise.
+    $('source-note').textContent = state.source === 'auto' ? 'auto-detect' : '';
     if ($('source').value.trim()) translate();
   });
 

@@ -21,8 +21,8 @@
  * reported per result instead of being hidden.
  */
 
-import { normalize, tokenizeForPack, lookupKey } from '../nlp/text.js';
-import { identify } from '../nlp/identify.js';
+import { normalize, tokenizeForPack, lookupKey, lookupKeyCased } from '../nlp/text.js';
+import { identify, readingScore } from '../nlp/identify.js';
 import { getPack, PACKS } from '../languages/registry.js';
 import { detectScript } from '../nlp/script.js';
 import { knownName, looksLikeName, romanOf, nameInScript } from '../nlp/names.js';
@@ -83,12 +83,15 @@ function packIndex(pack) {
   if (indexCache.has(pack.code)) return indexCache.get(pack.code);
 
   const bySurface = new Map(); // lowercased surface -> concept id
+  const bySurfaceCased = new Map(); // exact-case surface -> concept id (Latin packs)
   const byPhrase = new Map(); // lowercased surface -> english phrase key
   const byNumber = new Map(); // lowercased surface -> digit
 
   for (const [concept, surface] of Object.entries(pack.lexicon)) {
     const form = lookupKey(surface);
     if (!bySurface.has(form)) bySurface.set(form, concept);
+    const cased = lookupKeyCased(surface);
+    if (!bySurfaceCased.has(cased)) bySurfaceCased.set(cased, concept);
   }
   // English ships every inflection and synonym of a concept, so "went", "eyes"
   // and "huge" all reach the right entry without a stemmer guessing.
@@ -108,7 +111,7 @@ function packIndex(pack) {
   // The copula a pack writes is a word a speaker types: "है", "আছে", "ہے".
   const copula = pack.grammar?.copula ? lookupKey(pack.grammar.copula) : null;
 
-  const index = { bySurface, byPhrase, byNumber, copula };
+  const index = { bySurface, bySurfaceCased, byPhrase, byNumber, copula };
   indexCache.set(pack.code, index);
   return index;
 }
@@ -206,8 +209,10 @@ export function analyse(text, pack) {
       continue;
     }
 
-    if (index.bySurface.has(tokenKey)) {
-      const id = index.bySurface.get(tokenKey);
+    // Exact case first: "Essen" is the German noun, "essen" the verb.
+    const casedHit = index.bySurfaceCased.get(lookupKeyCased(token.surface));
+    if (casedHit !== undefined || index.bySurface.has(tokenKey)) {
+      const id = casedHit !== undefined ? casedHit : index.bySurface.get(tokenKey);
       // "am / is / are" is the copula, not the verb "to be" — a target writes it
       // after the predicate, or not at all.
       if (id === 'be' && (COPULA_FORMS.has(token.lower) || pack.code === 'en')) {
@@ -297,6 +302,21 @@ export function analyse(text, pack) {
       continue;
     }
 
+    // A hyphenated word the packs do not hold as one entry is read part by part:
+    // "कौन-सा" is कौन + सा, and each half may be known on its own.
+    if (/[-\u2010\u2011]/.test(token.surface)) {
+      const parts = token.surface.split(/[-\u2010\u2011]/).filter(Boolean);
+      if (parts.length > 1) {
+        for (const part of parts) {
+          for (const unit of analyse(part, pack)) {
+            if (unit.kind !== 'punct') units.push(unit);
+          }
+        }
+        i += 1;
+        continue;
+      }
+    }
+
     units.push({ kind: 'unknown', surface: token.surface });
     i += 1;
   }
@@ -306,15 +326,20 @@ export function analyse(text, pack) {
 
 /** Concept id → surface in the target pack, or null. */
 function renderUnit(unit, target) {
-  if (unit.kind === 'phrase') return target.phrases[unit.en] ?? null;
-  if (unit.kind === 'concept') return target.lexicon[unit.id] ?? null;
+  // A concept and a phrase are the same thing at render time: one concept id, one
+  // form in the target. "please" is a single word in English and two in Urdu, so the
+  // lookup has to cross both tables in both directions.
+  if (unit.kind === 'phrase') return target.phrases[unit.en] ?? target.lexicon[unit.en] ?? null;
+  if (unit.kind === 'concept') return target.lexicon[unit.id] ?? target.phrases[unit.id] ?? null;
   if (unit.kind === 'number') return target.numbers[unit.digit] ?? null;
   return null;
 }
 
 /** A name keeps its sound: native form from the gazetteer, else a transliteration. */
 function renderName(unit, target) {
-  const entry = knownName(unit.surface);
+  // The gazetteer entry may be found from the surface (Tamil ராகுல்), or from the
+  // roman spelling the source script was read back into (Hindi राहुल → raahul).
+  const entry = knownName(unit.surface) ?? knownName(unit.roman);
   const native = entry?.forms?.[target.code];
   if (native) return { form: native, method: 'native' };
   if (target.script === 'Latn') {
@@ -478,11 +503,37 @@ export function translate(text, options = {}) {
     const guess = identify(input);
     detection = guess;
     source = getPack(guess.code) ?? getPack('en');
-    trace.push({
-      step: 'detect',
-      label: 'Identify the language',
-      detail: `${source.name}${guess.scriptName ? ` · ${guess.scriptName} script` : ''} · confidence ${Math.round(guess.confidence * 100)}% via ${guess.method}`,
-    });
+    // Detection is evidence, not a verdict: if the winning pack cannot read the
+    // text but a runner-up can, the runner-up is the source. Saying so in the trace
+    // keeps the decision inspectable instead of magic.
+    if (guess.needsConfirmation) {
+      const alternates = (guess.alternatives ?? [])
+        .filter((row) => row.code !== source.code)
+        .slice(0, 3)
+        .map((row) => getPack(row.code))
+        .filter(Boolean);
+      let best = { pack: source, score: readingScore(source, input) };
+      for (const pack of alternates) {
+        const score = readingScore(pack, input);
+        if (score > best.score + 0.15) best = { pack, score };
+      }
+      if (best.pack.code !== source.code) {
+        trace.push({
+          step: 'detect',
+          label: 'Identify the language',
+          detail: `${guess.name} was the best script match at ${Math.round(guess.confidence * 100)}%, but ${best.pack.name} reads more of this text — using ${best.pack.name}.`,
+        });
+        source = best.pack;
+        detection = { ...guess, code: source.code, name: source.name, native: source.native, method: 'detected-then-rechecked', overriddenFrom: guess.code };
+      }
+    }
+    if (!trace.some((row) => row.step === 'detect')) {
+      trace.push({
+        step: 'detect',
+        label: 'Identify the language',
+        detail: `${source.name}${guess.scriptName ? ` · ${guess.scriptName} script` : ''} · confidence ${Math.round(guess.confidence * 100)}% via ${guess.method}`,
+      });
+    }
   } else {
     source = getPack(from);
     if (!source) return { ok: false, error: `No language pack for "${from}".`, input, trace };
@@ -513,6 +564,23 @@ export function translate(text, options = {}) {
   // 2. Analyse
   const units = analyse(input, source);
   const content = units.filter((unit) => !['punct', 'filler', 'particle'].includes(unit.kind));
+
+  // A source the user picked by hand is respected, but never silently: if this pack
+  // recognises almost nothing and another pack recognises a lot, the result carries
+  // the alternative so the interface can offer it in one click.
+  let suggestion = null;
+  const known = content.filter((unit) => ['concept', 'phrase', 'name', 'number', 'copula'].includes(unit.kind)).length;
+  const knownRatio = content.length ? known / content.length : 0;
+  if (content.length && knownRatio < 0.25) {
+    const guess = identify(input);
+    const candidate = getPack(guess.code);
+    if (candidate && candidate.code !== source.code) {
+      const score = readingScore(candidate, input);
+      if (score > knownRatio + 0.2) {
+        suggestion = { code: candidate.code, name: candidate.name, native: candidate.native, confidence: guess.confidence, reads: Number(score.toFixed(2)) };
+      }
+    }
+  }
   const phraseHits = content.filter((unit) => unit.kind === 'phrase').length;
   const nameUnits = content.filter((unit) => unit.kind === 'name');
   trace.push({
@@ -650,6 +718,7 @@ export function translate(text, options = {}) {
     unknown,
     names,
     ...(detection ? { detection } : {}),
+    ...(suggestion ? { suggestion } : {}),
     trace,
     notes,
     ms: Date.now() - started,

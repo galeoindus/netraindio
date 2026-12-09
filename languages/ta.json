@@ -31,9 +31,9 @@
   "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
   "stats": {
     "lexicon": 307,
-    "phrases": 29,
+    "phrases": 30,
     "numbers": 29,
-    "signals": 10
+    "signals": 21
   },
   "signals": [
     "மற்றும்",
@@ -45,7 +45,18 @@
     "ஆனால்",
     "எங்கே",
     "ஏன்",
-    "இது"
+    "இது",
+    "வணக்கம்",
+    "நன்றி",
+    "காலை வணக்கம்",
+    "ஆம்",
+    "நான்",
+    "நீங்கள்",
+    "நாங்கள்",
+    "அவர்கள்",
+    "மிக",
+    "தண்ணீர்",
+    "வீடு"
   ],
   "pos": {
     "i": "pron",
@@ -459,7 +470,18 @@
         "ஆனால்",
         "எங்கே",
         "ஏன்",
-        "இது"
+        "இது",
+        "வணக்கம்",
+        "நன்றி",
+        "காலை வணக்கம்",
+        "ஆம்",
+        "நான்",
+        "நீங்கள்",
+        "நாங்கள்",
+        "அவர்கள்",
+        "மிக",
+        "தண்ணீர்",
+        "வீடு"
       ],
       "method": "script-plus-pack-vocabulary-and-signal-scoring",
       "needsManualConfirmationWhenAmbiguous": true
@@ -486,7 +508,7 @@
     },
     "content": {
       "lexiconEntries": 307,
-      "phraseEntries": 29,
+      "phraseEntries": 30,
       "numberEntries": 29,
       "vocabularyStatus": "first-party-project-vocabulary",
       "dataCompleteness": "partial-or-core-see-pack-status",
@@ -846,7 +868,8 @@
     "no problem": "பரவாயில்லை",
     "i need water": "எனக்கு தண்ணீர் வேண்டும்",
     "see you tomorrow": "நாளை சந்திப்போம்",
-    "what is this": "இது என்ன"
+    "what is this": "இது என்ன",
+    "remember": "நினைவில் வை"
   },
   "numbers": {
     "0": "பூஜ்யம்",

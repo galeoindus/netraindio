@@ -31,9 +31,9 @@
   "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
   "stats": {
     "lexicon": 307,
-    "phrases": 29,
+    "phrases": 33,
     "numbers": 29,
-    "signals": 10
+    "signals": 19
   },
   "signals": [
     "ಮತ್ತು",
@@ -45,7 +45,16 @@
     "ಎಲ್ಲಿ",
     "ಏಕೆ",
     "ಆದರೆ",
-    "ಇಂದ"
+    "ಇಂದ",
+    "ನಮಸ್ಕಾರ",
+    "ಧನ್ಯವಾದ",
+    "ಶುಭೋದಯ",
+    "ಹೌದು",
+    "ನಾನು",
+    "ನಾವು",
+    "ತುಂಬಾ",
+    "ನೀರು",
+    "ಮನೆ"
   ],
   "pos": {
     "i": "pron",
@@ -459,7 +468,16 @@
         "ಎಲ್ಲಿ",
         "ಏಕೆ",
         "ಆದರೆ",
-        "ಇಂದ"
+        "ಇಂದ",
+        "ನಮಸ್ಕಾರ",
+        "ಧನ್ಯವಾದ",
+        "ಶುಭೋದಯ",
+        "ಹೌದು",
+        "ನಾನು",
+        "ನಾವು",
+        "ತುಂಬಾ",
+        "ನೀರು",
+        "ಮನೆ"
       ],
       "method": "script-plus-pack-vocabulary-and-signal-scoring",
       "needsManualConfirmationWhenAmbiguous": true
@@ -486,7 +504,7 @@
     },
     "content": {
       "lexiconEntries": 307,
-      "phraseEntries": 29,
+      "phraseEntries": 33,
       "numberEntries": 29,
       "vocabularyStatus": "first-party-project-vocabulary",
       "dataCompleteness": "partial-or-core-see-pack-status",
@@ -846,7 +864,11 @@
     "no problem": "ಪರವಾಗಿಲ್ಲ",
     "i need water": "ನನಗೆ ನೀರು ಬೇಕು",
     "see you tomorrow": "ನಾಳೆ ಭೇಟಿಯಾಗೋಣ",
-    "what is this": "ಇದು ಏನು"
+    "what is this": "ಇದು ಏನು",
+    "cook": "ಅಡುಗೆ ಮಾಡು",
+    "understand": "ಅರ್ಥ ಮಾಡಿಕೊ",
+    "help": "ಸಹಾಯ ಮಾಡು",
+    "meet": "ಭೇಟಿ ಮಾಡು"
   },
   "numbers": {
     "0": "ಸೊನ್ನೆ",

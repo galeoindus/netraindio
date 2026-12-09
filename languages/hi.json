@@ -31,9 +31,9 @@
   "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
   "stats": {
     "lexicon": 307,
-    "phrases": 29,
+    "phrases": 36,
     "numbers": 29,
-    "signals": 11
+    "signals": 25
   },
   "signals": [
     "और",
@@ -46,7 +46,21 @@
     "से",
     "नहीं",
     "क्योंकि",
-    "लेकिन"
+    "लेकिन",
+    "नमस्ते",
+    "नमस्कार",
+    "धन्यवाद",
+    "शुभ प्रभात",
+    "हाँ",
+    "मैं",
+    "तुम",
+    "हम",
+    "वे",
+    "बहुत",
+    "पानी",
+    "घर",
+    "मेरा",
+    "आपका"
   ],
   "pos": {
     "i": "pron",
@@ -460,7 +474,21 @@
         "से",
         "नहीं",
         "क्योंकि",
-        "लेकिन"
+        "लेकिन",
+        "नमस्ते",
+        "नमस्कार",
+        "धन्यवाद",
+        "शुभ प्रभात",
+        "हाँ",
+        "मैं",
+        "तुम",
+        "हम",
+        "वे",
+        "बहुत",
+        "पानी",
+        "घर",
+        "मेरा",
+        "आपका"
       ],
       "method": "script-plus-pack-vocabulary-and-signal-scoring",
       "needsManualConfirmationWhenAmbiguous": true
@@ -487,7 +515,7 @@
     },
     "content": {
       "lexiconEntries": 307,
-      "phraseEntries": 29,
+      "phraseEntries": 36,
       "numberEntries": 29,
       "vocabularyStatus": "first-party-project-vocabulary",
       "dataCompleteness": "partial-or-core-see-pack-status",
@@ -847,7 +875,14 @@
     "no problem": "कोई बात नहीं",
     "i need water": "मुझे पानी चाहिए",
     "see you tomorrow": "कल मिलते हैं",
-    "what is this": "यह क्या है"
+    "what is this": "यह क्या है",
+    "stand": "खड़ा होना",
+    "close": "बंद करना",
+    "remember": "याद करना",
+    "help": "मदद करना",
+    "wait": "इंतज़ार करना",
+    "carry": "ले जाना",
+    "after": "बाद में"
   },
   "numbers": {
     "0": "शून्य",

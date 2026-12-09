@@ -31,9 +31,9 @@
   "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
   "stats": {
     "lexicon": 307,
-    "phrases": 29,
+    "phrases": 32,
     "numbers": 29,
-    "signals": 10
+    "signals": 20
   },
   "signals": [
     "കൂടാതെ",
@@ -45,7 +45,17 @@
     "എവിടെ",
     "എന്തുകൊണ്ട്",
     "പക്ഷേ",
-    "നിന്ന്"
+    "നിന്ന്",
+    "നമസ്കാരം",
+    "നന്ദി",
+    "സുപ്രഭാതം",
+    "അതെ",
+    "ഞാൻ",
+    "ഞങ്ങൾ",
+    "അവർ",
+    "വളരെ",
+    "വെള്ളം",
+    "വീട്"
   ],
   "pos": {
     "i": "pron",
@@ -459,7 +469,17 @@
         "എവിടെ",
         "എന്തുകൊണ്ട്",
         "പക്ഷേ",
-        "നിന്ന്"
+        "നിന്ന്",
+        "നമസ്കാരം",
+        "നന്ദി",
+        "സുപ്രഭാതം",
+        "അതെ",
+        "ഞാൻ",
+        "ഞങ്ങൾ",
+        "അവർ",
+        "വളരെ",
+        "വെള്ളം",
+        "വീട്"
       ],
       "method": "script-plus-pack-vocabulary-and-signal-scoring",
       "needsManualConfirmationWhenAmbiguous": true
@@ -486,7 +506,7 @@
     },
     "content": {
       "lexiconEntries": 307,
-      "phraseEntries": 29,
+      "phraseEntries": 32,
       "numberEntries": 29,
       "vocabularyStatus": "first-party-project-vocabulary",
       "dataCompleteness": "partial-or-core-see-pack-status",
@@ -846,7 +866,10 @@
     "no problem": "കുഴപ്പമില്ല",
     "i need water": "എനിക്ക് വെള്ളം വേണം",
     "see you tomorrow": "നാളെ കാണാം",
-    "what is this": "ഇത് എന്താണ്"
+    "what is this": "ഇത് എന്താണ്",
+    "cook": "പാചകം ചെയ്യുക",
+    "dance": "നൃത്തം ചെയ്യുക",
+    "light": "ഭാരം കുറഞ്ഞ"
   },
   "numbers": {
     "0": "പൂജ്യം",

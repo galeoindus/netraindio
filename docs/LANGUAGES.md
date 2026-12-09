@@ -40,7 +40,7 @@ One row per concept, with a form for every language that can vouch for one.
 
 A missing cell is a real gap. It is not filled by a neighbouring language, a transliteration or a guess — the engine reports it.
 
-The concept set is 307 entries, in two tiers: **core** (86 — the everyday words every core pack promises) and **extended** (221 — the vocabulary a pack grows into). A core pack must carry the core tier; the audit reports extended coverage per pack. `
+The concept set is 307 entries, in two tiers: **core** (86 — the everyday words every core pack promises) and **extended** (221 — the vocabulary a pack grows into). A core pack must carry the core tier; every populated pack, world languages included, now carries both. `
 
 The 86 core concepts:
 
@@ -125,18 +125,18 @@ never counted as translation vocabulary.
 | sa | Sanskrit | Devanagari | 307 | core |
 | mai | Maithili | Devanagari | 307 | partial |
 | kok | Konkani | Devanagari | 307 | partial |
-| es | Spanish | Latin | 86 | partial |
-| fr | French | Latin | 86 | partial |
-| de | German | Latin | 86 | partial |
-| it | Italian | Latin | 86 | partial |
-| pt | Portuguese | Latin | 86 | partial |
-| ru | Russian | Cyrillic | 86 | partial |
-| ar | Arabic | Arabic | 86 | partial |
-| zh | Chinese | Han | 86 | partial |
-| ja | Japanese | Japanese | 86 | partial |
-| ko | Korean | Hangul | 86 | partial |
-| id | Indonesian | Latin | 86 | partial |
-| tr | Turkish | Latin | 86 | partial |
+| es | Spanish | Latin | 307 | partial |
+| fr | French | Latin | 307 | partial |
+| de | German | Latin | 307 | partial |
+| it | Italian | Latin | 307 | partial |
+| pt | Portuguese | Latin | 307 | partial |
+| ru | Russian | Cyrillic | 307 | partial |
+| ar | Arabic | Arabic | 307 | partial |
+| zh | Chinese | Han | 307 | partial |
+| ja | Japanese | Japanese | 307 | partial |
+| ko | Korean | Hangul | 307 | partial |
+| id | Indonesian | Latin | 307 | partial |
+| tr | Turkish | Latin | 307 | partial |
 | doi | Dogri | Devanagari | 0 | template |
 | sd | Sindhi | Arabic | 0 | template |
 | ks | Kashmiri | Arabic | 0 | template |
@@ -150,7 +150,7 @@ Why `partial` and `template` exist at all: claiming a language you cannot speak 
 
 - **Dictionary forms only.** `मैं किताब पढ़ना` — the verb is not conjugated for person or tense. The case marker *is* applied now (`स्कूल को`), but agreement is not.
 - **One form per concept.** Hindi `वह` covers he, she and that; the reverse lookup returns one of them.
-- **307 concepts for core Indian-language packs and English; 86 seed concepts for the 12 world-language packs.** Maithili and Konkani also include 307 concepts but have reduced phrase/number data. Sentences outside a pack's vocabulary come back partly translated, with the rest reported.
+- **307 concepts for every populated pack, including the 12 world languages.** The world-language forms are first-party drafts written from standard everyday usage and marked `partial` until a native speaker reviews them; Maithili and Konkani carry the same 307 concepts with reduced phrase and number data. Sentences outside a pack's vocabulary come back partly translated, with the rest reported.
 - **Romanised input is not read as vocabulary.** `paani` is not `पानी`; send the script. Names are the exception — they are romanised by design.
 - **Transliteration is a sound map, not a spelling checker.** A name in the gazetteer is exact; a name outside it is readable but may not match the spelling a native writer would choose. Add it to `_names.json` and it is exact from then on.
 

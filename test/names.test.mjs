@@ -43,7 +43,8 @@ test('a name inside a sentence is a name, not the word it resembles', () => {
 test('a name is never counted as a missing word', () => {
   const result = translate('Rahul is my friend', { to: 'ta' });
   assert.equal(result.unknown.length, 0, JSON.stringify(result.unknown));
-  assert.ok(result.output.includes('ராஹுல்'), result.output);
+  // The gazetteer carries the Tamil form of the name: ராகுல், not a letter-by-letter ராஹுல்.
+  assert.ok(result.output.includes('ராகுல்'), result.output);
 });
 
 /* ── the second half: possessives were folded into pronouns ── */

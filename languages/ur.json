@@ -31,9 +31,9 @@
   "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
   "stats": {
     "lexicon": 307,
-    "phrases": 29,
+    "phrases": 44,
     "numbers": 29,
-    "signals": 10
+    "signals": 20
   },
   "signals": [
     "میں",
@@ -45,7 +45,17 @@
     "کو",
     "لیے",
     "لیکن",
-    "کیوں"
+    "کیوں",
+    "سلام",
+    "شکریہ",
+    "صبح بخیر",
+    "ہاں",
+    "آپ",
+    "ہم",
+    "وہ",
+    "بہت",
+    "پانی",
+    "گھر"
   ],
   "pos": {
     "i": "pron",
@@ -458,7 +468,17 @@
         "کو",
         "لیے",
         "لیکن",
-        "کیوں"
+        "کیوں",
+        "سلام",
+        "شکریہ",
+        "صبح بخیر",
+        "ہاں",
+        "آپ",
+        "ہم",
+        "وہ",
+        "بہت",
+        "پانی",
+        "گھر"
       ],
       "method": "script-plus-pack-vocabulary-and-signal-scoring",
       "needsManualConfirmationWhenAmbiguous": true
@@ -485,7 +505,7 @@
     },
     "content": {
       "lexiconEntries": 307,
-      "phraseEntries": 29,
+      "phraseEntries": 44,
       "numberEntries": 29,
       "vocabularyStatus": "first-party-project-vocabulary",
       "dataCompleteness": "partial-or-core-see-pack-status",
@@ -845,7 +865,22 @@
     "no problem": "کوئی بات نہیں",
     "i need water": "مجھے پانی چاہیے",
     "see you tomorrow": "کل ملتے ہیں",
-    "what is this": "یہ کیا ہے"
+    "what is this": "یہ کیا ہے",
+    "please": "براہ کرم",
+    "his": "اس کا",
+    "her": "اس کی",
+    "their": "ان کا",
+    "yesterday": "گزشتہ کل",
+    "train": "ریل گاڑی",
+    "kitchen": "باورچی خانہ",
+    "student": "طالب علم",
+    "stand": "کھڑا ہونا",
+    "close": "بند کرنا",
+    "remember": "یاد کرنا",
+    "help": "مدد کرنا",
+    "wait": "انتظار کرنا",
+    "carry": "لے جانا",
+    "which": "کون سا"
   },
   "numbers": {
     "0": "صفر",

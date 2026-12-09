@@ -177,9 +177,20 @@ for (const code of CORE) {
 const romanIsReadable = (roman) => parseRoman(roman).every((unit) => unit.type !== 'other' || unit.key === ' ');
 const nameByCode = new Map(index.languages.map((language) => [language.code, language]));
 
-for (const [name, roman] of Object.entries(names.people)) {
-  if (!roman.trim()) errors.push(`name "${name}": empty roman spelling`);
-  else if (!romanIsReadable(roman)) errors.push(`name "${name}": roman "${roman}" has characters the scheme cannot read`);
+for (const [name, row] of Object.entries(names.people)) {
+  // A person is either a bare roman spelling or { roman, forms } when a script needs
+  // its own spelling (Tamil ராகுல், Urdu راہول).
+  const roman = typeof row === 'string' ? row : row.roman;
+  if (!roman || !String(roman).trim()) errors.push(`name "${name}": empty roman spelling`);
+  else if (!romanIsReadable(String(roman))) errors.push(`name "${name}": roman "${roman}" has characters the scheme cannot read`);
+  for (const [code, form] of Object.entries(typeof row === 'object' && row ? (row.forms ?? {}) : {})) {
+    const meta = nameByCode.get(code);
+    if (!meta) {
+      errors.push(`name "${name}" has a form for unknown language "${code}"`);
+      continue;
+    }
+    checkScript(code, meta.script, `name ${name}`, form);
+  }
 }
 
 for (const [name, row] of Object.entries(names.places)) {

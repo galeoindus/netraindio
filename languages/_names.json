@@ -11,68 +11,338 @@
     }
   },
   "people": {
-    "bhola": "bholaa",
-    "rahul": "raahul",
-    "ramesh": "ramesh",
-    "ram": "raama",
-    "shyam": "shyaama",
-    "mohan": "mohana",
+    "bhola": {
+      "roman": "bholaa",
+      "forms": {
+        "ta": "போலா",
+        "bn": "ভোলা",
+        "ur": "بھولا"
+      }
+    },
+    "rahul": {
+      "roman": "raahul",
+      "forms": {
+        "ta": "ராகுல்",
+        "bn": "রাহুল",
+        "ur": "راہول",
+        "ml": "രാഹുൽ",
+        "te": "రాహుల్",
+        "kn": "ರಾಹುಲ್",
+        "gu": "રાહુલ",
+        "pa": "ਰਾਹੁਲ"
+      }
+    },
+    "ramesh": {
+      "roman": "ramesh",
+      "forms": {
+        "ta": "ரமேஷ்",
+        "bn": "রমেশ",
+        "ur": "رمیش",
+        "ml": "രമേഷ്",
+        "te": "రమేష్",
+        "kn": "ರಮೇಶ್",
+        "gu": "રમેશ",
+        "pa": "ਰਮੇਸ਼"
+      }
+    },
+    "ram": {
+      "roman": "raama",
+      "forms": {
+        "ta": "ராம்",
+        "bn": "রাম",
+        "ur": "رام"
+      }
+    },
+    "shyam": {
+      "roman": "shyaama",
+      "forms": {
+        "ta": "ஷ்யாம்",
+        "bn": "শ্যাম",
+        "ur": "شیام"
+      }
+    },
+    "mohan": {
+      "roman": "mohana",
+      "forms": {
+        "ta": "மோகன்",
+        "bn": "মোহন",
+        "ur": "موہن"
+      }
+    },
     "sohan": "sohana",
-    "suresh": "suresh",
-    "rajesh": "raajesh",
+    "suresh": {
+      "roman": "suresh",
+      "forms": {
+        "ta": "சுரேஷ்",
+        "bn": "সুরেশ",
+        "ur": "سریش"
+      }
+    },
+    "rajesh": {
+      "roman": "raajesh",
+      "forms": {
+        "ta": "ராஜேஷ்",
+        "bn": "রাজেশ",
+        "ur": "راجیش"
+      }
+    },
     "mukesh": "mukesh",
     "dinesh": "dinesh",
     "mahesh": "mahesh",
     "naresh": "naresh",
-    "ganesh": "gaNesha",
-    "amit": "amita",
+    "ganesh": {
+      "roman": "gaNesha",
+      "forms": {
+        "ta": "கணேஷ்",
+        "bn": "গণেশ",
+        "ur": "گنیش"
+      }
+    },
+    "amit": {
+      "roman": "amita",
+      "forms": {
+        "ta": "அமித்",
+        "bn": "অমিত",
+        "ur": "امیت",
+        "ml": "അമിത്",
+        "te": "అమిత్",
+        "kn": "ಅಮಿತ್",
+        "gu": "અમિત",
+        "pa": "ਅਮਿਤ"
+      }
+    },
     "sumit": "sumita",
-    "anil": "anila",
-    "sunil": "sunila",
+    "anil": {
+      "roman": "anila",
+      "forms": {
+        "ta": "அனில்",
+        "bn": "অনিল",
+        "ur": "انیل"
+      }
+    },
+    "sunil": {
+      "roman": "sunila",
+      "forms": {
+        "ta": "சுனில்",
+        "bn": "সুনিল",
+        "ur": "سنیل"
+      }
+    },
     "rajiv": "raajiiva",
-    "sanjay": "sanjaya",
-    "vijay": "vijaya",
-    "ajay": "ajaya",
-    "arjun": "arjuna",
-    "karan": "karaNa",
+    "sanjay": {
+      "roman": "sanjaya",
+      "forms": {
+        "ta": "சஞ்சய்",
+        "bn": "সঞ্জয়",
+        "ur": "سنجے",
+        "ml": "സഞ്ജയ്",
+        "te": "సంజయ్",
+        "kn": "ಸಂಜಯ್",
+        "gu": "સંજય",
+        "pa": "ਸੰਜੇ"
+      }
+    },
+    "vijay": {
+      "roman": "vijaya",
+      "forms": {
+        "ta": "விஜய்",
+        "bn": "বিজয়",
+        "ur": "وجے"
+      }
+    },
+    "ajay": {
+      "roman": "ajaya",
+      "forms": {
+        "ta": "அஜய்",
+        "bn": "অজয়",
+        "ur": "اجے"
+      }
+    },
+    "arjun": {
+      "roman": "arjuna",
+      "forms": {
+        "ta": "அர்ஜுன்",
+        "bn": "অর্জুন",
+        "ur": "ارجن"
+      }
+    },
+    "karan": {
+      "roman": "karaNa",
+      "forms": {
+        "ta": "கரண்",
+        "bn": "করণ",
+        "ur": "کرن"
+      }
+    },
     "arun": "aruNa",
     "varun": "varuNa",
     "tarun": "taruNa",
     "nikhil": "nikhila",
-    "rohit": "rohita",
+    "rohit": {
+      "roman": "rohita",
+      "forms": {
+        "ta": "ரோஹித்",
+        "bn": "রোহিত",
+        "ur": "روہت"
+      }
+    },
     "rakesh": "raakesh",
-    "ashok": "ashoka",
+    "ashok": {
+      "roman": "ashoka",
+      "forms": {
+        "ta": "அசோக்",
+        "bn": "অশোক",
+        "ur": "اشوک"
+      }
+    },
     "anand": "aananda",
-    "prakash": "prakaasha",
-    "deepak": "diipaka",
+    "prakash": {
+      "roman": "prakaasha",
+      "forms": {
+        "ta": "பிரகாஷ்",
+        "bn": "প্রকাশ",
+        "ur": "پرکاش"
+      }
+    },
+    "deepak": {
+      "roman": "diipaka",
+      "forms": {
+        "ta": "தீபக்",
+        "bn": "দীপক",
+        "ur": "دیپک"
+      }
+    },
     "vinod": "vinoda",
-    "manoj": "manoja",
+    "manoj": {
+      "roman": "manoja",
+      "forms": {
+        "ta": "மனோஜ்",
+        "bn": "মনোজ",
+        "ur": "منوج"
+      }
+    },
     "sanjeev": "sanjiiva",
     "pankaj": "pankaja",
     "pradeep": "pradiipa",
-    "naveen": "naviina",
+    "naveen": {
+      "roman": "naviina",
+      "forms": {
+        "ta": "நவீன்",
+        "bn": "নবীন",
+        "ur": "نوین"
+      }
+    },
     "kiran": "kiraNa",
-    "vikram": "vikraama",
+    "vikram": {
+      "roman": "vikrama",
+      "forms": {
+        "ta": "விக்ரம்",
+        "bn": "বিক্রম",
+        "ur": "وکرم",
+        "ml": "വിക്രം",
+        "te": "విక్రమ్",
+        "kn": "ವಿಕ್ರಮ್",
+        "gu": "વિક્રમ",
+        "pa": "ਵਿਕਰਮ"
+      }
+    },
     "ravi": "ravi",
-    "shankar": "shankara",
-    "krishna": "kRuSNa",
+    "shankar": {
+      "roman": "shaNkara",
+      "forms": {
+        "ta": "சங்கர்",
+        "bn": "শঙ্কর",
+        "ur": "شنکر"
+      }
+    },
+    "krishna": {
+      "roman": "kRSNa",
+      "forms": {
+        "ta": "கிருஷ்ணா",
+        "bn": "কৃষ্ণ",
+        "ur": "کرشن",
+        "ml": "കൃഷ്ണ",
+        "te": "కృష్ణ",
+        "kn": "ಕೃಷ್ಣ",
+        "gu": "કૃષ્ણ",
+        "pa": "ਕ੍ਰਿਸ਼ਨ",
+        "hi": "कृष्ण",
+        "mr": "कृष्ण",
+        "ne": "कृष्ण",
+        "or": "କୃଷ୍ଣ",
+        "as": "কৃষ্ণ",
+        "sa": "कृष्णः",
+        "mai": "कृष्ण",
+        "kok": "कृष्ण"
+      }
+    },
     "gopal": "gopaala",
     "govind": "govinda",
-    "hari": "hari",
-    "priya": "priyaa",
-    "sita": "siitaa",
+    "hari": {
+      "roman": "hari",
+      "forms": {
+        "ta": "ஹரி",
+        "bn": "হরি",
+        "ur": "ہری"
+      }
+    },
+    "priya": {
+      "roman": "priyaa",
+      "forms": {
+        "ta": "பிரியா",
+        "bn": "প্রিয়া",
+        "ur": "پریا",
+        "ml": "പ്രിയ",
+        "te": "ప్రియ",
+        "kn": "ಪ್ರಿಯಾ",
+        "gu": "પ્રિયા",
+        "pa": "ਪ੍ਰਿਯਾ"
+      }
+    },
+    "sita": {
+      "roman": "siitaa",
+      "forms": {
+        "ta": "சீதா",
+        "bn": "সীতা",
+        "ur": "سیتا",
+        "ml": "സീത",
+        "te": "సీత",
+        "kn": "ಸೀತಾ",
+        "gu": "સીતા",
+        "pa": "ਸੀਤਾ"
+      }
+    },
     "geeta": "giitaa",
     "gita": "giitaa",
     "sunita": "suniitaa",
     "kavita": "kavitaa",
-    "anita": "anitaa",
+    "anita": {
+      "roman": "aniitaa",
+      "forms": {
+        "ta": "அனிதா",
+        "bn": "অনিতা",
+        "ur": "انیتا",
+        "ml": "അനിത",
+        "te": "అనిత",
+        "kn": "ಅನಿತಾ",
+        "gu": "અનિતા",
+        "pa": "ਅਨੀਤਾ"
+      }
+    },
     "meena": "miinaa",
     "rekha": "rekhaa",
     "pooja": "puujaa",
     "neha": "nehaa",
     "nisha": "nishaa",
     "rita": "riitaa",
-    "lakshmi": "lakSmii",
+    "lakshmi": {
+      "roman": "lakShmii",
+      "forms": {
+        "ta": "லட்சுமி",
+        "bn": "লক্ষ্মী",
+        "ur": "لکشمی"
+      }
+    },
     "saraswati": "sarasvatii",
     "parvati": "paarvatii",
     "radha": "raadhaa",
@@ -88,8 +358,32 @@
     "shanti": "shaanti",
     "maya": "maayaa",
     "rani": "raanii",
-    "kumar": "kumaara",
-    "sharma": "sharmaa",
+    "kumar": {
+      "roman": "kumaara",
+      "forms": {
+        "ta": "குமார்",
+        "bn": "কুমার",
+        "ur": "کمار",
+        "ml": "കുമാർ",
+        "te": "కుమార్",
+        "kn": "ಕುಮಾರ್",
+        "gu": "કુમાર",
+        "pa": "ਕੁਮਾਰ"
+      }
+    },
+    "sharma": {
+      "roman": "sharmaa",
+      "forms": {
+        "ta": "சர்மா",
+        "bn": "শর্মা",
+        "ur": "شرما",
+        "ml": "ശർമ്മ",
+        "te": "శర్మ",
+        "kn": "ಶರ್ಮ",
+        "gu": "શર્મા",
+        "pa": "ਸ਼ਰਮਾ"
+      }
+    },
     "verma": "varmaa",
     "gupta": "guptaa",
     "singh": "singha",
@@ -121,7 +415,14 @@
     "aditya": "aaditya",
     "vihaan": "vihaana",
     "reyansh": "reyaansha",
-    "karthik": "kaarthika",
+    "karthik": {
+      "roman": "kaartika",
+      "forms": {
+        "ta": "கார்த்திக்",
+        "bn": "কার্তিক",
+        "ur": "کارتک"
+      }
+    },
     "ishaan": "ishaan",
     "advik": "advika",
     "rudra": "rudra",
@@ -187,7 +488,19 @@
     "chopra": "chopraa",
     "deshmukh": "deshamukha",
     "dubey": "dubeya",
-    "gandhi": "gaandhii",
+    "gandhi": {
+      "roman": "gaandhii",
+      "forms": {
+        "ta": "காந்தி",
+        "bn": "গান্ধী",
+        "ur": "گاندھی",
+        "ml": "ഗാന്ധി",
+        "te": "గాంధీ",
+        "kn": "ಗಾಂಧಿ",
+        "gu": "ગાંધી",
+        "pa": "ਗਾਂਧੀ"
+      }
+    },
     "garg": "garga",
     "goyal": "goyala",
     "iyer": "aiyar",
@@ -224,7 +537,21 @@
     "singhania": "siMdhaaniyaa",
     "birla": "biralaa",
     "tata": "taaTaa",
-    "ambani": "ambaani"
+    "ambani": "ambaani",
+    "nehru": {
+      "roman": "neharuu",
+      "forms": {
+        "hi": "नेहरू",
+        "ta": "நேரு",
+        "bn": "নেহরু",
+        "ur": "نہرو",
+        "ml": "നെഹ്‌റു",
+        "te": "నెహ్రూ",
+        "kn": "ನೆಹರು",
+        "gu": "નેહરુ",
+        "pa": "ਨਹਿਰੂ"
+      }
+    }
   },
   "places": {
     "india": {
@@ -992,6 +1319,166 @@
     },
     "nigeria": {
       "roman": "naijiriyaa"
+    },
+    "london": {
+      "roman": "landana",
+      "forms": {
+        "hi": "लंदन",
+        "mr": "लंडन",
+        "bn": "লন্ডন",
+        "gu": "લંડન",
+        "pa": "ਲੰਡਨ",
+        "or": "ଲଣ୍ଡନ",
+        "as": "লণ্ডন",
+        "ne": "लन्डन",
+        "ur": "لندن",
+        "ta": "லண்டன்",
+        "te": "లండన్",
+        "kn": "ಲಂಡನ್",
+        "ml": "ലണ്ടൻ",
+        "es": "Londres",
+        "fr": "Londres",
+        "de": "London",
+        "it": "Londra",
+        "pt": "Londres",
+        "ru": "Лондон",
+        "ar": "لندن",
+        "zh": "伦敦",
+        "ja": "ロンドン",
+        "ko": "런던",
+        "id": "London",
+        "tr": "Londra"
+      }
+    },
+    "paris": {
+      "roman": "paariisa",
+      "forms": {
+        "hi": "पेरिस",
+        "bn": "প্যারিস",
+        "ta": "பாரிஸ்",
+        "te": "పారిస్",
+        "kn": "ಪ್ಯಾರಿಸ್",
+        "ml": "പാരീസ്",
+        "gu": "પેરિસ",
+        "pa": "ਪੈਰਿਸ",
+        "ur": "پیرس",
+        "es": "París",
+        "fr": "Paris",
+        "de": "Paris",
+        "it": "Parigi",
+        "pt": "Paris",
+        "ru": "Париж",
+        "ar": "باريس",
+        "zh": "巴黎",
+        "ja": "パリ",
+        "ko": "파리",
+        "id": "Paris",
+        "tr": "Paris"
+      }
+    },
+    "dubai": {
+      "roman": "dubai",
+      "forms": {
+        "hi": "दुबई",
+        "bn": "দুবাই",
+        "ta": "துபாய்",
+        "te": "దుబాయ్",
+        "kn": "ದುಬೈ",
+        "ml": "ദുബായ്",
+        "gu": "દુબઈ",
+        "pa": "ਦੁਬਈ",
+        "ur": "دبئی",
+        "ar": "دبي",
+        "ru": "Дубай",
+        "zh": "迪拜",
+        "ja": "ドバイ",
+        "ko": "두바이",
+        "es": "Dubái",
+        "fr": "Dubaï",
+        "de": "Dubai",
+        "it": "Dubai",
+        "pt": "Dubai",
+        "id": "Dubai",
+        "tr": "Dubai"
+      }
+    },
+    "tokyo": {
+      "roman": "tokiyo",
+      "forms": {
+        "hi": "टोक्यो",
+        "bn": "টোকিও",
+        "ta": "டோக்கியோ",
+        "te": "టోక్యో",
+        "kn": "ಟೋಕಿಯೋ",
+        "ml": "ടോക്കിയോ",
+        "gu": "ટોક્યો",
+        "pa": "ਟੋਕੀਓ",
+        "ur": "ٹوکیو",
+        "ar": "طوكيو",
+        "ru": "Токио",
+        "zh": "东京",
+        "ja": "東京",
+        "ko": "도쿄",
+        "es": "Tokio",
+        "fr": "Tokyo",
+        "de": "Tokio",
+        "it": "Tokyo",
+        "pt": "Tóquio",
+        "id": "Tokyo",
+        "tr": "Tokyo"
+      }
+    },
+    "moscow": {
+      "roman": "mosko",
+      "forms": {
+        "hi": "मॉस्को",
+        "bn": "মস্কো",
+        "ta": "மாஸ்கோ",
+        "te": "మాస్కో",
+        "kn": "ಮಾಸ್ಕೋ",
+        "ml": "മോസ്കോ",
+        "gu": "મોસ્કો",
+        "pa": "ਮਾਸਕੋ",
+        "ur": "ماسکو",
+        "ar": "موسكو",
+        "ru": "Москва",
+        "zh": "莫斯科",
+        "ja": "モスクワ",
+        "ko": "모스크바",
+        "es": "Moscú",
+        "fr": "Moscou",
+        "de": "Moskau",
+        "it": "Mosca",
+        "pt": "Moscou",
+        "id": "Moskwa",
+        "tr": "Moskova"
+      }
+    },
+    "newyork": {
+      "roman": "niyuuyorka",
+      "forms": {
+        "hi": "न्यूयॉर्क",
+        "bn": "নিউ ইয়র্ক",
+        "ta": "நியூயார்க்",
+        "te": "న్యూయార్క్",
+        "kn": "ನ್ಯೂಯಾರ್ಕ್",
+        "ml": "ന്യൂയോർക്ക്",
+        "gu": "ન્યુયોર્ક",
+        "pa": "ਨਿਊਯਾਰਕ",
+        "ur": "نیویارک",
+        "ar": "نيويورك",
+        "ru": "Нью-Йорк",
+        "zh": "纽约",
+        "ja": "ニューヨーク",
+        "ko": "뉴욕",
+        "es": "Nueva York",
+        "fr": "New York",
+        "de": "New York",
+        "it": "New York",
+        "pt": "Nova York",
+        "id": "New York",
+        "tr": "New York"
+      }
     }
   }
 }

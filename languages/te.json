@@ -31,9 +31,9 @@
   "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
   "stats": {
     "lexicon": 307,
-    "phrases": 29,
+    "phrases": 33,
     "numbers": 29,
-    "signals": 10
+    "signals": 20
   },
   "signals": [
     "మరియు",
@@ -45,7 +45,17 @@
     "మీరు",
     "ఎక్కడ",
     "ఎందుకు",
-    "కానీ"
+    "కానీ",
+    "నమస్కారం",
+    "ధన్యవాదాలు",
+    "శుభోదయం",
+    "అవును",
+    "నేను",
+    "మేము",
+    "వారు",
+    "చాలా",
+    "నీరు",
+    "ఇల్లు"
   ],
   "pos": {
     "i": "pron",
@@ -459,7 +469,17 @@
         "మీరు",
         "ఎక్కడ",
         "ఎందుకు",
-        "కానీ"
+        "కానీ",
+        "నమస్కారం",
+        "ధన్యవాదాలు",
+        "శుభోదయం",
+        "అవును",
+        "నేను",
+        "మేము",
+        "వారు",
+        "చాలా",
+        "నీరు",
+        "ఇల్లు"
       ],
       "method": "script-plus-pack-vocabulary-and-signal-scoring",
       "needsManualConfirmationWhenAmbiguous": true
@@ -486,7 +506,7 @@
     },
     "content": {
       "lexiconEntries": 307,
-      "phraseEntries": 29,
+      "phraseEntries": 33,
       "numberEntries": 29,
       "vocabularyStatus": "first-party-project-vocabulary",
       "dataCompleteness": "partial-or-core-see-pack-status",
@@ -846,7 +866,11 @@
     "no problem": "పర్వాలేదు",
     "i need water": "నాకు నీరు కావాలి",
     "see you tomorrow": "రేపు కలుద్దాం",
-    "what is this": "ఇది ఏమిటి"
+    "what is this": "ఇది ఏమిటి",
+    "dance": "నాట్యం చేయు",
+    "understand": "అర్థం చేసుకో",
+    "remember": "గుర్తు పెట్టుకో",
+    "help": "సహాయం చెయ్యి"
   },
   "numbers": {
     "0": "సున్నా",

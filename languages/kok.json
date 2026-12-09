@@ -31,7 +31,7 @@
   "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
   "stats": {
     "lexicon": 307,
-    "phrases": 8,
+    "phrases": 16,
     "numbers": 11,
     "signals": 8
   },
@@ -481,7 +481,7 @@
     },
     "content": {
       "lexiconEntries": 307,
-      "phraseEntries": 8,
+      "phraseEntries": 16,
       "numberEntries": 11,
       "vocabularyStatus": "first-party-project-vocabulary",
       "dataCompleteness": "partial-or-core-see-pack-status",
@@ -820,7 +820,15 @@
     "what is your name": "तुजें नांव कितें",
     "i love you": "हांव तुजो मोग करता",
     "i do not know": "म्हाका खबर ना",
-    "welcome": "येवकार"
+    "welcome": "येवकार",
+    "please": "कृपा करून",
+    "jump": "उडी मारप",
+    "stand": "उबें रावप",
+    "close": "बंद करप",
+    "buy": "विकत घेवप",
+    "think": "विचार करप",
+    "help": "आदार करप",
+    "wait": "वाट पळोवप"
   },
   "numbers": {
     "0": "शून्य",

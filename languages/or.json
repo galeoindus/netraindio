@@ -31,9 +31,9 @@
   "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
   "stats": {
     "lexicon": 307,
-    "phrases": 29,
+    "phrases": 35,
     "numbers": 29,
-    "signals": 10
+    "signals": 21
   },
   "signals": [
     "ଏବଂ",
@@ -45,7 +45,18 @@
     "କେଉଁଠି",
     "ପାଇଁ",
     "କିନ୍ତୁ",
-    "ଠାରୁ"
+    "ଠାରୁ",
+    "ନମସ୍କାର",
+    "ଧନ୍ୟବାଦ",
+    "ଶୁଭ ସକାଳ",
+    "ହଁ",
+    "ନା",
+    "ଆପଣ",
+    "ଆମେ",
+    "ସେମାନେ",
+    "ବହୁତ",
+    "ପାଣି",
+    "ଘର"
   ],
   "pos": {
     "i": "pron",
@@ -458,7 +469,18 @@
         "କେଉଁଠି",
         "ପାଇଁ",
         "କିନ୍ତୁ",
-        "ଠାରୁ"
+        "ଠାରୁ",
+        "ନମସ୍କାର",
+        "ଧନ୍ୟବାଦ",
+        "ଶୁଭ ସକାଳ",
+        "ହଁ",
+        "ନା",
+        "ଆପଣ",
+        "ଆମେ",
+        "ସେମାନେ",
+        "ବହୁତ",
+        "ପାଣି",
+        "ଘର"
       ],
       "method": "script-plus-pack-vocabulary-and-signal-scoring",
       "needsManualConfirmationWhenAmbiguous": true
@@ -485,7 +507,7 @@
     },
     "content": {
       "lexiconEntries": 307,
-      "phraseEntries": 29,
+      "phraseEntries": 35,
       "numberEntries": 29,
       "vocabularyStatus": "first-party-project-vocabulary",
       "dataCompleteness": "partial-or-core-see-pack-status",
@@ -845,7 +867,13 @@
     "no problem": "କିଛି ଅସୁବିଧା ନାହିଁ",
     "i need water": "ମୋତେ ପାଣି ଦରକାର",
     "see you tomorrow": "କାଲି ଦେଖା ହେବ",
-    "what is this": "ଏହା କଣ"
+    "what is this": "ଏହା କଣ",
+    "stand": "ଠିଆ ହେବା",
+    "close": "ବନ୍ଦ କରିବା",
+    "build": "ତିଆରି କରିବା",
+    "remember": "ମନେ ରଖିବା",
+    "help": "ସାହାଯ୍ୟ କରିବା",
+    "wait": "ଅପେକ୍ଷା କରିବା"
   },
   "numbers": {
     "0": "ଶୂନ୍ୟ",

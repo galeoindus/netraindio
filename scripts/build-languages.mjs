@@ -187,6 +187,12 @@ function buildPack(meta) {
     const form = phrase.forms[meta.code] ?? (meta.code === 'en' ? phrase.en : undefined);
     if (form) phrases[phrase.en] = form;
   }
+  // A dictionary form that is more than one word is matched the way a phrase is:
+  // "बंद करना" (close), "por favor" (please), "how many". Without this the analyser
+  // split it into words the target pack may not hold, and the entry never matched.
+  for (const [concept, form] of Object.entries(lexicon)) {
+    if (!phrases[concept] && /\s/.test(String(form).trim())) phrases[concept] = form;
+  }
   for (const [digit, row] of Object.entries(table.numbers)) {
     const form = row[meta.code] ?? (meta.code === 'en' ? row.en : undefined);
     if (form) numbers[digit] = form;
@@ -288,8 +294,16 @@ await writeFile(resolve(OUT_DIR, 'packs.generated.js'), module, 'utf8');
 /** The gazetteer, flattened to one lowercased key per name for a single Map lookup. */
 const gazetteer = { people: {}, places: {} };
 const titleCase = (word) => word.charAt(0).toUpperCase() + word.slice(1);
-for (const [name, roman] of Object.entries(names.people)) {
-  gazetteer.people[name.toLowerCase()] = { roman, latin: titleCase(name), type: 'person' };
+for (const [name, row] of Object.entries(names.people)) {
+  // A person is either a bare roman spelling or { roman, forms } when the script a
+  // name lands in cannot be produced by the rule table alone (Tamil Rahul, Urdu Krishna).
+  const roman = typeof row === 'string' ? row : row.roman;
+  gazetteer.people[name.toLowerCase()] = {
+    roman,
+    latin: titleCase(name),
+    type: 'person',
+    forms: typeof row === 'object' && row ? (row.forms ?? {}) : {},
+  };
 }
 for (const [name, row] of Object.entries(names.places)) {
   gazetteer.places[name.toLowerCase()] = {

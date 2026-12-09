@@ -31,9 +31,9 @@
   "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
   "stats": {
     "lexicon": 307,
-    "phrases": 29,
+    "phrases": 32,
     "numbers": 29,
-    "signals": 10
+    "signals": 20
   },
   "signals": [
     "र",
@@ -45,7 +45,17 @@
     "तपाईं",
     "किन",
     "कहाँ",
-    "तर"
+    "तर",
+    "नमस्ते",
+    "नमस्कार",
+    "धन्यवाद",
+    "शुभ प्रभात",
+    "हो",
+    "म",
+    "हामी",
+    "धेरै",
+    "पानी",
+    "घर"
   ],
   "pos": {
     "i": "pron",
@@ -458,7 +468,17 @@
         "तपाईं",
         "किन",
         "कहाँ",
-        "तर"
+        "तर",
+        "नमस्ते",
+        "नमस्कार",
+        "धन्यवाद",
+        "शुभ प्रभात",
+        "हो",
+        "म",
+        "हामी",
+        "धेरै",
+        "पानी",
+        "घर"
       ],
       "method": "script-plus-pack-vocabulary-and-signal-scoring",
       "needsManualConfirmationWhenAmbiguous": true
@@ -485,7 +505,7 @@
     },
     "content": {
       "lexiconEntries": 307,
-      "phraseEntries": 29,
+      "phraseEntries": 32,
       "numberEntries": 29,
       "vocabularyStatus": "first-party-project-vocabulary",
       "dataCompleteness": "partial-or-core-see-pack-status",
@@ -845,7 +865,10 @@
     "no problem": "केही छैन",
     "i need water": "मलाई पानी चाहिन्छ",
     "see you tomorrow": "भोलि भेटौंला",
-    "what is this": "यो के हो"
+    "what is this": "यो के हो",
+    "close": "बन्द गर्नु",
+    "help": "मद्दत गर्नु",
+    "swim": "पौडी खेल्नु"
   },
   "numbers": {
     "0": "शून्य",
