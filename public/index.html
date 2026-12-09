@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>netraindio — 35 language packs, offline-first translator</title>
-<meta name="description" content="netraindio is an offline-first dictionary-and-rules translator with 35 language packs: 29 populated packs and six templates. It flags uncertain language detection and shows missing words." />
+<meta name="description" content="netraindio translates between 35 language packs on your own device: 29 populated packs and six templates. It detects the source language locally, shows every step, and names the words a pack cannot express." />
 <meta name="theme-color" content="#0d0c0b" />
 <meta name="msvalidate.01" content="4639DD412ABA73E6E1F03C91C3FED52C" />
 <link rel="canonical" href="https://netraindio.pages.dev/" />
@@ -30,6 +30,10 @@
 <meta name="twitter:image" content="https://netraindio.pages.dev/og-image.png" />
 <meta name="twitter:image:alt" content="The netraindio mark: an A and a 文 on a blue-to-purple tile." />
 <link rel="stylesheet" href="/styles.css" />
+<!-- The page imports the engine on load; modulepreload starts that fetch with the HTML. -->
+<link rel="modulepreload" href="/engine/languages/packs.generated.js" />
+<link rel="modulepreload" href="/engine/translate/engine.js" />
+<link rel="modulepreload" href="/engine/agent/workbench.js" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -52,6 +56,8 @@
 </script>
 </head>
 <body>
+
+<a class="skip-link" href="#source">Skip to the translator</a>
 
 <header class="topbar">
   <div class="brand">

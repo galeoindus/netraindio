@@ -187,8 +187,9 @@
       "family": "Indo-Aryan",
       "wordOrder": "SOV",
       "punctuation": "danda",
-      "status": "core",
-      "region": "Classical language"
+      "status": "partial",
+      "region": "Classical language",
+      "note": "Classical Sanskrit: the full core tier and grammar, but the modern loan layer (bank, hotel, potato, clock) is deliberately absent rather than coined."
     },
     {
       "code": "mai",

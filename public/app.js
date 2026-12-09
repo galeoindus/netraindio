@@ -261,6 +261,10 @@ function renderOutput(result) {
 
   const paragraph = el('p', 'out-text');
   paragraph.dir = result.target.direction === 'rtl' ? 'rtl' : 'ltr';
+  // A screen reader has to switch voice for the translation, or it reads Tamil with
+  // an English phoneme set and the result is unintelligible.
+  paragraph.lang = result.target.code;
+  paragraph.setAttribute('aria-label', `${result.target.name} translation`);
 
   const unknown = new Set((result.unknown ?? []).map((word) => word.surface));
   const parts = String(result.output).split(/(\s+)/);
@@ -404,6 +408,7 @@ async function translate() {
     $('target-count').textContent = result.ok ? `${wordCount(result.output)} words out` : '';
 
     if (result.ok) {
+      $('source').lang = result.source.code;
       setStatus(`${result.source.name} → ${result.target.name} · ${result.ms ?? 0} ms`, 'live');
       if ($('source-lang').value === 'auto') {
         $('source-note').textContent = result.detection?.needsConfirmation
@@ -661,7 +666,7 @@ async function boot() {
   }
   const core = state.languages.filter((language) => language.status === 'core').length;
   const words = state.languages.reduce((sum, language) => sum + language.stats.lexicon, 0);
-  $('foot-stats').textContent = `${state.languages.length} packs · ${core} core · ${words} concept forms · local engine 4.2.0`;
+  $('foot-stats').textContent = `${state.languages.length} packs · ${core} core · ${words} concept forms · local engine 4.3.0`;
   setStatus(`${state.languages.length} packs · local engine ready`, 'live');
 
   const english = state.languages.find((language) => language.code === 'en');

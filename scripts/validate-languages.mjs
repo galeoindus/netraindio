@@ -12,38 +12,15 @@
 
 import { readFile } from 'node:fs/promises';
 import { parseRoman } from '../src/nlp/translit.js';
+import { RANGES, COMMON } from '../src/nlp/script.js';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const LANG_DIR = resolve(ROOT, 'languages');
 
-const RANGES = {
-  Latn: [[0x0041, 0x024f], [0x1e00, 0x1eff]],
-  Deva: [[0x0900, 0x097f], [0xa8e0, 0xa8ff]],
-  Beng: [[0x0980, 0x09ff]],
-  Guru: [[0x0a00, 0x0a7f]],
-  Gujr: [[0x0a80, 0x0aff]],
-  Orya: [[0x0b00, 0x0b7f]],
-  Taml: [[0x0b80, 0x0bff]],
-  Telu: [[0x0c00, 0x0c7f]],
-  Knda: [[0x0c80, 0x0cff]],
-  Mlym: [[0x0d00, 0x0d7f]],
-  Arab: [[0x0600, 0x06ff], [0x0750, 0x077f], [0xfb50, 0xfdff], [0xfe70, 0xfeff]],
-  Olck: [[0x1c50, 0x1c7f]],
-  Mtei: [[0xabc0, 0xabff]],
-  Cyrl: [[0x0400, 0x04ff], [0x0500, 0x052f]],
-  Hans: [[0x4e00, 0x9fff], [0x3400, 0x4dbf], [0xf900, 0xfaff]],
-  Jpan: [[0x3040, 0x309f], [0x30a0, 0x30ff], [0x4e00, 0x9fff], [0x31f0, 0x31ff]],
-  Kore: [[0xac00, 0xd7af], [0x1100, 0x11ff], [0x3130, 0x318f]],
-};
-
-// Characters allowed in any pack: space, digits, common punctuation, the danda,
-// the Devanagari abbreviation sign, and the zero-width joiner/non-joiner.
-const COMMON = new Set([
-  0x20, 0x09, 0x2d, 0x2e, 0x2c, 0x3f, 0x21, 0x3a, 0x3b, 0x27, 0x2018, 0x2019,
-  0x201c, 0x201d, 0x0964, 0x0965, 0x0970, 0x200c, 0x200d, 0x060c, 0x061f, 0x0640,
-]);
+// One source of truth for the script ranges: the same table the engine uses, so a
+// validator cannot disagree with the translator about what a script contains.
 const isDigit = (cp) => cp >= 0x30 && cp <= 0x39;
 const isAsciiLetter = (cp) => (cp >= 0x41 && cp <= 0x5a) || (cp >= 0x61 && cp <= 0x7a);
 

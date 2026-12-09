@@ -215,9 +215,6 @@ const TABLE = {
   },
 };
 
-/** Scripts this module can write. */
-export const WRITABLE = Object.keys(TABLE);
-
 /** A capital M marks anusvara, so "tamiLnaaDu" and "siMdhaaniyaa" both read true. */
 const ALIAS = { c: 'k', q: 'k', x: 'ks', w: 'v', f: 'ph', z: 'j' };
 

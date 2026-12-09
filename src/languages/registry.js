@@ -18,10 +18,6 @@ export function getPack(code) {
   return PACKS[normalised] ?? null;
 }
 
-export function hasPack(code) {
-  return Boolean(getPack(code));
-}
-
 /** What a pack can do, in numbers a user can act on. */
 export function coverageOf(pack) {
   const lexicon = Object.keys(pack.lexicon).length;
@@ -55,11 +51,6 @@ export function listLanguages() {
       if (b.code === 'en') return 1;
       return b.stats.total - a.stats.total || a.name.localeCompare(b.name);
     });
-}
-
-/** The languages the system can translate into with real data (not templates). */
-export function usableLanguages() {
-  return listLanguages().filter((language) => language.stats.lexicon > 0);
 }
 
 /** Look a language up by code, English name or native name, case-insensitively. */

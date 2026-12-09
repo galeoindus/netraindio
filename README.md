@@ -73,7 +73,7 @@ A language with no entry in that file is translated word by word, and the result
 
 ## The language packs
 
-`languages/_concepts.json` is one table: 307 concepts — pronouns, possessives, family, body, animals, colours, food, nature, time, places, house, clothing, work, 56 verbs, 34 adjectives, question words, conjunctions, function words — with a form for every language that can vouch for one. `scripts/build-languages.mjs` expands it into one pack per language, plus the modules the runtime imports and a compact static asset for each language.
+`languages/_concepts.json` is one table: 425 concepts — pronouns, possessives, family, body, animals, colours, food, weather, nature, time, places, house, kitchen, clothing, work, 70 verbs, 52 adjectives, question words, conjunctions, function words — with a form for every language that can vouch for one. `scripts/build-languages.mjs` expands it into one pack per language, plus the modules the runtime imports and a compact static asset for each language.
 
 ```
 languages/_index.json       one row per language: script, family, word order, status
@@ -97,7 +97,7 @@ Coverage is stated, not implied:
 | Status | Meaning | Packs |
 |---|---|---|
 | `core` | all 86 core concepts, extended vocabulary, number forms and grammar | Hindi, Bengali, Marathi, Tamil, Telugu, Kannada, Malayalam, Gujarati, Punjabi, Odia, Urdu, Assamese, Nepali, Sanskrit, English |
-| `partial` | The full 307-concept table, but written as first-party drafts still awaiting a native review | Maithili, Konkani and 12 world languages |
+| `partial` | A large share of the 425-concept table, written as first-party drafts still awaiting a native review | Maithili, Konkani and 12 world languages |
 | `template` | Full pack schema and language metadata, but **no approved vocabulary yet**; source text is preserved rather than translated | Dogri, Sindhi, Kashmiri, Manipuri, Bodo, Santali |
 
 A template pack is not a broken pack; it carries the same explicit sections for script, alphabet, phonology, syntax, morphology, semantics, transliteration, dialects, stopwords, idioms, compounds, examples, model/runtime status and quality checks. Its real vocabulary and language-specific rules still require reviewed first-party entries from fluent speakers. `npm run validate` checks that every form sits in the script its language declares — a Bengali word cannot hide in a Devanagari pack.

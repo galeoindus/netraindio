@@ -75,5 +75,16 @@ font-family:system-ui,sans-serif;text-align:center;padding:24px}a{color:#e0976d}
   'utf8',
 );
 
+// A sitemap without lastmod tells a crawler nothing about freshness. Stamp the build
+// date so a deploy is visible to the search engines that read this file.
+const today = new Date().toISOString().slice(0, 10);
+const sitemapPath = join(DIST, 'sitemap.xml');
+try {
+  const sitemap = await readFile(sitemapPath, 'utf8');
+  await writeFile(sitemapPath, sitemap.replace('<url>', `<url>\n    <lastmod>${today}</lastmod>`), 'utf8');
+} catch {
+  // No sitemap in this build: nothing to stamp.
+}
+
 const packFiles = (await readdir(join(DIST, 'packs'))).filter((file) => file.endsWith('.json'));
 console.log(`dist/ ready for Pages: ${((await stat(join(DIST, '_worker.js'))).size / 1024 / 1024).toFixed(3)} MiB function + ${packFiles.length - 1} language assets (each ≤25 MiB)`);

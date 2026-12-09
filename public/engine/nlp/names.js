@@ -50,11 +50,6 @@ export function knownName(word) {
     ?? null;
 }
 
-/** Is the word a cue that a name follows? */
-export function isNameCue(word) {
-  return CUES.has(String(word ?? '').trim().toLowerCase());
-}
-
 /**
  * A Latin-script word that carries a capital letter and is not sentence-initial is a
  * name far more often than it is vocabulary — "Grace", "Will", "Rose" are all people
@@ -89,13 +84,6 @@ export function nameInScript(name, roman, script, code) {
   const written = transliterate(roman, 'Latn', script);
   if (written) return { form: written, method: 'transliterated' };
   return { form: roman || name, method: 'kept' };
-}
-
-/** Every gazetteer form for one name, used by the API and the UI. */
-export function nameForms(name) {
-  const entry = knownName(name);
-  if (!entry) return null;
-  return { roman: entry.roman, type: entry.type, forms: entry.forms ?? {} };
 }
 
 export { NAMES };

@@ -12,7 +12,7 @@
   "version": 3,
   "schemaVersion": 1,
   "packFormat": "netraindio.language-pack",
-  "engineVersion": "4.2.0",
+  "engineVersion": "4.3.0",
   "resourceState": "first-party-project-data",
   "sources": [
     {
@@ -30,7 +30,7 @@
   ],
   "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
   "stats": {
-    "lexicon": 307,
+    "lexicon": 308,
     "phrases": 16,
     "numbers": 11,
     "signals": 8
@@ -352,7 +352,8 @@
     "before": "adv",
     "after": "adv",
     "above": "adv",
-    "below": "adv"
+    "below": "adv",
+    "ice": "noun"
   },
   "grammar": {
     "copula": "आसा",
@@ -435,7 +436,7 @@
     },
     "semantics": {
       "representation": "shared-first-party-concept-ids",
-      "conceptCount": 307,
+      "conceptCount": 308,
       "wordSenseDisambiguation": "not-implemented",
       "semanticRoles": []
     },
@@ -480,7 +481,7 @@
       "sentencePairs": []
     },
     "content": {
-      "lexiconEntries": 307,
+      "lexiconEntries": 308,
       "phraseEntries": 16,
       "numberEntries": 11,
       "vocabularyStatus": "first-party-project-vocabulary",
@@ -810,7 +811,8 @@
     "before": "आदीं",
     "after": "उपरांत",
     "above": "वयर",
-    "below": "सकयल"
+    "below": "सकयल",
+    "ice": "बर्फ"
   },
   "phrases": {
     "good morning": "सुप्रभात",

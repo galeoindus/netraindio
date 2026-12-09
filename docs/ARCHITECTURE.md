@@ -10,7 +10,7 @@ Every language pack is keyed by the same concept ids — `water`, `mother`, `go`
 - **Honest coverage.** If a pack has no entry for `water`, the gap is visible in the data, in the API and in the interface. Nothing is filled in at runtime.
 - **One place to improve.** A correction to the Tamil word for "rain" is one cell in one table, and every route — translate, lookup, ask, CLI — picks it up after `npm run languages`.
 
-307 concepts is deliberately small next to a dictionary, and deliberately shared: every pack answers the same ids, so Hindi → Tamil never passes through English. A table that claims 50,000 entries and is wrong in a third of them is worse than one that says 307 and is right in all of them.
+425 concepts is deliberately small next to a dictionary, and deliberately shared: every pack answers the same ids, so Hindi → Tamil never passes through English. A table that claims 50,000 entries and is wrong in a third of them is worse than one that says 425 and is right in all of them.
 
 Two kinds of word sit deliberately outside the concept space, because they are not vocabulary: a **name** (carried by sound, never translated) and a **copula or case marker** (grammar). Both are data files of their own — `languages/_names.json` and `languages/_grammar.json` — and both are described below.
 

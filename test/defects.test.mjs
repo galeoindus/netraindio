@@ -104,3 +104,35 @@ test('a lookup still answers for a term every pack knows', () => {
   assert.equal(result.ok, true);
   assert.equal(result.rows[0].form, 'पानी');
 });
+
+/* ── the data table itself ──────────────────────────────────── */
+
+test('the concept table is well formed and grows without duplicates', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const table = JSON.parse(await readFile(new URL('../languages/_concepts.json', import.meta.url), 'utf8'));
+  const ids = table.concepts.map((concept) => concept.id);
+  assert.equal(new Set(ids).size, ids.length, 'a concept id appears twice');
+  assert.ok(table.concepts.length >= 425, `the table shrank to ${table.concepts.length}`);
+  for (const concept of table.concepts) {
+    assert.match(concept.id, /^[a-z][a-z0-9-]*$/, `bad id: ${concept.id}`);
+    assert.ok(concept.en && concept.en.trim(), `no English form for ${concept.id}`);
+    assert.ok(['core', 'extended'].includes(concept.tier), `bad tier for ${concept.id}`);
+    assert.ok(['noun', 'verb', 'adj', 'adv', 'pron', 'poss', 'conj', 'prep', 'num', 'interj'].includes(concept.pos), `bad pos for ${concept.id}`);
+  }
+});
+
+test('every populated pack answers the whole concept table', async () => {
+  const { PACKS, PACK_CODES } = await import('../src/languages/packs.generated.js');
+  const { readFile } = await import('node:fs/promises');
+  const table = JSON.parse(await readFile(new URL('../languages/_concepts.json', import.meta.url), 'utf8'));
+  const thin = [];
+  for (const code of PACK_CODES) {
+    const pack = PACKS[code];
+    if (pack.status === 'template') continue;
+    const covered = table.concepts.filter((concept) => pack.lexicon?.[concept.id]).length;
+    // A core pack promises the whole table; a partial pack promises most of it.
+    const floor = pack.status === 'core' ? 1 : 0.7;
+    if (covered < table.concepts.length * floor) thin.push(`${code}: ${covered}/${table.concepts.length}`);
+  }
+  assert.deepEqual(thin, []);
+});

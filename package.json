@@ -1,6 +1,6 @@
 {
   "name": "netraindio",
-  "version": "4.2.0",
+  "version": "4.3.0",
   "description": "Netraindio — a first-party offline translation engine with 35 independent language packs, local NLP, grammar tools and an inspectable agentic workbench.",
   "type": "module",
   "license": "MIT",
@@ -27,7 +27,7 @@
     "test": "node --test",
     "languages": "node scripts/build-languages.mjs",
     "validate": "node scripts/validate-languages.mjs",
-    "check": "npm run languages && npm run validate && npm run audit --silent && npm test && npm run build && npm run build:pages",
+    "check": "npm run languages && npm run validate && npm run quality && npm run audit --silent && npm test && npm run build && npm run build:pages",
     "build": "node scripts/build-bundle.mjs",
     "cli": "node scripts/translate.mjs",
     "build:pages": "node scripts/build-pages.mjs",
@@ -36,7 +36,8 @@
     "agent": "node scripts/agent.mjs",
     "prestart": "npm run languages && npm run build:browser",
     "build:browser": "node scripts/build-browser.mjs",
-    "pretest": "npm run build:browser"
+    "pretest": "npm run build:browser",
+    "quality": "node scripts/audit-quality.mjs"
   },
   "dependencies": {},
   "devDependencies": {}
