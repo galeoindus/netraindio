@@ -23,10 +23,11 @@ Security headers are sent twice over, because two layers answer requests:
 `src/security.js` sets the same table on every response the Worker builds — a
 `_headers` file never reaches a response a Worker generates.
 
-`npm run build:pages` regenerates the packs, bundles the engine into `dist/_worker.js`
-(Pages advanced mode) and copies the static files beside it, plus a `404.html`. Pages
-then routes every request through that worker: `/api/*` is answered by the engine, and
-static files fall through to the asset handler.
+`npm run build:pages` regenerates the packs, publishes the engine to `public/engine/`
+for the browser, bundles the engine into `dist/_worker.js` (Pages advanced mode) and
+copies the static tree beside it, plus a `404.html`. Pages then routes every request
+through that worker: `/api/*` is answered by the engine, and static files fall through
+to the asset handler.
 
 To publish by hand instead of by push:
 

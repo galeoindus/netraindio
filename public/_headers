@@ -20,3 +20,21 @@
 
 /favicon.ico
   Cache-Control: public, max-age=604800
+
+# The engine is copied from src/ by `npm run build:client`. The filenames carry no
+# hash, so it gets the same week-long cache as the icons rather than immutable.
+/engine/*
+  Cache-Control: public, max-age=604800
+
+# A service worker is the one file a browser must re-check on every load: a stale
+# copy would keep serving a shell that no longer matches the app.
+/sw.js
+  Cache-Control: no-cache
+  Service-Worker-Allowed: /
+
+# Crawler files are tiny and change with the app, not with a deploy cadence.
+/robots.txt
+  Cache-Control: public, max-age=3600
+
+/sitemap.xml
+  Cache-Control: public, max-age=3600

@@ -25,16 +25,27 @@ execFileSync(process.execPath, [resolve(ROOT, 'scripts/build-languages.mjs')], {
 execFileSync(process.execPath, [resolve(ROOT, 'scripts/build-worker.mjs')], { stdio: 'inherit' });
 
 // 3. Lay out the Pages directory: static assets beside _worker.js.
+//    public/engine/ is a directory, so the copy walks the tree rather than one level.
 await mkdir(DIST, { recursive: true });
-for (const file of await readdir(PUBLIC)) {
-  if (file.endsWith('.map')) continue;
-  const source = join(PUBLIC, file);
-  const { size } = await stat(source);
-  if (size > MAX_PAGES_ASSET_BYTES) {
-    throw new Error(`Pages asset ${file} is ${(size / 1024 / 1024).toFixed(2)} MiB; maximum per static asset is 25 MiB.`);
+async function copyTree(from, to, prefix = '') {
+  for (const entry of await readdir(from, { withFileTypes: true })) {
+    if (entry.name.endsWith('.map')) continue;
+    const source = join(from, entry.name);
+    const target = join(to, entry.name);
+    const label = `${prefix}${entry.name}`;
+    if (entry.isDirectory()) {
+      await mkdir(target, { recursive: true });
+      await copyTree(source, target, `${label}/`);
+      continue;
+    }
+    const { size } = await stat(source);
+    if (size > MAX_PAGES_ASSET_BYTES) {
+      throw new Error(`Pages asset ${label} is ${(size / 1024 / 1024).toFixed(2)} MiB; maximum per static asset is 25 MiB.`);
+    }
+    await copyFile(source, target);
   }
-  await copyFile(source, join(DIST, file));
 }
+await copyTree(PUBLIC, DIST);
 
 const bundle = await readFile(join(DIST, 'worker.js'), 'utf8');
 const bundleBytes = Buffer.byteLength(bundle, 'utf8');

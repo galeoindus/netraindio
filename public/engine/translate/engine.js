@@ -1,0 +1,708 @@
+/* Generated from src/translate/engine.js by scripts/build-client.mjs — do not edit here. */
+/**
+ * src/translate/engine.js — the translator.
+ *
+ * The design is a small, explicit pipeline rather than one opaque call, because a
+ * translation you cannot inspect is a translation you cannot correct:
+ *
+ *   normalise → analyse (source pack) → grammar (copula, case markers)
+ *            → transfer (concept space) → reorder (word order)
+ *            → render (target pack) → score (coverage, unknowns, names)
+ *
+ * The "concept space" is the part that makes this the system's own: every language
+ * pack is keyed by the same concept ids, so Hindi → Tamil never passes through English
+ * words. English is just another pack, and is used only when a text arrives in it.
+ *
+ * Two kinds of word are deliberately outside the concept space:
+ *   · a name — carried by sound into the target script, never translated (names.js)
+ *   · a copula and a case marker — grammar, not vocabulary (grammar.js)
+ *
+ * What this engine does not do: it does not inflect a verb for person, tense or
+ * number. A dictionary form comes out as a dictionary form, and that limit is
+ * reported per result instead of being hidden.
+ */
+
+import { normalize, tokenizeForPack, lookupKey } from '../nlp/text.js';
+import { identify } from '../nlp/identify.js';
+import { getPack, PACKS } from '../languages/registry.js';
+import { detectScript } from '../nlp/script.js';
+import { knownName, looksLikeName, romanOf, nameInScript } from '../nlp/names.js';
+import { transliterate } from '../nlp/translit.js';
+import { applyGrammar, placeMarker, roleOf, grammarOf } from './grammar.js';
+
+const MAX_PHRASE_WORDS = 4;
+
+/**
+ * English function words carry grammar, not meaning. Articles, conjunctions and
+ * the few adverbs a target expresses by word order are dropped rather than left
+ * untranslated — and they do not count against coverage. Prepositions are *not*
+ * here: they become case markers in grammar.js.
+ */
+const FILLER = new Set([
+  'a', 'an', 'the', 'if', 'then', 'than', 'as',
+  'some', 'any', 'about', 'after', 'before', 'over', 'under', 'very much',
+]);
+
+/** am / is / are are the present copula; was / were / been stay verbs. */
+const COPULA_FORMS = new Set(['am', 'is', 'are', "'s", 're']);
+
+/**
+ * Spans that must survive untouched: a URL, an email, a handle, a money amount, a
+ * measurement, a percentage. Translating them is always wrong, so they are lifted out
+ * before analysis and put back afterwards — the same idea a neural system expresses
+ * with a "do not translate" tag, done here with a plain placeholder.
+ */
+const PROTECT = [
+  /\b(?:https?:\/\/|www\.)[^\s<>"']+/giu,
+  /\b[\w.+-]+@[\w-]+\.[\w.]{2,}\b/giu,
+  /[@#][\p{L}\p{N}_]{2,}/gu,
+  /(?:₹|\$|€|£)\s?\d+(?:[.,]\d+)?\b/giu,
+  /\b\d+(?:[.,]\d+)?\s?(?:%|km|kg|ml|GB|MB|TB)(?![\p{L}])/giu,
+  /\b\d{1,2}:\d{2}(?:\s?[ap]\.?m\.?)?\b/giu,
+];
+
+const HOLD = /^ZQPROTECT([A-Z])$/;
+
+function protectSpans(text) {
+  const kept = [];
+  let out = text;
+  for (const pattern of PROTECT) {
+    out = out.replace(pattern, (match) => {
+      const index = kept.length;
+      if (index >= 26) return match;
+      kept.push(match);
+      return `ZQPROTECT${String.fromCharCode(65 + index)}`;
+    });
+  }
+  return { text: out, kept };
+}
+
+const indexCache = new Map();
+
+/** Per-pack lookup tables, built once per isolate. */
+function packIndex(pack) {
+  if (indexCache.has(pack.code)) return indexCache.get(pack.code);
+
+  const bySurface = new Map(); // lowercased surface -> concept id
+  const byPhrase = new Map(); // lowercased surface -> english phrase key
+  const byNumber = new Map(); // lowercased surface -> digit
+
+  for (const [concept, surface] of Object.entries(pack.lexicon)) {
+    const form = lookupKey(surface);
+    if (!bySurface.has(form)) bySurface.set(form, concept);
+  }
+  // English ships every inflection and synonym of a concept, so "went", "eyes"
+  // and "huge" all reach the right entry without a stemmer guessing.
+  for (const [concept, forms] of Object.entries(pack.variants ?? {})) {
+    for (const form of forms) {
+      const key = lookupKey(form);
+      if (!bySurface.has(key)) bySurface.set(key, concept);
+    }
+  }
+  for (const [english, surface] of Object.entries(pack.phrases)) {
+    byPhrase.set(lookupKey(surface), english);
+  }
+  for (const [digit, surface] of Object.entries(pack.numbers)) {
+    byNumber.set(lookupKey(surface), digit);
+  }
+
+  // The copula a pack writes is a word a speaker types: "है", "আছে", "ہے".
+  const copula = pack.grammar?.copula ? lookupKey(pack.grammar.copula) : null;
+
+  const index = { bySurface, byPhrase, byNumber, copula };
+  indexCache.set(pack.code, index);
+  return index;
+}
+
+/** English suffixes a lexicon does not list: "washing" → "wash", "cooked" → "cook". */
+function inflections(word) {
+  const out = [];
+  if (word.length > 4 && word.endsWith('ing')) out.push(word.slice(0, -3), `${word.slice(0, -3)}e`);
+  if (word.length > 3 && word.endsWith('ed')) out.push(word.slice(0, -2), `${word.slice(0, -2)}e`);
+  if (word.length > 3 && word.endsWith('ies')) out.push(`${word.slice(0, -3)}y`);
+  if (word.length > 3 && word.endsWith('es')) out.push(word.slice(0, -2));
+  if (word.length > 2 && word.endsWith('s') && !word.endsWith('ss')) out.push(word.slice(0, -1));
+  return out;
+}
+
+/** English plurals the lexicon does not list: "books" → "book". */
+function singular(word) {
+  if (word.length > 3 && word.endsWith('ies')) return `${word.slice(0, -3)}y`;
+  // Only sibilants take "-es": eyes, shoes and names are -s plurals.
+  if (word.length > 3 && /(?:s|x|z|ch|sh)es$/.test(word)) return word.slice(0, -2);
+  if (word.length > 2 && word.endsWith('s') && !word.endsWith('ss')) return word.slice(0, -1);
+  return null;
+}
+
+function wordsAhead(tokens, start) {
+  let count = 0;
+  for (let i = start; i < tokens.length && count < MAX_PHRASE_WORDS; i += 1) {
+    if (tokens[i].type === 'punct') break;
+    count += 1;
+  }
+  return count;
+}
+
+/** True when nothing but space separates this token from the start of a sentence. */
+function atSentenceStart(text, offset) {
+  const before = text.slice(0, offset);
+  const lastBreak = Math.max(
+    before.lastIndexOf('.'),
+    before.lastIndexOf('!'),
+    before.lastIndexOf('?'),
+    before.lastIndexOf('\n'),
+  );
+  return before.slice(lastBreak + 1).trim() === '';
+}
+
+/**
+ * Turn text into units using one pack.
+ * A unit is one of: phrase, concept, copula, prep, name, number, unknown, punct.
+ */
+export function analyse(text, pack) {
+  const index = packIndex(pack);
+  const clean = normalize(text);
+  const tokens = tokenizeForPack(clean, pack);
+  const script = detectScript(clean).script ?? pack.script;
+  const units = [];
+  let i = 0;
+
+  while (i < tokens.length) {
+    const token = tokens[i];
+    const tokenKey = lookupKey(token.surface);
+
+    if (token.type === 'punct') {
+      units.push({ kind: 'punct', surface: token.surface });
+      i += 1;
+      continue;
+    }
+
+    if (HOLD.test(token.surface)) {
+      units.push({ kind: 'verbatim', surface: token.surface });
+      i += 1;
+      continue;
+    }
+
+    // A single-token phrase such as "welcome" is still a phrase.
+    if (index.byPhrase.has(tokenKey)) {
+      units.push({ kind: 'phrase', en: index.byPhrase.get(tokenKey), surface: token.surface });
+      i += 1;
+      continue;
+    }
+
+    // Longest phrase first, so "good morning" never becomes "good" + "morning".
+    let matched = 0;
+    for (let span = Math.min(MAX_PHRASE_WORDS, wordsAhead(tokens, i)); span >= 2; span -= 1) {
+      const window = tokens.slice(i, i + span);
+      if (window.some((t) => t.type === 'punct')) continue;
+      const joined = lookupKey(window.map((t) => t.surface).join(' '));
+      if (index.byPhrase.has(joined)) {
+        units.push({ kind: 'phrase', en: index.byPhrase.get(joined), surface: window.map((t) => t.surface).join(' ') });
+        matched = span;
+        break;
+      }
+    }
+    if (matched) {
+      i += matched;
+      continue;
+    }
+
+    if (index.bySurface.has(tokenKey)) {
+      const id = index.bySurface.get(tokenKey);
+      // "am / is / are" is the copula, not the verb "to be" — a target writes it
+      // after the predicate, or not at all.
+      if (id === 'be' && (COPULA_FORMS.has(token.lower) || pack.code === 'en')) {
+        if (COPULA_FORMS.has(token.lower)) {
+          units.push({ kind: 'copula', surface: token.surface });
+          i += 1;
+          continue;
+        }
+      }
+      units.push({ kind: 'concept', id, pos: pack.pos?.[id] ?? null, surface: token.surface, plural: false });
+      i += 1;
+      continue;
+    }
+
+    if (index.copula && tokenKey === index.copula) {
+      units.push({ kind: 'copula', surface: token.surface });
+      i += 1;
+      continue;
+    }
+
+    if (index.byNumber.has(tokenKey)) {
+      units.push({ kind: 'number', digit: index.byNumber.get(tokenKey), surface: token.surface });
+      i += 1;
+      continue;
+    }
+
+    if (token.type === 'number') {
+      units.push({ kind: 'number', digit: token.surface, surface: token.surface });
+      i += 1;
+      continue;
+    }
+
+    if (Object.hasOwn(pack.grammar?.sourceParticles ?? {}, tokenKey)) {
+      units.push({ kind: 'particle', role: pack.grammar.sourceParticles[tokenKey], surface: token.surface });
+      i += 1;
+      continue;
+    }
+
+    if (pack.code === 'en') {
+      const stem = inflections(token.lower).find((candidate) => index.bySurface.has(candidate));
+      if (stem) {
+        const id = index.bySurface.get(stem);
+        units.push({ kind: 'concept', id, pos: pack.pos?.[id] ?? null, surface: token.surface, plural: token.lower.endsWith('s') });
+        i += 1;
+        continue;
+      }
+    }
+
+    const stem = singular(token.lower);
+    if (stem && index.bySurface.has(stem)) {
+      const id = index.bySurface.get(stem);
+      units.push({ kind: 'concept', id, pos: pack.pos?.[id] ?? null, surface: token.surface, plural: true });
+      i += 1;
+      continue;
+    }
+
+    if (pack.code === 'en') {
+      const role = roleOf(token.lower);
+      if (role) {
+        units.push({ kind: 'prep', role, surface: token.surface });
+        i += 1;
+        continue;
+      }
+      if (FILLER.has(token.lower)) {
+        units.push({ kind: 'filler', surface: token.surface });
+        i += 1;
+        continue;
+      }
+    }
+
+    // ── a name, before an unknown word ─────────────────────────
+    const previous = [...units].reverse().find((unit) => unit.kind !== 'punct' && unit.kind !== 'filler');
+    const afterNameCue = previous?.kind === 'concept' && previous.id === 'name';
+
+    const entry = knownName(token.surface) ?? knownName(romanOf(token.surface, script));
+    if (entry) {
+      units.push({ kind: 'name', surface: token.surface, roman: entry.roman, type: entry.type });
+      i += 1;
+      continue;
+    }
+
+    const sentenceInitial = atSentenceStart(clean, token.start);
+    const capitalised = /^[A-Z]/.test(token.surface);
+    if (looksLikeName(token.surface, sentenceInitial) || (capitalised && script === 'Latn') || (afterNameCue && token.type === 'word')) {
+      units.push({ kind: 'name', surface: token.surface, roman: romanOf(token.surface, script), type: 'person' });
+      i += 1;
+      continue;
+    }
+
+    units.push({ kind: 'unknown', surface: token.surface });
+    i += 1;
+  }
+
+  return units;
+}
+
+/** Concept id → surface in the target pack, or null. */
+function renderUnit(unit, target) {
+  if (unit.kind === 'phrase') return target.phrases[unit.en] ?? null;
+  if (unit.kind === 'concept') return target.lexicon[unit.id] ?? null;
+  if (unit.kind === 'number') return target.numbers[unit.digit] ?? null;
+  return null;
+}
+
+/** A name keeps its sound: native form from the gazetteer, else a transliteration. */
+function renderName(unit, target) {
+  const entry = knownName(unit.surface);
+  const native = entry?.forms?.[target.code];
+  if (native) return { form: native, method: 'native' };
+  if (target.script === 'Latn') {
+    return { form: entry?.latin ?? unit.surface, method: 'kept' };
+  }
+  const written = transliterate(unit.roman, 'Latn', target.script);
+  if (written) return { form: written, method: 'transliterated' };
+  return { form: unit.surface, method: 'kept' };
+}
+
+/**
+ * Move the verb to the end when the target language is verb-final, and out of the
+ * end when the source was verb-final and the target is not.
+ * One clause, one verb: enough for the short sentences this vocabulary can carry,
+ * and reported in the trace rather than done silently.
+ */
+function reorderForTarget(units, target, source) {
+  const verbFinalTarget = target.wordOrder === 'SOV';
+  const verbFinalSource = source?.wordOrder === 'SOV';
+  if (!verbFinalTarget && !verbFinalSource) return { units, moved: false, direction: 'none' };
+
+  const out = [];
+  let clause = [];
+  let moved = false;
+  let direction = 'none';
+
+  const isVerb = (unit) => (unit.kind === 'concept' && unit.pos === 'verb') || unit.kind === 'copula';
+
+  const flush = () => {
+    const contentIdx = clause.map((unit, index) => (unit.kind === 'punct' ? -1 : index)).filter((index) => index >= 0);
+
+    if (verbFinalTarget) {
+      if (contentIdx.length >= 2) {
+        const lastContent = clause[contentIdx[contentIdx.length - 1]];
+        const verbIdx = contentIdx.find((index) => isVerb(clause[index]));
+        if (!isVerb(lastContent) && verbIdx != null) {
+          const verb = clause[verbIdx];
+          const rest = clause.filter((_, index) => index !== verbIdx);
+          let at = rest.length;
+          while (at > 0 && rest[at - 1].kind === 'punct') at -= 1;
+          rest.splice(at, 0, verb);
+          clause = rest;
+          moved = true;
+          direction = 'to-end';
+        }
+      }
+    } else if (contentIdx.length >= 2) {
+      // SOV source, SVO target: the verb sits last and has to come out of the end.
+      const lastContent = clause[contentIdx[contentIdx.length - 1]];
+      if (isVerb(lastContent)) {
+        const verb = lastContent;
+        const rest = clause.filter((unit) => unit !== verb);
+        // The subject is one unit, or a possessive plus its noun ("मेरा नाम").
+        let subject = 1;
+        const first = rest.find((unit) => unit.kind !== 'punct');
+        const second = rest.filter((unit) => unit.kind !== 'punct')[1];
+        if (first?.kind === 'concept' && first.pos === 'poss' && second) subject = 2;
+        const positions = rest.map((unit, index) => (unit.kind === 'punct' ? -1 : index)).filter((index) => index >= 0);
+        const at = positions[Math.min(subject, positions.length - 1)] ?? rest.length;
+        rest.splice(at, 0, verb);
+        clause = rest;
+        moved = true;
+        direction = 'to-middle';
+      }
+    }
+
+    out.push(...clause);
+    clause = [];
+  };
+
+  for (const unit of units) {
+    clause.push(unit);
+    if (unit.kind === 'punct' && /[.!?]/.test(unit.surface)) flush();
+  }
+  if (clause.length) flush();
+
+  return { units: out, moved, direction };
+}
+
+/** The nearest readable form of an unknown word, so a reader is not left with a dead end. */
+function suggest(surface, fromScript, toScript) {
+  if (!surface || fromScript === toScript) return null;
+  const written = transliterate(surface, fromScript, toScript);
+  if (!written || written === surface) return null;
+  return written;
+}
+
+const DEFAULTS = { from: 'auto' };
+
+function brief(pack) {
+  return {
+    code: pack.code,
+    name: pack.name,
+    native: pack.native,
+    script: pack.script,
+    direction: pack.direction,
+    status: pack.status,
+    wordOrder: pack.wordOrder,
+  };
+}
+
+/**
+ * A danda replaces a sentence-final full stop — not the dots in an ellipsis and not
+ * the separator in 3.5. Both are parked on a placeholder, swapped back afterwards.
+ */
+function toDanda(text) {
+  const parked = [];
+  const hold = (match) => {
+    parked.push(match);
+    return `\u0000${parked.length - 1}\u0000`;
+  };
+  return text
+    .replace(/\.{2,}/g, hold)
+    .replace(/(?<=\d)\.(?=\d)/g, hold)
+    .replace(/\./g, '।')
+    .replace(/\u0000(\d+)\u0000/g, (_, index) => parked[Number(index)]);
+}
+
+function render(units, target) {
+  let out = '';
+  for (const unit of units) {
+    if (unit.kind === 'punct') {
+      out += unit.surface;
+      continue;
+    }
+    if (out && !out.endsWith(' ')) out += ' ';
+    out += unit.marker ? placeMarker(unit.surface, unit.marker, target) : unit.surface;
+  }
+  let text = out.replace(/\s+([.,!?;:])/g, '$1').replace(/\s+/g, ' ').trim();
+  if (target.punctuation === 'danda') text = toDanda(text);
+  if (target.direction === 'rtl') text = text.replace(/\?/g, '؟');
+  return text;
+}
+
+/**
+ * Translate text.
+ *
+ * @param {string} text
+ * @param {{from?:string, to:string}} options
+ * @returns {object} translation with a step trace, coverage and unknowns
+ */
+export function translate(text, options = {}) {
+  const started = Date.now();
+  const trace = [];
+  const notes = [];
+  const raw = normalize(text);
+  const held = protectSpans(raw);
+  const input = held.text;
+  const to = String(options.to ?? '').trim();
+  const from = String(options.from ?? DEFAULTS.from).trim() || 'auto';
+
+  if (!input) return { ok: false, error: 'Nothing to translate — send some text.', input: '', trace };
+
+  const target = getPack(to);
+  if (!target) return { ok: false, error: `No language pack for "${to}".`, input, trace };
+
+  // 1. Source language
+  let source;
+  let detection = null;
+  if (from === 'auto') {
+    const guess = identify(input);
+    detection = guess;
+    source = getPack(guess.code) ?? getPack('en');
+    trace.push({
+      step: 'detect',
+      label: 'Identify the language',
+      detail: `${source.name}${guess.scriptName ? ` · ${guess.scriptName} script` : ''} · confidence ${Math.round(guess.confidence * 100)}% via ${guess.method}`,
+    });
+  } else {
+    source = getPack(from);
+    if (!source) return { ok: false, error: `No language pack for "${from}".`, input, trace };
+    trace.push({ step: 'detect', label: 'Source given', detail: `${source.name} · ${source.script}` });
+  }
+
+  if (source.code === target.code) {
+    trace.push({ step: 'done', label: 'Same language', detail: 'Source and target are the same pack — nothing to transfer.' });
+    return {
+      ok: true,
+      sameLanguage: true,
+      source: brief(source),
+      target: brief(target),
+      input,
+      output: input,
+      coverage: 1,
+      translated: 0,
+      total: 0,
+      unknown: [],
+      names: [],
+      trace,
+      notes: ['Source and target are the same language.'],
+      ...(detection ? { detection } : {}),
+      ms: Date.now() - started,
+    };
+  }
+
+  // 2. Analyse
+  const units = analyse(input, source);
+  const content = units.filter((unit) => !['punct', 'filler', 'particle'].includes(unit.kind));
+  const phraseHits = content.filter((unit) => unit.kind === 'phrase').length;
+  const nameUnits = content.filter((unit) => unit.kind === 'name');
+  trace.push({
+    step: 'analyse',
+    label: 'Read it with the source pack',
+    detail: `${content.length} unit${content.length === 1 ? '' : 's'} · ${phraseHits} phrase match${phraseHits === 1 ? '' : 'es'} · ${nameUnits.length} name${nameUnits.length === 1 ? '' : 's'} · ${Object.keys(source.lexicon).length} concepts in the ${source.name} pack`,
+  });
+
+  // 3. Grammar: copula and case markers
+  const grammar = applyGrammar(units, target);
+  const markerCount = grammar.markers;
+  trace.push({
+    step: 'grammar',
+    label: 'Fit the target grammar',
+    detail: [
+      grammar.copula ? 'copula written' : 'no copula written',
+      markerCount ? `${markerCount} case marker${markerCount === 1 ? '' : 's'}` : 'no case markers',
+    ].join(' · '),
+  });
+  if (grammar.note) notes.push(grammar.note);
+
+  // 4. Transfer
+  const rendered = [];
+  const unknown = [];
+  const names = [];
+  let translated = 0;
+  for (const unit of grammar.units) {
+    if (unit.kind === 'punct') {
+      rendered.push({ kind: 'punct', surface: unit.surface });
+      continue;
+    }
+    if (unit.kind === 'filler') continue;
+
+    if (unit.kind === 'verbatim') {
+      translated += 1;
+      rendered.push({ kind: 'verbatim', surface: unit.surface });
+      continue;
+    }
+
+    if (unit.kind === 'name') {
+      const { form, method } = renderName(unit, target);
+      names.push({ surface: unit.surface, form, roman: unit.roman, method });
+      translated += 1;
+      rendered.push({ kind: 'name', surface: form, marker: unit.marker });
+      continue;
+    }
+
+    if (unit.kind === 'copula') {
+      translated += 1;
+      rendered.push({ kind: 'copula', surface: unit.surface, pos: 'verb', marker: unit.marker });
+      continue;
+    }
+
+    const surface = renderUnit(unit, target);
+    if (surface == null) {
+      const suggestion = suggest(unit.surface, source.script, target.script);
+      unknown.push({
+        surface: unit.surface,
+        reason: unit.kind === 'concept' ? `concept "${unit.id}" is not in the ${target.name} pack` : `not in the ${target.name} pack`,
+        ...(suggestion ? { suggestion } : {}),
+      });
+      rendered.push({ kind: 'unknown', surface: unit.surface, marker: unit.marker });
+      continue;
+    }
+    translated += 1;
+    rendered.push({ kind: unit.kind, surface, pos: unit.pos, plural: unit.plural, marker: unit.marker });
+  }
+  trace.push({
+    step: 'transfer',
+    label: 'Move through the concept space',
+    detail: `${translated}/${content.length} units found a ${target.name} form · ${unknown.length} left in the source`,
+  });
+
+  // 5. Reorder
+  const ordered = reorderForTarget(rendered, target, source);
+  trace.push({
+    step: 'reorder',
+    label: 'Fit the target word order',
+    detail: ordered.moved
+      ? `Verb moved ${ordered.direction === 'to-end' ? 'to the clause end' : 'out of the clause end'} for a ${target.wordOrder} target`
+      : `${target.wordOrder} target · source order kept`,
+  });
+
+  // 6. Render
+  let output = render(ordered.units, target);
+  let protectedCount = 0;
+  if (held.kept.length) {
+    output = output.replace(/ZQPROTECT([A-Z])/g, (match, letter) => {
+      const value = held.kept[letter.charCodeAt(0) - 65];
+      if (value == null) return match;
+      protectedCount += 1;
+      return value;
+    });
+  }
+  const coverage = content.length ? translated / content.length : 1;
+  trace.push({
+    step: 'render',
+    label: 'Write it out',
+    detail: `${target.script} script · ${target.punctuation === 'danda' ? 'danda' : 'full stop'} · coverage ${Math.round(coverage * 100)}%`,
+  });
+
+  if (detection?.needsConfirmation) {
+    const alternatives = detection.alternatives?.slice(0, 3).map((row) => row.name).filter((name) => name !== source.name) ?? [];
+    notes.unshift(`Source-language detection is uncertain (${Math.round(detection.confidence * 100)}%). The text uses a shared script; the current guess is ${source.name}${alternatives.length ? `, with ${alternatives.join(', ')} also possible` : ''}. Choose the source language manually before relying on this result.`);
+  }
+  if (target.status === 'template') {
+    notes.push(`${target.name} is a template pack: the structure is wired in but no vocabulary has been contributed yet, so only numbers pass through.`);
+  }
+  if (target.status === 'partial') {
+    notes.push(`${target.name} carries a partial vocabulary — treat the output as a draft for a speaker to check.`);
+  }
+  if (names.length) {
+    notes.push(`Names are not translated: ${names.map((name) => `${name.surface} → ${name.form}`).join(', ')}. Each one keeps its sound and changes only its script.`);
+  }
+  if (protectedCount) {
+    notes.push(`${protectedCount} span${protectedCount === 1 ? '' : 's'} were kept exactly as written (a link, an address, a price or a measurement) — those are never translated.`);
+  }
+  if (unknown.length) {
+    notes.push('Unknown words stay in the source language and are listed with the result; the engine does not invent a form for them.');
+  }
+  if (target.wordOrder === 'SOV' && translated > 1) {
+    notes.push('Word order is set for a verb-final language, but verb agreement is not applied — this is a dictionary form, not a finished sentence.');
+  }
+
+  return {
+    ok: true,
+    source: brief(source),
+    target: brief(target),
+    input: raw,
+    output,
+    protected: held.kept,
+    coverage: Number(coverage.toFixed(2)),
+    translated,
+    total: content.length,
+    unknown,
+    names,
+    ...(detection ? { detection } : {}),
+    trace,
+    notes,
+    ms: Date.now() - started,
+  };
+}
+
+/**
+ * Dictionary lookup for one term across every pack — the "word for water in Tamil"
+ * path. Reads the term with the English pack (or the given source), then asks every
+ * pack that has the concept. A name is answered with its forms in each script.
+ */
+export function lookup(term, { to, from = 'en' } = {}) {
+  const source = getPack(from) ?? getPack('en');
+  const units = analyse(normalize(term), source).filter((unit) => unit.kind !== 'punct');
+  if (!units.length) return { ok: false, error: 'No word to look up.' };
+
+  const unit = units[0];
+  const targets = to ? [getPack(to)].filter(Boolean) : Object.values(PACKS);
+  const rows = [];
+
+  if (unit.kind === 'name') {
+    for (const pack of targets) {
+      const { form, method } = renderName(unit, pack);
+      rows.push({
+        code: pack.code, name: pack.name, native: pack.native, form,
+        script: pack.script, status: pack.status, method,
+      });
+    }
+    return {
+      ok: rows.length > 0,
+      term: unit.surface,
+      concept: null,
+      name: unit.roman,
+      pos: null,
+      rows: rows.sort((a, b) => (a.code === 'en' ? -1 : b.code === 'en' ? 1 : a.name.localeCompare(b.name))),
+    };
+  }
+
+  for (const pack of targets) {
+    const surface = renderUnit(unit, pack);
+    if (surface) {
+      rows.push({ code: pack.code, name: pack.name, native: pack.native, form: surface, script: pack.script, status: pack.status });
+    }
+  }
+
+  return {
+    ok: rows.length > 0,
+    term: unit.surface ?? term,
+    concept: unit.kind === 'concept' ? unit.id : unit.kind === 'phrase' ? `phrase:${unit.en}` : null,
+    pos: unit.pos ?? null,
+    rows: rows.sort((a, b) => (a.code === 'en' ? -1 : b.code === 'en' ? 1 : a.name.localeCompare(b.name))),
+  };
+}
+
+export { grammarOf };

@@ -60,6 +60,18 @@ Two signals, cheapest first:
 
 When there is no vocabulary evidence at all, the function returns `method: "script-default"` and a confidence below 0.5 — it says it is guessing instead of sounding sure. `GET /api/detect` exposes the same numbers.
 
+## 6. The same engine in the tab (`scripts/build-client.mjs`, `public/sw.js`)
+
+A second implementation of the pipeline would eventually disagree with the first one, and the disagreement would be invisible until a user saw two different answers. So the page does not get a second implementation: `npm run build:client` copies `src/nlp`, `src/languages` and `src/translate` to `public/engine/` byte for byte, with a one-line banner, and the page imports them.
+
+That makes three things true at once:
+
+1. **Nothing leaves the device.** `translate()` runs in the tab; there is no request to intercept and no text to log.
+2. **It works with the network off.** `public/sw.js` precaches the shell and the engine on first visit. A navigation is network-first with the cached shell as the fallback, an API GET is network-first with its last good response as the fallback, and every other asset is cache-first and refreshed in the background.
+3. **The API is not a second-class path.** If the modules fail to load — an old cached asset, a browser without module support — every call falls back to `/api/translate` exactly as before, and the catalogue comes from `/api/languages`.
+
+`public/engine/` is committed so a deploy needs no build step, and CI rebuilds it and fails on any drift, the same guard the generated language packs have.
+
 ## What was removed, and why
 
 This repository used to be an agentic workbench: a kernel, an event log, tool registry, subagents, a plan gate and three model backends. All of it is gone. A translating system that answers from its own data does not need a planner, an approval gate or a model binding — keeping them would have been weight that never fires. The parts worth keeping were the habits: a trace for every step, a trust footer that admits what was not done, and a single generated bundle for deployment.

@@ -10,6 +10,8 @@ Zero npm runtime dependencies and no external translation API or vendor SDK. The
 
 **Live:** https://netraindio.pages.dev — published from `main` on every push. The same bundle also runs as a Worker (`https://netraindio.bholaero1980.workers.dev`) when `npm run deploy` is run.
 
+**The engine runs in your browser.** The page imports the same modules the API runs, from `/engine/`, so a translation is computed on your device: no request, no text sent anywhere, and it keeps working with the network off. A service worker caches the shell and the engine on first visit. The API is still there — it is the fallback when the modules cannot load, and the surface every other client uses.
+
 ---
 
 ## What it does
@@ -123,12 +125,15 @@ npm start                 # → http://127.0.0.1:8787
 No install step — there are no dependencies.
 
 ```bash
-npm test                  # regression tests for packs, NLP, CJK segmentation, engine, API and security
+npm test                  # regression tests for packs, NLP, CJK segmentation, engine, API, security and the web shell
 npm run validate          # schema, script and duplicate checks on every pack
 npm run languages         # rebuild packs after editing _concepts.json
+npm run build:client      # re-publish src/ to public/engine/ for the browser
 npm run cli -- "water" --to ta
 npm run cli -- --ask "what is the Tamil word for water"
 ```
+
+`public/engine/` is generated and committed. It is a byte-for-byte copy of `src/nlp`, `src/languages` and `src/translate` with a one-line banner, so the page and the API cannot disagree; CI rebuilds it and fails if the committed copy drifted.
 
 ## API
 
@@ -156,7 +161,7 @@ curl -s localhost:8787/api/translate -H 'content-type: application/json' \
 Cloudflare Workers, one command:
 
 ```bash
-npm run deploy            # rebuild packs → bundle → wrangler deploy
+npm run deploy            # rebuild packs → publish engine → bundle → wrangler deploy
 ```
 
 The Worker serves the API and the static page from one bundle, so the app cannot end up with a working page and a dead API. The build rejects Worker bundles above 64 MiB uncompressed and Pages static assets above 25 MiB each; those are platform limits, not per-language quotas. See [docs/DEPLOY.md](docs/DEPLOY.md).
@@ -191,8 +196,10 @@ src/server.js        the HTTP surface
 src/security.js      the response headers every surface sends
 worker/              Cloudflare Worker entry
 public/              the interface
-scripts/             pack builder, validator, coverage audit, bundler, dev server, CLI
-test/                packs, NLP, engine, intents, HTTP
+public/engine/       the same engine modules, published for the browser (generated)
+public/sw.js         the service worker: offline shell and engine cache
+scripts/             pack builder, validator, coverage audit, bundler, client publisher, dev server, CLI
+test/                packs, NLP, engine, intents, HTTP, web shell
 docs/                architecture, languages, extending, research, capacity, deploy
 ```
 

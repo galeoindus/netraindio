@@ -1,0 +1,8 @@
+# netraindio — a single page and a public read-only API.
+# The API is crawlable on purpose: its responses are the documentation of the engine.
+
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://netraindio.pages.dev/sitemap.xml

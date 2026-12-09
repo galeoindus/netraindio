@@ -37,6 +37,15 @@ jobs:
       - name: Fail if a committed pack drifted from the table
         run: git diff --exit-code -- languages src/languages
 
+      # The page imports /engine/, which is a copy of src/. Regenerate it and fail
+      # if the committed copy is stale — a drifted engine is a page that disagrees
+      # with the API about what the same text translates to.
+      - name: Publish the engine to the browser
+        run: npm run build:client
+
+      - name: Fail if the published engine drifted from src
+        run: git diff --exit-code -- public/engine
+
       - name: Validate every pack (schema, script, duplicates)
         run: npm run validate
 

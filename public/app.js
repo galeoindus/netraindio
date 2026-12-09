@@ -8,6 +8,63 @@
 
 const $ = (id) => document.getElementById(id);
 
+/* ── the engine, in the tab ───────────────────────────────────
+ * The modules the API runs are published under /engine/, so the page can run the
+ * same translate() itself. When they load, no text is sent anywhere and the app
+ * keeps working with no network at all. When they do not, every call falls back
+ * to the API and behaves exactly as it did before.
+ */
+let engine = null;
+
+async function loadEngine() {
+  try {
+    const [translateModule, registry, identify, script] = await Promise.all([
+      import('/engine/translate/engine.js'),
+      import('/engine/languages/registry.js'),
+      import('/engine/nlp/identify.js'),
+      import('/engine/nlp/script.js'),
+    ]);
+    engine = {
+      translate: translateModule.translate,
+      lookup: translateModule.lookup,
+      listLanguages: registry.listLanguages,
+      getPack: registry.getPack,
+      PACKS: registry.PACKS,
+      identify: identify.identify,
+      detectScript: script.detectScript,
+    };
+    return true;
+  } catch {
+    engine = null;
+    return false;
+  }
+}
+
+/** The concept space, read from the English pack the same way /api/concepts does. */
+function localConcepts() {
+  const english = engine.PACKS.en;
+  const packs = Object.keys(engine.PACKS);
+  const concepts = Object.entries(english.lexicon).map(([id, word]) => ({
+    id,
+    english: word,
+    pos: english.pos?.[id] ?? null,
+    languages: packs.filter((code) => engine.PACKS[code].lexicon[id]).length,
+  }));
+  return { concepts, total: concepts.length };
+}
+
+/** The same counters /api/health reports, computed from the packs on the device. */
+function localCatalogue() {
+  const all = engine.listLanguages();
+  return {
+    languages: all.length,
+    core: all.filter((language) => language.status === 'core').length,
+    partial: all.filter((language) => language.status === 'partial').length,
+    template: all.filter((language) => language.status === 'template').length,
+    words: all.reduce((sum, language) => sum + language.stats.lexicon, 0),
+  };
+}
+
 const state = {
   languages: [],
   source: 'auto',
@@ -142,7 +199,7 @@ function renderPacks(filter = '') {
 /* ── concepts list ─────────────────────────────────────────── */
 
 async function loadConcepts() {
-  const data = await api('/api/concepts');
+  const data = engine ? localConcepts() : await api('/api/concepts');
   const list = $('concept-list');
   list.innerHTML = '';
   if (!data.concepts) {
@@ -326,11 +383,14 @@ async function translate() {
   setStatus('translating', 'busy');
 
   try {
-    const result = await api('/api/translate', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ text, from: $('source-lang').value, to: $('target-lang').value }),
-    });
+    const options = { from: $('source-lang').value, to: $('target-lang').value };
+    const result = engine
+      ? engine.translate(text, options)
+      : await api('/api/translate', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ text, ...options }),
+        });
     if (requestId !== state.translationRequest) return;
 
     state.lastResult = result;
@@ -408,8 +468,15 @@ async function detectOnly() {
   const text = $('source').value.trim();
   if (!text) return;
   const requestId = ++state.detectRequest;
+  const sample = text.slice(0, 2000);
   try {
-    const guess = await api(`/api/detect?text=${encodeURIComponent(text.slice(0, 2000))}`);
+    const guess = engine
+      ? (() => {
+          const found = engine.identify(sample);
+          const script = engine.detectScript(sample);
+          return { ...found, scriptName: script.scriptName ?? found.scriptName ?? null, scriptShare: Number(script.share.toFixed(2)) };
+        })()
+      : await api(`/api/detect?text=${encodeURIComponent(sample)}`);
     if (requestId !== state.detectRequest || !guess.code) return;
     $('source-note').textContent = `${guess.name} · ${Math.round(guess.confidence * 100)}%`;
     renderDetection(guess);
@@ -505,14 +572,22 @@ async function boot() {
   initTheme();
   initTabs();
 
-  const health = await api('/api/health');
+  // Load the engine first: with it, the catalogue and the concept space come from
+  // the packs on the device and the app never needs the API to start.
+  await loadEngine();
+
+  const health = engine
+    ? { catalogue: localCatalogue(), engine: 'netraindio/4.2', local: true }
+    : await api('/api/health').catch(() => ({}));
   if (health.catalogue) {
     const { languages, core, words } = health.catalogue;
     $('foot-stats').textContent = `${languages} packs · ${core} with a core vocabulary · ${words} concept forms · engine ${health.engine}`;
     setStatus(`${languages} packs ready`, 'live');
   }
 
-  const data = await api('/api/languages');
+  const data = engine
+    ? { languages: engine.listLanguages() }
+    : await api('/api/languages').catch(() => ({ languages: [] }));
   state.languages = data.languages ?? [];
   if (!state.languages.length) {
     setStatus('no packs', 'error');
@@ -596,6 +671,12 @@ async function boot() {
   });
 
   $('pack-search').addEventListener('input', (event) => renderPacks(event.target.value));
+
+  // The shell and the engine are cached, so a reload with no network still opens
+  // the app and still translates. Failure is silent: the page works without it.
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('/sw.js').catch(() => {});
+  }
 
   // A first example, so the page is never an empty box.
   $('source').value = 'good morning my friend';
