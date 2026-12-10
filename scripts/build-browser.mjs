@@ -7,7 +7,7 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SOURCE = resolve(ROOT, 'src');
 const OUTPUT = resolve(ROOT, 'public/engine');
 const MODULES = [
-  'nlp/script.js', 'nlp/text.js', 'nlp/translit.js', 'nlp/identify.js', 'nlp/names.js',
+  'nlp/script.js', 'nlp/text.js', 'nlp/translit.js', 'nlp/english.js', 'nlp/identify.js', 'nlp/names.js',
   'languages/packs.generated.js', 'languages/names.generated.js', 'languages/grammar.generated.js', 'languages/registry.js',
   'translate/grammar.js', 'translate/engine.js', 'translate/understand.js', 'agent/workbench.js',
 ];

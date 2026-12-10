@@ -1,6 +1,6 @@
 # Deploy
 
-Netraindio publishes to **one place: Cloudflare Pages**. There is no second deployment target, no `wrangler.toml` and no `*.workers.dev` address to keep in sync. The language packs are **35 separate static JSON files** under `/packs/`; the app does not call an external translation API, model service or vendor SDK.
+Netraindio publishes to **one place: Cloudflare Pages**. There is no second deployment target, no `wrangler.toml` and no `*.workers.dev` address to keep in sync. The language packs are **41 separate static JSON files** under `/packs/`; the app does not call an external translation API, model service or vendor SDK.
 
 ## Build locally
 
@@ -45,7 +45,7 @@ npx wrangler pages deploy dist --project-name netraindio   # npm run deploy:page
 
 ## Continuous integration
 
-`.github/workflows/ci.yml` runs on every push and pull request: it rebuilds the packs, fails if a committed pack drifted, validates every pack, checks all 35 assets against their checksums and the 25 MiB limit, runs the test suite, then builds the bundle and the Pages directory. CI only reads the repository — it never publishes.
+`.github/workflows/ci.yml` runs on every push and pull request: it rebuilds the packs, fails if a committed pack drifted, validates every pack, checks all 41 assets against their checksums and the 25 MiB limit, runs the test suite, then builds the bundle and the Pages directory. CI only reads the repository — it never publishes.
 
 ## Verify a deployment
 
@@ -56,7 +56,7 @@ curl -s https://<your-host>/packs/hi.json
 curl -s https://<your-host>/api/agent/capabilities
 ```
 
-The health response identifies the engine as `netraindio/4.4.0` and reports the 35 independent language assets. The manifest records every pack's URL, byte size, SHA-256 checksum, language status and per-file size validation.
+The health response identifies the engine as `netraindio/4.5.0` and reports the 41 independent language assets. The manifest records every pack's URL, byte size, SHA-256 checksum, language status and per-file size validation.
 
 ## Rollback
 

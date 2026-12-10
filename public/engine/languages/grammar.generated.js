@@ -30,7 +30,8 @@ export const GRAMMAR = {
       "है",
       "हैं",
       "हूँ"
-    ]
+    ],
+    "destination": "bare"
   },
   "bn": {
     "copula": "",
@@ -80,7 +81,8 @@ export const GRAMMAR = {
       "abl": "ਤੋਂ",
       "com": "ਨਾਲ",
       "ben": "ਲਈ"
-    }
+    },
+    "destination": "bare"
   },
   "or": {
     "copula": "",
@@ -110,7 +112,8 @@ export const GRAMMAR = {
       "abl": "बाट",
       "com": "सँग",
       "ben": "लागि"
-    }
+    },
+    "destination": "bare"
   },
   "mai": {
     "copula": "अछि",
@@ -145,7 +148,8 @@ export const GRAMMAR = {
       "ہے",
       "ہیں",
       "ہوں"
-    ]
+    ],
+    "destination": "bare"
   },
   "sa": {
     "copula": "अस्ति",
@@ -350,6 +354,67 @@ export const GRAMMAR = {
       "abl": "den",
       "com": "ile",
       "ben": "için"
+    }
+  },
+  "nl": {
+    "copula": "is",
+    "post": {
+      "dat": "naar",
+      "loc": "in",
+      "abl": "van",
+      "com": "met",
+      "ben": "voor"
+    }
+  },
+  "pl": {
+    "copula": "jest",
+    "post": {
+      "dat": "do",
+      "loc": "w",
+      "abl": "z",
+      "com": "z",
+      "ben": "dla"
+    }
+  },
+  "uk": {
+    "copula": "",
+    "post": {
+      "dat": "до",
+      "loc": "у",
+      "abl": "з",
+      "com": "з",
+      "ben": "для"
+    }
+  },
+  "vi": {
+    "copula": "là",
+    "post": {
+      "dat": "đến",
+      "loc": "ở",
+      "abl": "từ",
+      "com": "với",
+      "ben": "cho"
+    }
+  },
+  "fa": {
+    "copula": "است",
+    "pre": true,
+    "post": {
+      "dat": "به",
+      "loc": "در",
+      "abl": "از",
+      "com": "با",
+      "ben": "برای"
+    }
+  },
+  "sw": {
+    "copula": "ni",
+    "post": {
+      "dat": "kwa",
+      "loc": "katika",
+      "abl": "kutoka",
+      "com": "na",
+      "ben": "kwa"
     }
   }
 };

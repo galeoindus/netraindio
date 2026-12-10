@@ -106,13 +106,13 @@ export async function handleApi(request, app) {
     if (url.pathname === '/api/health') {
       return json({
         ok: true,
-        engine: 'netraindio/4.4.0',
-        kind: 'first-party-agentic-translation-workbench',
+        engine: 'netraindio/4.5.0',
+        kind: 'first-party-translation-system',
         startedAt: app.started,
         catalogue: catalogue(),
-        runtime: ['concept-space', 'phrase-match', 'name-transliteration', 'copula-and-case-markers', 'verb-final-reorder', 'coverage-report', 'local-agent-planner', 'tool-verification', 'browser-local-execution', 'offline-shell-cache', 'independent-language-assets'],
+        runtime: ['concept-space', 'phrase-match', 'name-transliteration', 'copula-and-case-markers', 'verb-final-reorder', 'coverage-report', 'command-router', 'tool-verification', 'browser-local-execution', 'offline-shell-cache', 'independent-language-assets'],
         agent: agentCapabilities(),
-        packAssets: { path: '/packs/{code}.json', maxAssetBytes: 25 * 1024 * 1024, independentFiles: 35 },
+        packAssets: { path: '/packs/{code}.json', maxAssetBytes: 25 * 1024 * 1024, independentFiles: Object.keys(PACKS).length },
         pivot: 'concept ids (English is one pack, not a required hop)',
       });
     }

@@ -18,6 +18,8 @@
  */
 
 /** Vowel keys, in the order every script table lists them. */
+import { nameRoman } from './english.js';
+
 export const VOWELS = ['a', 'aa', 'i', 'ii', 'u', 'uu', 'R', 'e', 'ai', 'o', 'au'];
 
 /** Consonant keys, in the order every script table lists them. */
@@ -403,6 +405,8 @@ export function transliterate(word, fromScript, toScript_) {
   if (fromScript === toScript_) return text;
   if (toScript_ === 'Latn') return toRoman(text, fromScript);
   if (!TABLE[toScript_]) return '';
-  const roman = fromScript === 'Latn' ? text : toRoman(text, fromScript);
+  // A Latin spelling is not a roman spelling: English writes "Grace" for /greɪs/.
+  // `nameRoman` reads it as sound first, then the script table writes it out.
+  const roman = fromScript === 'Latn' ? nameRoman(text) : toRoman(text, fromScript);
   return toScript(roman, toScript_);
 }

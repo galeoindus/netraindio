@@ -48,6 +48,7 @@ export function applyGrammar(units, target, source = null) {
   let pending = null; // a preposition waiting for the noun it belongs to
   let copulaUsed = false;
   let markers = 0;
+  const dropped = [];
 
   // Split into clauses first: "I am going to school" keeps its verb, so the copula
   // is an auxiliary and must be dropped — which is only visible with the whole
@@ -63,7 +64,13 @@ export function applyGrammar(units, target, source = null) {
   }
   if (clause.length) clauses.push(clause);
 
+  // Verbs that take a bare destination in the Hindi family: "स्कूल जाना", not
+  // "स्कूल को जाना". The dative is for a recipient, not a place you go to.
+  const MOTION = new Set(['go', 'come', 'walk', 'run', 'arrive', 'return', 'travel', 'fly', 'climb', 'leave']);
+
   for (const parts of clauses) {
+    const clauseVerbs = parts.filter((unit) => unit.kind === 'concept' && unit.pos === 'verb').map((unit) => unit.id);
+    const bareDestination = grammar?.destination === 'bare' && clauseVerbs.some((id) => MOTION.has(id));
     const clauseHasVerb = parts.some((unit) => (unit.kind === 'concept' && unit.pos === 'verb') || unit.kind === 'copula');
     // A clause whose only verb *is* the copula keeps it; one with a real verb does not.
     const onlyCopula = clauseHasVerb && !parts.some((unit) => unit.kind === 'concept' && unit.pos === 'verb');
@@ -76,9 +83,16 @@ export function applyGrammar(units, target, source = null) {
       }
 
       if (unit.kind === 'prep' || unit.kind === 'particle') {
+        if (bareDestination && unit.role === 'dat') {
+          // The destination is written bare; the meaning is carried by the verb.
+          out.push({ kind: 'verbatim', surface: '', note: 'bare-destination' });
+          continue;
+        }
         // A marker table places it after the noun; English has none and puts the
         // preposition in front, so a Hindi "घर में" still comes back as "in house"
         // rather than losing the meaning.
+        // A particle whose role is null in the source table (Japanese は, が, を) is
+        // grammar the target writes by position, not a word: it is skipped on purpose.
         if (unit.role && (grammar?.post?.[unit.role] || (target.code === 'en' && PREPOSITION[unit.role]))) {
           // In a verb-final language the marker follows the noun it marks (घर में), so
           // it attaches backwards; in English it precedes the noun (in the house), so
@@ -101,7 +115,12 @@ export function applyGrammar(units, target, source = null) {
       }
 
       if (unit.kind === 'copula') {
-        if (!onlyCopula || !grammar || grammar.copula === undefined || grammar.copula === '') continue;
+        // One copula per clause. "the meeting is at 11 am tomorrow" has one "is";
+        // a second one is an auxiliary the target does not write twice.
+        if (!onlyCopula || !grammar || grammar.copula === undefined || grammar.copula === '' || copulaUsed) {
+          dropped.push({ surface: unit.surface, reason: 'auxiliary' });
+          continue;
+        }
         copulaUsed = true;
         out.push({ ...unit, kind: 'copula', pos: 'verb', surface: grammar.copula });
         continue;
@@ -122,12 +141,25 @@ export function applyGrammar(units, target, source = null) {
 
       out.push(unit);
     }
+
+    // A marker with no noun left to mark is attached to the last word of the clause
+    // rather than thrown away: "for your help" must not lose its "for".
+    if (pending != null) {
+      for (let back = out.length - 1; back >= 0; back -= 1) {
+        if (out[back].kind === 'punct') continue;
+        out[back] = { ...out[back], marker: pending };
+        markers += 1;
+        break;
+      }
+      pending = null;
+    }
   }
 
   return {
     units: out,
     copula: copulaUsed,
     markers,
+    dropped,
     note: grammar ? null : `${target.name} has no grammar table yet, so prepositions and the copula are handled word by word.`,
   };
 }
@@ -143,6 +175,9 @@ export function placeMarker(surface, role, target) {
     const preposition = target.code === 'en' ? PREPOSITION[role] : null;
     return preposition ? `${preposition} ${surface}` : surface;
   }
+  // Marker order is its own decision: Persian is verb-final and still writes the
+  // marker in front of the noun (در خانه), so `pre` overrides the word order.
+  if (grammar.pre) return `${marker} ${surface}`;
   if (target.wordOrder === 'SOV') return grammar.join ? `${surface}${marker}` : `${surface} ${marker}`;
   return `${marker} ${surface}`;
 }

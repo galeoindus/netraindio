@@ -430,6 +430,78 @@
       "punctuation": "fullstop",
       "status": "partial",
       "region": "Türkiye, Cyprus"
+    },
+    {
+      "code": "nl",
+      "name": "Dutch",
+      "native": "Nederlands",
+      "script": "Latn",
+      "direction": "ltr",
+      "family": "Germanic",
+      "wordOrder": "SVO",
+      "punctuation": "fullstop",
+      "status": "partial",
+      "region": "Netherlands, Belgium, Suriname"
+    },
+    {
+      "code": "pl",
+      "name": "Polish",
+      "native": "Polski",
+      "script": "Latn",
+      "direction": "ltr",
+      "family": "Slavic",
+      "wordOrder": "SVO",
+      "punctuation": "fullstop",
+      "status": "partial",
+      "region": "Poland"
+    },
+    {
+      "code": "uk",
+      "name": "Ukrainian",
+      "native": "Українська",
+      "script": "Cyrl",
+      "direction": "ltr",
+      "family": "Slavic",
+      "wordOrder": "SVO",
+      "punctuation": "fullstop",
+      "status": "partial",
+      "region": "Ukraine"
+    },
+    {
+      "code": "vi",
+      "name": "Vietnamese",
+      "native": "Tiếng Việt",
+      "script": "Latn",
+      "direction": "ltr",
+      "family": "Austroasiatic",
+      "wordOrder": "SVO",
+      "punctuation": "fullstop",
+      "status": "partial",
+      "region": "Vietnam"
+    },
+    {
+      "code": "fa",
+      "name": "Persian",
+      "native": "فارسی",
+      "script": "Arab",
+      "direction": "rtl",
+      "family": "Iranian",
+      "wordOrder": "SOV",
+      "punctuation": "fullstop",
+      "status": "partial",
+      "region": "Iran, Afghanistan, Tajikistan"
+    },
+    {
+      "code": "sw",
+      "name": "Swahili",
+      "native": "Kiswahili",
+      "script": "Latn",
+      "direction": "ltr",
+      "family": "Bantu",
+      "wordOrder": "SVO",
+      "punctuation": "fullstop",
+      "status": "partial",
+      "region": "Tanzania, Kenya, Uganda, DR Congo"
     }
   ]
 }

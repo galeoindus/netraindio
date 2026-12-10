@@ -61,9 +61,10 @@ test('same language is an identity, not a round trip', () => {
   assert.equal(result.output, 'पानी');
 });
 
-test('numbers pass through the pack', () => {
-  const result = translate('5', { to: 'ta' });
-  assert.equal(result.output, 'ஐந்து');
+test('a digit is kept, a number word is translated', () => {
+  assert.equal(translate('5', { to: 'ta' }).output, '5');
+  assert.equal(translate('5', { to: 'ta', numerals: 'words' }).output, 'ஐந்து');
+  assert.equal(translate('five', { to: 'ta' }).output, 'ஐந்து');
 });
 
 test('an English plural still finds its concept', () => {

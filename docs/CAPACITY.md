@@ -19,7 +19,7 @@ The build now checks both constraints before it can produce a deployment directo
   and fails above 64 MiB.
 - `scripts/build-languages.mjs` writes `public/packs/<code>.json` for every language, records each byte size and SHA-256 in `public/packs/manifest.json`, and fails if a pack exceeds 25 MiB.
 - `scripts/build-pages.mjs` recursively copies nested assets (including `/packs/`), fails if any static file exceeds 25 MiB, and rechecks the `_worker.js` bundle before writing it.
-- `test/pack-assets.test.mjs` checks all 35 files, their manifest sizes, checksums and schemas.
+- `test/pack-assets.test.mjs` checks all 41 files, their manifest sizes, checksums and schemas.
 
 These checks are safety rails. They do not mean every language should consume 64 MiB.
 Filling a pack with duplicated words, guessed translations or padding would make the
@@ -27,8 +27,9 @@ site slower and lower quality without adding useful language coverage.
 
 ## What the repository currently ships
 
-- 35 language packs total.
-- 15 `core` packs and 14 `partial` packs contain vocabulary.
+- 41 language packs total.
+- 14 `core` packs and 21 `partial` packs contain vocabulary; six of the partial packs
+  carry the 86-word core tier, so their concept forms are smaller by design.
 - 6 `template` packs currently have no concept vocabulary. They now include the same full schema sections as the other packs (identity, orthography, alphabet status, phonology status, tokenization, syntax, morphology, semantics, transliteration, language identification, dialects, stopwords, idioms, compounds, examples, model/runtime details, quality, grammar, lexicon, phrases and numbers), but they are still not usable for meaningful translation until native-speaker-reviewed content is added.
 - The shared concept table has 425 concepts. Pack-specific phrase, number, grammar,
   variant and language-identification data are stored alongside the pack.

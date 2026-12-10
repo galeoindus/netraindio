@@ -11,7 +11,7 @@ const MAX_ASSET_BYTES = 25 * 1024 * 1024;
 const manifest = JSON.parse(await readFile(resolve(ASSET_DIR, 'manifest.json'), 'utf8'));
 
 test('manifest lists every independent language pack under the Cloudflare per-file limit', async () => {
-  assert.equal(manifest.packs.length, 35);
+  assert.equal(manifest.packs.length, 41);
   assert.equal(manifest.maxAssetBytes, MAX_ASSET_BYTES);
   const codes = new Set();
   for (const entry of manifest.packs) {

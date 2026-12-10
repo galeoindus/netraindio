@@ -62,11 +62,11 @@ Two signals, cheapest first:
 
 When there is no vocabulary evidence at all, the function returns `method: "script-default"` and a confidence below 0.5 — it says it is guessing instead of sounding sure. `GET /api/detect` exposes the same numbers.
 
-## 6. First-party agentic workbench (`src/agent/workbench.js`)
+## 6. The command router (`src/agent/workbench.js`)
 
-The workbench is a deterministic local orchestrator, not a remote LLM wrapper. It interprets a command, plans a bounded task, selects repository-owned tools (translation, identification, lookup, catalogue and pack inspection), verifies coverage and reports warnings. Its API is `/api/agent`; `/api/agent/capabilities` publishes the local tool registry. The terminal and browser use the exact same module through `npm run agent -- "..."` and `/engine/agent/workbench.js`. No external model, translation API, vendor SDK, API key or third-party runtime package is used. All active vocabulary comes from the repository's own language tables.
+The module behind `POST /api/agent` and `npm run agent` is a deterministic command router, not an LLM wrapper and not an agent. It reads a bounded command, selects one repository-owned tool (translation, identification, lookup, catalogue, pack inspection), runs it, and returns the tool's own result with a step list. There is no model, no key, no vendor SDK, and no fallback to a remote service when a command is not understood — it says it did not understand.
 
-It is agentic in the sense of plan → tool selection → execution → result verification. It is not generative intelligence: arbitrary text understanding still depends on the first-party patterns, dictionaries and rules currently shipped. No remote LLM is silently substituted when a command is not understood.
+Version 4.5 removes this from the interface. A planner that chooses among four local tools is not what the product is, and the page no longer says it is: the command box in the interface calls `src/translate/understand.js` directly. The router stays because the API and the CLI are genuinely useful, and because its tests are the specification for what the four tools do.
 
 The independent pack schema records identity, orthography, alphabet, phonology, tokenization, syntax, morphology, semantics, transliteration, language-identification signals, dialects, stopwords, idioms, compounds, sentence examples, model/runtime declaration, content counts, coverage and review state. A field marked `not-implemented` or `awaiting-reviewed-native-vocabulary` is deliberately explicit; no synthetic morphology or dictionary entries are inserted. Every `/packs/<code>.json` file is compact, separately downloadable, checksummed in `manifest.json`, and checked against the 25 MiB Cloudflare per-asset maximum.
 

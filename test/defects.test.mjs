@@ -121,7 +121,7 @@ test('the concept table is well formed and grows without duplicates', async () =
   }
 });
 
-test('every populated pack answers the whole concept table', async () => {
+test('every populated pack answers the core tier, and says how far it reaches', async () => {
   const { PACKS, PACK_CODES } = await import('../src/languages/packs.generated.js');
   const { readFile } = await import('node:fs/promises');
   const table = JSON.parse(await readFile(new URL('../languages/_concepts.json', import.meta.url), 'utf8'));
@@ -130,8 +130,13 @@ test('every populated pack answers the whole concept table', async () => {
     const pack = PACKS[code];
     if (pack.status === 'template') continue;
     const covered = table.concepts.filter((concept) => pack.lexicon?.[concept.id]).length;
-    // A core pack promises the whole table; a partial pack promises most of it.
-    const floor = pack.status === 'core' ? 1 : 0.7;
+    const core = table.concepts.filter((concept) => concept.tier === 'core');
+    const coreCovered = core.filter((concept) => pack.lexicon?.[concept.id]).length;
+    // A core pack promises the whole table. A partial pack promises the whole core
+    // tier and whatever else it can vouch for; a seed pack that has just landed
+    // promises the core tier too, and its own coverage number states the rest.
+    const floor = pack.status === 'core' ? 1 : 0.2;
+    if (coreCovered < core.length) thin.push(`${code}: core ${coreCovered}/${core.length}`);
     if (covered < table.concepts.length * floor) thin.push(`${code}: ${covered}/${table.concepts.length}`);
   }
   assert.deepEqual(thin, []);

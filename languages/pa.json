@@ -12,7 +12,7 @@
   "version": 3,
   "schemaVersion": 1,
   "packFormat": "netraindio.language-pack",
-  "engineVersion": "4.4.0",
+  "engineVersion": "4.5.0",
   "resourceState": "first-party-project-data",
   "sources": [
     {
@@ -494,6 +494,7 @@
       "com": "ਨਾਲ",
       "ben": "ਲਈ"
     },
+    "destination": "bare",
     "sourceParticles": {
       "ਨੂੰ": "dat",
       "ਵਿੱਚ": "loc",

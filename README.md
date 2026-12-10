@@ -4,13 +4,31 @@
 
 # netraindio
 
-**netraindio is a self-hosted, offline-capable dictionary-and-rules translation system with its own local agentic workbench.** The browser, the published site and the terminal use the same first-party engine modules; browser translation runs locally without a translation API request. Thirty-five packs ship in this repository — including 29 with some vocabulary and six that are still templates. Each populated pack is keyed to the same concept ids. The engine identifies a likely source language, reads text against that pack, transfers concepts, and reports every word it could not translate. Shared-script ambiguity is shown instead of hidden.
+**netraindio is a translating system: a dictionary and a rule set, in a repository you can read.** It is not a neural model and not an AI agent, and it says so on every screen. The browser, the published site and the terminal run the same first-party modules, so a translation happens on your device and never leaves it.
+
+Forty-one packs ship here: 14 with the full 425-concept table, 21 partial (twelve of them complete for the concept table, six at the 86-word core tier), and six that are structure waiting for a native speaker's words. Every pack is keyed to the same concept ids. The engine identifies a likely source language, reads the text against that pack, transfers concepts, carries names by sound, and reports every word it could not translate — instead of dropping it.
 
 Zero npm runtime dependencies and no external translation API or vendor SDK. The language data, engine and interface are in this repository. Hosting and deployment may still incur charges from the chosen platform or account plan.
 
 **Live:** https://netraindio.pages.dev — Cloudflare Pages builds `main` on every push and publishes `dist/`, so that URL always serves the last commit. It is the only deployment target: no `*.workers.dev` address, no second bundle to keep in sync.
 
 ---
+
+## What 4.5 changed
+
+Version 4.5 is a correction pass over the same engine, not a new one. Every item below has a test in `test/quality.test.mjs` that fails on the commit before it.
+
+| Before | Now |
+|---|---|
+| `Grace` came out as **ग्रके** — the "c" read as क, the silent "e" written े | `ग्रेस`. An English spelling is read as sound first (`src/nlp/english.js`), then written in the target script |
+| A word the pack could not express could **vanish** from the output, or a preposition could be dropped when the target had no marker for it | Every content word is either translated, kept in the source, or reported. A marker with no noun left attaches to the last word of the clause instead of disappearing |
+| `11` became **ग्यारह**, and `₹1,200` was spelled out | A numeral is a do-not-translate span, like every production engine treats it. `numerals: "words"` is still available |
+| "the meeting is at 11 am tomorrow" wrote **है twice** and lost "meeting" | One copula per clause; a determiner before an `-ing` word makes it a noun, so it is reported as unknown instead of being read as a verb |
+| "I am going to school" → **मैं स्कूल को जाना** | **मैं स्कूल जाना**: a place you go to is written bare in the Hindi family (`destination: "bare"` in `_grammar.json`) |
+| The site sold itself as an **"agentic AI workbench"** | It says what it is: a translating system. The workbench is gone from the interface and survives as `POST /api/agent`, a deterministic command router |
+| 29 packs with vocabulary, six empty, and a page that called them "35 language packs" | 41 packs, 35 with vocabulary, and every count computed from the registry rather than typed into a string |
+
+The full account of what was studied and why each change was made is in [docs/STUDY.md](docs/STUDY.md).
 
 ## What it does
 
@@ -25,9 +43,9 @@ Three ways in:
 | Path | Example |
 |---|---|
 | **Translate** — pick two languages and type | `good morning my friend` → Hindi |
-| **Ask** — say what you want in words | `translate thank you to Bengali`, `what is the Tamil word for water`, `what language is this: नमस्ते`, `which languages do you have` |
+| **Command box** — say what you want in words | `translate thank you to Bengali`, `what is the Tamil word for water`, `what language is this: नमस्ते`, `which languages do you have` |
+| **Command box** | `translate good morning to Tamil` · `what language is this: नमस्ते` · `which packs do you have` |
 | **API / CLI** | `POST /api/translate` · `node scripts/translate.mjs "water" --to ta` |
-| **Agent workbench** | `POST /api/agent` · `npm run agent -- "translate good morning to Tamil"` |
 
 ## Why it is built this way
 
@@ -42,7 +60,7 @@ A translation you cannot inspect is a translation you cannot correct. So the eng
 | **reorder** | Verb-final targets get the verb moved to the clause end; a verb-final source moves its verb out of the end for English |
 | **render** | Joined in the target script, with a danda instead of a full stop where the language uses one |
 
-The result carries coverage and the exact list of words the target pack could not express alongside the trace. The first-party agentic workbench can interpret a bounded natural-language command, select the local tools, execute translation/detection/lookup, and return a verifiable plan. Chinese and Japanese unspaced text is segmented with a pack-specific dictionary trie. Diacritics and Unicode compatibility variants are normalised for lookup while the original text is retained for display. The system never invents a form. An unknown word stays in the source language, is marked in the output, and is listed with the reason — `concept "blockchain" is not in the Hindi pack`.
+The result carries coverage and the exact list of words the target pack could not express alongside the trace. The command box is a deterministic router, not a model: it reads a bounded request, picks one of four repository-owned tools (translate, identify, look up, list the packs) and returns what that tool returned. Chinese and Japanese unspaced text is segmented with a pack-specific dictionary trie. Diacritics and Unicode compatibility variants are normalised for lookup while the original text is retained for display. The system never invents a form. An unknown word stays in the source language, is kept in the output, and is listed with the reason — `concept "blockchain" is not in the Hindi pack`.
 
 ## Names are not vocabulary
 
@@ -84,7 +102,7 @@ languages/_signals.json     language-ID clues only, not translation entries
 languages/_variants.json    second spellings, synonyms and inflected shapes, as input aliases
         │
         ├── languages/hi.json … languages/en.json     readable source exports
-        ├── public/packs/<code>.json                   35 separate downloadable assets
+        ├── public/packs/<code>.json                   41 separate downloadable assets
         ├── public/packs/manifest.json                 sizes, checksums and limit status
         ├── src/languages/packs.generated.js          what the engine imports
         ├── src/languages/names.generated.js          the gazetteer, keyed for lookup
@@ -99,9 +117,11 @@ Coverage is stated, not implied:
 
 | Status | Meaning | Packs |
 |---|---|---|
-| `core` | all 86 core concepts, extended vocabulary, number forms and grammar | Hindi, Bengali, Marathi, Tamil, Telugu, Kannada, Malayalam, Gujarati, Punjabi, Odia, Urdu, Assamese, Nepali, Sanskrit, English |
-| `partial` | A large share of the 425-concept table, written as first-party drafts still awaiting a native review | Maithili, Konkani and 12 world languages |
-| `template` | Full pack schema and language metadata, but **no approved vocabulary yet**; source text is preserved rather than translated | Dogri, Sindhi, Kashmiri, Manipuri, Bodo, Santali |
+| `core` | all 425 concepts, number forms, phrases and grammar | Hindi, Bengali, Marathi, Tamil, Telugu, Kannada, Malayalam, Gujarati, Punjabi, Odia, Urdu, Assamese, Nepali, English (14) |
+| `partial` | A first-party draft still awaiting a native review: twelve packs hold the full 425-concept table, two hold most of it (Sanskrit 354, Maithili and Konkani 308), and six new packs hold the 86-word core tier | Spanish, French, German, Italian, Portuguese, Russian, Arabic, Chinese, Japanese, Korean, Indonesian, Turkish, Sanskrit, Maithili, Konkani, Dutch, Polish, Ukrainian, Vietnamese, Persian, Swahili (21) |
+| `template` | Full pack schema and language metadata, but **no approved vocabulary yet**; source text is preserved rather than translated | Dogri, Sindhi, Kashmiri, Manipuri, Bodo, Santali (6) |
+
+The catalogue is 41 packs, 12,536 concept forms. A `partial` pack is not a broken pack — its coverage number says exactly how far it reaches, and the site shows that number next to the language name.
 
 A template pack is not a broken pack; it carries the same explicit sections for script, alphabet, phonology, syntax, morphology, semantics, transliteration, dialects, stopwords, idioms, compounds, examples, model/runtime status and quality checks. Its real vocabulary and language-specific rules still require reviewed first-party entries from fluent speakers. `npm run validate` checks that every form sits in the script its language declares — a Bengali word cannot hide in a Devanagari pack.
 
@@ -192,7 +212,7 @@ One site, one surface: **Cloudflare Pages**. The project builds `main` on every 
 npm run build:pages       # what Pages runs: packs → bundle → public/ → dist/
 ```
 
-There is no second deployment target and no `*.workers.dev` address. Pages loads `dist/_worker.js` in advanced mode — that file is this repository's own request handler (`pages/entry.js`, bundled), which answers `/api/*` and lets every other path fall through to the static files. The site itself runs the same local engine in the browser, and the 35 language packs stay separate static assets under `/packs/`.
+There is no second deployment target and no `*.workers.dev` address. Pages loads `dist/_worker.js` in advanced mode — that file is this repository's own request handler (`pages/entry.js`, bundled), which answers `/api/*` and lets every other path fall through to the static files. The site itself runs the same local engine in the browser, and the 41 language packs stay separate static assets under `/packs/`.
 
 The build rejects a function bundle above 64 MiB uncompressed and any static asset above 25 MiB. Packs are not padded to 25 MiB; each file contains only actual project data. See [docs/DEPLOY.md](docs/DEPLOY.md).
 

@@ -1,7 +1,7 @@
 {
   "name": "netraindio",
-  "version": "4.4.0",
-  "description": "Netraindio — a first-party offline translation engine with 35 independent language packs, local NLP, grammar tools and an inspectable agentic workbench.",
+  "version": "4.5.0",
+  "description": "Netraindio — an offline dictionary-and-rules translation system: 41 language packs, 425 shared concepts, local language identification, name transliteration and an inspectable six-step pipeline.",
   "type": "module",
   "license": "MIT",
   "author": "Bhola Kumar",

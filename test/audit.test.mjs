@@ -41,12 +41,18 @@ test('-s plurals are not mistaken for -es plurals', () => {
   assert.equal(translate('names', { to: 'hi' }).output, 'नाम');
 });
 
-test('a digit with no form in the pack is reported, not counted as translated', () => {
-  const result = translate('2024', { to: 'hi' });
-  assert.equal(result.output, '2024');
-  assert.equal(result.coverage, 0);
-  assert.equal(result.translated, 0);
-  assert.equal(result.unknown.length, 1);
+test('a digit is carried exactly, and a spelled-out number still needs a form', () => {
+  // A numeral is a do-not-translate span, the way every production engine treats it:
+  // "2024" is checked by a reader, so it is never re-written as a word.
+  const digits = translate('2024', { to: 'hi' });
+  assert.equal(digits.output, '2024');
+  assert.equal(digits.coverage, 1);
+  assert.equal(digits.unknown.length, 0);
+
+  // A number the writer spelled out is vocabulary, and a pack without it says so.
+  const words = translate('seventeen', { to: 'doi', numerals: 'words' });
+  assert.equal(words.output, 'seventeen');
+  assert.equal(words.unknown.length, 1);
 });
 
 test('a Devanagari greeting is a greeting, not a fallback', () => {

@@ -40,7 +40,7 @@ One row per concept, with a form for every language that can vouch for one.
 
 A missing cell is a real gap. It is not filled by a neighbouring language, a transliteration or a guess — the engine reports it.
 
-The concept set is 425 entries, in two tiers: **core** (86 — the everyday words every core pack promises) and **extended** (339 — the vocabulary a pack grows into). A core pack must carry the core tier; the Indian packs and the twelve world packs carry both, and Maithili and Konkani carry 308. `
+The concept set is 425 entries, in two tiers: **core** (86 — the everyday words every core pack promises) and **extended** (339 — the vocabulary a pack grows into). A core pack must carry the core tier; the Indian packs and the twelve older world packs carry both, Maithili and Konkani carry 308, and the six packs added in 4.5 (Dutch, Polish, Ukrainian, Vietnamese, Persian, Swahili) carry the core tier with numbers and phrases while their extended tier is still empty. `
 
 The 86 core concepts:
 
@@ -100,7 +100,7 @@ A name is not a concept. It has no meaning to translate, only a sound to keep. S
 
 ## Coverage, honestly
 
-The 12 world-language packs are seeded from `languages/_world.json`; the builder merges
+The 18 world-language packs are seeded from `languages/_world.json`; the builder merges
 those rows into the shared concept table before generating packs. The validator and
 coverage audit use that same merge, so the reported coverage matches the data actually
 shipped. Signal words in `_signals.json` only help identify a source language and are
@@ -122,9 +122,9 @@ never counted as translation vocabulary.
 | ur | Urdu | Arabic | 425 | core |
 | as | Assamese | Bengali | 425 | core |
 | ne | Nepali | Devanagari | 425 | core |
-| sa | Sanskrit | Devanagari | 425 | core |
-| mai | Maithili | Devanagari | 425 | partial |
-| kok | Konkani | Devanagari | 425 | partial |
+| sa | Sanskrit | Devanagari | 354 | partial |
+| mai | Maithili | Devanagari | 308 | partial |
+| kok | Konkani | Devanagari | 308 | partial |
 | es | Spanish | Latin | 425 | partial |
 | fr | French | Latin | 425 | partial |
 | de | German | Latin | 425 | partial |
@@ -137,6 +137,12 @@ never counted as translation vocabulary.
 | ko | Korean | Hangul | 425 | partial |
 | id | Indonesian | Latin | 425 | partial |
 | tr | Turkish | Latin | 425 | partial |
+| nl | Dutch | Latin | 86 | partial |
+| pl | Polish | Latin | 86 | partial |
+| uk | Ukrainian | Cyrillic | 86 | partial |
+| vi | Vietnamese | Latin | 86 | partial |
+| fa | Persian | Arabic | 86 | partial |
+| sw | Swahili | Latin | 86 | partial |
 | doi | Dogri | Devanagari | 0 | template |
 | sd | Sindhi | Arabic | 0 | template |
 | ks | Kashmiri | Arabic | 0 | template |
@@ -148,9 +154,9 @@ Why `partial` and `template` exist at all: claiming a language you cannot speak 
 
 ## Limits that come from the data, not the engine
 
-- **Dictionary forms only.** `मैं किताब पढ़ना` — the verb is not conjugated for person or tense. The case marker *is* applied now (`स्कूल को`), but agreement is not.
+- **Dictionary forms only.** `मैं किताब पढ़ना` — the verb is not conjugated for person or tense. A case marker *is* applied (`मित्र के लिए`), and a place you go to is written bare (`स्कूल जाना`), but agreement is not.
 - **One form per concept.** Hindi `वह` covers he, she and that; the reverse lookup returns one of them.
-- **425 concepts for every populated pack, including the 12 world languages.** The world-language forms are first-party drafts written from standard everyday usage and marked `partial` until a native speaker reviews them; Maithili and Konkani carry the same 307 concepts with reduced phrase and number data. Sentences outside a pack's vocabulary come back partly translated, with the rest reported.
+- **425 concepts for twelve of the world languages, 86 for six of them.** The world-language forms are first-party drafts written from standard everyday usage and marked `partial` until a native speaker reviews them; Maithili and Konkani carry 308 concepts with reduced phrase and number data, and Dutch, Polish, Ukrainian, Vietnamese, Persian and Swahili carry the core tier. Sentences outside a pack's vocabulary come back partly translated, with the rest reported.
 - **Romanised input is not read as vocabulary.** `paani` is not `पानी`; send the script. Names are the exception — they are romanised by design.
 - **Transliteration is a sound map, not a spelling checker.** A name in the gazetteer is exact; a name outside it is readable but may not match the spelling a native writer would choose. Add it to `_names.json` and it is exact from then on.
 

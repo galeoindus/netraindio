@@ -24,7 +24,7 @@ Rules the validator enforces:
 
 ## Add a name
 
-A person or a place is one line in `languages/_names.json`. It then works in all 35 packs.
+A person or a place is one line in `languages/_names.json`. It then works in all 41 packs.
 
 ```json
 "people": { "bhola": "bholaa" }

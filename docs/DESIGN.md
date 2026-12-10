@@ -5,8 +5,9 @@ direction so a later change can be checked against it instead of re-deciding tas
 
 ## Direction
 
-- **Product.** A translator that runs on your own device, between 35 language packs,
-  and shows every step it takes, including the words a pack cannot say.
+- **Product.** A translating system that runs on your own device, between 41 language
+  packs, and shows every step it takes, including the words a pack cannot say. It is a
+  dictionary and a rule set: the screen never implies a model it does not have.
 - **Character.** Exact, unhurried, quietly warm.
 - **World.** Paper and ink: an index card file, a printed page, a registration mark.
   That is what a word list you can inspect actually looks like.
@@ -29,10 +30,16 @@ direction so a later change can be checked against it instead of re-deciding tas
 - **Quiet chrome.** A banner appears only when it asks something: a detection the packs
   are unsure of, or a chosen source the text disagrees with.
 - **The panes are the content.** Everything around them stays grey so they read first.
+- **One way in per job.** The two panes translate; one command box answers the questions
+  a translator cannot (`what language is this`, `the Tamil word for water`). Two boxes
+  that both accept a sentence is the defect this file exists to prevent.
+- **Three tabs, no fourth.** Pipeline, packs, concepts. A panel that needs a fourth tab is
+  a second product; the command router lives in the API, where it can be tested.
 
 ## Where it lives
 
 - `public/styles.css` — the whole system: the ramp, the type scale, the two panes.
+  `[hidden]` is the only hiding mechanism, so it wins over any class that sets `display`.
 - `public/index.html` — the copy, in the product's own words.
 - `public/app.js` — the trace table, the notes, the meter.
 

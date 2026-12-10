@@ -7,7 +7,7 @@ const ROOT = resolve(new URL('..', import.meta.url).pathname);
 const { translate } = await import('../public/engine/translate/engine.js');
 const ENGINE = resolve(ROOT, 'public/engine');
 const MODULES = [
-  'nlp/script.js', 'nlp/text.js', 'nlp/translit.js', 'nlp/identify.js', 'nlp/names.js',
+  'nlp/script.js', 'nlp/text.js', 'nlp/translit.js', 'nlp/english.js', 'nlp/identify.js', 'nlp/names.js',
   'languages/packs.generated.js', 'languages/names.generated.js', 'languages/grammar.generated.js', 'languages/registry.js',
   'translate/grammar.js', 'translate/engine.js', 'translate/understand.js', 'agent/workbench.js',
 ];
@@ -29,7 +29,9 @@ test('browser engine executes a translation using its own local packs', () => {
 test('the app imports the local engine and does not use translation API routes', async () => {
   const app = await readFile(resolve(ROOT, 'public/app.js'), 'utf8');
   assert.match(app, /from '\.\/engine\/translate\/engine\.js'/);
-  assert.match(app, /from '\.\/engine\/agent\/workbench\.js'/);
+  // The page is a translator, not an agent console: the command box runs the same
+  // local understand/translate modules, and the workbench stays an API and CLI tool.
+  assert.doesNotMatch(app, /engine\/agent\/workbench\.js/);
   assert.doesNotMatch(app, /api\('\/api\/(?:translate|ask|agent)/);
   assert.match(app, /registerOfflineWorker\(\)/);
 });

@@ -58,14 +58,21 @@ const PROTECT = [
   /(?:₹|\$|€|£)\s?\d+(?:[.,]\d+)?\b/giu,
   /\b\d+(?:[.,]\d+)?\s?(?:%|km|kg|ml|GB|MB|TB)(?![\p{L}])/giu,
   /\b\d{1,2}:\d{2}(?:\s?[ap]\.?m\.?)?\b/giu,
+  // "11 am" is one span: the "am" is a time marker, not the verb "to be".
+  /\b\d{1,2}\s?[ap]\.?m\.?\b/giu,
+  // A number written in digits stays in digits: "the meeting is at 11" is not
+  // "ग्यारह", and "₹1,200" must not become "एक हज़ार दो सौ". Every production
+  // engine treats a numeral as a do-not-translate span for the same reason.
+  /\b\d+(?:[.,]\d+)*\b/gu,
 ];
 
 const HOLD = /^ZQPROTECT([A-Z])$/;
 
-function protectSpans(text) {
+function protectSpans(text, { numerals = 'digits' } = {}) {
   const kept = [];
   let out = text;
-  for (const pattern of PROTECT) {
+  const patterns = numerals === 'words' ? PROTECT.filter((pattern) => pattern.source !== '\\b\\d+(?:[.,]\\d+)*\\b') : PROTECT;
+  for (const pattern of patterns) {
     out = out.replace(pattern, (match) => {
       const index = kept.length;
       if (index >= 26) return match;
@@ -326,7 +333,12 @@ export function analyse(text, pack) {
       continue;
     }
 
-    if (pack.code === 'en') {
+    // "the meeting" is a noun; "I am meeting" is a verb. Only the second is read as
+    // the verb's gerund, so a determiner in front blocks the stem.
+    const previousUnit = [...units].reverse().find((unit) => unit.kind !== 'punct');
+    const afterDeterminer = previousUnit?.kind === 'filler';
+
+    if (pack.code === 'en' && !afterDeterminer) {
       const stem = inflections(token.lower).find((candidate) => index.bySurface.has(candidate));
       if (stem) {
         const id = index.bySurface.get(stem);
@@ -408,13 +420,21 @@ export function analyse(text, pack) {
 }
 
 /** Concept id → surface in the target pack, or null. */
-function renderUnit(unit, target) {
+function renderUnit(unit, target, numerals = 'digits') {
   // A concept and a phrase are the same thing at render time: one concept id, one
   // form in the target. "please" is a single word in English and two in Urdu, so the
   // lookup has to cross both tables in both directions.
   if (unit.kind === 'phrase') return target.phrases[unit.en] ?? target.lexicon[unit.en] ?? null;
   if (unit.kind === 'concept') return target.lexicon[unit.id] ?? target.phrases[unit.id] ?? null;
-  if (unit.kind === 'number') return target.numbers[unit.digit] ?? null;
+  if (unit.kind === 'number') {
+    // A number the writer typed as a digit is a do-not-translate span by default:
+    // a reader checks it, and "11" must not come back as a word. A number the writer
+    // typed as a word ("eleven") is vocabulary and takes the target's word.
+    if (numerals !== 'words' && /^\d+$/.test(String(unit.surface ?? ''))) return unit.surface;
+    // A pack with no form for this number is a gap, not a translation: return null so
+    // the word is reported instead of being counted as covered.
+    return target.numbers[unit.digit] ?? null;
+  }
   return null;
 }
 
@@ -576,7 +596,8 @@ export function translate(text, options = {}) {
   const trace = [];
   const notes = [];
   const raw = normalize(text);
-  const held = protectSpans(raw);
+  const numerals = options.numerals === 'words' ? 'words' : 'digits';
+  const held = protectSpans(raw, { numerals });
   const input = held.text;
   const to = String(options.to ?? '').trim();
   const from = String(options.from ?? DEFAULTS.from).trim() || 'auto';
@@ -729,7 +750,7 @@ export function translate(text, options = {}) {
       continue;
     }
 
-    const surface = renderUnit(unit, target);
+    const surface = renderUnit(unit, target, numerals);
     if (surface == null) {
       const suggestion = suggest(unit.surface, source.script, target.script);
       unknown.push({

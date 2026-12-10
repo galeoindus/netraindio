@@ -49,10 +49,13 @@ test('a verb added to the table conjugates nothing but is found', () => {
 });
 
 test('numbers run past ten', () => {
-  assert.equal(translate('15', { to: 'hi' }).output, 'पंद्रह');
-  assert.equal(translate('50', { to: 'ta' }).output, 'ஐம்பது');
-  assert.equal(translate('100', { to: 'bn' }).output, 'একশো');
+  // Digits stay digits by default; a caller who wants the target's number words asks
+  // for them, and a number the writer spelled out is always read as vocabulary.
+  assert.equal(translate('15', { to: 'hi', numerals: 'words' }).output, 'पंद्रह');
+  assert.equal(translate('50', { to: 'ta', numerals: 'words' }).output, 'ஐம்பது');
+  assert.equal(translate('100', { to: 'bn', numerals: 'words' }).output, 'একশো');
   assert.equal(translate('seventeen', { to: 'kn' }).output, 'ಹದಿನೇಳು');
+  assert.equal(translate('15', { to: 'hi' }).output, '15');
 });
 
 test('a phrase is one unit, not four words', () => {

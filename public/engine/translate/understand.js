@@ -89,8 +89,8 @@ export function languageLine() {
   return { all, core, partial, template };
 }
 
-const HELP = [
-  'I have 35 language packs: 22 scheduled Indian languages, English, and 12 other languages. Twenty-nine packs contain some vocabulary; six are still templates and cannot yet translate meaningful text. No external translation API is called.',
+const HELP = () => [
+  `I have ${listLanguages().length} language packs: 22 scheduled Indian languages, English, and the rest from outside India. ${listLanguages().filter((language) => language.stats.lexicon > 0).length} of them carry vocabulary; the rest are templates that cannot yet translate meaningful text. No external translation API is called.`,
   'Try: “translate good morning to Tamil”, “what is the Tamil word for water”, “what language is this: नमस्ते आप कैसे हैं”, or “which languages do you have”.',
   'Each answer shows its pipeline: which pack identified the text, how many words the target pack could cover, and which words it could not.',
 ].join('\n\n');
@@ -211,7 +211,7 @@ export function understand(input) {
   if (/^(?:help|help me|what can you do|how do you work|क्या कर सकते|मदद)(?=\s|$|[^\p{L}\p{M}])/iu.test(text)) {
     return {
       intent: 'help',
-      reply: HELP,
+      reply: HELP(),
       trace: [{ step: 'understand', label: 'Help', detail: 'showed the three entry points' }],
     };
   }
@@ -219,7 +219,7 @@ export function understand(input) {
   if (/^(?:hi|hello|hey|namaste|नमस्ते|नमस्कार|வணக்கம்|నమస్కారం|নমস্কার)(?=\s|$|[^\p{L}\p{M}])/iu.test(lower)) {
     return {
       intent: 'greeting',
-      reply: `Hello. ${HELP.split('\n\n')[0]} ${HELP.split('\n\n')[1]}`,
+      reply: `Hello. ${HELP().split('\n\n')[0]} ${HELP().split('\n\n')[1]}`,
       trace: [{ step: 'understand', label: 'Greeting', detail: 'offered the two entry points' }],
     };
   }
@@ -262,7 +262,7 @@ export function understand(input) {
     };
   }
 
-  return { intent: 'help', reply: HELP, trace: [{ step: 'understand', label: 'No pattern matched', detail: 'showed help' }] };
+  return { intent: 'help', reply: HELP(), trace: [{ step: 'understand', label: 'No pattern matched', detail: 'showed help' }] };
 }
 
 /** Health/catalogue facts for the API. */

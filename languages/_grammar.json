@@ -6,7 +6,9 @@
     "fields": {
       "copula": "present-tense 'is' for a nominal predicate; an empty string means the language has none",
       "post": "marker per role: dat (to), loc (in/at/on), abl (from), com (with), ben (for)",
-      "join": "true when the marker is written onto the word, not beside it (Tamil, Telugu, Kannada, Malayalam)"
+      "join": "true when the marker is written onto the word, not beside it (Tamil, Telugu, Kannada, Malayalam)",
+      "destination": "bare | marker — whether a place you go to takes the dative marker (स्कूल को) or is written bare (स्कूल जाना). Only languages where the bare form is the correct one carry 'bare'.",
+      "pre": "true when a verb-final language still puts its marker in front of the noun (Persian: در خانه), so word order and marker order are decided separately"
     }
   },
   "languages": {
@@ -34,7 +36,8 @@
         "है",
         "हैं",
         "हूँ"
-      ]
+      ],
+      "destination": "bare"
     },
     "bn": {
       "copula": "",
@@ -84,7 +87,8 @@
         "abl": "ਤੋਂ",
         "com": "ਨਾਲ",
         "ben": "ਲਈ"
-      }
+      },
+      "destination": "bare"
     },
     "or": {
       "copula": "",
@@ -114,7 +118,8 @@
         "abl": "बाट",
         "com": "सँग",
         "ben": "लागि"
-      }
+      },
+      "destination": "bare"
     },
     "mai": {
       "copula": "अछि",
@@ -149,7 +154,8 @@
         "ہے",
         "ہیں",
         "ہوں"
-      ]
+      ],
+      "destination": "bare"
     },
     "sa": {
       "copula": "अस्ति",
@@ -354,6 +360,67 @@
         "abl": "den",
         "com": "ile",
         "ben": "için"
+      }
+    },
+    "nl": {
+      "copula": "is",
+      "post": {
+        "dat": "naar",
+        "loc": "in",
+        "abl": "van",
+        "com": "met",
+        "ben": "voor"
+      }
+    },
+    "pl": {
+      "copula": "jest",
+      "post": {
+        "dat": "do",
+        "loc": "w",
+        "abl": "z",
+        "com": "z",
+        "ben": "dla"
+      }
+    },
+    "uk": {
+      "copula": "",
+      "post": {
+        "dat": "до",
+        "loc": "у",
+        "abl": "з",
+        "com": "з",
+        "ben": "для"
+      }
+    },
+    "vi": {
+      "copula": "là",
+      "post": {
+        "dat": "đến",
+        "loc": "ở",
+        "abl": "từ",
+        "com": "với",
+        "ben": "cho"
+      }
+    },
+    "fa": {
+      "copula": "است",
+      "pre": true,
+      "post": {
+        "dat": "به",
+        "loc": "در",
+        "abl": "از",
+        "com": "با",
+        "ben": "برای"
+      }
+    },
+    "sw": {
+      "copula": "ni",
+      "post": {
+        "dat": "kwa",
+        "loc": "katika",
+        "abl": "kutoka",
+        "com": "na",
+        "ben": "kwa"
       }
     }
   }

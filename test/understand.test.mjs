@@ -45,10 +45,10 @@ test('identification questions name the language', () => {
 test('catalogue questions list the packs', () => {
   const answer = understand('which languages do you have');
   assert.equal(answer.intent, 'languages');
-  assert.match(answer.reply, /35 language packs/);
+  assert.match(answer.reply, /41 language packs/);
   assert.match(answer.reply, /Templates awaiting native-speaker vocabulary/);
   assert.match(answer.reply, /no external translation API/i);
-  assert.equal(answer.data.languages.length, 35);
+  assert.equal(answer.data.languages.length, 41);
 });
 
 test('bare non-English text comes back in English', () => {
@@ -69,13 +69,13 @@ test('empty and unrecognised input get help, never a crash', () => {
   // better than answering "In English: xyzzy".
   assert.equal(understand('xyzzy').intent, 'unknown');
   assert.match(understand('xyzzy').reply, /translate .* to /);
-  assert.match(understand('help me').reply, /35 language packs/);
-  assert.match(understand('help me').reply, /six are still templates/);
+  assert.match(understand('help me').reply, /41 language packs/);
+  assert.match(understand('help me').reply, /the rest are templates/);
 });
 
 test('the catalogue counts what is installed', () => {
   const facts = catalogue();
-  assert.equal(facts.languages, 35);
-  assert.equal(facts.core + facts.partial + facts.template, 35);
+  assert.equal(facts.languages, 41);
+  assert.equal(facts.core + facts.partial + facts.template, 41);
   assert.ok(facts.words > 1000);
 });

@@ -1,7 +1,7 @@
 /**
  * public/app.js — the interface.
  *
- * Translation, language detection and agent tasks run through the same first-party
+ * Translation, language identification and lookup run through the same first-party
  * engine modules in the browser. The static API remains available for other clients,
  * but the interactive site does not require a network round-trip to translate.
  */
@@ -11,7 +11,6 @@ import { understand as understandLocal } from './engine/translate/understand.js'
 import { identify as identifyLocal } from './engine/nlp/identify.js';
 import { detectScript, SCRIPT_NAMES } from './engine/nlp/script.js';
 import { listLanguages, PACKS, getPack } from './engine/languages/registry.js';
-import { runAgent as runLocalAgent, agentCapabilities as localAgentCapabilities } from './engine/agent/workbench.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -25,7 +24,6 @@ const state = {
   askRequest: 0,
   detectRequest: 0,
   detectTimer: null,
-  agentRequest: 0,
   packManifest: new Map(),
 };
 
@@ -465,7 +463,7 @@ async function ask() {
   box.hidden = false;
   box.innerHTML = '';
   box.append(el('p', 'placeholder', 'reading…'));
-  setStatus('thinking', 'busy');
+  setStatus('reading the request', 'busy');
 
   try {
     const answer = understandLocal(text);
@@ -534,82 +532,12 @@ function swap() {
 }
 
 
-function renderAgentResponse(data) {
-  const answer = $('agent-answer');
-  const resultBox = $('agent-result');
-  const planList = $('agent-plan');
-  answer.innerHTML = '';
-  planList.innerHTML = '';
-  answer.hidden = false;
-  resultBox.hidden = false;
-
-  const summary = data.answer ?? data.error ?? data.result?.error ?? 'Task finished.';
-  answer.append(el('p', 'agent-answer-text', summary));
-  const translated = data.translation?.output ?? data.result?.output;
-  if (translated) {
-    const output = el('p', 'agent-translation', translated);
-    output.dir = data.translation?.target?.direction === 'rtl' ? 'rtl' : 'auto';
-    answer.append(output);
-  }
-  if (data.translation?.coverage != null) {
-    const pct = Math.round(data.translation.coverage * 100);
-    answer.append(el('span', 'agent-coverage', `Translation coverage · ${pct}%`));
-  }
-  for (const step of data.plan ?? []) {
-    const item = el('li', `agent-step is-${step.status ?? 'done'}`);
-    item.append(el('strong', null, step.label ?? step.id ?? 'Tool'));
-    item.append(el('span', null, step.detail ?? 'Local tool executed.'));
-    planList.append(item);
-  }
-  if (!data.plan?.length) planList.append(el('li', 'ledger-empty', 'No execution steps were returned.'));
-}
-
-async function runAgentTask() {
-  const command = $('agent-command').value.trim();
-  if (!command) {
-    $('agent-command').focus();
-    $('agent-answer').hidden = false;
-    $('agent-answer').textContent = 'Write an instruction first.';
-    return;
-  }
-  const requestId = ++state.agentRequest;
-  const button = $('agent-run');
-  button.disabled = true;
-  button.textContent = 'Working…';
-  setStatus('local agent running', 'busy');
-  try {
-    const data = runLocalAgent({ action: 'command', command });
-    if (requestId !== state.agentRequest) return;
-    renderAgentResponse(data);
-    setStatus(data.ok ? 'local agent complete' : 'agent needs input', data.ok ? 'live' : 'error');
-  } catch (error) {
-    if (requestId !== state.agentRequest) return;
-    renderAgentResponse({ ok: false, error: `Local agent request failed: ${error.message}`, plan: [] });
-    setStatus('agent unavailable', 'error');
-  } finally {
-    if (requestId === state.agentRequest) {
-      button.disabled = false;
-      button.textContent = 'Run task';
-    }
-  }
-}
-
 async function loadPackManifest() {
   try {
     const manifest = await api('/packs/manifest.json');
     state.packManifest = new Map((manifest.packs ?? []).map((pack) => [pack.code, pack]));
   } catch {
     state.packManifest = new Map();
-  }
-}
-
-async function loadAgentCapabilities() {
-  try {
-    const capabilities = localAgentCapabilities();
-    const tools = (capabilities.tools ?? []).join(' · ');
-    $('agent-capabilities').textContent = `${capabilities.name} · ${capabilities.mode} · ${tools}`;
-  } catch {
-    $('agent-capabilities').textContent = 'Local agent tool registry unavailable.';
   }
 }
 
@@ -682,7 +610,7 @@ async function boot() {
   initTheme();
   initTabs();
   registerOfflineWorker();
-  await Promise.all([loadPackManifest(), loadAgentCapabilities()]);
+  await loadPackManifest();
 
   state.languages = listLanguages();
   if (!state.languages.length) {
@@ -691,7 +619,8 @@ async function boot() {
   }
   const core = state.languages.filter((language) => language.status === 'core').length;
   const words = state.languages.reduce((sum, language) => sum + language.stats.lexicon, 0);
-  $('foot-stats').textContent = `${state.languages.length} packs · ${core} core · ${words.toLocaleString('en-IN')} concept forms · engine 4.4.0`;
+  const stocked = state.languages.filter((language) => language.stats.lexicon > 0).length;
+  $('foot-stats').textContent = `${state.languages.length} packs · ${stocked} with vocabulary · ${core} core · ${words.toLocaleString('en-IN')} concept forms · engine 4.5.0`;
   setStatus(`${state.languages.length} packs · local engine ready`, 'live');
 
   const english = state.languages.find((language) => language.code === 'en');
@@ -709,10 +638,6 @@ async function boot() {
   $('swap-btn').addEventListener('click', swap);
   $('detect-btn').addEventListener('click', detectOnly);
   $('ask-btn').addEventListener('click', ask);
-  $('agent-form').addEventListener('submit', (event) => { event.preventDefault(); runAgentTask(); });
-  $('agent-command').addEventListener('keydown', (event) => {
-    if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) { event.preventDefault(); runAgentTask(); }
-  });
 
   $('clear-btn').addEventListener('click', () => {
     state.translationRequest += 1;
