@@ -31,7 +31,14 @@ export const GRAMMAR = {
       "हैं",
       "हूँ"
     ],
-    "destination": "bare"
+    "destination": "bare",
+    "copulaByPerson": {
+      "2": "हो",
+      "1s": "हूँ",
+      "3s": "है",
+      "1p": "हैं",
+      "3p": "हैं"
+    }
   },
   "bn": {
     "copula": "",
@@ -61,7 +68,14 @@ export const GRAMMAR = {
       "आहे",
       "आहेत",
       "आहेस"
-    ]
+    ],
+    "copulaByPerson": {
+      "2": "आहेस",
+      "1s": "आहे",
+      "3s": "आहे",
+      "1p": "आहोत",
+      "3p": "आहेत"
+    }
   },
   "gu": {
     "copula": "છે",
@@ -71,6 +85,13 @@ export const GRAMMAR = {
       "abl": "થી",
       "com": "સાથે",
       "ben": "માટે"
+    },
+    "copulaByPerson": {
+      "2": "છો",
+      "1s": "છું",
+      "3s": "છે",
+      "1p": "છીએ",
+      "3p": "છે"
     }
   },
   "pa": {
@@ -82,7 +103,14 @@ export const GRAMMAR = {
       "com": "ਨਾਲ",
       "ben": "ਲਈ"
     },
-    "destination": "bare"
+    "destination": "bare",
+    "copulaByPerson": {
+      "2": "ਹੈਂ",
+      "1s": "ਹਾਂ",
+      "3s": "ਹੈ",
+      "1p": "ਹਾਂ",
+      "3p": "ਹਨ"
+    }
   },
   "or": {
     "copula": "",
@@ -113,7 +141,14 @@ export const GRAMMAR = {
       "com": "सँग",
       "ben": "लागि"
     },
-    "destination": "bare"
+    "destination": "bare",
+    "copulaByPerson": {
+      "2": "छस्",
+      "1s": "छु",
+      "3s": "छ",
+      "1p": "छौं",
+      "3p": "छन्"
+    }
   },
   "mai": {
     "copula": "अछि",
@@ -149,7 +184,14 @@ export const GRAMMAR = {
       "ہیں",
       "ہوں"
     ],
-    "destination": "bare"
+    "destination": "bare",
+    "copulaByPerson": {
+      "2": "ہو",
+      "1s": "ہوں",
+      "3s": "ہے",
+      "1p": "ہیں",
+      "3p": "ہیں"
+    }
   },
   "sa": {
     "copula": "अस्ति",

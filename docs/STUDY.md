@@ -92,15 +92,21 @@ populated packs.
 
 ## 4. What is still missing
 
-- **Verb inflection.** A dictionary form comes out as a dictionary form: `मैं किताब पढ़ना`,
-  not `मैं किताब पढ़ता हूँ`. Tense, person, gender and agreement are not applied, and the
-  result says so. This is the largest single gap between this system and a fluent one.
+- **Tense beyond the present.** Six languages now conjugate the present and the
+  progressive (`मैं किताब पढ़ता हूँ`, `मैं स्कूल जा रहा हूँ`, `আমি ভাত খাচ্ছি`), and the copula
+  agrees with its subject. Past, future, imperative, the negative and the other 35
+  targets are still dictionary forms, and the result says which one you got. This is
+  still the largest single gap between this system and a fluent one.
 - **Word-sense disambiguation.** Hindi `वह` is he, she and that; one form comes back.
 - **Six template packs.** Dogri, Sindhi, Kashmiri, Manipuri, Bodo and Santali need a
   native speaker's vocabulary, not a rule change.
-- **Six core-tier world packs.** Dutch, Polish, Ukrainian, Vietnamese, Persian and
-  Swahili carry the 86 core concepts, the numbers and the phrases; the 339-concept
-  extended table is still empty for them, and their coverage number says so.
+- **Six part-filled world packs.** Dutch, Polish, Ukrainian, Vietnamese, Persian and
+  Swahili carry 197 of the 425 concepts; the rest of the extended table is still empty
+  for them, and their coverage number says so.
+- **Dravidian verb morphology.** Tamil, Telugu, Kannada and Malayalam still write the
+  dictionary form: their stems alternate (வா → வரு, கேள் → கேட்) and a rule set that
+  guessed would produce confident nonsense. The table is where those rules go when a
+  speaker writes them.
 
 ## Sources
 

@@ -12,7 +12,7 @@
   "version": 3,
   "schemaVersion": 1,
   "packFormat": "netraindio.language-pack",
-  "engineVersion": "4.5.0",
+  "engineVersion": "4.6.0",
   "resourceState": "first-party-project-data",
   "sources": [
     {
@@ -494,6 +494,13 @@
       "abl": "થી",
       "com": "સાથે",
       "ben": "માટે"
+    },
+    "copulaByPerson": {
+      "2": "છો",
+      "1s": "છું",
+      "3s": "છે",
+      "1p": "છીએ",
+      "3p": "છે"
     },
     "sourceParticles": {
       "ને": "dat",

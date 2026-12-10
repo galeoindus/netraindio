@@ -14,6 +14,7 @@
  */
 
 import { GRAMMAR } from '../languages/grammar.generated.js';
+import { inflects, verbContext } from './morphology.js';
 
 /** English preposition → the role a target language marks. */
 const ROLE = new Map([
@@ -71,6 +72,16 @@ export function applyGrammar(units, target, source = null) {
   for (const parts of clauses) {
     const clauseVerbs = parts.filter((unit) => unit.kind === 'concept' && unit.pos === 'verb').map((unit) => unit.id);
     const bareDestination = grammar?.destination === 'bare' && clauseVerbs.some((id) => MOTION.has(id));
+
+    // The verb needs to know who does it, and whether the clause is progressive:
+    // "I am going" says so with its auxiliary, "I go" does not.
+    const hasCopula = parts.some((unit) => unit.kind === 'copula');
+    const auxiliary = clauseVerbs.length > 0 && hasCopula;
+    // The context is needed for the verb's ending and for the copula's agreement, so
+    // a clause with either one carries it.
+    const context = clauseVerbs.length > 0 || hasCopula
+      ? verbContext(parts, { aspect: auxiliary ? 'progressive' : 'present' })
+      : null;
     const clauseHasVerb = parts.some((unit) => (unit.kind === 'concept' && unit.pos === 'verb') || unit.kind === 'copula');
     // A clause whose only verb *is* the copula keeps it; one with a real verb does not.
     const onlyCopula = clauseHasVerb && !parts.some((unit) => unit.kind === 'concept' && unit.pos === 'verb');
@@ -122,7 +133,12 @@ export function applyGrammar(units, target, source = null) {
           continue;
         }
         copulaUsed = true;
-        out.push({ ...unit, kind: 'copula', pos: 'verb', surface: grammar.copula });
+        // "I am happy" is मैं खुश हूँ, not मैं खुश है: the copula agrees with its subject
+        // wherever the language has a table for it.
+        const agreed = context?.fromSubject !== false
+          ? grammar.copulaByPerson?.[context?.person ?? '3s']
+          : null;
+        out.push({ ...unit, kind: 'copula', pos: 'verb', surface: agreed ?? grammar.copula });
         continue;
       }
 
@@ -139,7 +155,9 @@ export function applyGrammar(units, target, source = null) {
         continue;
       }
 
-      out.push(unit);
+      out.push(context && unit.kind === 'concept' && unit.pos === 'verb'
+        ? { ...unit, verb: context }
+        : unit);
     }
 
     // A marker with no noun left to mark is attached to the last word of the clause

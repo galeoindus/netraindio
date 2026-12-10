@@ -28,8 +28,8 @@ test('a language with no copula writes none', () => {
 
 test('"is" before a main verb is an auxiliary and is dropped', () => {
   const result = translate('I am going to school', { to: 'hi' });
-  // A place you go to is written bare in the Hindi family: स्कूल जाना, not स्कूल को जाना.
-  assert.equal(result.output, 'मैं स्कूल जाना');
+  // A place you go to is written bare in the Hindi family, and the verb agrees.
+  assert.equal(result.output, 'मैं स्कूल जा रहा हूँ');
   assert.ok(!result.output.includes('है'), result.output);
 });
 
@@ -43,7 +43,7 @@ test('the dictionary form of "to be" never leaks into a copula slot', () => {
 
 test('a preposition becomes the target marker, after the noun', () => {
   const result = translate('I go to school', { to: 'hi' });
-  assert.equal(result.output, 'मैं स्कूल जाना');
+  assert.equal(result.output, 'मैं स्कूल जाता हूँ');
   // The marker still appears for a recipient, where the dative belongs.
   assert.equal(translate('water for my friend', { to: 'hi' }).output, 'पानी मेरा मित्र के लिए');
 });

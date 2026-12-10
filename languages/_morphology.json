@@ -1,0 +1,436 @@
+{
+  "meta": {
+    "name": "netraindio morphology table",
+    "version": 1,
+    "note": "The present tense a word list cannot carry. A pack stores a verb in its dictionary form (Hindi जाना, Bengali যাওয়া); this table turns that form into the shape a clause needs: जाता हूँ, जा रहा हूँ, যাই. Only the languages listed here are inflected; every other target still writes the dictionary form and the result says so. Endings are data, not code: a native speaker corrects a cell, not a function.",
+    "fields": {
+      "infinitive": "suffixes to strip from the dictionary form to reach the stem, longest first",
+      "present": "stem + this ending, per person and gender (1s, 2, 3s, 1p, 3p · m, f)",
+      "progressive": "stem + this ending for 'is going'. A leading space means the word is written separately (Hindi जा रहा हूँ); no space means it is a suffix (Marathi वाचत आहे).",
+      "vowelEndings": "the same table, used instead when the stem ends in one of vowelChars",
+      "vowelChars": "the characters that count as a stem-final vowel in this script",
+      "skip": "concept ids this rule set cannot conjugate (an irregular stem): they stay in dictionary form and the result says so",
+      "progressiveVowel": "the progressive endings used when the stem ends in a vowel (Bengali যাচ্ছি, Nepali जाँदै छु)"
+    },
+    "personSource": "The subject pronoun decides the person: I → 1s, you → 2, he → 3s masculine, she → 3s feminine, we → 1p, they → 3p. A clause with a noun subject is 3s. A clause that opens with its verb is an imperative and is left alone."
+  },
+  "languages": {
+    "hi": {
+      "infinitive": [
+        "ना"
+      ],
+      "vowelChars": "ािीुूेैोौ",
+      "present": {
+        "1s": {
+          "m": "ता हूँ",
+          "f": "ती हूँ"
+        },
+        "2": {
+          "m": "ते हो",
+          "f": "ती हो"
+        },
+        "3s": {
+          "m": "ता है",
+          "f": "ती है"
+        },
+        "1p": {
+          "m": "ते हैं",
+          "f": "ती हैं"
+        },
+        "3p": {
+          "m": "ते हैं",
+          "f": "ती हैं"
+        }
+      },
+      "progressive": {
+        "1s": {
+          "m": " रहा हूँ",
+          "f": " रही हूँ"
+        },
+        "2": {
+          "m": " रहे हो",
+          "f": " रही हो"
+        },
+        "3s": {
+          "m": " रहा है",
+          "f": " रही है"
+        },
+        "1p": {
+          "m": " रहे हैं",
+          "f": " रही हैं"
+        },
+        "3p": {
+          "m": " रहे हैं",
+          "f": " रही हैं"
+        }
+      }
+    },
+    "ur": {
+      "infinitive": [
+        "نا"
+      ],
+      "vowelChars": "اوےی",
+      "present": {
+        "1s": {
+          "m": "تا ہوں",
+          "f": "تی ہوں"
+        },
+        "2": {
+          "m": "تے ہو",
+          "f": "تی ہو"
+        },
+        "3s": {
+          "m": "تا ہے",
+          "f": "تی ہے"
+        },
+        "1p": {
+          "m": "تے ہیں",
+          "f": "تی ہیں"
+        },
+        "3p": {
+          "m": "تے ہیں",
+          "f": "تی ہیں"
+        }
+      },
+      "progressive": {
+        "1s": {
+          "m": " رہا ہوں",
+          "f": " رہی ہوں"
+        },
+        "2": {
+          "m": " رہے ہو",
+          "f": " رہی ہو"
+        },
+        "3s": {
+          "m": " رہا ہے",
+          "f": " رہی ہے"
+        },
+        "1p": {
+          "m": " رہے ہیں",
+          "f": " رہی ہیں"
+        },
+        "3p": {
+          "m": " رہے ہیں",
+          "f": " رہی ہیں"
+        }
+      }
+    },
+    "pa": {
+      "infinitive": [
+        "ਣਾ",
+        "ਨਾ"
+      ],
+      "vowelChars": "ਾਿੀੁੂੇੈੋੌ",
+      "present": {
+        "1s": {
+          "m": "ਦਾ ਹਾਂ",
+          "f": "ਦੀ ਹਾਂ"
+        },
+        "2": {
+          "m": "ਦਾ ਹੈਂ",
+          "f": "ਦੀ ਹੈਂ"
+        },
+        "3s": {
+          "m": "ਦਾ ਹੈ",
+          "f": "ਦੀ ਹੈ"
+        },
+        "1p": {
+          "m": "ਦੇ ਹਾਂ",
+          "f": "ਦੀਆਂ ਹਾਂ"
+        },
+        "3p": {
+          "m": "ਦੇ ਹਨ",
+          "f": "ਦੀਆਂ ਹਨ"
+        }
+      },
+      "vowelEndings": {
+        "1s": {
+          "m": "ਂਦਾ ਹਾਂ",
+          "f": "ਂਦੀ ਹਾਂ"
+        },
+        "2": {
+          "m": "ਂਦਾ ਹੈਂ",
+          "f": "ਂਦੀ ਹੈਂ"
+        },
+        "3s": {
+          "m": "ਂਦਾ ਹੈ",
+          "f": "ਂਦੀ ਹੈ"
+        },
+        "1p": {
+          "m": "ਂਦੇ ਹਾਂ",
+          "f": "ਂਦੀਆਂ ਹਾਂ"
+        },
+        "3p": {
+          "m": "ਂਦੇ ਹਨ",
+          "f": "ਂਦੀਆਂ ਹਨ"
+        }
+      },
+      "progressive": {
+        "1s": {
+          "m": " ਰਿਹਾ ਹਾਂ",
+          "f": " ਰਹੀ ਹਾਂ"
+        },
+        "2": {
+          "m": " ਰਿਹਾ ਹੈਂ",
+          "f": " ਰਹੀ ਹੈਂ"
+        },
+        "3s": {
+          "m": " ਰਿਹਾ ਹੈ",
+          "f": " ਰਹੀ ਹੈ"
+        },
+        "1p": {
+          "m": " ਰਹੇ ਹਾਂ",
+          "f": " ਰਹੀਆਂ ਹਾਂ"
+        },
+        "3p": {
+          "m": " ਰਹੇ ਹਨ",
+          "f": " ਰਹੀਆਂ ਹਨ"
+        }
+      }
+    },
+    "mr": {
+      "infinitive": [
+        "णे",
+        "ने"
+      ],
+      "vowelChars": "ािीुूेैोौ",
+      "present": {
+        "1s": {
+          "m": "तो",
+          "f": "ते"
+        },
+        "2": {
+          "m": "तोस",
+          "f": "तेस"
+        },
+        "3s": {
+          "m": "तो",
+          "f": "ते"
+        },
+        "1p": {
+          "m": "तो",
+          "f": "तो"
+        },
+        "3p": {
+          "m": "तात",
+          "f": "तात"
+        }
+      },
+      "progressive": {
+        "1s": {
+          "m": "त आहे",
+          "f": "त आहे"
+        },
+        "2": {
+          "m": "त आहेस",
+          "f": "त आहेस"
+        },
+        "3s": {
+          "m": "त आहे",
+          "f": "त आहे"
+        },
+        "1p": {
+          "m": "त आहोत",
+          "f": "त आहोत"
+        },
+        "3p": {
+          "m": "त आहेत",
+          "f": "त आहेत"
+        }
+      }
+    },
+    "bn": {
+      "infinitive": [
+        "ওয়া",
+        "া"
+      ],
+      "vowelChars": "ািীুূেৈোৌ",
+      "present": {
+        "1s": {
+          "m": "ি",
+          "f": "ি"
+        },
+        "2": {
+          "m": "ো",
+          "f": "ো"
+        },
+        "3s": {
+          "m": "ে",
+          "f": "ে"
+        },
+        "1p": {
+          "m": "ি",
+          "f": "ি"
+        },
+        "3p": {
+          "m": "ে",
+          "f": "ে"
+        }
+      },
+      "vowelEndings": {
+        "1s": {
+          "m": "ই",
+          "f": "ই"
+        },
+        "2": {
+          "m": "ও",
+          "f": "ও"
+        },
+        "3s": {
+          "m": "য়",
+          "f": "য়"
+        },
+        "1p": {
+          "m": "ই",
+          "f": "ই"
+        },
+        "3p": {
+          "m": "য়",
+          "f": "য়"
+        }
+      },
+      "progressive": {
+        "1s": {
+          "m": "ছি",
+          "f": "ছি"
+        },
+        "2": {
+          "m": "ছো",
+          "f": "ছো"
+        },
+        "3s": {
+          "m": "ছে",
+          "f": "ছে"
+        },
+        "1p": {
+          "m": "ছি",
+          "f": "ছি"
+        },
+        "3p": {
+          "m": "ছে",
+          "f": "ছে"
+        }
+      },
+      "progressiveVowel": {
+        "1s": {
+          "m": "চ্ছি",
+          "f": "চ্ছি"
+        },
+        "2": {
+          "m": "চ্ছো",
+          "f": "চ্ছো"
+        },
+        "3s": {
+          "m": "চ্ছে",
+          "f": "চ্ছে"
+        },
+        "1p": {
+          "m": "চ্ছি",
+          "f": "চ্ছি"
+        },
+        "3p": {
+          "m": "চ্ছে",
+          "f": "চ্ছে"
+        }
+      }
+    },
+    "ne": {
+      "infinitive": [
+        "नु"
+      ],
+      "vowelChars": "ािीुूेैोौ",
+      "present": {
+        "1s": {
+          "m": "्छु",
+          "f": "्छु"
+        },
+        "2": {
+          "m": "्छस्",
+          "f": "्छस्"
+        },
+        "3s": {
+          "m": "्छ",
+          "f": "्छ"
+        },
+        "1p": {
+          "m": "्छौं",
+          "f": "्छौं"
+        },
+        "3p": {
+          "m": "्छन्",
+          "f": "्छन्"
+        }
+      },
+      "vowelEndings": {
+        "1s": {
+          "m": "न्छु",
+          "f": "न्छु"
+        },
+        "2": {
+          "m": "न्छस्",
+          "f": "न्छस्"
+        },
+        "3s": {
+          "m": "न्छ",
+          "f": "न्छ"
+        },
+        "1p": {
+          "m": "न्छौं",
+          "f": "न्छौं"
+        },
+        "3p": {
+          "m": "न्छन्",
+          "f": "न्छन्"
+        }
+      },
+      "skip": [
+        "drink",
+        "come"
+      ],
+      "progressive": {
+        "1s": {
+          "m": "दै छु",
+          "f": "दै छु"
+        },
+        "2": {
+          "m": "दै छस्",
+          "f": "दै छस्"
+        },
+        "3s": {
+          "m": "दै छ",
+          "f": "दै छ"
+        },
+        "1p": {
+          "m": "दै छौं",
+          "f": "दै छौं"
+        },
+        "3p": {
+          "m": "दै छन्",
+          "f": "दै छन्"
+        }
+      },
+      "progressiveVowel": {
+        "1s": {
+          "m": "ँदै छु",
+          "f": "ँदै छु"
+        },
+        "2": {
+          "m": "ँदै छस्",
+          "f": "ँदै छस्"
+        },
+        "3s": {
+          "m": "ँदै छ",
+          "f": "ँदै छ"
+        },
+        "1p": {
+          "m": "ँदै छौं",
+          "f": "ँदै छौं"
+        },
+        "3p": {
+          "m": "ँदै छन्",
+          "f": "ँदै छन्"
+        }
+      }
+    }
+  }
+}

@@ -8,7 +8,8 @@
       "post": "marker per role: dat (to), loc (in/at/on), abl (from), com (with), ben (for)",
       "join": "true when the marker is written onto the word, not beside it (Tamil, Telugu, Kannada, Malayalam)",
       "destination": "bare | marker — whether a place you go to takes the dative marker (स्कूल को) or is written bare (स्कूल जाना). Only languages where the bare form is the correct one carry 'bare'.",
-      "pre": "true when a verb-final language still puts its marker in front of the noun (Persian: در خانه), so word order and marker order are decided separately"
+      "pre": "true when a verb-final language still puts its marker in front of the noun (Persian: در خانه), so word order and marker order are decided separately",
+      "copulaByPerson": "the copula written for each person, so 'I am happy' is मैं खुश हूँ and not मैं खुश है"
     }
   },
   "languages": {
@@ -37,7 +38,14 @@
         "हैं",
         "हूँ"
       ],
-      "destination": "bare"
+      "destination": "bare",
+      "copulaByPerson": {
+        "1s": "हूँ",
+        "2": "हो",
+        "3s": "है",
+        "1p": "हैं",
+        "3p": "हैं"
+      }
     },
     "bn": {
       "copula": "",
@@ -67,7 +75,14 @@
         "आहे",
         "आहेत",
         "आहेस"
-      ]
+      ],
+      "copulaByPerson": {
+        "1s": "आहे",
+        "2": "आहेस",
+        "3s": "आहे",
+        "1p": "आहोत",
+        "3p": "आहेत"
+      }
     },
     "gu": {
       "copula": "છે",
@@ -77,6 +92,13 @@
         "abl": "થી",
         "com": "સાથે",
         "ben": "માટે"
+      },
+      "copulaByPerson": {
+        "1s": "છું",
+        "2": "છો",
+        "3s": "છે",
+        "1p": "છીએ",
+        "3p": "છે"
       }
     },
     "pa": {
@@ -88,7 +110,14 @@
         "com": "ਨਾਲ",
         "ben": "ਲਈ"
       },
-      "destination": "bare"
+      "destination": "bare",
+      "copulaByPerson": {
+        "1s": "ਹਾਂ",
+        "2": "ਹੈਂ",
+        "3s": "ਹੈ",
+        "1p": "ਹਾਂ",
+        "3p": "ਹਨ"
+      }
     },
     "or": {
       "copula": "",
@@ -119,7 +148,14 @@
         "com": "सँग",
         "ben": "लागि"
       },
-      "destination": "bare"
+      "destination": "bare",
+      "copulaByPerson": {
+        "1s": "छु",
+        "2": "छस्",
+        "3s": "छ",
+        "1p": "छौं",
+        "3p": "छन्"
+      }
     },
     "mai": {
       "copula": "अछि",
@@ -155,7 +191,14 @@
         "ہیں",
         "ہوں"
       ],
-      "destination": "bare"
+      "destination": "bare",
+      "copulaByPerson": {
+        "1s": "ہوں",
+        "2": "ہو",
+        "3s": "ہے",
+        "1p": "ہیں",
+        "3p": "ہیں"
+      }
     },
     "sa": {
       "copula": "अस्ति",

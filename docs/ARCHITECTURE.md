@@ -30,13 +30,13 @@ Nothing is fetched at request time for translation: the published function and t
 ## 3. The pipeline, each step inspectable (`src/translate/engine.js`)
 
 ```
-normalise → analyse → grammar → transfer → reorder → render → score
+normalise → analyse → grammar → transfer (concept + morphology) → reorder → render → score
 ```
 
 - **normalise** (`src/nlp/text.js`): NFC, zero-width characters removed, danda folded to a full stop, whitespace collapsed. Lookups always run on this form.
 - **analyse**: the source pack turns tokens into units — phrase (up to four words, longest first), concept, number, unknown. Phrases win, so `good morning` never becomes `good` + `morning`. A trailing `s` on an English word is tried as a plural so `books` still finds `book`.
 - **grammar** (`src/translate/grammar.js`): the copula and the case markers are fitted to the target. `is` becomes `है` at the end of a nominal predicate, or is dropped when a main verb is present (`I am going`), or is not written at all in Tamil, Telugu, Kannada and Malayalam. An English preposition becomes the target's marker — `to school` → `स्कूल को`, `பள்ளிக்கு`. A language with no row in `languages/_grammar.json` is left word by word, and the result says so.
-- **transfer**: each unit is resolved in the target pack by concept id. A name is carried instead: the gazetteer's native form if it has one, otherwise a transliteration into the target script (`src/nlp/translit.js`). A unit that cannot be resolved becomes `unknown` with a reason; it is never guessed.
+- **transfer**: each unit is resolved in the target pack by concept id. A name is carried instead: the gazetteer's native form if it has one, otherwise a transliteration into the target script (`src/nlp/translit.js`). A verb carries the clause's person, gender and aspect from the grammar step, and `src/translate/morphology.js` turns the pack's dictionary form into the form that clause needs — `जाना` → `जाता हूँ`, `যাওয়া` → `যাচ্ছি`, `जानु` → `जाँदै छु` — from `languages/_morphology.json`. A unit that cannot be resolved becomes `unknown` with a reason; it is never guessed.
 - **reorder**: for verb-final targets, the verb unit moves to the end of the clause; for an SVO target coming from an SOV source, it moves back out. One clause, one verb — the honest limit of what this vocabulary can carry.
 - **render**: units are joined, punctuation is attached without a preceding space, and the target's punctuation convention is applied (`।` for Devanagari, Bengali, Gurmukhi, Gujarati, Odia; `؟` for Arabic-script targets).
 - **score**: `coverage = translated / content units`, plus the unknown list.

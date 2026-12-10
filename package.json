@@ -1,7 +1,7 @@
 {
   "name": "netraindio",
-  "version": "4.5.0",
-  "description": "Netraindio — an offline dictionary-and-rules translation system: 41 language packs, 425 shared concepts, local language identification, name transliteration and an inspectable six-step pipeline.",
+  "version": "4.6.0",
+  "description": "Netraindio — an offline dictionary-and-rules translation system: 41 language packs, 425 shared concepts, present-tense verb morphology, name transliteration and an inspectable six-step pipeline.",
   "type": "module",
   "license": "MIT",
   "author": "Bhola Kumar",
@@ -37,7 +37,8 @@
     "prestart": "npm run languages && npm run build:browser",
     "build:browser": "node scripts/build-browser.mjs",
     "pretest": "npm run build:browser",
-    "quality": "node scripts/audit-quality.mjs"
+    "quality": "node scripts/audit-quality.mjs",
+    "add-word": "node scripts/add-word.mjs"
   },
   "dependencies": {},
   "devDependencies": {}

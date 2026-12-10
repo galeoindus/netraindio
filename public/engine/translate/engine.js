@@ -28,6 +28,7 @@ import { detectScript } from '../nlp/script.js';
 import { knownName, looksLikeName, romanOf, nameInScript } from '../nlp/names.js';
 import { transliterate } from '../nlp/translit.js';
 import { applyGrammar, placeMarker, roleOf, grammarOf } from './grammar.js';
+import { inflectVerb, inflects } from './morphology.js';
 
 const MAX_PHRASE_WORDS = 4;
 
@@ -425,7 +426,16 @@ function renderUnit(unit, target, numerals = 'digits') {
   // form in the target. "please" is a single word in English and two in Urdu, so the
   // lookup has to cross both tables in both directions.
   if (unit.kind === 'phrase') return target.phrases[unit.en] ?? target.lexicon[unit.en] ?? null;
-  if (unit.kind === 'concept') return target.lexicon[unit.id] ?? target.phrases[unit.id] ?? null;
+  if (unit.kind === 'concept') {
+    const form = target.lexicon[unit.id] ?? target.phrases[unit.id] ?? null;
+    // A verb arrives with the clause's person and aspect; the morphology table turns
+    // the dictionary form into the form that clause needs. A form the table cannot
+    // reach is left as it is and reported.
+    if (form && unit.verb && unit.pos === 'verb') {
+      return inflectVerb(form, { ...unit.verb, id: unit.id }, target.code) ?? form;
+    }
+    return form;
+  }
   if (unit.kind === 'number') {
     // A number the writer typed as a digit is a do-not-translate span by default:
     // a reader checks it, and "11" must not come back as a word. A number the writer
@@ -762,7 +772,8 @@ export function translate(text, options = {}) {
       continue;
     }
     translated += 1;
-    rendered.push({ kind: unit.kind, surface, pos: unit.pos, plural: unit.plural, marker: unit.marker });
+    // `verb` travels with the unit so the notes can say what the verb step actually did.
+    rendered.push({ kind: unit.kind, surface, pos: unit.pos, plural: unit.plural, marker: unit.marker, verb: unit.verb });
   }
   trace.push({
     step: 'transfer',
@@ -821,8 +832,22 @@ export function translate(text, options = {}) {
   if (unknown.length) {
     notes.push('Unknown words stay in the source language and are listed with the result; the engine does not invent a form for them.');
   }
-  if (target.wordOrder === 'SOV' && translated > 1) {
-    notes.push('Word order is set for a verb-final language, but verb agreement is not applied — this is a dictionary form, not a finished sentence.');
+  // What the verb step did, said once and in the target's own terms.
+  const verbs = rendered.filter((unit) => unit.kind === 'concept' && unit.pos === 'verb');
+  if (verbs.length) {
+    const inflected = verbs.filter((unit) => unit.verb);
+    if (!inflects(target.code)) {
+      notes.push(`${target.name} has no verb morphology table yet, so a verb comes out in its dictionary form rather than a conjugated one. Add the language to languages/_morphology.json and it conjugates.`);
+    } else if (!inflected.length) {
+      notes.push('A clause that opens with its verb is an imperative, and an imperative is left in its dictionary form.');
+    } else {
+      const progressive = inflected.some((unit) => unit.verb.aspect === 'progressive');
+      notes.push(`The verb is present tense${progressive ? ', progressive where the language has one' : ''}. Past, future and the negative are not applied.`);
+      const assumed = inflected.filter((unit) => unit.verb.fromSubject === false).length;
+      if (assumed) {
+        notes.push(`${assumed} verb${assumed === 1 ? '' : 's'} agreed with a noun subject and assumed masculine — "she" is feminine, but a name carries no gender here.`);
+      }
+    }
   }
 
   return {

@@ -29,7 +29,7 @@ site slower and lower quality without adding useful language coverage.
 
 - 41 language packs total.
 - 14 `core` packs and 21 `partial` packs contain vocabulary; six of the partial packs
-  carry the 86-word core tier, so their concept forms are smaller by design.
+  carry 197 of the 425 concepts, so their concept forms are smaller by design.
 - 6 `template` packs currently have no concept vocabulary. They now include the same full schema sections as the other packs (identity, orthography, alphabet status, phonology status, tokenization, syntax, morphology, semantics, transliteration, language identification, dialects, stopwords, idioms, compounds, examples, model/runtime details, quality, grammar, lexicon, phrases and numbers), but they are still not usable for meaningful translation until native-speaker-reviewed content is added.
 - The shared concept table has 425 concepts. Pack-specific phrase, number, grammar,
   variant and language-identification data are stored alongside the pack.

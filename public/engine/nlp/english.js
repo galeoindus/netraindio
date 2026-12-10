@@ -220,6 +220,8 @@ export function nameRoman(word) {
   // A final short "a" is long in a name (Bhola → भोला); an "aa" already written long
   // (Kumaara → कुमार) must not be doubled again.
   if (/[^aeiou]a$/.test(roman) && !/aa$/.test(roman)) roman += 'a';
+  // A final -i is long in a name as well: Hindi → हिन्दी, Devi → देवी, Yuki → युकी.
+  if (/[^aeiou]i$/.test(roman) && !/ii$/.test(roman)) roman += 'i';
   return roman;
 }
 

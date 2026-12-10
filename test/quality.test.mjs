@@ -73,8 +73,11 @@ test('every content word of the source is in the output or in the unknown list',
         : unit.kind === 'phrase'
           ? getPack('hi').phrases[unit.en]
           : null;
+      // A verb comes out conjugated (जाना → जा रहा हूँ), so the stem is what survives.
+      const stem = unit.pos === 'verb' && target ? target.slice(0, Math.max(2, target.length - 2)) : null;
       const present = result.output.includes(surface)
         || (target && result.output.includes(target))
+        || (stem && result.output.includes(stem))
         || known.has(surface)
         || result.names.some((name) => name.surface === surface);
       assert.ok(present, `"${surface}" vanished from "${sentence}" → "${result.output}"`);

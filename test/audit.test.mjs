@@ -15,13 +15,13 @@ import { createApp, handleApi } from '../src/server.js';
 test('the verb lands inside its clause, before the full stop', () => {
   const one = translate('I eat rice.', { from: 'en', to: 'hi' });
   assert.ok(one.output.endsWith('।'), one.output);
-  assert.ok(one.output.indexOf('खाना') < one.output.indexOf('।'), one.output);
+  assert.ok(one.output.indexOf('खाता') < one.output.indexOf('।'), one.output);
 
   const two = translate('I eat rice. He drinks water.', { from: 'en', to: 'hi' });
   const clauses = two.output.split('।').filter((part) => part.trim());
   assert.equal(clauses.length, 2, two.output);
-  assert.match(clauses[0], /खाना/, 'first clause keeps its own verb');
-  assert.match(clauses[1], /पीना/, 'second clause keeps its own verb');
+  assert.match(clauses[0], /खाता हूँ/, 'first clause keeps its own verb');
+  assert.match(clauses[1], /पीता है/, 'second clause keeps its own verb');
 });
 
 test('a one-word phrase is reachable, not shadowed by the word list', () => {

@@ -4,6 +4,21 @@ Five jobs, in order of how often you will do them.
 
 ## Add a word
 
+The short path, for one word:
+
+```bash
+npm run add-word -- --list doi                                  # what the pack is missing
+npm run add-word -- --lang doi --concept water --form पानी       # add one
+npm run languages && npm run validate && npm test
+```
+
+It writes to the table the build actually reads (the shared concept table for an Indian
+language, `_world.json` for a language outside India), refuses a form written in the
+wrong script before anything is saved, and refuses a concept the table does not have.
+That is how a template pack stops being a template: a speaker adds words, one at a time.
+
+The long path, when you are adding many:
+
 1. Open `languages/_concepts.json`.
 2. Find the concept row (or add one: `{ "id": "father-in-law", "en": "father-in-law", "pos": "noun", "forms": {} }`).
 3. Add a form to `forms` for each language you can vouch for.

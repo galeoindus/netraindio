@@ -20,7 +20,8 @@ test('a phrase beats two words translated separately', () => {
 
 test('verb-final targets get the verb moved to the end', () => {
   const result = translate('i read book', { to: 'hi' });
-  assert.equal(result.output, 'मैं किताब पढ़ना');
+  // The verb is conjugated for its subject now: पढ़ना is the dictionary form.
+  assert.equal(result.output, 'मैं किताब पढ़ता हूँ');
   const reorder = result.trace.find((step) => step.step === 'reorder');
   assert.match(reorder.detail, /Verb moved/);
 });

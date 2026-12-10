@@ -6,7 +6,7 @@
 
 **netraindio is a translating system: a dictionary and a rule set, in a repository you can read.** It is not a neural model and not an AI agent, and it says so on every screen. The browser, the published site and the terminal run the same first-party modules, so a translation happens on your device and never leaves it.
 
-Forty-one packs ship here: 14 with the full 425-concept table, 21 partial (twelve of them complete for the concept table, six at the 86-word core tier), and six that are structure waiting for a native speaker's words. Every pack is keyed to the same concept ids. The engine identifies a likely source language, reads the text against that pack, transfers concepts, carries names by sound, and reports every word it could not translate — instead of dropping it.
+Forty-one packs ship here: 14 with the full 425-concept table, 21 partial (twelve complete for the concept table, six of them at 197 concepts), and six that are structure waiting for a native speaker's words. Every pack is keyed to the same concept ids. The engine identifies a likely source language, reads the text against that pack, transfers concepts, carries names by sound, and reports every word it could not translate — instead of dropping it.
 
 Zero npm runtime dependencies and no external translation API or vendor SDK. The language data, engine and interface are in this repository. Hosting and deployment may still incur charges from the chosen platform or account plan.
 
@@ -14,9 +14,21 @@ Zero npm runtime dependencies and no external translation API or vendor SDK. The
 
 ---
 
-## What 4.5 changed
+## What 4.5 and 4.6 changed
 
-Version 4.5 is a correction pass over the same engine, not a new one. Every item below has a test in `test/quality.test.mjs` that fails on the commit before it.
+Both versions are correction passes over the same engine, not a new one. Every item below has a test that fails on the commit before it — `test/quality.test.mjs`, `test/morphology.test.mjs` and `test/add-word.test.mjs`.
+
+### 4.6 — the verb is conjugated
+
+| Before | Now |
+|---|---|
+| "I read a book" → **मैं किताब पढ़ना** — the dictionary form, in every language | **मैं किताब पढ़ता हूँ**. `languages/_morphology.json` holds present-tense endings for Hindi, Urdu, Punjabi, Marathi, Bengali and Nepali, and `src/translate/morphology.js` fits them to the subject |
+| "I am going to school" → **मैं स्कूल जाना** | **मैं स्कूल जा रहा हूँ**: a clause whose auxiliary was dropped is progressive, and the language's progressive form is used |
+| "I am happy" → **मैं खुश है** | **मैं खुश हूँ**: the copula agrees with its subject too (`copulaByPerson` in `_grammar.json`) |
+| Dutch, Polish, Ukrainian, Vietnamese, Persian and Swahili carried 86 concepts | 197 each — family, body, colours, animals, nature, time, places, food, the house, work |
+| The six template packs were a dead end | `npm run add-word -- --lang doi --concept water --form पानी` writes one word into the right table, refuses a form in the wrong script, and prints the next command. `--list doi` shows what the pack is still missing |
+
+### 4.5 — the product, the names and the numbers
 
 | Before | Now |
 |---|---|
@@ -26,7 +38,7 @@ Version 4.5 is a correction pass over the same engine, not a new one. Every item
 | "the meeting is at 11 am tomorrow" wrote **है twice** and lost "meeting" | One copula per clause; a determiner before an `-ing` word makes it a noun, so it is reported as unknown instead of being read as a verb |
 | "I am going to school" → **मैं स्कूल को जाना** | **मैं स्कूल जाना**: a place you go to is written bare in the Hindi family (`destination: "bare"` in `_grammar.json`) |
 | The site sold itself as an **"agentic AI workbench"** | It says what it is: a translating system. The workbench is gone from the interface and survives as `POST /api/agent`, a deterministic command router |
-| 29 packs with vocabulary, six empty, and a page that called them "35 language packs" | 41 packs, 35 with vocabulary, and every count computed from the registry rather than typed into a string |
+| 29 packs with vocabulary, six empty, and a page that called them "35 language packs" | 41 packs, 35 with vocabulary, 13,202 concept forms, and every count computed from the registry rather than typed into a string |
 
 The full account of what was studied and why each change was made is in [docs/STUDY.md](docs/STUDY.md).
 
@@ -118,10 +130,10 @@ Coverage is stated, not implied:
 | Status | Meaning | Packs |
 |---|---|---|
 | `core` | all 425 concepts, number forms, phrases and grammar | Hindi, Bengali, Marathi, Tamil, Telugu, Kannada, Malayalam, Gujarati, Punjabi, Odia, Urdu, Assamese, Nepali, English (14) |
-| `partial` | A first-party draft still awaiting a native review: twelve packs hold the full 425-concept table, two hold most of it (Sanskrit 354, Maithili and Konkani 308), and six new packs hold the 86-word core tier | Spanish, French, German, Italian, Portuguese, Russian, Arabic, Chinese, Japanese, Korean, Indonesian, Turkish, Sanskrit, Maithili, Konkani, Dutch, Polish, Ukrainian, Vietnamese, Persian, Swahili (21) |
+| `partial` | A first-party draft still awaiting a native review: twelve packs hold the full 425-concept table, two hold most of it (Sanskrit 354, Maithili and Konkani 308), and six newer packs hold 197 concepts each | Spanish, French, German, Italian, Portuguese, Russian, Arabic, Chinese, Japanese, Korean, Indonesian, Turkish, Sanskrit, Maithili, Konkani, Dutch, Polish, Ukrainian, Vietnamese, Persian, Swahili (21) |
 | `template` | Full pack schema and language metadata, but **no approved vocabulary yet**; source text is preserved rather than translated | Dogri, Sindhi, Kashmiri, Manipuri, Bodo, Santali (6) |
 
-The catalogue is 41 packs, 12,536 concept forms. A `partial` pack is not a broken pack — its coverage number says exactly how far it reaches, and the site shows that number next to the language name.
+The catalogue is 41 packs, 13,202 concept forms. A `partial` pack is not a broken pack — its coverage number says exactly how far it reaches, and the site shows that number next to the language name.
 
 A template pack is not a broken pack; it carries the same explicit sections for script, alphabet, phonology, syntax, morphology, semantics, transliteration, dialects, stopwords, idioms, compounds, examples, model/runtime status and quality checks. Its real vocabulary and language-specific rules still require reviewed first-party entries from fluent speakers. `npm run validate` checks that every form sits in the script its language declares — a Bengali word cannot hide in a Devanagari pack.
 
@@ -129,7 +141,7 @@ A template pack is not a broken pack; it carries the same explicit sections for 
 
 This is a dictionary-and-rules engine, not a neural one. It does not understand arbitrary prose the way a trained translation model does, and it says so on every result:
 
-- **No inflection on the way out.** You get dictionary forms: `मैं किताब पढ़ना`, not `मैं किताब पढ़ता हूँ`. Case markers, verb agreement and gender are not applied. On the way *in*, a case or plural ending is stripped and the dictionary form is used (घरों → घर, வீடுகள் → வீடு), and the result says when that happened.
+- **Present tense only.** Six languages conjugate a verb and agree it with its subject (`मैं किताब पढ़ता हूँ`, `मैं स्कूल जा रहा हूँ`, `আমি ভাত খাচ্ছি`). Past, future, imperative and the negative are not applied, and the other 35 targets still write the dictionary form — the result says which one you got. Gender is taken from *he* / *she*; a name carries none, so agreement with a name assumes masculine. On the way *in*, a case or plural ending is stripped and the dictionary form is used (घरों → घर, வீடுகள் → வீடு), and the result says when that happened.
 - **No word-sense disambiguation.** Hindi `वह` is he, she and that; one form comes back.
 - **A fixed vocabulary.** Anything outside the packs stays in the source and is reported. Long sentences will be partly translated.
 - **No romanised-language parsing.** Romanised Hindi (`paani`) is not understood as Hindi vocabulary — send Devanagari.

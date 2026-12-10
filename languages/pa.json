@@ -12,7 +12,7 @@
   "version": 3,
   "schemaVersion": 1,
   "packFormat": "netraindio.language-pack",
-  "engineVersion": "4.5.0",
+  "engineVersion": "4.6.0",
   "resourceState": "first-party-project-data",
   "sources": [
     {
@@ -495,6 +495,13 @@
       "ben": "ਲਈ"
     },
     "destination": "bare",
+    "copulaByPerson": {
+      "2": "ਹੈਂ",
+      "1s": "ਹਾਂ",
+      "3s": "ਹੈ",
+      "1p": "ਹਾਂ",
+      "3p": "ਹਨ"
+    },
     "sourceParticles": {
       "ਨੂੰ": "dat",
       "ਵਿੱਚ": "loc",
