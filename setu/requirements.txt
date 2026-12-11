@@ -1,5 +1,5 @@
 torch>=2.2
-transformers==4.46.3
+transformers==5.10.1
 IndicTransToolkit>=1.0.3
 sentencepiece>=0.1.99
 protobuf>=3.20
