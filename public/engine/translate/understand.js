@@ -76,6 +76,76 @@ function dropLanguageName(payload, text, found) {
     .trim();
 }
 
+/**
+ * Resolve a one-to-many request without guessing language names. The explicit
+ * "all languages" route includes only packs that contain real vocabulary; an
+ * empty template is never presented as a translation.
+ */
+function batchRequest(text) {
+  const command = /^(?:please\s+)?(?:translate|convert|अनुवाद(?:\s+करो|\s+कीजिए)?)\s+([\s\S]+)$/iu.exec(text);
+  if (!command) return null;
+
+  const body = command[1].trim();
+  const connectors = [...body.matchAll(/\s+(?:to|into|में|मे)\s+/giu)];
+  const connector = connectors.at(-1);
+  if (!connector) return null;
+
+  const payload = body.slice(0, connector.index).trim().replace(/^[\s"“”'‘’]+|[\s"“”'‘’]+$/gu, '');
+  const destination = body.slice(connector.index + connector[0].length).trim()
+    .replace(/[?!।.]+$/u, '').trim();
+  if (!payload || !destination) return null;
+
+  if (/^(?:all|every)\s+(?:available\s+)?(?:languages?|language\s+packs?|packs?)$|^सभी\s+भाषा/iu.test(destination)) {
+    const targets = listLanguages().filter((language) => language.stats.lexicon > 0);
+    return { payload, targets, all: true };
+  }
+
+  const names = destination
+    .split(/\s*(?:,|;|\band\b|\bor\b|और|तथा)\s*/iu)
+    .map((name) => name.trim())
+    .filter(Boolean);
+  if (names.length < 2) return null;
+  const targets = names.map((name) => resolveLanguage(name));
+  if (targets.some((pack) => !pack)) return null;
+  const unique = [...new Map(targets.map((pack) => [pack.code, pack])).values()];
+  return unique.length > 1 ? { payload, targets: unique, all: false } : null;
+}
+
+function translateBatch(request) {
+  const translations = request.targets.map((language) => {
+    const result = translate(request.payload, { to: language.code });
+    return {
+      code: language.code,
+      name: language.name,
+      native: language.native,
+      status: language.status,
+      coverage: result.ok ? result.coverage : 0,
+      coveragePercent: result.ok ? Math.round(result.coverage * 100) : 0,
+      unknownCount: result.ok ? result.unknown.length : 0,
+      result,
+    };
+  });
+  const completed = translations.filter((row) => row.result.ok).length;
+  const averageCoverage = completed
+    ? Math.round(translations.reduce((sum, row) => sum + row.coverage, 0) / completed * 100)
+    : 0;
+  const trace = [
+    { step: 'interpret', label: 'Interpret one-to-many request', detail: request.all ? 'All packs with vocabulary were selected; empty templates were excluded.' : `${translations.length} explicitly named language packs were resolved.` },
+    { step: 'analyse', label: 'Analyse source once per local engine run', detail: `${request.payload.length} characters · dictionary, phrase and grammar rules only.` },
+    { step: 'verify', label: 'Check every language result', detail: `${completed}/${translations.length} results created · average coverage ${averageCoverage}% · untranslated words stay visible.` },
+  ];
+  const summary = request.all
+    ? `Built ${completed} local translations for every pack that currently has vocabulary. Average concept coverage: ${averageCoverage}%.`
+    : `Built ${completed} translations. ${translations.map((row) => `${row.name} ${row.coveragePercent}%`).join(' · ')}.`;
+  return {
+    intent: 'multi-translate',
+    reply: `${summary} These are first-party dictionary-and-rule results, not model-generated claims; review each coverage label and any retained source words.`,
+    translations,
+    summary: { requested: translations.length, completed, averageCoverage, allAvailable: request.all },
+    trace,
+  };
+}
+
 /** English prose starts with a capital, even when the pack stores "i" in lower case. */
 function sentence(text) {
   const clean = String(text ?? '').trim();
@@ -94,7 +164,7 @@ export function languageLine() {
 
 const HELP = () => [
   `I have ${listLanguages().length} language packs: 22 scheduled Indian languages, English, and the rest from outside India. ${listLanguages().filter((language) => language.stats.lexicon > 0).length} of them carry vocabulary; the rest are templates that cannot yet translate meaningful text. No external translation API is called.`,
-  'Try: “translate good morning to Tamil”, “what is the Tamil word for water”, “what language is this: नमस्ते आप कैसे हैं”, or “which languages do you have”.',
+  'Try: “translate good morning to Tamil”, “translate water to all languages”, “translate hello to Hindi and Tamil”, “what is the Tamil word for water”, or “what language is this: नमस्ते”.',
   'Each answer shows its pipeline: which pack identified the text, how many words the target pack could cover, and which words it could not.',
 ].join('\n\n');
 
@@ -117,6 +187,11 @@ export function understand(input) {
   if (!/\p{L}/u.test(text)) {
     return { intent: 'empty', reply: 'Send a word, a sentence, or a question like “translate water to Tamil”.', trace };
   }
+
+  // One source can now be sent to several explicitly named packs, or to every
+  // installed pack with vocabulary. Results remain separate so coverage is honest.
+  const batch = batchRequest(text);
+  if (batch) return translateBatch(batch);
 
   // 1. What language is this?
   const detectRequest = /^(?:detect|identify|which language is|what language is)\s*[:：]?\s+/iu.exec(text);

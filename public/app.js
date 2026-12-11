@@ -453,6 +453,40 @@ async function translate() {
 
 /* ── ask ───────────────────────────────────────────────────── */
 
+function renderBatchTranslations(rows) {
+  const grid = el('div', 'batch-results');
+  grid.setAttribute('aria-label', `${rows.length} language translation results`);
+  for (const row of rows) {
+    const result = row.result;
+    const card = el('article', 'batch-card');
+    const head = el('div', 'batch-card-head');
+    const name = el('strong', 'batch-language', row.name);
+    const coverage = el('span', `batch-coverage ${row.coveragePercent < 50 ? 'is-low' : row.coveragePercent < 100 ? 'is-partial' : 'is-full'}`, `${row.coveragePercent}%`);
+    head.append(name, coverage);
+    card.append(head);
+
+    const output = el('p', 'batch-output', result.ok ? result.output : (result.error ?? 'No result'));
+    if (result.ok && result.target) {
+      output.lang = result.target.code;
+      output.dir = result.target.direction === 'rtl' ? 'rtl' : 'ltr';
+    }
+    card.append(output);
+
+    const meta = el('p', 'batch-meta', result.ok
+      ? `${result.translated}/${result.total} units matched${row.unknownCount ? ` · ${row.unknownCount} retained` : ''}`
+      : 'Translation unavailable');
+    card.append(meta);
+    if (row.unknownCount) {
+      const missed = row.unknownCount > 4
+        ? `${result.unknown.slice(0, 4).map((item) => item.surface).join(', ')} +${row.unknownCount - 4}`
+        : result.unknown.map((item) => item.surface).join(', ');
+      card.append(el('p', 'batch-unknown', `Not in pack: ${missed}`));
+    }
+    grid.append(card);
+  }
+  return grid;
+}
+
 async function ask() {
   const requestId = ++state.askRequest;
   const text = $('ask-input').value.trim();
@@ -477,7 +511,12 @@ async function ask() {
       renderUnknowns(answer.translation);
       renderLedger(answer.translation);
     }
-    setStatus(answer.intent ?? 'answered', 'live');
+    if (answer.translations?.length) {
+      box.append(renderBatchTranslations(answer.translations));
+      setStatus(`${answer.translations.length} local translations`, 'live');
+    } else {
+      setStatus(answer.intent ?? 'answered', 'live');
+    }
   } catch (error) {
     if (requestId !== state.askRequest) return;
     box.innerHTML = '';

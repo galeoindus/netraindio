@@ -79,3 +79,23 @@ test('the catalogue counts what is installed', () => {
   assert.equal(facts.core + facts.partial + facts.template, 41);
   assert.ok(facts.words > 1000);
 });
+
+test('one-to-many requests translate into each explicitly named language', () => {
+  const answer = understand('translate "good morning" to Hindi and Tamil and Bengali');
+  assert.equal(answer.intent, 'multi-translate');
+  assert.deepEqual(answer.translations.map((row) => row.code), ['hi', 'ta', 'bn']);
+  assert.equal(answer.translations[0].result.output, 'सुप्रभात');
+  assert.equal(answer.translations[1].result.output, 'காலை வணக்கம்');
+  assert.equal(answer.translations[2].result.output, 'সুপ্রভাত');
+  assert.equal(answer.summary.completed, 3);
+  assert.ok(answer.translations.every((row) => Number.isFinite(row.coveragePercent)));
+});
+
+test('all-language requests include only packs with vocabulary and keep coverage visible', () => {
+  const answer = understand('translate water to all languages');
+  assert.equal(answer.intent, 'multi-translate');
+  assert.equal(answer.summary.allAvailable, true);
+  assert.equal(answer.translations.length, 40);
+  assert.ok(answer.translations.every((row) => row.result.ok && row.result.target.code !== 'ks'));
+  assert.ok(answer.translations.some((row) => row.code === 'ta' && row.result.output === 'தண்ணீர்'));
+});

@@ -14,7 +14,7 @@ Zero npm runtime dependencies and no external translation API or vendor SDK. The
 
 ---
 
-## What 4.5 to 4.9 changed
+## Release history
 
 Each version is a correction pass over the same engine, not a new one. Every item below has a test that fails on the commit before it — `test/quality.test.mjs`, `test/morphology.test.mjs`, `test/grammar-rules.test.mjs`, `test/add-word.test.mjs` — or a check in `scripts/audit-structure.mjs`.
 
@@ -312,3 +312,13 @@ setu/                the neural engine — guards, glossary, quality gate, bench
 ## Licence
 
 MIT. The language data is the part worth improving — pull requests with a native speaker's corrections are the most useful contribution this repository can receive.
+
+### Multi-language translation and a clearer workspace
+
+| Before | Now |
+|---|---|
+| The command box returned one target language at a time | `translate "good morning" to Hindi, Tamil and Bengali` returns separate results for each selected pack; `translate "water" to all languages` uses every pack that has vocabulary |
+| A batch could hide where a weaker pack had gaps | Every result carries its own coverage percentage and retained source words. Empty/template packs are excluded from the all-language run rather than presented as translations |
+| The mark was displayed at 30 px in the header | The same first-party mark now renders at 48 px from the repository's 96 px high-density asset, with a responsive layout and more visible focus/hover states |
+
+This release improves the interface and the deterministic local assistant; it does **not** add a neural language model. Translation remains bounded by the vocabulary and grammar each pack can document. The system reports those boundaries instead of inventing forms or claiming universal language coverage.

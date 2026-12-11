@@ -35,3 +35,15 @@ test('agent runs natural-language commands using the project tools', () => {
   assert.ok(result.plan.some((item) => item.id === 'verify-result'));
   assert.equal(result.quality.coveragePercent, 100);
 });
+
+
+test('agent plans and verifies every result in a multi-language request', () => {
+  const result = runAgent({ action: 'command', command: 'translate water to Hindi and Tamil and Bengali' });
+  assert.equal(result.ok, true);
+  assert.equal(result.intent, 'multi-translate');
+  assert.deepEqual(result.translations.map((row) => row.code), ['hi', 'ta', 'bn']);
+  assert.ok(result.plan.some((item) => item.id === 'verify-hi'));
+  assert.ok(result.plan.some((item) => item.id === 'verify-ta'));
+  assert.ok(result.plan.some((item) => item.id === 'verify-bn'));
+  assert.equal(result.summary.completed, 3);
+});

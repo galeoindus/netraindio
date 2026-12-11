@@ -11,7 +11,7 @@ import { understand } from '../translate/understand.js';
 import { identify } from '../nlp/identify.js';
 import { getPack, listLanguages, summarise } from '../languages/registry.js';
 
-const AGENT_BUILD = 'netraindio-local-agent/2.0';
+const AGENT_BUILD = 'netraindio-local-agent/2.1';
 const MAX_AGENT_TEXT = 2000;
 const MAX_AGENT_TARGETS = 5;
 
@@ -143,15 +143,23 @@ export function runAgent(request = {}) {
   if (!command) return errorResult('Enter a task, e.g. “translate good morning to Tamil”.', [step('validate', 'Validate command', 'No command was supplied.', 'error')]);
   const understood = understand(command);
   const translation = understood.translation ?? null;
-  const plan = [step('interpret', 'Interpret request', `${understood.intent ?? 'unknown'} · local command patterns`), ...(understood.trace ?? []).map((item, index) => step(`tool-${index + 1}`, item.label ?? item.step, item.detail ?? 'Executed local tool.'))];
+  const translations = understood.translations ?? [];
+  const plan = [step('interpret', 'Interpret request', `${understood.intent ?? 'unknown'} · first-party local reasoning rules`), ...(understood.trace ?? []).map((item, index) => step(`tool-${index + 1}`, item.label ?? item.step, item.detail ?? 'Executed local tool.'))];
   const targetPack = translation?.target?.code ? getPack(translation.target.code) : null;
   const quality = translation && targetPack ? qualityOf(translation, targetPack) : null;
   if (translation && quality) {
     plan.push(step('verify-result', 'Verify translation result', `${quality.coveragePercent}% content coverage · ${quality.unknownCount} unknown item(s) · ${quality.warnings.length} warning(s)`, quality.passed ? 'done' : 'warning'));
   }
+  for (const row of translations) {
+    const targetPack = getPack(row.code);
+    const rowQuality = targetPack ? qualityOf(row.result, targetPack) : null;
+    plan.push(step(`verify-${row.code}`, `Verify ${row.name}`, rowQuality
+      ? `${rowQuality.coveragePercent}% coverage · ${rowQuality.unknownCount} retained item(s) · ${rowQuality.warnings.length} warning(s)`
+      : 'No quality result was available.', rowQuality?.passed ? 'done' : 'warning'));
+  }
   // A command the patterns did not understand is a failure, not a success with a
   // polite sentence: the caller has to be able to tell the two apart.
-  const understoodIntent = ['translate', 'lookup', 'detect', 'languages', 'help', 'greeting'].includes(understood.intent);
+  const understoodIntent = ['translate', 'multi-translate', 'lookup', 'detect', 'languages', 'help', 'greeting'].includes(understood.intent);
   const ok = understoodIntent && Boolean(understood.reply);
   if (!ok) {
     plan.push(step('interpret-failed', 'Interpret request', 'No local tool matches this command. Try “translate good morning to Tamil”, “detect नमस्ते”, “what is the Tamil word for water” or “which languages do you have”.', 'error'));
@@ -164,8 +172,10 @@ export function runAgent(request = {}) {
     answer: ok
       ? (understood.reply ?? 'The local workbench could not interpret the request.')
       : 'I could not run that as a task. Try “translate good morning to Tamil”, “detect नमस्ते”, “what is the Tamil word for water”, or “which languages do you have”.',
-    result: translation ?? understood.lookup ?? understood.data ?? null,
+    result: translation ?? understood.lookup ?? understood.data ?? (translations.length ? translations : null),
     translation,
+    translations: translations.length ? translations : null,
+    summary: understood.summary ?? null,
     quality,
     plan,
   };
@@ -179,7 +189,7 @@ export function agentCapabilities() {
     externalModel: false,
     remoteTranslationApi: false,
     vendorSdk: false,
-    tools: ['interpret-command', 'plan-task', 'translate', 'detect', 'lookup', 'languages', 'pack-inspect', 'verify-coverage'],
+    tools: ['interpret-command', 'plan-task', 'translate', 'multi-target-translate', 'translate-to-all-stocked-packs', 'detect', 'lookup', 'languages', 'pack-inspect', 'verify-coverage'],
     limits: { textCharacters: MAX_AGENT_TEXT, batchTargets: MAX_AGENT_TARGETS },
   };
 }
