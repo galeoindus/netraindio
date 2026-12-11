@@ -26,7 +26,8 @@ import { identify, readingScore } from '../nlp/identify.js';
 import { getPack, PACKS } from '../languages/registry.js';
 import { detectScript } from '../nlp/script.js';
 import { knownName, looksLikeName, romanOf, nameInScript } from '../nlp/names.js';
-import { transliterate } from '../nlp/translit.js';
+import { transliterate, toScript } from '../nlp/translit.js';
+import { derive } from '../nlp/derive.js';
 import { applyGrammar, placeMarker, roleOf, grammarOf } from './grammar.js';
 import { inflectVerb, inflects, negationOf } from './morphology.js';
 
@@ -39,7 +40,7 @@ const MAX_PHRASE_WORDS = 4;
  * here: they become case markers in grammar.js.
  */
 const FILLER = new Set([
-  'a', 'an', 'the', 'if', 'then', 'than', 'as',
+  'a', 'an', 'the', 'if', 'then', 'as',
   'some', 'any', 'about', 'after', 'before', 'over', 'under', 'very much',
 ]);
 
@@ -48,6 +49,11 @@ const COPULA_FORMS = new Set(['am', 'is', 'are', "'s", 're']);
 
 /** do / does / did only carry tense and negation; the target writes neither. */
 const AUXILIARY_FORMS = new Set(['do', 'does', 'did', "don't", "doesn't", "didn't"]);
+/** Modal auxiliaries: dropped, and reported, because no tense or mood is written. */
+const MODAL_FORMS = new Set(['will', 'shall', 'would', 'can', 'could', 'may', 'might', 'must', "won't", 'cannot']);
+
+/** English object pronouns carry case: "me" is not "I". */
+const OBJECT_FORMS = new Map([['me', 'i'], ['him', 'he'], ['us', 'we'], ['them', 'they']]);
 
 /**
  * Spans that must survive untouched: a URL, an email, a handle, a money amount, a
@@ -268,6 +274,27 @@ export function analyse(text, pack) {
       continue;
     }
 
+    if (pack.code === 'en' && MODAL_FORMS.has(token.lower)) {
+      units.push({ kind: 'auxiliary', surface: token.surface, modal: true });
+      i += 1;
+      continue;
+    }
+
+    // "than" is the hinge of a comparison, not a word to translate.
+    // "more beautiful", "the most beautiful": the degree is the adjective's, and the
+    // target's grammar table writes the marker.
+    if (pack.code === 'en' && (token.lower === 'most' || token.lower === 'more')) {
+      units.push({ kind: 'degree', degree: token.lower === 'most' ? 'superlative' : 'comparative', surface: token.surface });
+      i += 1;
+      continue;
+    }
+
+    if (pack.code === 'en' && token.lower === 'than') {
+      units.push({ kind: 'than', surface: token.surface });
+      i += 1;
+      continue;
+    }
+
     if (HOLD.test(token.surface)) {
       units.push({ kind: 'verbatim', surface: token.surface });
       i += 1;
@@ -307,6 +334,36 @@ export function analyse(text, pack) {
       continue;
     }
 
+    // An object pronoun keeps its case: "give me water" is मुझे पानी, not मैं पानी.
+    // "her" is the possessive when a noun follows it and the object otherwise.
+    if (pack.code === 'en') {
+      const nextWord = tokens.slice(i + 1).find((entry) => entry.type !== 'punct');
+      const nextId = nextWord ? index.bySurface.get(lookupKey(nextWord.surface)) : null;
+      const nextIsNoun = nextId ? pack.pos?.[nextId] === 'noun' : false;
+      const objectId = OBJECT_FORMS.get(token.lower) ?? (token.lower === 'her' && !nextIsNoun ? 'she' : null);
+      if (objectId) {
+        units.push({ kind: 'concept', id: objectId, pos: 'pron', surface: token.surface, object: true });
+        i += 1;
+        continue;
+      }
+    }
+
+    // ── a long word, taken apart ────────────────────────────────
+    // A dictionary holds "happy", not "unhappy" or "happiness": the pieces are looked
+    // up one by one, and only when every piece is a word the pack really has.
+    if (pack.code === 'en') {
+      const lookup = (form) => {
+        const id = index.bySurface.get(lookupKey(form));
+        return id ? { id, pos: pack.pos?.[id] ?? null } : null;
+      };
+      const pieces = derive(token.lower, lookup);
+      if (pieces) {
+        for (const piece of pieces) units.push({ ...piece, surface: token.surface });
+        i += 1;
+        continue;
+      }
+    }
+
     // Exact case first: "Essen" is the German noun, "essen" the verb.
     const casedHit = index.bySurfaceCased.get(lookupKeyCased(token.surface));
     if (casedHit !== undefined || index.bySurface.has(tokenKey)) {
@@ -320,7 +377,13 @@ export function analyse(text, pack) {
           continue;
         }
       }
-      units.push({ kind: 'concept', id, pos: pack.pos?.[id] ?? null, surface: token.surface, plural: false });
+      // A comparison the pack lists as a variant ("better", "higher") still carries
+      // its degree, so the clause can be built the way the target builds it.
+      const listed = (pack.variants?.[id] ?? []).includes(token.lower);
+      const degree = pack.code === 'en' && /(er|est)$/i.test(token.lower) && listed
+        ? (/est$/i.test(token.lower) ? 'superlative' : 'comparative')
+        : undefined;
+      units.push({ kind: 'concept', id, pos: pack.pos?.[id] ?? null, surface: token.surface, plural: false, ...(degree ? { degree } : {}) });
       i += 1;
       continue;
     }
@@ -426,7 +489,23 @@ export function analyse(text, pack) {
     i += 1;
   }
 
-  return units;
+  // "the most beautiful" is one adjective in the superlative, not a word plus an
+  // adjective: the marker is written by the target's grammar table at render time.
+  const folded = [];
+  for (let index = 0; index < units.length; index += 1) {
+    const unit = units[index];
+    if (unit.kind === 'degree') {
+      const next = units[index + 1];
+      if (next && next.kind === 'concept' && next.pos === 'adj') {
+        folded.push({ ...next, degree: unit.degree });
+        index += 1;
+        continue;
+      }
+      continue; // a stray "more"/"most" with nothing to modify is dropped
+    }
+    folded.push(unit);
+  }
+  return folded;
 }
 
 /** Concept id → surface in the target pack, or null. */
@@ -436,6 +515,12 @@ function renderUnit(unit, target, numerals = 'digits') {
   // lookup has to cross both tables in both directions.
   if (unit.kind === 'phrase') return target.phrases[unit.en] ?? target.lexicon[unit.en] ?? null;
   if (unit.kind === 'concept') {
+    // An object pronoun takes the case form the language uses for an object:
+    // Hindi मुझे for "me", not मैं.
+    if (unit.object) {
+      const object = grammarOf(target)?.objects?.[unit.id];
+      if (object) return object;
+    }
     const form = target.lexicon[unit.id] ?? target.phrases[unit.id] ?? null;
     // A verb arrives with the clause's person and aspect; the morphology table turns
     // the dictionary form into the form that clause needs. A form the table cannot
@@ -467,7 +552,11 @@ function renderName(unit, target) {
   if (target.script === 'Latn') {
     return { form: entry?.latin ?? unit.surface, method: 'kept' };
   }
-  const written = transliterate(unit.roman, 'Latn', target.script);
+  // A gazetteer roman ("mohana", "kumaara") is already written in the project's scheme,
+  // so it goes straight to the script table. A name read off the page is cleaned first.
+  const written = entry?.roman
+    ? toScript(entry.roman, target.script)
+    : transliterate(unit.roman, 'Latn', target.script);
   if (written) return { form: written, method: 'transliterated' };
   return { form: unit.surface, method: 'kept' };
 }
@@ -541,6 +630,91 @@ function reorderForTarget(units, target, source) {
   if (clause.length) flush();
 
   return { units: out, moved, direction };
+}
+
+/** Words that make a clause a question. */
+const WH = new Set(['what', 'where', 'when', 'why', 'how', 'which', 'who', 'howmany']);
+
+/**
+ * "Rahul is taller than Mohan" → राहुल मोहन से बड़ा है.
+ *
+ * English marks the comparison on the adjective and puts "than" in front of the base.
+ * Hindi marks the base with से and leaves the adjective plain, so the base has to move
+ * in front of the adjective and take the marker. Only a language with a `comparative`
+ * rule does this; the others keep the words and lose the comparison, which the notes say.
+ */
+function placeComparative(units, target) {
+  const rule = grammarOf(target)?.comparative;
+  if (!rule) return units;
+
+  const out = [];
+  let clause = [];
+  const flush = () => {
+    const thanIndex = clause.findIndex((unit) => unit.kind === 'than');
+    if (thanIndex >= 0) {
+      // The base is the phrase after "than": "your house", not just "your".
+      let runEnd = thanIndex + 1;
+      while (runEnd < clause.length && ['concept', 'name', 'phrase'].includes(clause[runEnd].kind)) runEnd += 1;
+      const run = clause.slice(thanIndex + 1, runEnd);
+      const adjIndex = clause.findIndex((unit) => unit.degree === 'comparative');
+      if (run.length && adjIndex >= 0) {
+        const marked = run.map((unit, index) => (index === run.length - 1 ? { ...unit, comparativeBase: true } : unit));
+        clause = clause.filter((unit, index) => index !== thanIndex && !(index > thanIndex && index < runEnd));
+        const at = clause.findIndex((unit) => unit.degree === 'comparative');
+        clause.splice(at, 0, ...marked);
+      } else {
+        clause = clause.filter((unit, index) => index !== thanIndex);
+      }
+    }
+    out.push(...clause);
+    clause = [];
+  };
+
+  for (const unit of units) {
+    clause.push(unit);
+    if (unit.kind === 'punct' && /[.!?।]/.test(unit.surface)) flush();
+  }
+  if (clause.length) flush();
+  return out;
+}
+
+/**
+ * In a verb-final language the question word stands immediately before the verb:
+ * "where is my book" is मेरी किताब कहाँ है, not कहाँ मेरी किताब है.
+ */
+function placeQuestion(units, target) {
+  if (target.wordOrder !== 'SOV') return units;
+
+  const out = [];
+  let clause = [];
+  const flush = () => {
+    const asked = clause.some((unit) => unit.kind === 'punct' && unit.surface === '?');
+    const whIndex = clause.findIndex((unit) => unit.kind === 'concept' && WH.has(unit.id));
+    const verbIndex = clause.findIndex((unit) => unit.kind === 'copula' || (unit.kind === 'concept' && unit.pos === 'verb'));
+    if (whIndex >= 0 && (asked || whIndex === 0)) {
+      const [word] = clause.splice(whIndex, 1);
+      if (verbIndex >= 0) {
+        // before the verb: मेरी किताब कहाँ है
+        const at = clause.findIndex((unit) => unit.kind === 'copula' || (unit.kind === 'concept' && unit.pos === 'verb'));
+        clause.splice(at, 0, word);
+      } else {
+        // a language that writes no copula (Bengali, Tamil) still puts it last:
+        // আমার বই কোথায়
+        let at = clause.length;
+        while (at > 0 && clause[at - 1].kind === 'punct') at -= 1;
+        clause.splice(at, 0, word);
+      }
+    }
+    out.push(...clause);
+    clause = [];
+  };
+
+  for (const unit of units) {
+    clause.push(unit);
+    if (unit.kind === 'punct' && /[.!?।]/.test(unit.surface)) flush();
+  }
+  if (clause.length) flush();
+  return out;
 }
 
 /**
@@ -629,6 +803,20 @@ function render(units, target) {
       continue;
     }
     if (out && !out.endsWith(' ')) out += ' ';
+    if (unit.degree === 'superlative') {
+      const rule = grammarOf(target)?.superlative;
+      if (rule) {
+        out += rule.position === 'post' ? `${unit.surface} ${rule.marker}` : `${rule.marker} ${unit.surface}`;
+        continue;
+      }
+    }
+    if (unit.comparativeBase) {
+      const rule = grammarOf(target)?.comparative;
+      out += rule?.position === 'pre'
+        ? `${rule.marker} ${unit.surface}`
+        : `${unit.surface} ${rule?.marker ?? ''}`.trim();
+      continue;
+    }
     out += unit.marker ? placeMarker(unit.surface, unit.marker, target) : unit.surface;
   }
   let text = out.replace(/\s+([.,!?;:])/g, '$1').replace(/\s+/g, ' ').trim();
@@ -789,6 +977,12 @@ export function translate(text, options = {}) {
       continue;
     }
 
+    // "than" is the hinge of a comparison: it is kept for the clause pass, not translated.
+    if (unit.kind === 'than') {
+      rendered.push({ kind: 'than', surface: unit.surface });
+      continue;
+    }
+
     if (unit.kind === 'name') {
       const { form, method } = renderName(unit, target);
       names.push({ surface: unit.surface, form, roman: unit.roman, method });
@@ -816,7 +1010,7 @@ export function translate(text, options = {}) {
     }
     translated += 1;
     // `verb` travels with the unit so the notes can say what the verb step actually did.
-    rendered.push({ kind: unit.kind, id: unit.id, surface, pos: unit.pos, plural: unit.plural, marker: unit.marker, verb: unit.verb });
+    rendered.push({ kind: unit.kind, id: unit.id, surface, pos: unit.pos, plural: unit.plural, marker: unit.marker, verb: unit.verb, degree: unit.degree });
   }
   trace.push({
     step: 'transfer',
@@ -834,8 +1028,11 @@ export function translate(text, options = {}) {
       : `${target.wordOrder} target · source order kept`,
   });
 
-  // A "not" is placed where the target puts it, not where English put it.
-  const placed = placeNegation(ordered.units, target);
+  // Clause-level passes, in the order a reader would apply them: the comparison first
+  // (it moves a noun), then the negation, then the question word.
+  const compared = placeComparative(ordered.units, target);
+  const negated = placeNegation(compared, target);
+  const placed = placeQuestion(negated, target);
 
   // 6. Render
   let output = render(placed, target);
@@ -878,6 +1075,14 @@ export function translate(text, options = {}) {
   if (unknown.length) {
     notes.push('Unknown words stay in the source language and are listed with the result; the engine does not invent a form for them.');
   }
+  // A modal says "will", "can", "must" — tense and mood this engine does not write.
+  // The word is dropped rather than left in the sentence, and the result says so.
+  const modals = (grammar.dropped ?? []).filter((unit) => unit.modal).map((unit) => unit.surface);
+  if (modals.length) {
+    const listed = modals.map((word) => `“${word}”`).join(', ');
+    notes.push(`${listed} carr${modals.length === 1 ? 'ies' : 'y'} a tense or a mood this engine does not write. Only the present tense exists, so the sentence is written as a present statement.`);
+  }
+
   // What the verb step did, said once and in the target's own terms.
   const verbs = rendered.filter((unit) => unit.kind === 'concept' && unit.pos === 'verb');
   if (verbs.length) {

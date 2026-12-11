@@ -31,7 +31,7 @@ test('health reports the catalogue', async () => {
   assert.equal(data.ok, true);
   assert.equal(data.catalogue.languages, 41);
   assert.equal(data.kind, 'first-party-translation-system');
-  assert.equal(data.engine, 'netraindio/4.8.0');
+  assert.equal(data.engine, 'netraindio/4.9.0');
   assert.equal(data.packAssets.independentFiles, 41);
 });
 

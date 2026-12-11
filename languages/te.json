@@ -12,7 +12,7 @@
   "version": 3,
   "schemaVersion": 1,
   "packFormat": "netraindio.language-pack",
-  "engineVersion": "4.8.0",
+  "engineVersion": "4.9.0",
   "resourceState": "first-party-project-data",
   "sources": [
     {
@@ -31,7 +31,7 @@
   ],
   "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
   "stats": {
-    "lexicon": 433,
+    "lexicon": 434,
     "phrases": 34,
     "numbers": 29,
     "signals": 20
@@ -491,7 +491,8 @@
     "coffee": "noun",
     "price": "noun",
     "address": "noun",
-    "meeting": "noun"
+    "meeting": "noun",
+    "table": "noun"
   },
   "variants": {
     "i": [
@@ -913,6 +914,18 @@
       "com": "తో",
       "ben": "కోసం"
     },
+    "objects": {
+      "i": "నన్ను",
+      "you": "నిన్ను",
+      "he": "అతనిని",
+      "she": "ఆమెను",
+      "we": "మమ్మల్ని",
+      "they": "వారిని"
+    },
+    "superlative": {
+      "marker": "అత్యంత",
+      "position": "pre"
+    },
     "sourceParticles": {
       "కి": "dat",
       "లో": "loc",
@@ -992,7 +1005,7 @@
     },
     "semantics": {
       "representation": "shared-first-party-concept-ids",
-      "conceptCount": 433,
+      "conceptCount": 434,
       "wordSenseDisambiguation": "not-implemented",
       "semanticRoles": []
     },
@@ -1049,7 +1062,7 @@
       "sentencePairs": []
     },
     "content": {
-      "lexiconEntries": 433,
+      "lexiconEntries": 434,
       "phraseEntries": 34,
       "numberEntries": 29,
       "vocabularyStatus": "first-party-project-vocabulary",
@@ -1505,7 +1518,8 @@
     "coffee": "కాఫీ",
     "price": "ధర",
     "address": "చిరునామా",
-    "meeting": "సమావేశం"
+    "meeting": "సమావేశం",
+    "table": "బల్ల"
   },
   "phrases": {
     "good morning": "శుభోదయం",

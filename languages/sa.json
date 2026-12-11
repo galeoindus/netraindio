@@ -12,7 +12,7 @@
   "version": 3,
   "schemaVersion": 1,
   "packFormat": "netraindio.language-pack",
-  "engineVersion": "4.8.0",
+  "engineVersion": "4.9.0",
   "resourceState": "first-party-project-data",
   "sources": [
     {
@@ -31,7 +31,7 @@
   ],
   "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
   "stats": {
-    "lexicon": 360,
+    "lexicon": 361,
     "phrases": 28,
     "numbers": 29,
     "signals": 10
@@ -408,7 +408,8 @@
     "computer": "noun",
     "time": "noun",
     "price": "noun",
-    "meeting": "noun"
+    "meeting": "noun",
+    "table": "noun"
   },
   "grammar": {
     "copula": "अस्ति",
@@ -489,7 +490,7 @@
     },
     "semantics": {
       "representation": "shared-first-party-concept-ids",
-      "conceptCount": 360,
+      "conceptCount": 361,
       "wordSenseDisambiguation": "not-implemented",
       "semanticRoles": []
     },
@@ -536,7 +537,7 @@
       "sentencePairs": []
     },
     "content": {
-      "lexiconEntries": 360,
+      "lexiconEntries": 361,
       "phraseEntries": 28,
       "numberEntries": 29,
       "vocabularyStatus": "first-party-project-vocabulary",
@@ -919,7 +920,8 @@
     "computer": "संगणकः",
     "time": "समयः",
     "price": "मूल्यम्",
-    "meeting": "सभा"
+    "meeting": "सभा",
+    "table": "मेजः"
   },
   "phrases": {
     "good morning": "सुप्रभातम्",

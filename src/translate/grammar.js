@@ -96,7 +96,7 @@ export function applyGrammar(units, target, source = null) {
       // do / does / did carry English tense and nothing else: the target writes the
       // tense on the verb and never writes the auxiliary as a word.
       if (unit.kind === 'auxiliary') {
-        dropped.push({ surface: unit.surface, reason: 'auxiliary' });
+        dropped.push({ surface: unit.surface, reason: 'auxiliary', modal: Boolean(unit.modal) });
         continue;
       }
 

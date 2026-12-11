@@ -40,7 +40,7 @@ One row per concept, with a form for every language that can vouch for one.
 
 A missing cell is a real gap. It is not filled by a neighbouring language, a transliteration or a guess — the engine reports it.
 
-The concept set is 433 entries, in two tiers: **core** (86 — the everyday words every core pack promises) and **extended** (347 — the vocabulary a pack grows into). A core pack must carry the core tier; the Indian packs and all eighteen world packs carry both. Maithili and Konkani carry 316 and Sanskrit 360. `
+The concept set is 434 entries, in two tiers: **core** (86 — the everyday words every core pack promises) and **extended** (348 — the vocabulary a pack grows into). A core pack must carry the core tier; the Indian packs and all eighteen world packs carry both. Maithili and Konkani carry 317 and Sanskrit 361. `
 
 The 86 core concepts:
 
@@ -65,7 +65,7 @@ Plus numbers 0–10 and 8 fixed phrases per language (good morning, thank you, h
 ```json
 { "code": "hi", "name": "Hindi", "native": "हिन्दी", "script": "Deva",
   "wordOrder": "SOV", "punctuation": "danda", "status": "core",
-  "stats": { "lexicon": 433, "phrases": 30, "numbers": 29, "signals": 36 },
+  "stats": { "lexicon": 434, "phrases": 30, "numbers": 29, "signals": 36 },
   "pos": { "water": "noun", "go": "verb" },
   "lexicon": { "water": "पानी" },
   "phrases": { "good morning": "सुप्रभात" },
@@ -108,41 +108,41 @@ never counted as translation vocabulary.
 
 | Code | Language | Script | Concepts | Status |
 |---|---|---|---|---|
-| en | English | Latin | 433 | core |
-| hi | Hindi | Devanagari | 433 | core |
-| bn | Bengali | Bengali | 433 | core |
-| mr | Marathi | Devanagari | 433 | core |
-| ta | Tamil | Tamil | 433 | core |
-| te | Telugu | Telugu | 433 | core |
-| kn | Kannada | Kannada | 433 | core |
-| ml | Malayalam | Malayalam | 433 | core |
-| gu | Gujarati | Gujarati | 433 | core |
-| pa | Punjabi | Gurmukhi | 433 | core |
-| or | Odia | Odia | 433 | core |
-| ur | Urdu | Arabic | 433 | core |
-| as | Assamese | Bengali | 433 | core |
-| ne | Nepali | Devanagari | 433 | core |
-| sa | Sanskrit | Devanagari | 360 | partial |
-| mai | Maithili | Devanagari | 316 | partial |
-| kok | Konkani | Devanagari | 316 | partial |
-| es | Spanish | Latin | 433 | partial |
-| fr | French | Latin | 433 | partial |
-| de | German | Latin | 433 | partial |
-| it | Italian | Latin | 433 | partial |
-| pt | Portuguese | Latin | 433 | partial |
-| ru | Russian | Cyrillic | 433 | partial |
-| ar | Arabic | Arabic | 433 | partial |
-| zh | Chinese | Han | 433 | partial |
-| ja | Japanese | Japanese | 433 | partial |
-| ko | Korean | Hangul | 433 | partial |
-| id | Indonesian | Latin | 433 | partial |
-| tr | Turkish | Latin | 433 | partial |
-| nl | Dutch | Latin | 433 | partial |
-| pl | Polish | Latin | 433 | partial |
-| uk | Ukrainian | Cyrillic | 433 | partial |
-| vi | Vietnamese | Latin | 433 | partial |
-| fa | Persian | Arabic | 433 | partial |
-| sw | Swahili | Latin | 433 | partial |
+| en | English | Latin | 434 | core |
+| hi | Hindi | Devanagari | 434 | core |
+| bn | Bengali | Bengali | 434 | core |
+| mr | Marathi | Devanagari | 434 | core |
+| ta | Tamil | Tamil | 434 | core |
+| te | Telugu | Telugu | 434 | core |
+| kn | Kannada | Kannada | 434 | core |
+| ml | Malayalam | Malayalam | 434 | core |
+| gu | Gujarati | Gujarati | 434 | core |
+| pa | Punjabi | Gurmukhi | 434 | core |
+| or | Odia | Odia | 434 | core |
+| ur | Urdu | Arabic | 434 | core |
+| as | Assamese | Bengali | 434 | core |
+| ne | Nepali | Devanagari | 434 | core |
+| sa | Sanskrit | Devanagari | 361 | partial |
+| mai | Maithili | Devanagari | 317 | partial |
+| kok | Konkani | Devanagari | 317 | partial |
+| es | Spanish | Latin | 434 | partial |
+| fr | French | Latin | 434 | partial |
+| de | German | Latin | 434 | partial |
+| it | Italian | Latin | 434 | partial |
+| pt | Portuguese | Latin | 434 | partial |
+| ru | Russian | Cyrillic | 434 | partial |
+| ar | Arabic | Arabic | 434 | partial |
+| zh | Chinese | Han | 434 | partial |
+| ja | Japanese | Japanese | 434 | partial |
+| ko | Korean | Hangul | 434 | partial |
+| id | Indonesian | Latin | 434 | partial |
+| tr | Turkish | Latin | 434 | partial |
+| nl | Dutch | Latin | 434 | partial |
+| pl | Polish | Latin | 434 | partial |
+| uk | Ukrainian | Cyrillic | 434 | partial |
+| vi | Vietnamese | Latin | 434 | partial |
+| fa | Persian | Arabic | 434 | partial |
+| sw | Swahili | Latin | 434 | partial |
 | doi | Dogri | Devanagari | 0 | template |
 | sd | Sindhi | Arabic | 0 | template |
 | ks | Kashmiri | Arabic | 0 | template |

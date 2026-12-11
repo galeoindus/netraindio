@@ -20,7 +20,7 @@ export const PACKS = {
     "version": 3,
     "schemaVersion": 1,
     "packFormat": "netraindio.language-pack",
-    "engineVersion": "4.8.0",
+    "engineVersion": "4.9.0",
     "resourceState": "first-party-project-data",
     "sources": [
       {
@@ -39,7 +39,7 @@ export const PACKS = {
     ],
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
-      "lexicon": 433,
+      "lexicon": 434,
       "phrases": 30,
       "numbers": 29,
       "signals": 36
@@ -515,7 +515,8 @@ export const PACKS = {
       "coffee": "noun",
       "price": "noun",
       "address": "noun",
-      "meeting": "noun"
+      "meeting": "noun",
+      "table": "noun"
     },
     "variants": {
       "i": [
@@ -2281,7 +2282,7 @@ export const PACKS = {
       },
       "semantics": {
         "representation": "shared-first-party-concept-ids",
-        "conceptCount": 433,
+        "conceptCount": 434,
         "wordSenseDisambiguation": "not-implemented",
         "semanticRoles": []
       },
@@ -2354,7 +2355,7 @@ export const PACKS = {
         "sentencePairs": []
       },
       "content": {
-        "lexiconEntries": 433,
+        "lexiconEntries": 434,
         "phraseEntries": 30,
         "numberEntries": 29,
         "vocabularyStatus": "first-party-project-vocabulary",
@@ -2810,7 +2811,8 @@ export const PACKS = {
       "coffee": "coffee",
       "price": "price",
       "address": "address",
-      "meeting": "meeting"
+      "meeting": "meeting",
+      "table": "table"
     },
     "phrases": {
       "good morning": "good morning",
@@ -2890,7 +2892,7 @@ export const PACKS = {
     "version": 3,
     "schemaVersion": 1,
     "packFormat": "netraindio.language-pack",
-    "engineVersion": "4.8.0",
+    "engineVersion": "4.9.0",
     "resourceState": "first-party-project-data",
     "sources": [
       {
@@ -2909,7 +2911,7 @@ export const PACKS = {
     ],
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
-      "lexicon": 433,
+      "lexicon": 434,
       "phrases": 45,
       "numbers": 29,
       "signals": 25
@@ -3374,7 +3376,8 @@ export const PACKS = {
       "coffee": "noun",
       "price": "noun",
       "address": "noun",
-      "meeting": "noun"
+      "meeting": "noun",
+      "table": "noun"
     },
     "variants": {
       "i": [
@@ -3849,6 +3852,22 @@ export const PACKS = {
         "1p": "हैं",
         "3p": "हैं"
       },
+      "objects": {
+        "i": "मुझे",
+        "you": "तुम्हें",
+        "he": "उसे",
+        "she": "उसे",
+        "we": "हमें",
+        "they": "उन्हें"
+      },
+      "comparative": {
+        "marker": "से",
+        "position": "post"
+      },
+      "superlative": {
+        "marker": "सबसे",
+        "position": "pre"
+      },
       "sourceParticles": {
         "को": "dat",
         "में": "loc",
@@ -3928,7 +3947,7 @@ export const PACKS = {
       },
       "semantics": {
         "representation": "shared-first-party-concept-ids",
-        "conceptCount": 433,
+        "conceptCount": 434,
         "wordSenseDisambiguation": "not-implemented",
         "semanticRoles": []
       },
@@ -3990,7 +4009,7 @@ export const PACKS = {
         "sentencePairs": []
       },
       "content": {
-        "lexiconEntries": 433,
+        "lexiconEntries": 434,
         "phraseEntries": 45,
         "numberEntries": 29,
         "vocabularyStatus": "first-party-project-vocabulary",
@@ -4446,7 +4465,8 @@ export const PACKS = {
       "coffee": "कॉफ़ी",
       "price": "कीमत",
       "address": "पता",
-      "meeting": "बैठक"
+      "meeting": "बैठक",
+      "table": "मेज़"
     },
     "phrases": {
       "good morning": "सुप्रभात",
@@ -4541,7 +4561,7 @@ export const PACKS = {
     "version": 3,
     "schemaVersion": 1,
     "packFormat": "netraindio.language-pack",
-    "engineVersion": "4.8.0",
+    "engineVersion": "4.9.0",
     "resourceState": "first-party-project-data",
     "sources": [
       {
@@ -4560,7 +4580,7 @@ export const PACKS = {
     ],
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
-      "lexicon": 433,
+      "lexicon": 434,
       "phrases": 48,
       "numbers": 29,
       "signals": 20
@@ -5020,7 +5040,8 @@ export const PACKS = {
       "coffee": "noun",
       "price": "noun",
       "address": "noun",
-      "meeting": "noun"
+      "meeting": "noun",
+      "table": "noun"
     },
     "variants": {
       "i": [
@@ -5453,6 +5474,22 @@ export const PACKS = {
         "হন",
         "হই"
       ],
+      "objects": {
+        "i": "আমাকে",
+        "you": "তোমাকে",
+        "he": "তাকে",
+        "she": "তাকে",
+        "we": "আমাদের",
+        "they": "তাদের"
+      },
+      "comparative": {
+        "marker": "চেয়ে",
+        "position": "post"
+      },
+      "superlative": {
+        "marker": "সবচেয়ে",
+        "position": "pre"
+      },
       "sourceParticles": {
         "কে": "dat",
         "তে": "loc",
@@ -5532,7 +5569,7 @@ export const PACKS = {
       },
       "semantics": {
         "representation": "shared-first-party-concept-ids",
-        "conceptCount": 433,
+        "conceptCount": 434,
         "wordSenseDisambiguation": "not-implemented",
         "semanticRoles": []
       },
@@ -5589,7 +5626,7 @@ export const PACKS = {
         "sentencePairs": []
       },
       "content": {
-        "lexiconEntries": 433,
+        "lexiconEntries": 434,
         "phraseEntries": 48,
         "numberEntries": 29,
         "vocabularyStatus": "first-party-project-vocabulary",
@@ -6045,7 +6082,8 @@ export const PACKS = {
       "coffee": "কফি",
       "price": "দাম",
       "address": "ঠিকানা",
-      "meeting": "সভা"
+      "meeting": "সভা",
+      "table": "টেবিল"
     },
     "phrases": {
       "good morning": "সুপ্রভাত",
@@ -6143,7 +6181,7 @@ export const PACKS = {
     "version": 3,
     "schemaVersion": 1,
     "packFormat": "netraindio.language-pack",
-    "engineVersion": "4.8.0",
+    "engineVersion": "4.9.0",
     "resourceState": "first-party-project-data",
     "sources": [
       {
@@ -6162,7 +6200,7 @@ export const PACKS = {
     ],
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
-      "lexicon": 433,
+      "lexicon": 434,
       "phrases": 40,
       "numbers": 29,
       "signals": 20
@@ -6622,7 +6660,8 @@ export const PACKS = {
       "coffee": "noun",
       "price": "noun",
       "address": "noun",
-      "meeting": "noun"
+      "meeting": "noun",
+      "table": "noun"
     },
     "variants": {
       "i": [
@@ -7062,6 +7101,22 @@ export const PACKS = {
         "1p": "आहोत",
         "3p": "आहेत"
       },
+      "objects": {
+        "i": "मला",
+        "you": "तुला",
+        "he": "त्याला",
+        "she": "तिला",
+        "we": "आम्हाला",
+        "they": "त्यांना"
+      },
+      "comparative": {
+        "marker": "पेक्षा",
+        "position": "post"
+      },
+      "superlative": {
+        "marker": "सर्वात",
+        "position": "pre"
+      },
       "sourceParticles": {
         "ला": "dat",
         "मध्ये": "loc",
@@ -7141,7 +7196,7 @@ export const PACKS = {
       },
       "semantics": {
         "representation": "shared-first-party-concept-ids",
-        "conceptCount": 433,
+        "conceptCount": 434,
         "wordSenseDisambiguation": "not-implemented",
         "semanticRoles": []
       },
@@ -7198,7 +7253,7 @@ export const PACKS = {
         "sentencePairs": []
       },
       "content": {
-        "lexiconEntries": 433,
+        "lexiconEntries": 434,
         "phraseEntries": 40,
         "numberEntries": 29,
         "vocabularyStatus": "first-party-project-vocabulary",
@@ -7654,7 +7709,8 @@ export const PACKS = {
       "coffee": "कॉफी",
       "price": "किंमत",
       "address": "पत्ता",
-      "meeting": "बैठक"
+      "meeting": "बैठक",
+      "table": "टेबल"
     },
     "phrases": {
       "good morning": "सुप्रभात",
@@ -7744,7 +7800,7 @@ export const PACKS = {
     "version": 3,
     "schemaVersion": 1,
     "packFormat": "netraindio.language-pack",
-    "engineVersion": "4.8.0",
+    "engineVersion": "4.9.0",
     "resourceState": "first-party-project-data",
     "sources": [
       {
@@ -7763,7 +7819,7 @@ export const PACKS = {
     ],
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
-      "lexicon": 433,
+      "lexicon": 434,
       "phrases": 32,
       "numbers": 29,
       "signals": 21
@@ -8224,7 +8280,8 @@ export const PACKS = {
       "coffee": "noun",
       "price": "noun",
       "address": "noun",
-      "meeting": "noun"
+      "meeting": "noun",
+      "table": "noun"
     },
     "variants": {
       "i": [
@@ -8649,6 +8706,18 @@ export const PACKS = {
         "com": "உடன்",
         "ben": "க்காக"
       },
+      "objects": {
+        "i": "என்னை",
+        "you": "உன்னை",
+        "he": "அவனை",
+        "she": "அவளை",
+        "we": "எங்களை",
+        "they": "அவர்களை"
+      },
+      "superlative": {
+        "marker": "மிக",
+        "position": "pre"
+      },
       "sourceParticles": {
         "க்கு": "dat",
         "இல்": "loc",
@@ -8728,7 +8797,7 @@ export const PACKS = {
       },
       "semantics": {
         "representation": "shared-first-party-concept-ids",
-        "conceptCount": 433,
+        "conceptCount": 434,
         "wordSenseDisambiguation": "not-implemented",
         "semanticRoles": []
       },
@@ -8786,7 +8855,7 @@ export const PACKS = {
         "sentencePairs": []
       },
       "content": {
-        "lexiconEntries": 433,
+        "lexiconEntries": 434,
         "phraseEntries": 32,
         "numberEntries": 29,
         "vocabularyStatus": "first-party-project-vocabulary",
@@ -9242,7 +9311,8 @@ export const PACKS = {
       "coffee": "காபி",
       "price": "விலை",
       "address": "முகவரி",
-      "meeting": "கூட்டம்"
+      "meeting": "கூட்டம்",
+      "table": "மேசை"
     },
     "phrases": {
       "good morning": "காலை வணக்கம்",
@@ -9324,7 +9394,7 @@ export const PACKS = {
     "version": 3,
     "schemaVersion": 1,
     "packFormat": "netraindio.language-pack",
-    "engineVersion": "4.8.0",
+    "engineVersion": "4.9.0",
     "resourceState": "first-party-project-data",
     "sources": [
       {
@@ -9343,7 +9413,7 @@ export const PACKS = {
     ],
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
-      "lexicon": 433,
+      "lexicon": 434,
       "phrases": 34,
       "numbers": 29,
       "signals": 20
@@ -9803,7 +9873,8 @@ export const PACKS = {
       "coffee": "noun",
       "price": "noun",
       "address": "noun",
-      "meeting": "noun"
+      "meeting": "noun",
+      "table": "noun"
     },
     "variants": {
       "i": [
@@ -10225,6 +10296,18 @@ export const PACKS = {
         "com": "తో",
         "ben": "కోసం"
       },
+      "objects": {
+        "i": "నన్ను",
+        "you": "నిన్ను",
+        "he": "అతనిని",
+        "she": "ఆమెను",
+        "we": "మమ్మల్ని",
+        "they": "వారిని"
+      },
+      "superlative": {
+        "marker": "అత్యంత",
+        "position": "pre"
+      },
       "sourceParticles": {
         "కి": "dat",
         "లో": "loc",
@@ -10304,7 +10387,7 @@ export const PACKS = {
       },
       "semantics": {
         "representation": "shared-first-party-concept-ids",
-        "conceptCount": 433,
+        "conceptCount": 434,
         "wordSenseDisambiguation": "not-implemented",
         "semanticRoles": []
       },
@@ -10361,7 +10444,7 @@ export const PACKS = {
         "sentencePairs": []
       },
       "content": {
-        "lexiconEntries": 433,
+        "lexiconEntries": 434,
         "phraseEntries": 34,
         "numberEntries": 29,
         "vocabularyStatus": "first-party-project-vocabulary",
@@ -10817,7 +10900,8 @@ export const PACKS = {
       "coffee": "కాఫీ",
       "price": "ధర",
       "address": "చిరునామా",
-      "meeting": "సమావేశం"
+      "meeting": "సమావేశం",
+      "table": "బల్ల"
     },
     "phrases": {
       "good morning": "శుభోదయం",
@@ -10901,7 +10985,7 @@ export const PACKS = {
     "version": 3,
     "schemaVersion": 1,
     "packFormat": "netraindio.language-pack",
-    "engineVersion": "4.8.0",
+    "engineVersion": "4.9.0",
     "resourceState": "first-party-project-data",
     "sources": [
       {
@@ -10920,7 +11004,7 @@ export const PACKS = {
     ],
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
-      "lexicon": 433,
+      "lexicon": 434,
       "phrases": 34,
       "numbers": 29,
       "signals": 19
@@ -11379,7 +11463,8 @@ export const PACKS = {
       "coffee": "noun",
       "price": "noun",
       "address": "noun",
-      "meeting": "noun"
+      "meeting": "noun",
+      "table": "noun"
     },
     "grammar": {
       "copula": "",
@@ -11390,6 +11475,18 @@ export const PACKS = {
         "abl": "ಇಂದ",
         "com": "ಜೊತೆ",
         "ben": "ಗಾಗಿ"
+      },
+      "objects": {
+        "i": "ನನ್ನನ್ನು",
+        "you": "ನಿನ್ನನ್ನು",
+        "he": "ಅವನನ್ನು",
+        "she": "ಅವಳನ್ನು",
+        "we": "ನಮ್ಮನ್ನು",
+        "they": "ಅವರನ್ನು"
+      },
+      "superlative": {
+        "marker": "ಅತ್ಯಂತ",
+        "position": "pre"
       },
       "sourceParticles": {
         "ಗೆ": "dat",
@@ -11470,7 +11567,7 @@ export const PACKS = {
       },
       "semantics": {
         "representation": "shared-first-party-concept-ids",
-        "conceptCount": 433,
+        "conceptCount": 434,
         "wordSenseDisambiguation": "not-implemented",
         "semanticRoles": []
       },
@@ -11526,7 +11623,7 @@ export const PACKS = {
         "sentencePairs": []
       },
       "content": {
-        "lexiconEntries": 433,
+        "lexiconEntries": 434,
         "phraseEntries": 34,
         "numberEntries": 29,
         "vocabularyStatus": "first-party-project-vocabulary",
@@ -11982,7 +12079,8 @@ export const PACKS = {
       "coffee": "ಕಾಫಿ",
       "price": "ಬೆಲೆ",
       "address": "ವಿಳಾಸ",
-      "meeting": "ಸಭೆ"
+      "meeting": "ಸಭೆ",
+      "table": "ಮೇಜು"
     },
     "phrases": {
       "good morning": "ಶುಭೋದಯ",
@@ -12066,7 +12164,7 @@ export const PACKS = {
     "version": 3,
     "schemaVersion": 1,
     "packFormat": "netraindio.language-pack",
-    "engineVersion": "4.8.0",
+    "engineVersion": "4.9.0",
     "resourceState": "first-party-project-data",
     "sources": [
       {
@@ -12085,7 +12183,7 @@ export const PACKS = {
     ],
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
-      "lexicon": 433,
+      "lexicon": 434,
       "phrases": 34,
       "numbers": 29,
       "signals": 20
@@ -12545,7 +12643,8 @@ export const PACKS = {
       "coffee": "noun",
       "price": "noun",
       "address": "noun",
-      "meeting": "noun"
+      "meeting": "noun",
+      "table": "noun"
     },
     "grammar": {
       "copula": "",
@@ -12556,6 +12655,18 @@ export const PACKS = {
         "abl": "നിന്ന്",
         "com": "കൂടെ",
         "ben": "വേണ്ടി"
+      },
+      "objects": {
+        "i": "എന്നെ",
+        "you": "നിന്നെ",
+        "he": "അവനെ",
+        "she": "അവളെ",
+        "we": "ഞങ്ങളെ",
+        "they": "അവരെ"
+      },
+      "superlative": {
+        "marker": "ഏറ്റവും",
+        "position": "pre"
       },
       "sourceParticles": {
         "ക്ക്": "dat",
@@ -12636,7 +12747,7 @@ export const PACKS = {
       },
       "semantics": {
         "representation": "shared-first-party-concept-ids",
-        "conceptCount": 433,
+        "conceptCount": 434,
         "wordSenseDisambiguation": "not-implemented",
         "semanticRoles": []
       },
@@ -12693,7 +12804,7 @@ export const PACKS = {
         "sentencePairs": []
       },
       "content": {
-        "lexiconEntries": 433,
+        "lexiconEntries": 434,
         "phraseEntries": 34,
         "numberEntries": 29,
         "vocabularyStatus": "first-party-project-vocabulary",
@@ -13149,7 +13260,8 @@ export const PACKS = {
       "coffee": "കോഫി",
       "price": "വില",
       "address": "വിലാസം",
-      "meeting": "യോഗം"
+      "meeting": "യോഗം",
+      "table": "മേശ"
     },
     "phrases": {
       "good morning": "സുപ്രഭാതം",
@@ -13233,7 +13345,7 @@ export const PACKS = {
     "version": 3,
     "schemaVersion": 1,
     "packFormat": "netraindio.language-pack",
-    "engineVersion": "4.8.0",
+    "engineVersion": "4.9.0",
     "resourceState": "first-party-project-data",
     "sources": [
       {
@@ -13252,7 +13364,7 @@ export const PACKS = {
     ],
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
-      "lexicon": 433,
+      "lexicon": 434,
       "phrases": 44,
       "numbers": 29,
       "signals": 21
@@ -13713,7 +13825,8 @@ export const PACKS = {
       "coffee": "noun",
       "price": "noun",
       "address": "noun",
-      "meeting": "noun"
+      "meeting": "noun",
+      "table": "noun"
     },
     "grammar": {
       "copula": "છે",
@@ -13730,6 +13843,22 @@ export const PACKS = {
         "3s": "છે",
         "1p": "છીએ",
         "3p": "છે"
+      },
+      "objects": {
+        "i": "મને",
+        "you": "તને",
+        "he": "તેને",
+        "she": "તેને",
+        "we": "અમને",
+        "they": "તેમને"
+      },
+      "comparative": {
+        "marker": "કરતાં",
+        "position": "post"
+      },
+      "superlative": {
+        "marker": "સૌથી",
+        "position": "pre"
       },
       "sourceParticles": {
         "ને": "dat",
@@ -13810,7 +13939,7 @@ export const PACKS = {
       },
       "semantics": {
         "representation": "shared-first-party-concept-ids",
-        "conceptCount": 433,
+        "conceptCount": 434,
         "wordSenseDisambiguation": "not-implemented",
         "semanticRoles": []
       },
@@ -13868,7 +13997,7 @@ export const PACKS = {
         "sentencePairs": []
       },
       "content": {
-        "lexiconEntries": 433,
+        "lexiconEntries": 434,
         "phraseEntries": 44,
         "numberEntries": 29,
         "vocabularyStatus": "first-party-project-vocabulary",
@@ -14324,7 +14453,8 @@ export const PACKS = {
       "coffee": "કોફી",
       "price": "કિંમત",
       "address": "સરનામું",
-      "meeting": "બેઠક"
+      "meeting": "બેઠક",
+      "table": "ટેબલ"
     },
     "phrases": {
       "good morning": "સુપ્રભાત",
@@ -14418,7 +14548,7 @@ export const PACKS = {
     "version": 3,
     "schemaVersion": 1,
     "packFormat": "netraindio.language-pack",
-    "engineVersion": "4.8.0",
+    "engineVersion": "4.9.0",
     "resourceState": "first-party-project-data",
     "sources": [
       {
@@ -14437,7 +14567,7 @@ export const PACKS = {
     ],
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
-      "lexicon": 433,
+      "lexicon": 434,
       "phrases": 46,
       "numbers": 29,
       "signals": 20
@@ -14897,7 +15027,8 @@ export const PACKS = {
       "coffee": "noun",
       "price": "noun",
       "address": "noun",
-      "meeting": "noun"
+      "meeting": "noun",
+      "table": "noun"
     },
     "grammar": {
       "copula": "ਹੈ",
@@ -14915,6 +15046,22 @@ export const PACKS = {
         "3s": "ਹੈ",
         "1p": "ਹਾਂ",
         "3p": "ਹਨ"
+      },
+      "objects": {
+        "i": "ਮੈਨੂੰ",
+        "you": "ਤੈਨੂੰ",
+        "he": "ਉਸਨੂੰ",
+        "she": "ਉਸਨੂੰ",
+        "we": "ਸਾਨੂੰ",
+        "they": "ਉਹਨਾਂ ਨੂੰ"
+      },
+      "comparative": {
+        "marker": "ਤੋਂ",
+        "position": "post"
+      },
+      "superlative": {
+        "marker": "ਸਭ ਤੋਂ",
+        "position": "pre"
       },
       "sourceParticles": {
         "ਨੂੰ": "dat",
@@ -14995,7 +15142,7 @@ export const PACKS = {
       },
       "semantics": {
         "representation": "shared-first-party-concept-ids",
-        "conceptCount": 433,
+        "conceptCount": 434,
         "wordSenseDisambiguation": "not-implemented",
         "semanticRoles": []
       },
@@ -15052,7 +15199,7 @@ export const PACKS = {
         "sentencePairs": []
       },
       "content": {
-        "lexiconEntries": 433,
+        "lexiconEntries": 434,
         "phraseEntries": 46,
         "numberEntries": 29,
         "vocabularyStatus": "first-party-project-vocabulary",
@@ -15508,7 +15655,8 @@ export const PACKS = {
       "coffee": "ਕੌਫੀ",
       "price": "ਕੀਮਤ",
       "address": "ਪਤਾ",
-      "meeting": "ਬੈਠਕ"
+      "meeting": "ਬੈਠਕ",
+      "table": "ਮੇਜ਼"
     },
     "phrases": {
       "good morning": "ਸ਼ੁਭ ਸਵੇਰ",
@@ -15604,7 +15752,7 @@ export const PACKS = {
     "version": 3,
     "schemaVersion": 1,
     "packFormat": "netraindio.language-pack",
-    "engineVersion": "4.8.0",
+    "engineVersion": "4.9.0",
     "resourceState": "first-party-project-data",
     "sources": [
       {
@@ -15623,7 +15771,7 @@ export const PACKS = {
     ],
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
-      "lexicon": 433,
+      "lexicon": 434,
       "phrases": 41,
       "numbers": 29,
       "signals": 21
@@ -16084,7 +16232,8 @@ export const PACKS = {
       "coffee": "noun",
       "price": "noun",
       "address": "noun",
-      "meeting": "noun"
+      "meeting": "noun",
+      "table": "noun"
     },
     "grammar": {
       "copula": "",
@@ -16174,7 +16323,7 @@ export const PACKS = {
       },
       "semantics": {
         "representation": "shared-first-party-concept-ids",
-        "conceptCount": 433,
+        "conceptCount": 434,
         "wordSenseDisambiguation": "not-implemented",
         "semanticRoles": []
       },
@@ -16232,7 +16381,7 @@ export const PACKS = {
         "sentencePairs": []
       },
       "content": {
-        "lexiconEntries": 433,
+        "lexiconEntries": 434,
         "phraseEntries": 41,
         "numberEntries": 29,
         "vocabularyStatus": "first-party-project-vocabulary",
@@ -16688,7 +16837,8 @@ export const PACKS = {
       "coffee": "କଫି",
       "price": "ଦାମ",
       "address": "ଠିକଣା",
-      "meeting": "ବୈଠକ"
+      "meeting": "ବୈଠକ",
+      "table": "ଟେବୁଲ"
     },
     "phrases": {
       "good morning": "ଶୁଭ ସକାଳ",
@@ -16779,7 +16929,7 @@ export const PACKS = {
     "version": 3,
     "schemaVersion": 1,
     "packFormat": "netraindio.language-pack",
-    "engineVersion": "4.8.0",
+    "engineVersion": "4.9.0",
     "resourceState": "first-party-project-data",
     "sources": [
       {
@@ -16798,7 +16948,7 @@ export const PACKS = {
     ],
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
-      "lexicon": 433,
+      "lexicon": 434,
       "phrases": 57,
       "numbers": 29,
       "signals": 20
@@ -17258,7 +17408,8 @@ export const PACKS = {
       "coffee": "noun",
       "price": "noun",
       "address": "noun",
-      "meeting": "noun"
+      "meeting": "noun",
+      "table": "noun"
     },
     "variants": {
       "i": [
@@ -17701,6 +17852,22 @@ export const PACKS = {
         "1p": "ہیں",
         "3p": "ہیں"
       },
+      "objects": {
+        "i": "مجھے",
+        "you": "تمہیں",
+        "he": "اسے",
+        "she": "اسے",
+        "we": "ہمیں",
+        "they": "انہیں"
+      },
+      "comparative": {
+        "marker": "سے",
+        "position": "post"
+      },
+      "superlative": {
+        "marker": "سب سے",
+        "position": "pre"
+      },
       "sourceParticles": {
         "کو": "dat",
         "میں": "loc",
@@ -17780,7 +17947,7 @@ export const PACKS = {
       },
       "semantics": {
         "representation": "shared-first-party-concept-ids",
-        "conceptCount": 433,
+        "conceptCount": 434,
         "wordSenseDisambiguation": "not-implemented",
         "semanticRoles": []
       },
@@ -17837,7 +18004,7 @@ export const PACKS = {
         "sentencePairs": []
       },
       "content": {
-        "lexiconEntries": 433,
+        "lexiconEntries": 434,
         "phraseEntries": 57,
         "numberEntries": 29,
         "vocabularyStatus": "first-party-project-vocabulary",
@@ -18293,7 +18460,8 @@ export const PACKS = {
       "coffee": "کافی",
       "price": "قیمت",
       "address": "پتہ",
-      "meeting": "ملاقات"
+      "meeting": "ملاقات",
+      "table": "میز"
     },
     "phrases": {
       "good morning": "صبح بخیر",
@@ -18400,7 +18568,7 @@ export const PACKS = {
     "version": 3,
     "schemaVersion": 1,
     "packFormat": "netraindio.language-pack",
-    "engineVersion": "4.8.0",
+    "engineVersion": "4.9.0",
     "resourceState": "first-party-project-data",
     "sources": [
       {
@@ -18419,7 +18587,7 @@ export const PACKS = {
     ],
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
-      "lexicon": 433,
+      "lexicon": 434,
       "phrases": 51,
       "numbers": 29,
       "signals": 21
@@ -18880,7 +19048,8 @@ export const PACKS = {
       "coffee": "noun",
       "price": "noun",
       "address": "noun",
-      "meeting": "noun"
+      "meeting": "noun",
+      "table": "noun"
     },
     "grammar": {
       "copula": "",
@@ -18970,7 +19139,7 @@ export const PACKS = {
       },
       "semantics": {
         "representation": "shared-first-party-concept-ids",
-        "conceptCount": 433,
+        "conceptCount": 434,
         "wordSenseDisambiguation": "not-implemented",
         "semanticRoles": []
       },
@@ -19028,7 +19197,7 @@ export const PACKS = {
         "sentencePairs": []
       },
       "content": {
-        "lexiconEntries": 433,
+        "lexiconEntries": 434,
         "phraseEntries": 51,
         "numberEntries": 29,
         "vocabularyStatus": "first-party-project-vocabulary",
@@ -19484,7 +19653,8 @@ export const PACKS = {
       "coffee": "কফি",
       "price": "দাম",
       "address": "ঠিকনা",
-      "meeting": "সভা"
+      "meeting": "সভা",
+      "table": "মেজ"
     },
     "phrases": {
       "good morning": "শুভ ৰাতিপুৱা",
@@ -19585,7 +19755,7 @@ export const PACKS = {
     "version": 3,
     "schemaVersion": 1,
     "packFormat": "netraindio.language-pack",
-    "engineVersion": "4.8.0",
+    "engineVersion": "4.9.0",
     "resourceState": "first-party-project-data",
     "sources": [
       {
@@ -19604,7 +19774,7 @@ export const PACKS = {
     ],
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
-      "lexicon": 433,
+      "lexicon": 434,
       "phrases": 36,
       "numbers": 29,
       "signals": 20
@@ -20064,7 +20234,8 @@ export const PACKS = {
       "coffee": "noun",
       "price": "noun",
       "address": "noun",
-      "meeting": "noun"
+      "meeting": "noun",
+      "table": "noun"
     },
     "grammar": {
       "copula": "हो",
@@ -20082,6 +20253,22 @@ export const PACKS = {
         "3s": "छ",
         "1p": "छौं",
         "3p": "छन्"
+      },
+      "objects": {
+        "i": "मलाई",
+        "you": "तिमीलाई",
+        "he": "उसलाई",
+        "she": "उसलाई",
+        "we": "हामीलाई",
+        "they": "उनीहरूलाई"
+      },
+      "comparative": {
+        "marker": "भन्दा",
+        "position": "post"
+      },
+      "superlative": {
+        "marker": "सबैभन्दा",
+        "position": "pre"
       },
       "sourceParticles": {
         "लाई": "dat",
@@ -20162,7 +20349,7 @@ export const PACKS = {
       },
       "semantics": {
         "representation": "shared-first-party-concept-ids",
-        "conceptCount": 433,
+        "conceptCount": 434,
         "wordSenseDisambiguation": "not-implemented",
         "semanticRoles": []
       },
@@ -20219,7 +20406,7 @@ export const PACKS = {
         "sentencePairs": []
       },
       "content": {
-        "lexiconEntries": 433,
+        "lexiconEntries": 434,
         "phraseEntries": 36,
         "numberEntries": 29,
         "vocabularyStatus": "first-party-project-vocabulary",
@@ -20675,7 +20862,8 @@ export const PACKS = {
       "coffee": "कफी",
       "price": "मूल्य",
       "address": "ठेगाना",
-      "meeting": "बैठक"
+      "meeting": "बैठक",
+      "table": "टेबल"
     },
     "phrases": {
       "good morning": "शुभ प्रभात",
@@ -20761,7 +20949,7 @@ export const PACKS = {
     "version": 3,
     "schemaVersion": 1,
     "packFormat": "netraindio.language-pack",
-    "engineVersion": "4.8.0",
+    "engineVersion": "4.9.0",
     "resourceState": "first-party-project-data",
     "sources": [
       {
@@ -20780,7 +20968,7 @@ export const PACKS = {
     ],
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
-      "lexicon": 360,
+      "lexicon": 361,
       "phrases": 28,
       "numbers": 29,
       "signals": 10
@@ -21157,7 +21345,8 @@ export const PACKS = {
       "computer": "noun",
       "time": "noun",
       "price": "noun",
-      "meeting": "noun"
+      "meeting": "noun",
+      "table": "noun"
     },
     "grammar": {
       "copula": "अस्ति",
@@ -21238,7 +21427,7 @@ export const PACKS = {
       },
       "semantics": {
         "representation": "shared-first-party-concept-ids",
-        "conceptCount": 360,
+        "conceptCount": 361,
         "wordSenseDisambiguation": "not-implemented",
         "semanticRoles": []
       },
@@ -21285,7 +21474,7 @@ export const PACKS = {
         "sentencePairs": []
       },
       "content": {
-        "lexiconEntries": 360,
+        "lexiconEntries": 361,
         "phraseEntries": 28,
         "numberEntries": 29,
         "vocabularyStatus": "first-party-project-vocabulary",
@@ -21668,7 +21857,8 @@ export const PACKS = {
       "computer": "संगणकः",
       "time": "समयः",
       "price": "मूल्यम्",
-      "meeting": "सभा"
+      "meeting": "सभा",
+      "table": "मेजः"
     },
     "phrases": {
       "good morning": "सुप्रभातम्",
@@ -21746,7 +21936,7 @@ export const PACKS = {
     "version": 3,
     "schemaVersion": 1,
     "packFormat": "netraindio.language-pack",
-    "engineVersion": "4.8.0",
+    "engineVersion": "4.9.0",
     "resourceState": "first-party-project-data",
     "sources": [
       {
@@ -21765,7 +21955,7 @@ export const PACKS = {
     ],
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
-      "lexicon": 316,
+      "lexicon": 317,
       "phrases": 14,
       "numbers": 11,
       "signals": 8
@@ -22096,7 +22286,8 @@ export const PACKS = {
       "coffee": "noun",
       "price": "noun",
       "address": "noun",
-      "meeting": "noun"
+      "meeting": "noun",
+      "table": "noun"
     },
     "grammar": {
       "copula": "अछि",
@@ -22186,7 +22377,7 @@ export const PACKS = {
       },
       "semantics": {
         "representation": "shared-first-party-concept-ids",
-        "conceptCount": 316,
+        "conceptCount": 317,
         "wordSenseDisambiguation": "not-implemented",
         "semanticRoles": []
       },
@@ -22231,7 +22422,7 @@ export const PACKS = {
         "sentencePairs": []
       },
       "content": {
-        "lexiconEntries": 316,
+        "lexiconEntries": 317,
         "phraseEntries": 14,
         "numberEntries": 11,
         "vocabularyStatus": "first-party-project-vocabulary",
@@ -22570,7 +22761,8 @@ export const PACKS = {
       "coffee": "कॉफी",
       "price": "मूल्य",
       "address": "पता",
-      "meeting": "बैठक"
+      "meeting": "बैठक",
+      "table": "मेज"
     },
     "phrases": {
       "good morning": "सुप्रभात",
@@ -22616,7 +22808,7 @@ export const PACKS = {
     "version": 3,
     "schemaVersion": 1,
     "packFormat": "netraindio.language-pack",
-    "engineVersion": "4.8.0",
+    "engineVersion": "4.9.0",
     "resourceState": "first-party-project-data",
     "sources": [
       {
@@ -22635,7 +22827,7 @@ export const PACKS = {
     ],
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
-      "lexicon": 316,
+      "lexicon": 317,
       "phrases": 16,
       "numbers": 11,
       "signals": 8
@@ -22966,7 +23158,8 @@ export const PACKS = {
       "coffee": "noun",
       "price": "noun",
       "address": "noun",
-      "meeting": "noun"
+      "meeting": "noun",
+      "table": "noun"
     },
     "grammar": {
       "copula": "आसा",
@@ -23056,7 +23249,7 @@ export const PACKS = {
       },
       "semantics": {
         "representation": "shared-first-party-concept-ids",
-        "conceptCount": 316,
+        "conceptCount": 317,
         "wordSenseDisambiguation": "not-implemented",
         "semanticRoles": []
       },
@@ -23101,7 +23294,7 @@ export const PACKS = {
         "sentencePairs": []
       },
       "content": {
-        "lexiconEntries": 316,
+        "lexiconEntries": 317,
         "phraseEntries": 16,
         "numberEntries": 11,
         "vocabularyStatus": "first-party-project-vocabulary",
@@ -23440,7 +23633,8 @@ export const PACKS = {
       "coffee": "कॉफी",
       "price": "किंमत",
       "address": "पत्तो",
-      "meeting": "बैठक"
+      "meeting": "बैठक",
+      "table": "मेज"
     },
     "phrases": {
       "good morning": "सुप्रभात",
@@ -23488,7 +23682,7 @@ export const PACKS = {
     "version": 3,
     "schemaVersion": 1,
     "packFormat": "netraindio.language-pack",
-    "engineVersion": "4.8.0",
+    "engineVersion": "4.9.0",
     "resourceState": "awaiting-first-party-language-review",
     "sources": [
       {
@@ -23657,7 +23851,7 @@ export const PACKS = {
     "version": 3,
     "schemaVersion": 1,
     "packFormat": "netraindio.language-pack",
-    "engineVersion": "4.8.0",
+    "engineVersion": "4.9.0",
     "resourceState": "awaiting-first-party-language-review",
     "sources": [
       {
@@ -23826,7 +24020,7 @@ export const PACKS = {
     "version": 3,
     "schemaVersion": 1,
     "packFormat": "netraindio.language-pack",
-    "engineVersion": "4.8.0",
+    "engineVersion": "4.9.0",
     "resourceState": "awaiting-first-party-language-review",
     "sources": [
       {
@@ -23995,7 +24189,7 @@ export const PACKS = {
     "version": 3,
     "schemaVersion": 1,
     "packFormat": "netraindio.language-pack",
-    "engineVersion": "4.8.0",
+    "engineVersion": "4.9.0",
     "resourceState": "awaiting-first-party-language-review",
     "sources": [
       {
@@ -24164,7 +24358,7 @@ export const PACKS = {
     "version": 3,
     "schemaVersion": 1,
     "packFormat": "netraindio.language-pack",
-    "engineVersion": "4.8.0",
+    "engineVersion": "4.9.0",
     "resourceState": "awaiting-first-party-language-review",
     "sources": [
       {
@@ -24333,7 +24527,7 @@ export const PACKS = {
     "version": 3,
     "schemaVersion": 1,
     "packFormat": "netraindio.language-pack",
-    "engineVersion": "4.8.0",
+    "engineVersion": "4.9.0",
     "resourceState": "awaiting-first-party-language-review",
     "sources": [
       {
@@ -24502,7 +24696,7 @@ export const PACKS = {
     "version": 3,
     "schemaVersion": 1,
     "packFormat": "netraindio.language-pack",
-    "engineVersion": "4.8.0",
+    "engineVersion": "4.9.0",
     "resourceState": "first-party-project-data",
     "sources": [
       {
@@ -24521,7 +24715,7 @@ export const PACKS = {
     ],
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
-      "lexicon": 433,
+      "lexicon": 434,
       "phrases": 33,
       "numbers": 29,
       "signals": 30
@@ -24991,7 +25185,8 @@ export const PACKS = {
       "coffee": "noun",
       "price": "noun",
       "address": "noun",
-      "meeting": "noun"
+      "meeting": "noun",
+      "table": "noun"
     },
     "grammar": {
       "copula": "es",
@@ -25081,7 +25276,7 @@ export const PACKS = {
       },
       "semantics": {
         "representation": "shared-first-party-concept-ids",
-        "conceptCount": 433,
+        "conceptCount": 434,
         "wordSenseDisambiguation": "not-implemented",
         "semanticRoles": []
       },
@@ -25148,7 +25343,7 @@ export const PACKS = {
         "sentencePairs": []
       },
       "content": {
-        "lexiconEntries": 433,
+        "lexiconEntries": 434,
         "phraseEntries": 33,
         "numberEntries": 29,
         "vocabularyStatus": "first-party-project-vocabulary",
@@ -25604,7 +25799,8 @@ export const PACKS = {
       "coffee": "café",
       "price": "precio",
       "address": "dirección",
-      "meeting": "reunión"
+      "meeting": "reunión",
+      "table": "mesa"
     },
     "phrases": {
       "good morning": "buenos días",
@@ -25687,7 +25883,7 @@ export const PACKS = {
     "version": 3,
     "schemaVersion": 1,
     "packFormat": "netraindio.language-pack",
-    "engineVersion": "4.8.0",
+    "engineVersion": "4.9.0",
     "resourceState": "first-party-project-data",
     "sources": [
       {
@@ -25706,7 +25902,7 @@ export const PACKS = {
     ],
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
-      "lexicon": 433,
+      "lexicon": 434,
       "phrases": 35,
       "numbers": 29,
       "signals": 28
@@ -26174,7 +26370,8 @@ export const PACKS = {
       "coffee": "noun",
       "price": "noun",
       "address": "noun",
-      "meeting": "noun"
+      "meeting": "noun",
+      "table": "noun"
     },
     "grammar": {
       "copula": "est",
@@ -26264,7 +26461,7 @@ export const PACKS = {
       },
       "semantics": {
         "representation": "shared-first-party-concept-ids",
-        "conceptCount": 433,
+        "conceptCount": 434,
         "wordSenseDisambiguation": "not-implemented",
         "semanticRoles": []
       },
@@ -26329,7 +26526,7 @@ export const PACKS = {
         "sentencePairs": []
       },
       "content": {
-        "lexiconEntries": 433,
+        "lexiconEntries": 434,
         "phraseEntries": 35,
         "numberEntries": 29,
         "vocabularyStatus": "first-party-project-vocabulary",
@@ -26785,7 +26982,8 @@ export const PACKS = {
       "coffee": "café",
       "price": "prix",
       "address": "adresse",
-      "meeting": "réunion"
+      "meeting": "réunion",
+      "table": "table"
     },
     "phrases": {
       "good morning": "bonjour",
@@ -26870,7 +27068,7 @@ export const PACKS = {
     "version": 3,
     "schemaVersion": 1,
     "packFormat": "netraindio.language-pack",
-    "engineVersion": "4.8.0",
+    "engineVersion": "4.9.0",
     "resourceState": "first-party-project-data",
     "sources": [
       {
@@ -26889,7 +27087,7 @@ export const PACKS = {
     ],
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
-      "lexicon": 433,
+      "lexicon": 434,
       "phrases": 31,
       "numbers": 29,
       "signals": 29
@@ -27358,7 +27556,8 @@ export const PACKS = {
       "coffee": "noun",
       "price": "noun",
       "address": "noun",
-      "meeting": "noun"
+      "meeting": "noun",
+      "table": "noun"
     },
     "grammar": {
       "copula": "ist",
@@ -27448,7 +27647,7 @@ export const PACKS = {
       },
       "semantics": {
         "representation": "shared-first-party-concept-ids",
-        "conceptCount": 433,
+        "conceptCount": 434,
         "wordSenseDisambiguation": "not-implemented",
         "semanticRoles": []
       },
@@ -27514,7 +27713,7 @@ export const PACKS = {
         "sentencePairs": []
       },
       "content": {
-        "lexiconEntries": 433,
+        "lexiconEntries": 434,
         "phraseEntries": 31,
         "numberEntries": 29,
         "vocabularyStatus": "first-party-project-vocabulary",
@@ -27970,7 +28169,8 @@ export const PACKS = {
       "coffee": "Kaffee",
       "price": "Preis",
       "address": "Adresse",
-      "meeting": "Besprechung"
+      "meeting": "Besprechung",
+      "table": "Tisch"
     },
     "phrases": {
       "good morning": "guten Morgen",
@@ -28051,7 +28251,7 @@ export const PACKS = {
     "version": 3,
     "schemaVersion": 1,
     "packFormat": "netraindio.language-pack",
-    "engineVersion": "4.8.0",
+    "engineVersion": "4.9.0",
     "resourceState": "first-party-project-data",
     "sources": [
       {
@@ -28070,7 +28270,7 @@ export const PACKS = {
     ],
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
-      "lexicon": 433,
+      "lexicon": 434,
       "phrases": 32,
       "numbers": 29,
       "signals": 26
@@ -28536,7 +28736,8 @@ export const PACKS = {
       "coffee": "noun",
       "price": "noun",
       "address": "noun",
-      "meeting": "noun"
+      "meeting": "noun",
+      "table": "noun"
     },
     "grammar": {
       "copula": "è",
@@ -28626,7 +28827,7 @@ export const PACKS = {
       },
       "semantics": {
         "representation": "shared-first-party-concept-ids",
-        "conceptCount": 433,
+        "conceptCount": 434,
         "wordSenseDisambiguation": "not-implemented",
         "semanticRoles": []
       },
@@ -28689,7 +28890,7 @@ export const PACKS = {
         "sentencePairs": []
       },
       "content": {
-        "lexiconEntries": 433,
+        "lexiconEntries": 434,
         "phraseEntries": 32,
         "numberEntries": 29,
         "vocabularyStatus": "first-party-project-vocabulary",
@@ -29145,7 +29346,8 @@ export const PACKS = {
       "coffee": "caffè",
       "price": "prezzo",
       "address": "indirizzo",
-      "meeting": "riunione"
+      "meeting": "riunione",
+      "table": "tavolo"
     },
     "phrases": {
       "good morning": "buongiorno",
@@ -29227,7 +29429,7 @@ export const PACKS = {
     "version": 3,
     "schemaVersion": 1,
     "packFormat": "netraindio.language-pack",
-    "engineVersion": "4.8.0",
+    "engineVersion": "4.9.0",
     "resourceState": "first-party-project-data",
     "sources": [
       {
@@ -29246,7 +29448,7 @@ export const PACKS = {
     ],
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
-      "lexicon": 433,
+      "lexicon": 434,
       "phrases": 33,
       "numbers": 29,
       "signals": 26
@@ -29712,7 +29914,8 @@ export const PACKS = {
       "coffee": "noun",
       "price": "noun",
       "address": "noun",
-      "meeting": "noun"
+      "meeting": "noun",
+      "table": "noun"
     },
     "grammar": {
       "copula": "é",
@@ -29802,7 +30005,7 @@ export const PACKS = {
       },
       "semantics": {
         "representation": "shared-first-party-concept-ids",
-        "conceptCount": 433,
+        "conceptCount": 434,
         "wordSenseDisambiguation": "not-implemented",
         "semanticRoles": []
       },
@@ -29865,7 +30068,7 @@ export const PACKS = {
         "sentencePairs": []
       },
       "content": {
-        "lexiconEntries": 433,
+        "lexiconEntries": 434,
         "phraseEntries": 33,
         "numberEntries": 29,
         "vocabularyStatus": "first-party-project-vocabulary",
@@ -30321,7 +30524,8 @@ export const PACKS = {
       "coffee": "café",
       "price": "preço",
       "address": "endereço",
-      "meeting": "reunião"
+      "meeting": "reunião",
+      "table": "mesa"
     },
     "phrases": {
       "good morning": "bom dia",
@@ -30404,7 +30608,7 @@ export const PACKS = {
     "version": 3,
     "schemaVersion": 1,
     "packFormat": "netraindio.language-pack",
-    "engineVersion": "4.8.0",
+    "engineVersion": "4.9.0",
     "resourceState": "first-party-project-data",
     "sources": [
       {
@@ -30423,7 +30627,7 @@ export const PACKS = {
     ],
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
-      "lexicon": 433,
+      "lexicon": 434,
       "phrases": 33,
       "numbers": 29,
       "signals": 24
@@ -30887,7 +31091,8 @@ export const PACKS = {
       "coffee": "noun",
       "price": "noun",
       "address": "noun",
-      "meeting": "noun"
+      "meeting": "noun",
+      "table": "noun"
     },
     "grammar": {
       "copula": "",
@@ -30977,7 +31182,7 @@ export const PACKS = {
       },
       "semantics": {
         "representation": "shared-first-party-concept-ids",
-        "conceptCount": 433,
+        "conceptCount": 434,
         "wordSenseDisambiguation": "not-implemented",
         "semanticRoles": []
       },
@@ -31038,7 +31243,7 @@ export const PACKS = {
         "sentencePairs": []
       },
       "content": {
-        "lexiconEntries": 433,
+        "lexiconEntries": 434,
         "phraseEntries": 33,
         "numberEntries": 29,
         "vocabularyStatus": "first-party-project-vocabulary",
@@ -31494,7 +31699,8 @@ export const PACKS = {
       "coffee": "кофе",
       "price": "цена",
       "address": "адрес",
-      "meeting": "встреча"
+      "meeting": "встреча",
+      "table": "стол"
     },
     "phrases": {
       "good morning": "доброе утро",
@@ -31577,7 +31783,7 @@ export const PACKS = {
     "version": 3,
     "schemaVersion": 1,
     "packFormat": "netraindio.language-pack",
-    "engineVersion": "4.8.0",
+    "engineVersion": "4.9.0",
     "resourceState": "first-party-project-data",
     "sources": [
       {
@@ -31596,7 +31802,7 @@ export const PACKS = {
     ],
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
-      "lexicon": 433,
+      "lexicon": 434,
       "phrases": 34,
       "numbers": 29,
       "signals": 22
@@ -32058,7 +32264,8 @@ export const PACKS = {
       "coffee": "noun",
       "price": "noun",
       "address": "noun",
-      "meeting": "noun"
+      "meeting": "noun",
+      "table": "noun"
     },
     "grammar": {
       "copula": "هو",
@@ -32148,7 +32355,7 @@ export const PACKS = {
       },
       "semantics": {
         "representation": "shared-first-party-concept-ids",
-        "conceptCount": 433,
+        "conceptCount": 434,
         "wordSenseDisambiguation": "not-implemented",
         "semanticRoles": []
       },
@@ -32207,7 +32414,7 @@ export const PACKS = {
         "sentencePairs": []
       },
       "content": {
-        "lexiconEntries": 433,
+        "lexiconEntries": 434,
         "phraseEntries": 34,
         "numberEntries": 29,
         "vocabularyStatus": "first-party-project-vocabulary",
@@ -32663,7 +32870,8 @@ export const PACKS = {
       "coffee": "قهوة",
       "price": "سعر",
       "address": "عنوان",
-      "meeting": "اجتماع"
+      "meeting": "اجتماع",
+      "table": "طاولة"
     },
     "phrases": {
       "good morning": "صباح الخير",
@@ -32747,7 +32955,7 @@ export const PACKS = {
     "version": 3,
     "schemaVersion": 1,
     "packFormat": "netraindio.language-pack",
-    "engineVersion": "4.8.0",
+    "engineVersion": "4.9.0",
     "resourceState": "first-party-project-data",
     "sources": [
       {
@@ -32766,7 +32974,7 @@ export const PACKS = {
     ],
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
-      "lexicon": 433,
+      "lexicon": 434,
       "phrases": 29,
       "numbers": 29,
       "signals": 23
@@ -33229,7 +33437,8 @@ export const PACKS = {
       "coffee": "noun",
       "price": "noun",
       "address": "noun",
-      "meeting": "noun"
+      "meeting": "noun",
+      "table": "noun"
     },
     "grammar": {
       "copula": "是",
@@ -33324,7 +33533,7 @@ export const PACKS = {
       },
       "semantics": {
         "representation": "shared-first-party-concept-ids",
-        "conceptCount": 433,
+        "conceptCount": 434,
         "wordSenseDisambiguation": "not-implemented",
         "semanticRoles": []
       },
@@ -33384,7 +33593,7 @@ export const PACKS = {
         "sentencePairs": []
       },
       "content": {
-        "lexiconEntries": 433,
+        "lexiconEntries": 434,
         "phraseEntries": 29,
         "numberEntries": 29,
         "vocabularyStatus": "first-party-project-vocabulary",
@@ -33840,7 +34049,8 @@ export const PACKS = {
       "coffee": "咖啡",
       "price": "价格",
       "address": "地址",
-      "meeting": "会议"
+      "meeting": "会议",
+      "table": "桌子"
     },
     "phrases": {
       "good morning": "早上好",
@@ -33919,7 +34129,7 @@ export const PACKS = {
     "version": 3,
     "schemaVersion": 1,
     "packFormat": "netraindio.language-pack",
-    "engineVersion": "4.8.0",
+    "engineVersion": "4.9.0",
     "resourceState": "first-party-project-data",
     "sources": [
       {
@@ -33938,7 +34148,7 @@ export const PACKS = {
     ],
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
-      "lexicon": 433,
+      "lexicon": 434,
       "phrases": 29,
       "numbers": 29,
       "signals": 22
@@ -34400,7 +34610,8 @@ export const PACKS = {
       "coffee": "noun",
       "price": "noun",
       "address": "noun",
-      "meeting": "noun"
+      "meeting": "noun",
+      "table": "noun"
     },
     "grammar": {
       "copula": "です",
@@ -34495,7 +34706,7 @@ export const PACKS = {
       },
       "semantics": {
         "representation": "shared-first-party-concept-ids",
-        "conceptCount": 433,
+        "conceptCount": 434,
         "wordSenseDisambiguation": "not-implemented",
         "semanticRoles": []
       },
@@ -34554,7 +34765,7 @@ export const PACKS = {
         "sentencePairs": []
       },
       "content": {
-        "lexiconEntries": 433,
+        "lexiconEntries": 434,
         "phraseEntries": 29,
         "numberEntries": 29,
         "vocabularyStatus": "first-party-project-vocabulary",
@@ -35010,7 +35221,8 @@ export const PACKS = {
       "coffee": "コーヒー",
       "price": "価格",
       "address": "住所",
-      "meeting": "会議"
+      "meeting": "会議",
+      "table": "テーブル"
     },
     "phrases": {
       "good morning": "おはよう",
@@ -35089,7 +35301,7 @@ export const PACKS = {
     "version": 3,
     "schemaVersion": 1,
     "packFormat": "netraindio.language-pack",
-    "engineVersion": "4.8.0",
+    "engineVersion": "4.9.0",
     "resourceState": "first-party-project-data",
     "sources": [
       {
@@ -35108,7 +35320,7 @@ export const PACKS = {
     ],
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
-      "lexicon": 433,
+      "lexicon": 434,
       "phrases": 30,
       "numbers": 29,
       "signals": 22
@@ -35570,7 +35782,8 @@ export const PACKS = {
       "coffee": "noun",
       "price": "noun",
       "address": "noun",
-      "meeting": "noun"
+      "meeting": "noun",
+      "table": "noun"
     },
     "grammar": {
       "copula": "입니다",
@@ -35666,7 +35879,7 @@ export const PACKS = {
       },
       "semantics": {
         "representation": "shared-first-party-concept-ids",
-        "conceptCount": 433,
+        "conceptCount": 434,
         "wordSenseDisambiguation": "not-implemented",
         "semanticRoles": []
       },
@@ -35725,7 +35938,7 @@ export const PACKS = {
         "sentencePairs": []
       },
       "content": {
-        "lexiconEntries": 433,
+        "lexiconEntries": 434,
         "phraseEntries": 30,
         "numberEntries": 29,
         "vocabularyStatus": "first-party-project-vocabulary",
@@ -36181,7 +36394,8 @@ export const PACKS = {
       "coffee": "커피",
       "price": "가격",
       "address": "주소",
-      "meeting": "회의"
+      "meeting": "회의",
+      "table": "탁자"
     },
     "phrases": {
       "good morning": "좋은 아침",
@@ -36261,7 +36475,7 @@ export const PACKS = {
     "version": 3,
     "schemaVersion": 1,
     "packFormat": "netraindio.language-pack",
-    "engineVersion": "4.8.0",
+    "engineVersion": "4.9.0",
     "resourceState": "first-party-project-data",
     "sources": [
       {
@@ -36280,7 +36494,7 @@ export const PACKS = {
     ],
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
-      "lexicon": 433,
+      "lexicon": 434,
       "phrases": 45,
       "numbers": 29,
       "signals": 25
@@ -36745,7 +36959,8 @@ export const PACKS = {
       "coffee": "noun",
       "price": "noun",
       "address": "noun",
-      "meeting": "noun"
+      "meeting": "noun",
+      "table": "noun"
     },
     "grammar": {
       "copula": "adalah",
@@ -36835,7 +37050,7 @@ export const PACKS = {
       },
       "semantics": {
         "representation": "shared-first-party-concept-ids",
-        "conceptCount": 433,
+        "conceptCount": 434,
         "wordSenseDisambiguation": "not-implemented",
         "semanticRoles": []
       },
@@ -36897,7 +37112,7 @@ export const PACKS = {
         "sentencePairs": []
       },
       "content": {
-        "lexiconEntries": 433,
+        "lexiconEntries": 434,
         "phraseEntries": 45,
         "numberEntries": 29,
         "vocabularyStatus": "first-party-project-vocabulary",
@@ -37353,7 +37568,8 @@ export const PACKS = {
       "coffee": "kopi",
       "price": "harga",
       "address": "alamat",
-      "meeting": "rapat"
+      "meeting": "rapat",
+      "table": "meja"
     },
     "phrases": {
       "good morning": "selamat pagi",
@@ -37448,7 +37664,7 @@ export const PACKS = {
     "version": 3,
     "schemaVersion": 1,
     "packFormat": "netraindio.language-pack",
-    "engineVersion": "4.8.0",
+    "engineVersion": "4.9.0",
     "resourceState": "first-party-project-data",
     "sources": [
       {
@@ -37467,7 +37683,7 @@ export const PACKS = {
     ],
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
-      "lexicon": 433,
+      "lexicon": 434,
       "phrases": 42,
       "numbers": 29,
       "signals": 21
@@ -37928,7 +38144,8 @@ export const PACKS = {
       "coffee": "noun",
       "price": "noun",
       "address": "noun",
-      "meeting": "noun"
+      "meeting": "noun",
+      "table": "noun"
     },
     "grammar": {
       "copula": "",
@@ -38018,7 +38235,7 @@ export const PACKS = {
       },
       "semantics": {
         "representation": "shared-first-party-concept-ids",
-        "conceptCount": 433,
+        "conceptCount": 434,
         "wordSenseDisambiguation": "not-implemented",
         "semanticRoles": []
       },
@@ -38076,7 +38293,7 @@ export const PACKS = {
         "sentencePairs": []
       },
       "content": {
-        "lexiconEntries": 433,
+        "lexiconEntries": 434,
         "phraseEntries": 42,
         "numberEntries": 29,
         "vocabularyStatus": "first-party-project-vocabulary",
@@ -38532,7 +38749,8 @@ export const PACKS = {
       "coffee": "kahve",
       "price": "fiyat",
       "address": "adres",
-      "meeting": "toplantı"
+      "meeting": "toplantı",
+      "table": "masa"
     },
     "phrases": {
       "good morning": "günaydın",
@@ -38624,7 +38842,7 @@ export const PACKS = {
     "version": 3,
     "schemaVersion": 1,
     "packFormat": "netraindio.language-pack",
-    "engineVersion": "4.8.0",
+    "engineVersion": "4.9.0",
     "resourceState": "first-party-project-data",
     "sources": [
       {
@@ -38643,7 +38861,7 @@ export const PACKS = {
     ],
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
-      "lexicon": 433,
+      "lexicon": 434,
       "phrases": 31,
       "numbers": 29,
       "signals": 0
@@ -39082,7 +39300,8 @@ export const PACKS = {
       "coffee": "noun",
       "price": "noun",
       "address": "noun",
-      "meeting": "noun"
+      "meeting": "noun",
+      "table": "noun"
     },
     "grammar": {
       "copula": "is",
@@ -39172,7 +39391,7 @@ export const PACKS = {
       },
       "semantics": {
         "representation": "shared-first-party-concept-ids",
-        "conceptCount": 433,
+        "conceptCount": 434,
         "wordSenseDisambiguation": "not-implemented",
         "semanticRoles": []
       },
@@ -39208,7 +39427,7 @@ export const PACKS = {
         "sentencePairs": []
       },
       "content": {
-        "lexiconEntries": 433,
+        "lexiconEntries": 434,
         "phraseEntries": 31,
         "numberEntries": 29,
         "vocabularyStatus": "first-party-project-vocabulary",
@@ -39664,7 +39883,8 @@ export const PACKS = {
       "coffee": "koffie",
       "price": "prijs",
       "address": "adres",
-      "meeting": "vergadering"
+      "meeting": "vergadering",
+      "table": "tafel"
     },
     "phrases": {
       "good morning": "goedemorgen",
@@ -39745,7 +39965,7 @@ export const PACKS = {
     "version": 3,
     "schemaVersion": 1,
     "packFormat": "netraindio.language-pack",
-    "engineVersion": "4.8.0",
+    "engineVersion": "4.9.0",
     "resourceState": "first-party-project-data",
     "sources": [
       {
@@ -39764,7 +39984,7 @@ export const PACKS = {
     ],
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
-      "lexicon": 433,
+      "lexicon": 434,
       "phrases": 37,
       "numbers": 29,
       "signals": 0
@@ -40203,7 +40423,8 @@ export const PACKS = {
       "coffee": "noun",
       "price": "noun",
       "address": "noun",
-      "meeting": "noun"
+      "meeting": "noun",
+      "table": "noun"
     },
     "grammar": {
       "copula": "jest",
@@ -40292,7 +40513,7 @@ export const PACKS = {
       },
       "semantics": {
         "representation": "shared-first-party-concept-ids",
-        "conceptCount": 433,
+        "conceptCount": 434,
         "wordSenseDisambiguation": "not-implemented",
         "semanticRoles": []
       },
@@ -40328,7 +40549,7 @@ export const PACKS = {
         "sentencePairs": []
       },
       "content": {
-        "lexiconEntries": 433,
+        "lexiconEntries": 434,
         "phraseEntries": 37,
         "numberEntries": 29,
         "vocabularyStatus": "first-party-project-vocabulary",
@@ -40784,7 +41005,8 @@ export const PACKS = {
       "coffee": "kawa",
       "price": "cena",
       "address": "adres",
-      "meeting": "spotkanie"
+      "meeting": "spotkanie",
+      "table": "stół"
     },
     "phrases": {
       "good morning": "dzień dobry",
@@ -40871,7 +41093,7 @@ export const PACKS = {
     "version": 3,
     "schemaVersion": 1,
     "packFormat": "netraindio.language-pack",
-    "engineVersion": "4.8.0",
+    "engineVersion": "4.9.0",
     "resourceState": "first-party-project-data",
     "sources": [
       {
@@ -40890,7 +41112,7 @@ export const PACKS = {
     ],
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
-      "lexicon": 433,
+      "lexicon": 434,
       "phrases": 33,
       "numbers": 29,
       "signals": 0
@@ -41329,7 +41551,8 @@ export const PACKS = {
       "coffee": "noun",
       "price": "noun",
       "address": "noun",
-      "meeting": "noun"
+      "meeting": "noun",
+      "table": "noun"
     },
     "grammar": {
       "copula": "",
@@ -41418,7 +41641,7 @@ export const PACKS = {
       },
       "semantics": {
         "representation": "shared-first-party-concept-ids",
-        "conceptCount": 433,
+        "conceptCount": 434,
         "wordSenseDisambiguation": "not-implemented",
         "semanticRoles": []
       },
@@ -41454,7 +41677,7 @@ export const PACKS = {
         "sentencePairs": []
       },
       "content": {
-        "lexiconEntries": 433,
+        "lexiconEntries": 434,
         "phraseEntries": 33,
         "numberEntries": 29,
         "vocabularyStatus": "first-party-project-vocabulary",
@@ -41910,7 +42133,8 @@ export const PACKS = {
       "coffee": "кава",
       "price": "ціна",
       "address": "адреса",
-      "meeting": "зустріч"
+      "meeting": "зустріч",
+      "table": "стіл"
     },
     "phrases": {
       "good morning": "доброго ранку",
@@ -41993,7 +42217,7 @@ export const PACKS = {
     "version": 3,
     "schemaVersion": 1,
     "packFormat": "netraindio.language-pack",
-    "engineVersion": "4.8.0",
+    "engineVersion": "4.9.0",
     "resourceState": "first-party-project-data",
     "sources": [
       {
@@ -42012,7 +42236,7 @@ export const PACKS = {
     ],
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
-      "lexicon": 433,
+      "lexicon": 434,
       "phrases": 175,
       "numbers": 29,
       "signals": 0
@@ -42451,7 +42675,8 @@ export const PACKS = {
       "coffee": "noun",
       "price": "noun",
       "address": "noun",
-      "meeting": "noun"
+      "meeting": "noun",
+      "table": "noun"
     },
     "grammar": {
       "copula": "là",
@@ -42541,7 +42766,7 @@ export const PACKS = {
       },
       "semantics": {
         "representation": "shared-first-party-concept-ids",
-        "conceptCount": 433,
+        "conceptCount": 434,
         "wordSenseDisambiguation": "not-implemented",
         "semanticRoles": []
       },
@@ -42577,7 +42802,7 @@ export const PACKS = {
         "sentencePairs": []
       },
       "content": {
-        "lexiconEntries": 433,
+        "lexiconEntries": 434,
         "phraseEntries": 175,
         "numberEntries": 29,
         "vocabularyStatus": "first-party-project-vocabulary",
@@ -43033,7 +43258,8 @@ export const PACKS = {
       "coffee": "cà phê",
       "price": "giá",
       "address": "địa chỉ",
-      "meeting": "cuộc họp"
+      "meeting": "cuộc họp",
+      "table": "bàn"
     },
     "phrases": {
       "good morning": "chào buổi sáng",
@@ -43258,7 +43484,7 @@ export const PACKS = {
     "version": 3,
     "schemaVersion": 1,
     "packFormat": "netraindio.language-pack",
-    "engineVersion": "4.8.0",
+    "engineVersion": "4.9.0",
     "resourceState": "first-party-project-data",
     "sources": [
       {
@@ -43277,7 +43503,7 @@ export const PACKS = {
     ],
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
-      "lexicon": 433,
+      "lexicon": 434,
       "phrases": 83,
       "numbers": 29,
       "signals": 0
@@ -43716,7 +43942,8 @@ export const PACKS = {
       "coffee": "noun",
       "price": "noun",
       "address": "noun",
-      "meeting": "noun"
+      "meeting": "noun",
+      "table": "noun"
     },
     "grammar": {
       "copula": "است",
@@ -43807,7 +44034,7 @@ export const PACKS = {
       },
       "semantics": {
         "representation": "shared-first-party-concept-ids",
-        "conceptCount": 433,
+        "conceptCount": 434,
         "wordSenseDisambiguation": "not-implemented",
         "semanticRoles": []
       },
@@ -43843,7 +44070,7 @@ export const PACKS = {
         "sentencePairs": []
       },
       "content": {
-        "lexiconEntries": 433,
+        "lexiconEntries": 434,
         "phraseEntries": 83,
         "numberEntries": 29,
         "vocabularyStatus": "first-party-project-vocabulary",
@@ -44299,7 +44526,8 @@ export const PACKS = {
       "coffee": "قهوه",
       "price": "قیمت",
       "address": "نشانی",
-      "meeting": "جلسه"
+      "meeting": "جلسه",
+      "table": "میز"
     },
     "phrases": {
       "good morning": "صبح بخیر",
@@ -44432,7 +44660,7 @@ export const PACKS = {
     "version": 3,
     "schemaVersion": 1,
     "packFormat": "netraindio.language-pack",
-    "engineVersion": "4.8.0",
+    "engineVersion": "4.9.0",
     "resourceState": "first-party-project-data",
     "sources": [
       {
@@ -44451,7 +44679,7 @@ export const PACKS = {
     ],
     "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
     "stats": {
-      "lexicon": 433,
+      "lexicon": 434,
       "phrases": 38,
       "numbers": 29,
       "signals": 0
@@ -44890,7 +45118,8 @@ export const PACKS = {
       "coffee": "noun",
       "price": "noun",
       "address": "noun",
-      "meeting": "noun"
+      "meeting": "noun",
+      "table": "noun"
     },
     "grammar": {
       "copula": "ni",
@@ -44979,7 +45208,7 @@ export const PACKS = {
       },
       "semantics": {
         "representation": "shared-first-party-concept-ids",
-        "conceptCount": 433,
+        "conceptCount": 434,
         "wordSenseDisambiguation": "not-implemented",
         "semanticRoles": []
       },
@@ -45015,7 +45244,7 @@ export const PACKS = {
         "sentencePairs": []
       },
       "content": {
-        "lexiconEntries": 433,
+        "lexiconEntries": 434,
         "phraseEntries": 38,
         "numberEntries": 29,
         "vocabularyStatus": "first-party-project-vocabulary",
@@ -45471,7 +45700,8 @@ export const PACKS = {
       "coffee": "kahawa",
       "price": "bei",
       "address": "anwani",
-      "meeting": "mkutano"
+      "meeting": "mkutano",
+      "table": "meza"
     },
     "phrases": {
       "good morning": "habari za asubuhi",

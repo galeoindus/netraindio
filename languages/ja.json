@@ -12,7 +12,7 @@
   "version": 3,
   "schemaVersion": 1,
   "packFormat": "netraindio.language-pack",
-  "engineVersion": "4.8.0",
+  "engineVersion": "4.9.0",
   "resourceState": "first-party-project-data",
   "sources": [
     {
@@ -31,7 +31,7 @@
   ],
   "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
   "stats": {
-    "lexicon": 433,
+    "lexicon": 434,
     "phrases": 29,
     "numbers": 29,
     "signals": 22
@@ -493,7 +493,8 @@
     "coffee": "noun",
     "price": "noun",
     "address": "noun",
-    "meeting": "noun"
+    "meeting": "noun",
+    "table": "noun"
   },
   "grammar": {
     "copula": "です",
@@ -588,7 +589,7 @@
     },
     "semantics": {
       "representation": "shared-first-party-concept-ids",
-      "conceptCount": 433,
+      "conceptCount": 434,
       "wordSenseDisambiguation": "not-implemented",
       "semanticRoles": []
     },
@@ -647,7 +648,7 @@
       "sentencePairs": []
     },
     "content": {
-      "lexiconEntries": 433,
+      "lexiconEntries": 434,
       "phraseEntries": 29,
       "numberEntries": 29,
       "vocabularyStatus": "first-party-project-vocabulary",
@@ -1103,7 +1104,8 @@
     "coffee": "コーヒー",
     "price": "価格",
     "address": "住所",
-    "meeting": "会議"
+    "meeting": "会議",
+    "table": "テーブル"
   },
   "phrases": {
     "good morning": "おはよう",

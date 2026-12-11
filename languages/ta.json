@@ -12,7 +12,7 @@
   "version": 3,
   "schemaVersion": 1,
   "packFormat": "netraindio.language-pack",
-  "engineVersion": "4.8.0",
+  "engineVersion": "4.9.0",
   "resourceState": "first-party-project-data",
   "sources": [
     {
@@ -31,7 +31,7 @@
   ],
   "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
   "stats": {
-    "lexicon": 433,
+    "lexicon": 434,
     "phrases": 32,
     "numbers": 29,
     "signals": 21
@@ -492,7 +492,8 @@
     "coffee": "noun",
     "price": "noun",
     "address": "noun",
-    "meeting": "noun"
+    "meeting": "noun",
+    "table": "noun"
   },
   "variants": {
     "i": [
@@ -917,6 +918,18 @@
       "com": "உடன்",
       "ben": "க்காக"
     },
+    "objects": {
+      "i": "என்னை",
+      "you": "உன்னை",
+      "he": "அவனை",
+      "she": "அவளை",
+      "we": "எங்களை",
+      "they": "அவர்களை"
+    },
+    "superlative": {
+      "marker": "மிக",
+      "position": "pre"
+    },
     "sourceParticles": {
       "க்கு": "dat",
       "இல்": "loc",
@@ -996,7 +1009,7 @@
     },
     "semantics": {
       "representation": "shared-first-party-concept-ids",
-      "conceptCount": 433,
+      "conceptCount": 434,
       "wordSenseDisambiguation": "not-implemented",
       "semanticRoles": []
     },
@@ -1054,7 +1067,7 @@
       "sentencePairs": []
     },
     "content": {
-      "lexiconEntries": 433,
+      "lexiconEntries": 434,
       "phraseEntries": 32,
       "numberEntries": 29,
       "vocabularyStatus": "first-party-project-vocabulary",
@@ -1510,7 +1523,8 @@
     "coffee": "காபி",
     "price": "விலை",
     "address": "முகவரி",
-    "meeting": "கூட்டம்"
+    "meeting": "கூட்டம்",
+    "table": "மேசை"
   },
   "phrases": {
     "good morning": "காலை வணக்கம்",

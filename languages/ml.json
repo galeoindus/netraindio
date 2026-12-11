@@ -12,7 +12,7 @@
   "version": 3,
   "schemaVersion": 1,
   "packFormat": "netraindio.language-pack",
-  "engineVersion": "4.8.0",
+  "engineVersion": "4.9.0",
   "resourceState": "first-party-project-data",
   "sources": [
     {
@@ -31,7 +31,7 @@
   ],
   "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
   "stats": {
-    "lexicon": 433,
+    "lexicon": 434,
     "phrases": 34,
     "numbers": 29,
     "signals": 20
@@ -491,7 +491,8 @@
     "coffee": "noun",
     "price": "noun",
     "address": "noun",
-    "meeting": "noun"
+    "meeting": "noun",
+    "table": "noun"
   },
   "grammar": {
     "copula": "",
@@ -502,6 +503,18 @@
       "abl": "നിന്ന്",
       "com": "കൂടെ",
       "ben": "വേണ്ടി"
+    },
+    "objects": {
+      "i": "എന്നെ",
+      "you": "നിന്നെ",
+      "he": "അവനെ",
+      "she": "അവളെ",
+      "we": "ഞങ്ങളെ",
+      "they": "അവരെ"
+    },
+    "superlative": {
+      "marker": "ഏറ്റവും",
+      "position": "pre"
     },
     "sourceParticles": {
       "ക്ക്": "dat",
@@ -582,7 +595,7 @@
     },
     "semantics": {
       "representation": "shared-first-party-concept-ids",
-      "conceptCount": 433,
+      "conceptCount": 434,
       "wordSenseDisambiguation": "not-implemented",
       "semanticRoles": []
     },
@@ -639,7 +652,7 @@
       "sentencePairs": []
     },
     "content": {
-      "lexiconEntries": 433,
+      "lexiconEntries": 434,
       "phraseEntries": 34,
       "numberEntries": 29,
       "vocabularyStatus": "first-party-project-vocabulary",
@@ -1095,7 +1108,8 @@
     "coffee": "കോഫി",
     "price": "വില",
     "address": "വിലാസം",
-    "meeting": "യോഗം"
+    "meeting": "യോഗം",
+    "table": "മേശ"
   },
   "phrases": {
     "good morning": "സുപ്രഭാതം",

@@ -439,7 +439,8 @@
     "coffee": "café",
     "price": "precio",
     "address": "dirección",
-    "meeting": "reunión"
+    "meeting": "reunión",
+    "table": "mesa"
    },
    "numbers": {
     "0": "cero",
@@ -938,7 +939,8 @@
     "coffee": "café",
     "price": "prix",
     "address": "adresse",
-    "meeting": "réunion"
+    "meeting": "réunion",
+    "table": "table"
    },
    "numbers": {
     "0": "zéro",
@@ -1437,7 +1439,8 @@
     "coffee": "Kaffee",
     "price": "Preis",
     "address": "Adresse",
-    "meeting": "Besprechung"
+    "meeting": "Besprechung",
+    "table": "Tisch"
    },
    "numbers": {
     "0": "null",
@@ -1936,7 +1939,8 @@
     "coffee": "caffè",
     "price": "prezzo",
     "address": "indirizzo",
-    "meeting": "riunione"
+    "meeting": "riunione",
+    "table": "tavolo"
    },
    "numbers": {
     "0": "zero",
@@ -2435,7 +2439,8 @@
     "coffee": "café",
     "price": "preço",
     "address": "endereço",
-    "meeting": "reunião"
+    "meeting": "reunião",
+    "table": "mesa"
    },
    "numbers": {
     "0": "zero",
@@ -2934,7 +2939,8 @@
     "coffee": "кофе",
     "price": "цена",
     "address": "адрес",
-    "meeting": "встреча"
+    "meeting": "встреча",
+    "table": "стол"
    },
    "numbers": {
     "0": "ноль",
@@ -3433,7 +3439,8 @@
     "coffee": "قهوة",
     "price": "سعر",
     "address": "عنوان",
-    "meeting": "اجتماع"
+    "meeting": "اجتماع",
+    "table": "طاولة"
    },
    "numbers": {
     "0": "صفر",
@@ -3932,7 +3939,8 @@
     "coffee": "咖啡",
     "price": "价格",
     "address": "地址",
-    "meeting": "会议"
+    "meeting": "会议",
+    "table": "桌子"
    },
    "numbers": {
     "0": "零",
@@ -4431,7 +4439,8 @@
     "coffee": "コーヒー",
     "price": "価格",
     "address": "住所",
-    "meeting": "会議"
+    "meeting": "会議",
+    "table": "テーブル"
    },
    "numbers": {
     "0": "ゼロ",
@@ -4930,7 +4939,8 @@
     "coffee": "커피",
     "price": "가격",
     "address": "주소",
-    "meeting": "회의"
+    "meeting": "회의",
+    "table": "탁자"
    },
    "numbers": {
     "0": "영",
@@ -5429,7 +5439,8 @@
     "coffee": "kopi",
     "price": "harga",
     "address": "alamat",
-    "meeting": "rapat"
+    "meeting": "rapat",
+    "table": "meja"
    },
    "numbers": {
     "0": "nol",
@@ -5928,7 +5939,8 @@
     "coffee": "kahve",
     "price": "fiyat",
     "address": "adres",
-    "meeting": "toplantı"
+    "meeting": "toplantı",
+    "table": "masa"
    },
    "numbers": {
     "0": "sıfır",
@@ -6427,7 +6439,8 @@
     "coffee": "koffie",
     "price": "prijs",
     "address": "adres",
-    "meeting": "vergadering"
+    "meeting": "vergadering",
+    "table": "tafel"
    },
    "numbers": {
     "0": "nul",
@@ -6926,7 +6939,8 @@
     "coffee": "kawa",
     "price": "cena",
     "address": "adres",
-    "meeting": "spotkanie"
+    "meeting": "spotkanie",
+    "table": "stół"
    },
    "numbers": {
     "0": "zero",
@@ -7425,7 +7439,8 @@
     "coffee": "кава",
     "price": "ціна",
     "address": "адреса",
-    "meeting": "зустріч"
+    "meeting": "зустріч",
+    "table": "стіл"
    },
    "numbers": {
     "0": "нуль",
@@ -7924,7 +7939,8 @@
     "coffee": "cà phê",
     "price": "giá",
     "address": "địa chỉ",
-    "meeting": "cuộc họp"
+    "meeting": "cuộc họp",
+    "table": "bàn"
    },
    "numbers": {
     "0": "không",
@@ -8423,7 +8439,8 @@
     "coffee": "قهوه",
     "price": "قیمت",
     "address": "نشانی",
-    "meeting": "جلسه"
+    "meeting": "جلسه",
+    "table": "میز"
    },
    "numbers": {
     "0": "صفر",
@@ -8922,7 +8939,8 @@
     "coffee": "kahawa",
     "price": "bei",
     "address": "anwani",
-    "meeting": "mkutano"
+    "meeting": "mkutano",
+    "table": "meza"
    },
    "numbers": {
     "0": "sifuri",

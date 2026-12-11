@@ -12,7 +12,7 @@
   "version": 3,
   "schemaVersion": 1,
   "packFormat": "netraindio.language-pack",
-  "engineVersion": "4.8.0",
+  "engineVersion": "4.9.0",
   "resourceState": "first-party-project-data",
   "sources": [
     {
@@ -31,7 +31,7 @@
   ],
   "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
   "stats": {
-    "lexicon": 433,
+    "lexicon": 434,
     "phrases": 40,
     "numbers": 29,
     "signals": 20
@@ -491,7 +491,8 @@
     "coffee": "noun",
     "price": "noun",
     "address": "noun",
-    "meeting": "noun"
+    "meeting": "noun",
+    "table": "noun"
   },
   "variants": {
     "i": [
@@ -931,6 +932,22 @@
       "1p": "आहोत",
       "3p": "आहेत"
     },
+    "objects": {
+      "i": "मला",
+      "you": "तुला",
+      "he": "त्याला",
+      "she": "तिला",
+      "we": "आम्हाला",
+      "they": "त्यांना"
+    },
+    "comparative": {
+      "marker": "पेक्षा",
+      "position": "post"
+    },
+    "superlative": {
+      "marker": "सर्वात",
+      "position": "pre"
+    },
     "sourceParticles": {
       "ला": "dat",
       "मध्ये": "loc",
@@ -1010,7 +1027,7 @@
     },
     "semantics": {
       "representation": "shared-first-party-concept-ids",
-      "conceptCount": 433,
+      "conceptCount": 434,
       "wordSenseDisambiguation": "not-implemented",
       "semanticRoles": []
     },
@@ -1067,7 +1084,7 @@
       "sentencePairs": []
     },
     "content": {
-      "lexiconEntries": 433,
+      "lexiconEntries": 434,
       "phraseEntries": 40,
       "numberEntries": 29,
       "vocabularyStatus": "first-party-project-vocabulary",
@@ -1523,7 +1540,8 @@
     "coffee": "कॉफी",
     "price": "किंमत",
     "address": "पत्ता",
-    "meeting": "बैठक"
+    "meeting": "बैठक",
+    "table": "टेबल"
   },
   "phrases": {
     "good morning": "सुप्रभात",

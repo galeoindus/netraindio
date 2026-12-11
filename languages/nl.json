@@ -12,7 +12,7 @@
   "version": 3,
   "schemaVersion": 1,
   "packFormat": "netraindio.language-pack",
-  "engineVersion": "4.8.0",
+  "engineVersion": "4.9.0",
   "resourceState": "first-party-project-data",
   "sources": [
     {
@@ -31,7 +31,7 @@
   ],
   "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
   "stats": {
-    "lexicon": 433,
+    "lexicon": 434,
     "phrases": 31,
     "numbers": 29,
     "signals": 0
@@ -470,7 +470,8 @@
     "coffee": "noun",
     "price": "noun",
     "address": "noun",
-    "meeting": "noun"
+    "meeting": "noun",
+    "table": "noun"
   },
   "grammar": {
     "copula": "is",
@@ -560,7 +561,7 @@
     },
     "semantics": {
       "representation": "shared-first-party-concept-ids",
-      "conceptCount": 433,
+      "conceptCount": 434,
       "wordSenseDisambiguation": "not-implemented",
       "semanticRoles": []
     },
@@ -596,7 +597,7 @@
       "sentencePairs": []
     },
     "content": {
-      "lexiconEntries": 433,
+      "lexiconEntries": 434,
       "phraseEntries": 31,
       "numberEntries": 29,
       "vocabularyStatus": "first-party-project-vocabulary",
@@ -1052,7 +1053,8 @@
     "coffee": "koffie",
     "price": "prijs",
     "address": "adres",
-    "meeting": "vergadering"
+    "meeting": "vergadering",
+    "table": "tafel"
   },
   "phrases": {
     "good morning": "goedemorgen",

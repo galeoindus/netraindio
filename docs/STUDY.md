@@ -82,7 +82,7 @@ populated packs.
 ## 3. What was rejected, and why
 
 - **A neural model as the only engine.** It would make the offline, zero-dependency,
-  every-step-visible promise untrue, and a 433-concept dictionary is a better teacher of
+  every-step-visible promise untrue, and a 434-concept dictionary is a better teacher of
   what a language pack is missing than a model that guesses fluently.
 - **Machine-translating the missing vocabulary.** A wrong word in a pack is worse than an
   honest gap, because a gap is reported and a wrong word is not.
@@ -99,6 +99,10 @@ populated packs.
   targets still write the dictionary form; the result says which one you got.
 - **Word sense.** One concept has one form, so English "love" (a noun here) cannot be
   the verb "to love"; the phrase table covers the common sentences instead.
+- **Possession.** "I have a book" has no construction yet: `have` is not a concept, and
+  the Hindi form (मेरे पास किताब है) needs a possessive case the engine does not build.
+- **Agreement on the noun.** मेरा किताब should be मेरी किताब: the possessive agrees with
+  the noun's gender, and the table does not record noun gender.
 - **Word-sense disambiguation.** Hindi `वह` is he, she and that; one form comes back.
 - **Six template packs.** Dogri, Sindhi, Kashmiri, Manipuri, Bodo and Santali need a
   native speaker's vocabulary, not a rule change.

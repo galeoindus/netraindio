@@ -9,7 +9,10 @@
       "join": "true when the marker is written onto the word, not beside it (Tamil, Telugu, Kannada, Malayalam)",
       "destination": "bare | marker — whether a place you go to takes the dative marker (स्कूल को) or is written bare (स्कूल जाना). Only languages where the bare form is the correct one carry 'bare'.",
       "pre": "true when a verb-final language still puts its marker in front of the noun (Persian: در خانه), so word order and marker order are decided separately",
-      "copulaByPerson": "the copula written for each person, so 'I am happy' is मैं खुश हूँ and not मैं खुश है"
+      "copulaByPerson": "the copula written for each person, so 'I am happy' is मैं खुश हूँ and not मैं खुश है",
+      "objects": "the pronoun a verb or preposition takes as its object (Hindi मुझे, not मैं), per person",
+      "comparative": "how this language says 'than': the marker and whether it follows the noun (मोहन से) or precedes it",
+      "superlative": "how this language says 'the most': the marker written before the adjective (सबसे बड़ा)"
     }
   },
   "languages": {
@@ -45,6 +48,22 @@
         "3s": "है",
         "1p": "हैं",
         "3p": "हैं"
+      },
+      "objects": {
+        "i": "मुझे",
+        "you": "तुम्हें",
+        "he": "उसे",
+        "she": "उसे",
+        "we": "हमें",
+        "they": "उन्हें"
+      },
+      "comparative": {
+        "marker": "से",
+        "position": "post"
+      },
+      "superlative": {
+        "marker": "सबसे",
+        "position": "pre"
       }
     },
     "bn": {
@@ -60,7 +79,23 @@
         "হয়",
         "হন",
         "হই"
-      ]
+      ],
+      "objects": {
+        "i": "আমাকে",
+        "you": "তোমাকে",
+        "he": "তাকে",
+        "she": "তাকে",
+        "we": "আমাদের",
+        "they": "তাদের"
+      },
+      "comparative": {
+        "marker": "চেয়ে",
+        "position": "post"
+      },
+      "superlative": {
+        "marker": "সবচেয়ে",
+        "position": "pre"
+      }
     },
     "mr": {
       "copula": "आहे",
@@ -82,6 +117,22 @@
         "3s": "आहे",
         "1p": "आहोत",
         "3p": "आहेत"
+      },
+      "objects": {
+        "i": "मला",
+        "you": "तुला",
+        "he": "त्याला",
+        "she": "तिला",
+        "we": "आम्हाला",
+        "they": "त्यांना"
+      },
+      "comparative": {
+        "marker": "पेक्षा",
+        "position": "post"
+      },
+      "superlative": {
+        "marker": "सर्वात",
+        "position": "pre"
       }
     },
     "gu": {
@@ -99,6 +150,22 @@
         "3s": "છે",
         "1p": "છીએ",
         "3p": "છે"
+      },
+      "objects": {
+        "i": "મને",
+        "you": "તને",
+        "he": "તેને",
+        "she": "તેને",
+        "we": "અમને",
+        "they": "તેમને"
+      },
+      "comparative": {
+        "marker": "કરતાં",
+        "position": "post"
+      },
+      "superlative": {
+        "marker": "સૌથી",
+        "position": "pre"
       }
     },
     "pa": {
@@ -117,6 +184,22 @@
         "3s": "ਹੈ",
         "1p": "ਹਾਂ",
         "3p": "ਹਨ"
+      },
+      "objects": {
+        "i": "ਮੈਨੂੰ",
+        "you": "ਤੈਨੂੰ",
+        "he": "ਉਸਨੂੰ",
+        "she": "ਉਸਨੂੰ",
+        "we": "ਸਾਨੂੰ",
+        "they": "ਉਹਨਾਂ ਨੂੰ"
+      },
+      "comparative": {
+        "marker": "ਤੋਂ",
+        "position": "post"
+      },
+      "superlative": {
+        "marker": "ਸਭ ਤੋਂ",
+        "position": "pre"
       }
     },
     "or": {
@@ -155,6 +238,22 @@
         "3s": "छ",
         "1p": "छौं",
         "3p": "छन्"
+      },
+      "objects": {
+        "i": "मलाई",
+        "you": "तिमीलाई",
+        "he": "उसलाई",
+        "she": "उसलाई",
+        "we": "हामीलाई",
+        "they": "उनीहरूलाई"
+      },
+      "comparative": {
+        "marker": "भन्दा",
+        "position": "post"
+      },
+      "superlative": {
+        "marker": "सबैभन्दा",
+        "position": "pre"
       }
     },
     "mai": {
@@ -198,6 +297,22 @@
         "3s": "ہے",
         "1p": "ہیں",
         "3p": "ہیں"
+      },
+      "objects": {
+        "i": "مجھے",
+        "you": "تمہیں",
+        "he": "اسے",
+        "she": "اسے",
+        "we": "ہمیں",
+        "they": "انہیں"
+      },
+      "comparative": {
+        "marker": "سے",
+        "position": "post"
+      },
+      "superlative": {
+        "marker": "سب سے",
+        "position": "pre"
       }
     },
     "sa": {
@@ -216,6 +331,18 @@
         "abl": "இருந்து",
         "com": "உடன்",
         "ben": "க்காக"
+      },
+      "objects": {
+        "i": "என்னை",
+        "you": "உன்னை",
+        "he": "அவனை",
+        "she": "அவளை",
+        "we": "எங்களை",
+        "they": "அவர்களை"
+      },
+      "superlative": {
+        "marker": "மிக",
+        "position": "pre"
       }
     },
     "te": {
@@ -227,6 +354,18 @@
         "abl": "నుండి",
         "com": "తో",
         "ben": "కోసం"
+      },
+      "objects": {
+        "i": "నన్ను",
+        "you": "నిన్ను",
+        "he": "అతనిని",
+        "she": "ఆమెను",
+        "we": "మమ్మల్ని",
+        "they": "వారిని"
+      },
+      "superlative": {
+        "marker": "అత్యంత",
+        "position": "pre"
       }
     },
     "kn": {
@@ -238,6 +377,18 @@
         "abl": "ಇಂದ",
         "com": "ಜೊತೆ",
         "ben": "ಗಾಗಿ"
+      },
+      "objects": {
+        "i": "ನನ್ನನ್ನು",
+        "you": "ನಿನ್ನನ್ನು",
+        "he": "ಅವನನ್ನು",
+        "she": "ಅವಳನ್ನು",
+        "we": "ನಮ್ಮನ್ನು",
+        "they": "ಅವರನ್ನು"
+      },
+      "superlative": {
+        "marker": "ಅತ್ಯಂತ",
+        "position": "pre"
       }
     },
     "ml": {
@@ -249,6 +400,18 @@
         "abl": "നിന്ന്",
         "com": "കൂടെ",
         "ben": "വേണ്ടി"
+      },
+      "objects": {
+        "i": "എന്നെ",
+        "you": "നിന്നെ",
+        "he": "അവനെ",
+        "she": "അവളെ",
+        "we": "ഞങ്ങളെ",
+        "they": "അവരെ"
+      },
+      "superlative": {
+        "marker": "ഏറ്റവും",
+        "position": "pre"
       }
     },
     "es": {

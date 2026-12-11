@@ -6,7 +6,7 @@
 
 **netraindio is a translating system: a dictionary and a rule set, in a repository you can read.** It is not a neural model and not an AI agent, and it says so on every screen. The browser, the published site and the terminal run the same first-party modules, so a translation happens on your device and never leaves it.
 
-Forty-one packs ship here: 29 with the full 433-concept table, six that carry most of it (Sanskrit 360, Maithili and Konkani 316), and six that are structure waiting for a native speaker's words. Every pack is keyed to the same concept ids. The engine identifies a likely source language, reads the text against that pack, transfers concepts, carries names by sound, and reports every word it could not translate — instead of dropping it.
+Forty-one packs ship here: 29 with the full 434-concept table, six that carry most of it (Sanskrit 361, Maithili and Konkani 317), and six that are structure waiting for a native speaker's words. Every pack is keyed to the same concept ids. The engine identifies a likely source language, reads the text against that pack, transfers concepts, carries names by sound, and reports every word it could not translate — instead of dropping it.
 
 Zero npm runtime dependencies and no external translation API or vendor SDK. The language data, engine and interface are in this repository. Hosting and deployment may still incur charges from the chosen platform or account plan.
 
@@ -14,9 +14,22 @@ Zero npm runtime dependencies and no external translation API or vendor SDK. The
 
 ---
 
-## What 4.5 to 4.8 changed
+## What 4.5 to 4.9 changed
 
-Each version is a correction pass over the same engine, not a new one. Every item below has a test that fails on the commit before it — `test/quality.test.mjs`, `test/morphology.test.mjs`, `test/add-word.test.mjs` — or a check in `scripts/audit-structure.mjs`.
+Each version is a correction pass over the same engine, not a new one. Every item below has a test that fails on the commit before it — `test/quality.test.mjs`, `test/morphology.test.mjs`, `test/grammar-rules.test.mjs`, `test/add-word.test.mjs` — or a check in `scripts/audit-structure.mjs`.
+
+### 4.9 — the words a reader actually types, and the clauses they sit in
+
+| Before | Now |
+|---|---|
+| `unhappy`, `quickly`, `bigger`, `happiness`, `sunflower`, `friendship` were all unknown: the dictionary holds `happy`, `fast`, `big`, `sun`, `flower`, `friend` and nothing else | `src/nlp/derive.js` takes a long word apart with English's own rules — a negating prefix, `-ly`, `-er`/`-est`, `-ness`, `-ship`, two words joined — and only when every piece is a word the pack really has. `unhappy` → नहीं खुश, `quickly` → तेज़, `sunflower` → सूरज फूल |
+| "give me water" → **मैं पानी देना**: the object pronoun came out in the subject case | **मुझे पानी देना**. `_grammar.json` now carries the object form of each pronoun per language, and "her" is possessive before a noun and an object after a verb |
+| "Rahul is taller than Mohan" → **राहुल taller मोहन है**: `than` was dropped and the comparison vanished | **राहुल मोहन से ऊँचा है** — the base takes the comparative marker the language uses (Hindi से, Bengali চেয়ে) and moves in front of the adjective |
+| "the biggest house" → **बड़ा घर**; "the most beautiful flower" → **most सुंदर फूल** | **सबसे बड़ा घर**, **सबसे सुंदर फूल**: `more`/`most` fold into the adjective and the superlative marker comes from the grammar table |
+| "where is my book" → **कहाँ मेरा किताब है** | **मेरा किताब कहाँ है**: in a verb-final language the question word stands immediately before the verb |
+| "I will go tomorrow" left an English **will** in the sentence | The modal is dropped and the result says so: only the present tense is written |
+| A gazetteer name was cleaned twice: **मोहना** for Mohan | **मोहन**: a gazetteer roman is already in the project's scheme |
+| No word for a table | `table` added across the stocked packs — 434 concepts, 14,883 forms |
 
 ### 4.8 — a deploy that actually arrives, and a page built on a grid
 
@@ -124,7 +137,7 @@ A language with no entry in that file is translated word by word, and the result
 
 ## The language packs
 
-`languages/_concepts.json` is one table: 433 concepts — pronouns, possessives, family, body, animals, colours, food, weather, nature, time, places, house, kitchen, clothing, work, 70 verbs, 52 adjectives, question words, conjunctions, function words — with a form for every language that can vouch for one. `scripts/build-languages.mjs` expands it into one pack per language, plus the modules the runtime imports and a compact static asset for each language.
+`languages/_concepts.json` is one table: 434 concepts — pronouns, possessives, family, body, animals, colours, food, weather, nature, time, places, house, kitchen, clothing, work, 70 verbs, 52 adjectives, question words, conjunctions, function words — with a form for every language that can vouch for one. `scripts/build-languages.mjs` expands it into one pack per language, plus the modules the runtime imports and a compact static asset for each language.
 
 ```
 languages/_index.json       one row per language: script, family, word order, status
@@ -150,11 +163,11 @@ Coverage is stated, not implied:
 
 | Status | Meaning | Packs |
 |---|---|---|
-| `core` | all 433 concepts, number forms, phrases and grammar | Hindi, Bengali, Marathi, Tamil, Telugu, Kannada, Malayalam, Gujarati, Punjabi, Odia, Urdu, Assamese, Nepali, English (14) |
-| `partial` | A first-party draft still awaiting a native review: twelve of these hold the full 433-concept table, and three hold most of it (Sanskrit 360, Maithili and Konkani 316) | Spanish, French, German, Italian, Portuguese, Russian, Arabic, Chinese, Japanese, Korean, Indonesian, Turkish, Sanskrit, Maithili, Konkani, Dutch, Polish, Ukrainian, Vietnamese, Persian, Swahili (21) |
+| `core` | all 434 concepts, number forms, phrases and grammar | Hindi, Bengali, Marathi, Tamil, Telugu, Kannada, Malayalam, Gujarati, Punjabi, Odia, Urdu, Assamese, Nepali, English (14) |
+| `partial` | A first-party draft still awaiting a native review: twelve of these hold the full 434-concept table, and three hold most of it (Sanskrit 361, Maithili and Konkani 317) | Spanish, French, German, Italian, Portuguese, Russian, Arabic, Chinese, Japanese, Korean, Indonesian, Turkish, Sanskrit, Maithili, Konkani, Dutch, Polish, Ukrainian, Vietnamese, Persian, Swahili (21) |
 | `template` | Full pack schema and language metadata, but **no approved vocabulary yet**; source text is preserved rather than translated | Dogri, Sindhi, Kashmiri, Manipuri, Bodo, Santali (6) |
 
-The catalogue is 41 packs, 14,848 concept forms and 1,426 phrases. A `partial` pack is not a broken pack — its coverage number says exactly how far it reaches, and the site shows that number next to the language name.
+The catalogue is 41 packs, 14,883 concept forms and 1,433 phrases. A `partial` pack is not a broken pack — its coverage number says exactly how far it reaches, and the site shows that number next to the language name.
 
 A template pack is not a broken pack; it carries the same explicit sections for script, alphabet, phonology, syntax, morphology, semantics, transliteration, dialects, stopwords, idioms, compounds, examples, model/runtime status and quality checks. Its real vocabulary and language-specific rules still require reviewed first-party entries from fluent speakers. `npm run validate` checks that every form sits in the script its language declares — a Bengali word cannot hide in a Devanagari pack.
 

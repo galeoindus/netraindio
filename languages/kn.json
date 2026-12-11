@@ -12,7 +12,7 @@
   "version": 3,
   "schemaVersion": 1,
   "packFormat": "netraindio.language-pack",
-  "engineVersion": "4.8.0",
+  "engineVersion": "4.9.0",
   "resourceState": "first-party-project-data",
   "sources": [
     {
@@ -31,7 +31,7 @@
   ],
   "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
   "stats": {
-    "lexicon": 433,
+    "lexicon": 434,
     "phrases": 34,
     "numbers": 29,
     "signals": 19
@@ -490,7 +490,8 @@
     "coffee": "noun",
     "price": "noun",
     "address": "noun",
-    "meeting": "noun"
+    "meeting": "noun",
+    "table": "noun"
   },
   "grammar": {
     "copula": "",
@@ -501,6 +502,18 @@
       "abl": "ಇಂದ",
       "com": "ಜೊತೆ",
       "ben": "ಗಾಗಿ"
+    },
+    "objects": {
+      "i": "ನನ್ನನ್ನು",
+      "you": "ನಿನ್ನನ್ನು",
+      "he": "ಅವನನ್ನು",
+      "she": "ಅವಳನ್ನು",
+      "we": "ನಮ್ಮನ್ನು",
+      "they": "ಅವರನ್ನು"
+    },
+    "superlative": {
+      "marker": "ಅತ್ಯಂತ",
+      "position": "pre"
     },
     "sourceParticles": {
       "ಗೆ": "dat",
@@ -581,7 +594,7 @@
     },
     "semantics": {
       "representation": "shared-first-party-concept-ids",
-      "conceptCount": 433,
+      "conceptCount": 434,
       "wordSenseDisambiguation": "not-implemented",
       "semanticRoles": []
     },
@@ -637,7 +650,7 @@
       "sentencePairs": []
     },
     "content": {
-      "lexiconEntries": 433,
+      "lexiconEntries": 434,
       "phraseEntries": 34,
       "numberEntries": 29,
       "vocabularyStatus": "first-party-project-vocabulary",
@@ -1093,7 +1106,8 @@
     "coffee": "ಕಾಫಿ",
     "price": "ಬೆಲೆ",
     "address": "ವಿಳಾಸ",
-    "meeting": "ಸಭೆ"
+    "meeting": "ಸಭೆ",
+    "table": "ಮೇಜು"
   },
   "phrases": {
     "good morning": "ಶುಭೋದಯ",

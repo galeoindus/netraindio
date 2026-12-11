@@ -38,6 +38,22 @@ export const GRAMMAR = {
       "3s": "है",
       "1p": "हैं",
       "3p": "हैं"
+    },
+    "objects": {
+      "i": "मुझे",
+      "you": "तुम्हें",
+      "he": "उसे",
+      "she": "उसे",
+      "we": "हमें",
+      "they": "उन्हें"
+    },
+    "comparative": {
+      "marker": "से",
+      "position": "post"
+    },
+    "superlative": {
+      "marker": "सबसे",
+      "position": "pre"
     }
   },
   "bn": {
@@ -53,7 +69,23 @@ export const GRAMMAR = {
       "হয়",
       "হন",
       "হই"
-    ]
+    ],
+    "objects": {
+      "i": "আমাকে",
+      "you": "তোমাকে",
+      "he": "তাকে",
+      "she": "তাকে",
+      "we": "আমাদের",
+      "they": "তাদের"
+    },
+    "comparative": {
+      "marker": "চেয়ে",
+      "position": "post"
+    },
+    "superlative": {
+      "marker": "সবচেয়ে",
+      "position": "pre"
+    }
   },
   "mr": {
     "copula": "आहे",
@@ -75,6 +107,22 @@ export const GRAMMAR = {
       "3s": "आहे",
       "1p": "आहोत",
       "3p": "आहेत"
+    },
+    "objects": {
+      "i": "मला",
+      "you": "तुला",
+      "he": "त्याला",
+      "she": "तिला",
+      "we": "आम्हाला",
+      "they": "त्यांना"
+    },
+    "comparative": {
+      "marker": "पेक्षा",
+      "position": "post"
+    },
+    "superlative": {
+      "marker": "सर्वात",
+      "position": "pre"
     }
   },
   "gu": {
@@ -92,6 +140,22 @@ export const GRAMMAR = {
       "3s": "છે",
       "1p": "છીએ",
       "3p": "છે"
+    },
+    "objects": {
+      "i": "મને",
+      "you": "તને",
+      "he": "તેને",
+      "she": "તેને",
+      "we": "અમને",
+      "they": "તેમને"
+    },
+    "comparative": {
+      "marker": "કરતાં",
+      "position": "post"
+    },
+    "superlative": {
+      "marker": "સૌથી",
+      "position": "pre"
     }
   },
   "pa": {
@@ -110,6 +174,22 @@ export const GRAMMAR = {
       "3s": "ਹੈ",
       "1p": "ਹਾਂ",
       "3p": "ਹਨ"
+    },
+    "objects": {
+      "i": "ਮੈਨੂੰ",
+      "you": "ਤੈਨੂੰ",
+      "he": "ਉਸਨੂੰ",
+      "she": "ਉਸਨੂੰ",
+      "we": "ਸਾਨੂੰ",
+      "they": "ਉਹਨਾਂ ਨੂੰ"
+    },
+    "comparative": {
+      "marker": "ਤੋਂ",
+      "position": "post"
+    },
+    "superlative": {
+      "marker": "ਸਭ ਤੋਂ",
+      "position": "pre"
     }
   },
   "or": {
@@ -148,6 +228,22 @@ export const GRAMMAR = {
       "3s": "छ",
       "1p": "छौं",
       "3p": "छन्"
+    },
+    "objects": {
+      "i": "मलाई",
+      "you": "तिमीलाई",
+      "he": "उसलाई",
+      "she": "उसलाई",
+      "we": "हामीलाई",
+      "they": "उनीहरूलाई"
+    },
+    "comparative": {
+      "marker": "भन्दा",
+      "position": "post"
+    },
+    "superlative": {
+      "marker": "सबैभन्दा",
+      "position": "pre"
     }
   },
   "mai": {
@@ -191,6 +287,22 @@ export const GRAMMAR = {
       "3s": "ہے",
       "1p": "ہیں",
       "3p": "ہیں"
+    },
+    "objects": {
+      "i": "مجھے",
+      "you": "تمہیں",
+      "he": "اسے",
+      "she": "اسے",
+      "we": "ہمیں",
+      "they": "انہیں"
+    },
+    "comparative": {
+      "marker": "سے",
+      "position": "post"
+    },
+    "superlative": {
+      "marker": "سب سے",
+      "position": "pre"
     }
   },
   "sa": {
@@ -209,6 +321,18 @@ export const GRAMMAR = {
       "abl": "இருந்து",
       "com": "உடன்",
       "ben": "க்காக"
+    },
+    "objects": {
+      "i": "என்னை",
+      "you": "உன்னை",
+      "he": "அவனை",
+      "she": "அவளை",
+      "we": "எங்களை",
+      "they": "அவர்களை"
+    },
+    "superlative": {
+      "marker": "மிக",
+      "position": "pre"
     }
   },
   "te": {
@@ -220,6 +344,18 @@ export const GRAMMAR = {
       "abl": "నుండి",
       "com": "తో",
       "ben": "కోసం"
+    },
+    "objects": {
+      "i": "నన్ను",
+      "you": "నిన్ను",
+      "he": "అతనిని",
+      "she": "ఆమెను",
+      "we": "మమ్మల్ని",
+      "they": "వారిని"
+    },
+    "superlative": {
+      "marker": "అత్యంత",
+      "position": "pre"
     }
   },
   "kn": {
@@ -231,6 +367,18 @@ export const GRAMMAR = {
       "abl": "ಇಂದ",
       "com": "ಜೊತೆ",
       "ben": "ಗಾಗಿ"
+    },
+    "objects": {
+      "i": "ನನ್ನನ್ನು",
+      "you": "ನಿನ್ನನ್ನು",
+      "he": "ಅವನನ್ನು",
+      "she": "ಅವಳನ್ನು",
+      "we": "ನಮ್ಮನ್ನು",
+      "they": "ಅವರನ್ನು"
+    },
+    "superlative": {
+      "marker": "ಅತ್ಯಂತ",
+      "position": "pre"
     }
   },
   "ml": {
@@ -242,6 +390,18 @@ export const GRAMMAR = {
       "abl": "നിന്ന്",
       "com": "കൂടെ",
       "ben": "വേണ്ടി"
+    },
+    "objects": {
+      "i": "എന്നെ",
+      "you": "നിന്നെ",
+      "he": "അവനെ",
+      "she": "അവളെ",
+      "we": "ഞങ്ങളെ",
+      "they": "അവരെ"
+    },
+    "superlative": {
+      "marker": "ഏറ്റവും",
+      "position": "pre"
     }
   },
   "es": {
