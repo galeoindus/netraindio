@@ -120,7 +120,7 @@ test('the six world packs added in 4.5 now carry the whole concept table', () =>
   for (const code of ['nl', 'pl', 'uk', 'vi', 'fa', 'sw']) {
     const pack = PACKS[code];
     assert.ok(pack, `${code} is missing`);
-    assert.equal(Object.keys(pack.lexicon).length, 425, `${code} lexicon`);
+    assert.equal(Object.keys(pack.lexicon).length, 433, `${code} lexicon`);
     assert.ok(Object.keys(pack.numbers).length >= 29, `${code} numbers`);
     assert.ok(Object.keys(pack.phrases).length >= 29, `${code} phrases`);
   }
@@ -196,4 +196,27 @@ test('the English variant table covers a noun, a verb and an adjective', () => {
   assert.ok(variants.buy?.includes('purchased'));
   assert.ok(variants.difficult?.includes('tough'));
   assert.ok(Object.keys(variants).length >= 250, String(Object.keys(variants).length));
+});
+
+
+/* ── the words added in 4.8 ────────────────────────────────── */
+
+test('the everyday words added in 4.8 translate in every stocked pack', () => {
+  const expected = {
+    hi: { music: 'संगीत', phone: 'फ़ोन', computer: 'कंप्यूटर', time: 'समय', meeting: 'बैठक' },
+    ta: { music: 'இசை', computer: 'கணினி', meeting: 'கூட்டம்' },
+    es: { music: 'música', computer: 'computadora', meeting: 'reunión' },
+    sw: { music: 'muziki', phone: 'simu', price: 'bei' },
+  };
+  for (const [code, words] of Object.entries(expected)) {
+    for (const [concept, form] of Object.entries(words)) {
+      assert.equal(PACKS[code].lexicon[concept], form, `${code}/${concept}`);
+    }
+  }
+});
+
+test('a sentence with a word added in 4.8 comes out whole', () => {
+  const result = translate('the meeting is at 11 am tomorrow', { to: 'hi', from: 'en' });
+  assert.ok(result.output.includes('बैठक'), result.output);
+  assert.equal(result.unknown.length, 0);
 });

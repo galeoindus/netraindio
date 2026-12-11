@@ -12,7 +12,7 @@
   "version": 3,
   "schemaVersion": 1,
   "packFormat": "netraindio.language-pack",
-  "engineVersion": "4.7.0",
+  "engineVersion": "4.8.0",
   "resourceState": "first-party-project-data",
   "sources": [
     {
@@ -31,7 +31,7 @@
   ],
   "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
   "stats": {
-    "lexicon": 425,
+    "lexicon": 433,
     "phrases": 30,
     "numbers": 29,
     "signals": 22
@@ -485,7 +485,15 @@
     "if": "conj",
     "maybe": "adv",
     "thousand": "noun",
-    "other": "adj"
+    "other": "adj",
+    "music": "noun",
+    "phone": "noun",
+    "computer": "noun",
+    "time": "noun",
+    "coffee": "noun",
+    "price": "noun",
+    "address": "noun",
+    "meeting": "noun"
   },
   "grammar": {
     "copula": "입니다",
@@ -581,7 +589,7 @@
     },
     "semantics": {
       "representation": "shared-first-party-concept-ids",
-      "conceptCount": 425,
+      "conceptCount": 433,
       "wordSenseDisambiguation": "not-implemented",
       "semanticRoles": []
     },
@@ -640,7 +648,7 @@
       "sentencePairs": []
     },
     "content": {
-      "lexiconEntries": 425,
+      "lexiconEntries": 433,
       "phraseEntries": 30,
       "numberEntries": 29,
       "vocabularyStatus": "first-party-project-vocabulary",
@@ -1088,7 +1096,15 @@
     "if": "만약",
     "maybe": "아마",
     "thousand": "천",
-    "other": "다른"
+    "other": "다른",
+    "music": "음악",
+    "phone": "전화",
+    "computer": "컴퓨터",
+    "time": "시간",
+    "coffee": "커피",
+    "price": "가격",
+    "address": "주소",
+    "meeting": "회의"
   },
   "phrases": {
     "good morning": "좋은 아침",

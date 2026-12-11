@@ -22,6 +22,28 @@ direction so a later change can be checked against it instead of re-deciding tas
   under it. One accent — teal — and it only ever carries the primary button, the live
   tab and the coverage meter.
 
+## The measurement system
+
+Nothing is placed by eye. Every value in `public/styles.css` is one of these tokens or
+a sum of two, and a change that needs a new number adds a token instead.
+
+| Token | Value | Used for |
+|---|---|---|
+| `--s1` … `--s9` | 4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 · 80 | every padding, gap and margin |
+| `--r1` … `--r4` | 8 · 12 · 16 · 24 | pills, controls, inner cards, the workspace card |
+| `--t1` … `--t7` | 11 · 12.5 · 14 · 16 · 20 · 26 · 40 | labels, meta, body, lede, pane text, translation, headline |
+| `--shadow-1`, `--shadow-2` | one hairline, one soft drop | the card at rest, the card in the workspace |
+
+Three consequences worth keeping:
+
+- **One text face for every script.** The panes use the UI sans, not the serif: a Latin
+  serif has no Devanagari or Tamil glyphs, so the browser falls back per glyph and the
+  matras land on dotted circles. The serif stays on the headline, which is English.
+- **The translation is the largest type on the page** (26px) and sits on the sunk
+  surface. Nothing else competes with it.
+- **The button carries words, not symbols.** No glyph inside a control that also has a
+  label; a keyboard shortcut is written in the hint beside it.
+
 ## Rules that follow
 
 - **One warm neutral ramp**, paper to ink, in three surface steps. No hue gradients, no

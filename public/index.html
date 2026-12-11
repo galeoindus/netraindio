@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="build" content="__BUILD__" />
 <title>netraindio — 41 language packs, a translator you can inspect</title>
 <meta name="description" content="netraindio is an offline translation system: 41 language packs, 35 of them carrying vocabulary, 425 shared concepts. It identifies the source language on your device, shows every step of the translation, and names the words a pack cannot express." />
-<meta name="theme-color" content="#0d0c0b" />
+<meta name="theme-color" content="#f4f1ec" />
 <meta name="msvalidate.01" content="4639DD412ABA73E6E1F03C91C3FED52C" />
 <link rel="canonical" href="https://netraindio.pages.dev/" />
 <meta name="robots" content="index,follow" />
@@ -58,136 +59,140 @@
 
 <a class="skip-link" href="#source">Skip to the translator</a>
 
-<header class="topbar">
-  <div class="brand">
-    <img class="mark" src="/logo-96.png" alt="" width="32" height="32" decoding="async" />
+<header class="site-header">
+  <a class="brand" href="/" aria-label="netraindio home">
+    <img class="mark" src="/logo-96.png" alt="" width="30" height="30" decoding="async" />
     <span class="wordmark">netraindio</span>
-  </div>
-  <div class="status" role="status" aria-live="polite">
-    <span class="dot" id="status-dot"></span>
-    <span id="status-text">starting</span>
-  </div>
-  <div class="topbar-right">
-    <a class="chip" id="packs-chip" href="#packs">packs</a>
+  </a>
+
+  <nav class="site-nav" aria-label="Sections">
+    <a href="#packs" data-tab-link="packs">Languages</a>
+    <a href="#how">How it works</a>
+    <a href="https://github.com/galeoindus/netraindio" target="_blank" rel="noreferrer">Source</a>
+  </nav>
+
+  <div class="header-right">
+    <span class="status" role="status" aria-live="polite">
+      <span class="dot" id="status-dot"></span>
+      <span id="status-text">starting</span>
+    </span>
     <button class="icon-btn" id="theme-btn" type="button" aria-label="Theme: system" title="Cycle system, dark and light themes">◐</button>
   </div>
 </header>
 
-<main class="shell">
+<main class="page">
 
-  <!-- ── translator ─────────────────────────────────────────── -->
-  <section class="work">
-
-    <div class="hero">
-      <p class="eyebrow">offline · 41 packs · every step visible</p>
-      <h1>Translate between 35 languages, on your own device.</h1>
-      <p class="lede">Nothing leaves this page. Every step is shown, including the words a pack cannot say.</p>
-      <div class="examples" id="examples">
-        <button type="button" class="example" data-text="good morning my friend">good morning my friend</button>
-        <button type="button" class="example" data-text="I am going to school">I am going to school</button>
-        <button type="button" class="example" data-text="the meeting is at 11 am tomorrow">a meeting at 11 am</button>
-        <button type="button" class="example" data-text="my name is Grace">my name is Grace</button>
-      </div>
-    </div>
-
-    <div class="detect-notice" id="detect-notice" role="status" aria-live="polite" hidden></div>
-
-    <div class="card translator">
-    <div class="panes">
-      <div class="pane">
-        <div class="pane-head">
-          <label class="sr-only" for="source-lang">Source language</label>
-          <select id="source-lang" class="lang-select"></select>
-          <span class="pane-note" id="source-note">auto-detect</span>
-          <button class="icon-btn" id="detect-btn" type="button" title="Detect the language of this text">detect</button>
-        </div>
-        <textarea id="source" rows="6" maxlength="2000" spellcheck="false"
-          placeholder="Type or paste text in a supported language — English, हिन्दी, தமிழ், বাংলা, اردو, Español, 日本語 …"></textarea>
-        <div class="pane-foot">
-          <span id="source-count">0 words</span>
-          <button class="ghost" id="clear-btn" type="button">clear</button>
-        </div>
-      </div>
-
-      <div class="pane-divider">
-        <button class="swap" id="swap-btn" type="button" title="Swap languages" aria-label="Swap languages">⇄</button>
-      </div>
-
-      <div class="pane">
-        <div class="pane-head">
-          <label class="sr-only" for="target-lang">Target language</label>
-          <select id="target-lang" class="lang-select"></select>
-          <span class="pane-note" id="target-note"></span>
-          <button class="icon-btn" id="copy-btn" type="button" title="Copy the translation">copy</button>
-        </div>
-        <div class="output" id="output" aria-live="polite" dir="auto">
-          <p class="placeholder">The translation appears here.</p>
-        </div>
-        <div class="pane-foot">
-          <div class="meter" id="meter" hidden>
-            <span class="meter-bar"><i id="meter-fill"></i></span>
-            <span id="meter-text"></span>
-          </div>
-          <span id="target-count"></span>
-        </div>
-      </div>
-    </div>
-
-    <div class="actions">
-      <button class="primary" id="translate-btn" type="button">Translate <kbd>⏎</kbd></button>
-      <span class="hint" id="hint">Runs on this device · no text leaves it</span>
-    </div>
-
-    <div class="unknowns" id="unknowns" hidden></div>
-    </div>
-
-    <!-- ── one command box ─────────────────────────────────── -->
-    <div class="ask">
-      <label class="ask-label" for="ask-input">Say what you want</label>
-      <div class="ask-row">
-        <input id="ask-input" type="text" maxlength="500" autocomplete="off"
-          placeholder="translate good morning to Tamil · the Tamil word for water · what language is this: नमस्ते · which packs do you have" />
-        <button class="secondary" id="ask-btn" type="button">Run</button>
-      </div>
-      <p class="fine">Read by four local tools — translate, identify, look up, list the packs. No model, no key, no network call.</p>
-      <div class="answer" id="answer" hidden></div>
+  <!-- ── hero ─────────────────────────────────────────────────── -->
+  <section class="hero">
+    <p class="eyebrow">offline · 41 packs · every step visible</p>
+    <h1>Translate between 35 languages, on your own device.</h1>
+    <p class="lede">Nothing leaves this page. Every step is shown, including the words a pack cannot say.</p>
+    <div class="examples" id="examples">
+      <button type="button" class="example" data-text="good morning my friend">good morning my friend</button>
+      <button type="button" class="example" data-text="I am going to school">I am going to school</button>
+      <button type="button" class="example" data-text="the meeting is at 11 am tomorrow">a meeting at 11 am</button>
+      <button type="button" class="example" data-text="my name is Grace">my name is Grace</button>
     </div>
   </section>
 
-  <!-- ── inspector ──────────────────────────────────────────── -->
-  <aside class="inspector" aria-label="Pipeline and packs">
-    <div class="tabs" role="tablist" aria-label="Translator details">
-      <button type="button" class="tab is-on" id="tab-button-pipeline" role="tab" aria-selected="true" aria-controls="tab-pipeline" tabindex="0" data-tab="pipeline">Pipeline</button>
-      <button type="button" class="tab" id="tab-button-packs" role="tab" aria-selected="false" aria-controls="tab-packs" tabindex="-1" data-tab="packs">Packs</button>
-      <button type="button" class="tab" id="tab-button-concepts" role="tab" aria-selected="false" aria-controls="tab-concepts" tabindex="-1" data-tab="concepts">Concepts</button>
-    </div>
+  <!-- ── the workspace: translator + inspector ─────────────────── -->
+  <div class="workspace">
 
-    <div class="pane-body is-on" id="tab-pipeline" role="tabpanel" aria-labelledby="tab-button-pipeline" tabindex="0">
-      <ol class="ledger" id="ledger">
-        <li class="ledger-empty">Translate something to see every step.</li>
-      </ol>
-      <div class="notes" id="notes"></div>
-    </div>
+    <section class="translator card" aria-label="Translator">
 
-    <div class="pane-body" id="tab-packs" role="tabpanel" aria-labelledby="tab-button-packs" tabindex="0">
-      <div class="pack-search">
-        <input id="pack-search" type="search" placeholder="Filter languages" autocomplete="off" />
+      <div class="langbar">
+        <label class="sr-only" for="source-lang">Source language</label>
+        <select id="source-lang" class="lang-select"></select>
+        <span class="lang-note" id="source-note">auto-detect</span>
+
+        <button class="swap" id="swap-btn" type="button" title="Swap languages" aria-label="Swap languages">⇄</button>
+
+        <label class="sr-only" for="target-lang">Target language</label>
+        <select id="target-lang" class="lang-select"></select>
+        <span class="lang-note" id="target-note"></span>
       </div>
-      <ul class="pack-list" id="pack-list"><li class="ledger-empty">loading…</li></ul>
-      <p class="fine">Coverage is the number of concepts a pack can express. A template pack has the structure wired in but no vocabulary yet.</p>
-    </div>
 
-    <div class="pane-body" id="tab-concepts" role="tabpanel" aria-labelledby="tab-button-concepts" tabindex="0">
-      <p class="fine">Every pack is keyed by the same concept ids, so translation moves through concepts rather than through English words.</p>
-      <ul class="concept-list" id="concept-list"><li class="ledger-empty">loading…</li></ul>
-    </div>
+      <div class="detect-notice" id="detect-notice" role="status" aria-live="polite" hidden></div>
 
-  </aside>
+      <div class="panes">
+        <div class="pane">
+          <textarea id="source" rows="6" maxlength="2000" spellcheck="false"
+            placeholder="Type or paste text in a supported language — English, हिन्दी, தமிழ், বাংলা, اردو, Español, 日本語 …"></textarea>
+          <div class="pane-foot">
+            <span id="source-count">0 words</span>
+            <button class="ghost" id="detect-btn" type="button">detect</button>
+            <button class="ghost" id="clear-btn" type="button">clear</button>
+          </div>
+        </div>
+
+        <div class="pane pane-out">
+          <div class="output" id="output" aria-live="polite" dir="auto">
+            <p class="placeholder">The translation appears here.</p>
+          </div>
+          <div class="pane-foot">
+            <div class="meter" id="meter" hidden>
+              <span class="meter-bar"><i id="meter-fill"></i></span>
+              <span class="meter-text" id="meter-text"></span>
+            </div>
+            <span id="target-count"></span>
+            <button class="ghost" id="copy-btn" type="button">copy</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <button class="primary" id="translate-btn" type="button">Translate</button>
+        <span class="hint" id="hint">Runs on this device · no text leaves it · Ctrl or ⌘ + Enter</span>
+      </div>
+
+      <div class="unknowns" id="unknowns" hidden></div>
+    </section>
+
+    <aside class="inspector card" id="how" aria-label="Pipeline, packs and concepts">
+      <div class="tabs" role="tablist" aria-label="Translator details">
+        <button type="button" class="tab is-on" id="tab-button-pipeline" role="tab" aria-selected="true" aria-controls="tab-pipeline" tabindex="0" data-tab="pipeline">Pipeline</button>
+        <button type="button" class="tab" id="tab-button-packs" role="tab" aria-selected="false" aria-controls="tab-packs" tabindex="-1" data-tab="packs">Packs</button>
+        <button type="button" class="tab" id="tab-button-concepts" role="tab" aria-selected="false" aria-controls="tab-concepts" tabindex="-1" data-tab="concepts">Concepts</button>
+      </div>
+
+      <div class="pane-body is-on" id="tab-pipeline" role="tabpanel" aria-labelledby="tab-button-pipeline" tabindex="0">
+        <ol class="ledger" id="ledger">
+          <li class="ledger-empty">Translate something to see every step.</li>
+        </ol>
+        <div class="notes" id="notes"></div>
+      </div>
+
+      <div class="pane-body" id="tab-packs" role="tabpanel" aria-labelledby="tab-button-packs" tabindex="0">
+        <div class="pack-search">
+          <input id="pack-search" type="search" placeholder="Filter languages" autocomplete="off" />
+        </div>
+        <ul class="pack-list" id="pack-list"><li class="ledger-empty">loading…</li></ul>
+        <p class="fine">Coverage is the number of concepts a pack can express. A template pack has the structure wired in but no vocabulary yet.</p>
+      </div>
+
+      <div class="pane-body" id="tab-concepts" role="tabpanel" aria-labelledby="tab-button-concepts" tabindex="0">
+        <p class="fine">Every pack is keyed by the same concept ids, so translation moves through concepts rather than through English words.</p>
+        <ul class="concept-list" id="concept-list"><li class="ledger-empty">loading…</li></ul>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ── one command box ──────────────────────────────────────── -->
+  <section class="ask card" id="languages" aria-label="Command box">
+    <label class="ask-label" for="ask-input">Say what you want</label>
+    <div class="ask-row">
+      <input id="ask-input" type="text" maxlength="500" autocomplete="off"
+        placeholder="translate good morning to Tamil · the Tamil word for water · what language is this: नमस्ते" />
+      <button class="secondary" id="ask-btn" type="button">Run</button>
+    </div>
+    <p class="fine">Read by four local tools — translate, identify, look up, list the packs. No model, no key, no network call.</p>
+    <div class="answer" id="answer" hidden></div>
+  </section>
 </main>
 
-<footer class="foot">
+<footer class="site-footer">
   <span class="foot-brand">
-    <img class="foot-mark" src="/logo-96.png" alt="" width="20" height="20" decoding="async" />
+    <img class="foot-mark" src="/logo-96.png" alt="" width="18" height="18" decoding="async" />
     <span id="foot-stats">—</span>
   </span>
   <span class="foot-links">
@@ -195,6 +200,7 @@
     <a href="/api/health">Health</a>
     <a href="/api/languages">API</a>
   </span>
+  <span class="build" id="build-stamp" title="The build this page was served from"></span>
 </footer>
 
 <script src="/app.js" type="module"></script>

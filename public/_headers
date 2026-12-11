@@ -21,10 +21,21 @@
 /favicon.ico
   Cache-Control: public, max-age=604800
 
-# The engine is copied from src/ by `npm run build:client`. The filenames carry no
-# hash, so it gets the same week-long cache as the icons rather than immutable.
+# The engine is copied from src/ and its filenames carry no hash. A week-long cache
+# here meant an engine fix could sit invisible behind a stale copy, so every engine
+# file is revalidated instead: the ETag makes that one cheap request.
 /engine/*
-  Cache-Control: public, max-age=604800
+  Cache-Control: no-cache
+
+# The shell: a new deploy must be seen on the next load.
+/index.html
+  Cache-Control: no-cache
+
+/app.js
+  Cache-Control: no-cache
+
+/styles.css
+  Cache-Control: no-cache
 
 # A service worker is the one file a browser must re-check on every load: a stale
 # copy would keep serving a shell that no longer matches the app.

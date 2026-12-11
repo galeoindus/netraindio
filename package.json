@@ -1,6 +1,6 @@
 {
   "name": "netraindio",
-  "version": "4.7.0",
+  "version": "4.8.0",
   "description": "Netraindio — an offline dictionary-and-rules translation system: 41 language packs, 425 shared concepts, present-tense verb morphology and negation, name transliteration and an inspectable six-step pipeline.",
   "type": "module",
   "license": "MIT",
@@ -27,7 +27,7 @@
     "test": "node --test",
     "languages": "node scripts/build-languages.mjs",
     "validate": "node scripts/validate-languages.mjs",
-    "check": "npm run languages && npm run validate && npm run quality && npm run audit --silent && npm test && npm run build && npm run build:pages",
+    "check": "npm run languages && npm run validate && npm run quality && npm run audit --silent && npm run audit:structure && npm test && npm run build && npm run build:pages",
     "build": "node scripts/build-bundle.mjs",
     "cli": "node scripts/translate.mjs",
     "build:pages": "node scripts/build-pages.mjs",
@@ -38,7 +38,8 @@
     "build:browser": "node scripts/build-browser.mjs",
     "pretest": "npm run build:browser",
     "quality": "node scripts/audit-quality.mjs",
-    "add-word": "node scripts/add-word.mjs"
+    "add-word": "node scripts/add-word.mjs",
+    "audit:structure": "node scripts/audit-structure.mjs"
   },
   "dependencies": {},
   "devDependencies": {}

@@ -618,7 +618,7 @@ async function boot() {
   const core = state.languages.filter((language) => language.status === 'core').length;
   const words = state.languages.reduce((sum, language) => sum + language.stats.lexicon, 0);
   const stocked = state.languages.filter((language) => language.stats.lexicon > 0).length;
-  $('foot-stats').textContent = `${state.languages.length} packs · ${stocked} with vocabulary · ${core} core · ${words.toLocaleString('en-IN')} concept forms · engine 4.7.0`;
+  $('foot-stats').textContent = `${state.languages.length} packs · ${stocked} with vocabulary · ${core} core · ${words.toLocaleString('en-IN')} concept forms · engine 4.8.0`;
   setStatus(`${state.languages.length} packs · local engine ready`, 'live');
 
   const english = state.languages.find((language) => language.code === 'en');
@@ -634,8 +634,23 @@ async function boot() {
 
   $('translate-btn').addEventListener('click', translate);
 
+  // The build this page was served from, so "nothing changed" can be checked by eye.
+  const build = document.querySelector('meta[name="build"]')?.content ?? 'dev';
+  $('build-stamp').textContent = build === '__BUILD__' ? 'dev build' : `build ${build}`;
+
   // An example is a one-tap way into the translator: it fills the source pane and
   // translates, so the first thing a visitor sees is a real result and its trace.
+  // "Languages" in the header opens the packs tab rather than jumping past it.
+  for (const link of document.querySelectorAll('[data-tab-link]')) {
+    link.addEventListener('click', (event) => {
+      const target = document.getElementById(`tab-button-${link.dataset.tabLink}`);
+      if (!target) return;
+      event.preventDefault();
+      target.click();
+      document.getElementById('how')?.scrollIntoView({ block: 'start' });
+    });
+  }
+
   for (const example of document.querySelectorAll('.example')) {
     example.addEventListener('click', () => {
       $('source').value = example.dataset.text ?? example.textContent ?? '';

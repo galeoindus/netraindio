@@ -12,7 +12,7 @@
   "version": 3,
   "schemaVersion": 1,
   "packFormat": "netraindio.language-pack",
-  "engineVersion": "4.7.0",
+  "engineVersion": "4.8.0",
   "resourceState": "first-party-project-data",
   "sources": [
     {
@@ -31,7 +31,7 @@
   ],
   "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
   "stats": {
-    "lexicon": 425,
+    "lexicon": 433,
     "phrases": 33,
     "numbers": 29,
     "signals": 26
@@ -489,7 +489,15 @@
     "if": "conj",
     "maybe": "adv",
     "thousand": "noun",
-    "other": "adj"
+    "other": "adj",
+    "music": "noun",
+    "phone": "noun",
+    "computer": "noun",
+    "time": "noun",
+    "coffee": "noun",
+    "price": "noun",
+    "address": "noun",
+    "meeting": "noun"
   },
   "grammar": {
     "copula": "é",
@@ -579,7 +587,7 @@
     },
     "semantics": {
       "representation": "shared-first-party-concept-ids",
-      "conceptCount": 425,
+      "conceptCount": 433,
       "wordSenseDisambiguation": "not-implemented",
       "semanticRoles": []
     },
@@ -642,7 +650,7 @@
       "sentencePairs": []
     },
     "content": {
-      "lexiconEntries": 425,
+      "lexiconEntries": 433,
       "phraseEntries": 33,
       "numberEntries": 29,
       "vocabularyStatus": "first-party-project-vocabulary",
@@ -1090,7 +1098,15 @@
     "if": "se",
     "maybe": "talvez",
     "thousand": "mil",
-    "other": "outro"
+    "other": "outro",
+    "music": "música",
+    "phone": "telefone",
+    "computer": "computador",
+    "time": "tempo",
+    "coffee": "café",
+    "price": "preço",
+    "address": "endereço",
+    "meeting": "reunião"
   },
   "phrases": {
     "good morning": "bom dia",

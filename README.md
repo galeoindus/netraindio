@@ -6,7 +6,7 @@
 
 **netraindio is a translating system: a dictionary and a rule set, in a repository you can read.** It is not a neural model and not an AI agent, and it says so on every screen. The browser, the published site and the terminal run the same first-party modules, so a translation happens on your device and never leaves it.
 
-Forty-one packs ship here: 29 with the full 425-concept table, six that carry most of it (Sanskrit 354, Maithili and Konkani 308), and six that are structure waiting for a native speaker's words. Every pack is keyed to the same concept ids. The engine identifies a likely source language, reads the text against that pack, transfers concepts, carries names by sound, and reports every word it could not translate — instead of dropping it.
+Forty-one packs ship here: 29 with the full 433-concept table, six that carry most of it (Sanskrit 360, Maithili and Konkani 316), and six that are structure waiting for a native speaker's words. Every pack is keyed to the same concept ids. The engine identifies a likely source language, reads the text against that pack, transfers concepts, carries names by sound, and reports every word it could not translate — instead of dropping it.
 
 Zero npm runtime dependencies and no external translation API or vendor SDK. The language data, engine and interface are in this repository. Hosting and deployment may still incur charges from the chosen platform or account plan.
 
@@ -14,9 +14,20 @@ Zero npm runtime dependencies and no external translation API or vendor SDK. The
 
 ---
 
-## What 4.5, 4.6 and 4.7 changed
+## What 4.5 to 4.8 changed
 
-Each version is a correction pass over the same engine, not a new one. Every item below has a test that fails on the commit before it — `test/quality.test.mjs`, `test/morphology.test.mjs` and `test/add-word.test.mjs`.
+Each version is a correction pass over the same engine, not a new one. Every item below has a test that fails on the commit before it — `test/quality.test.mjs`, `test/morphology.test.mjs`, `test/add-word.test.mjs` — or a check in `scripts/audit-structure.mjs`.
+
+### 4.8 — a deploy that actually arrives, and a page built on a grid
+
+| Before | Now |
+|---|---|
+| **A deploy could look broken.** The service worker's cache name was frozen at `netraindio-v4.4.0`, `/engine/*` was cached for a week and `app.js`/`styles.css` carried no version — so a returning visitor got a new page with an old script, or an old page with a new one | The build stamps a hash of `index.html`, `app.js` and `styles.css` into the asset URLs (`/app.js?v=…`), the service worker cache name and a `<meta name="build">` the footer prints. The shell is network-first, `/engine/*` and the shell revalidate instead of caching for a week |
+| Spacing was chosen by eye: 12 here, 14 there, 13.5 somewhere else | One scale — 4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 · 80 — and every padding, gap and margin is a token from it. The panes use one text face for every script, because a Latin serif broke the shaping of Devanagari matras |
+| The Translate button carried a `⏎` glyph that read as an arrow | No glyph in the button. The keyboard shortcut is written in the hint beside it: "Ctrl or ⌘ + Enter" |
+| "water ko tamil me kya kehte hain" was read as a translation request and answered with gibberish; "translate to hindi: good morning" kept the colon | Both are understood: the first is a dictionary lookup, the second translates "good morning" |
+| No word for music, phone, computer, time, coffee, price, address or meeting | Eight concepts added across all 35 stocked packs (433 concepts, 278 new forms) — "the meeting is at 11 am tomorrow" now says बैठक |
+| Nothing checked the shell itself | `npm run audit:structure` — duplicate ids, ids the script asks for that the page lacks, buttons without a type, images without alt, links without rel, labels pointing at nothing, CSS nobody uses, classes with no rule, docs linking to missing files, and API routes the README promises but the server does not route |
 
 ### 4.7 — the desk, and a sentence that can say "no"
 
@@ -24,7 +35,7 @@ Each version is a correction pass over the same engine, not a new one. Every ite
 |---|---|
 | "I do not read" → **मैं do नहीं पढ़ता हूँ**, with an English "do" left in the sentence | **मैं नहीं पढ़ता हूँ**. *do / does / did* are grammar and are dropped; "not" is placed where the target puts it — before the verb in Hindi, after it in Bengali (**আমি পড়ি না**) |
 | "I am not happy" → **मैं नहीं खुश हूँ** | **मैं खुश नहीं हूँ**: the negation stands next to the copula, where Hindi puts it |
-| Dutch, Polish, Ukrainian, Vietnamese, Persian and Swahili carried 197 concepts | **425 each** — the whole table. 14,570 concept forms |
+| Dutch, Polish, Ukrainian, Vietnamese, Persian and Swahili carried 197 concepts | **the whole table** — every concept the catalogue has |
 | A reader's own vocabulary ("kids", "purchased", "physician", "men", "knives", "taught") fell outside the packs | 269 concepts carry input aliases, including irregular plurals and past tenses: 805 new forms. "purchased a car" now translates with nothing left over |
 | The interface was a printed dictionary: hairlines, a right rail, small type | **The desk**: one card holds the two panes and the button that acts on them, the translation is the largest thing on screen, example chips start a translation in one tap, and the pipeline is a numbered ledger beside it |
 
@@ -113,7 +124,7 @@ A language with no entry in that file is translated word by word, and the result
 
 ## The language packs
 
-`languages/_concepts.json` is one table: 425 concepts — pronouns, possessives, family, body, animals, colours, food, weather, nature, time, places, house, kitchen, clothing, work, 70 verbs, 52 adjectives, question words, conjunctions, function words — with a form for every language that can vouch for one. `scripts/build-languages.mjs` expands it into one pack per language, plus the modules the runtime imports and a compact static asset for each language.
+`languages/_concepts.json` is one table: 433 concepts — pronouns, possessives, family, body, animals, colours, food, weather, nature, time, places, house, kitchen, clothing, work, 70 verbs, 52 adjectives, question words, conjunctions, function words — with a form for every language that can vouch for one. `scripts/build-languages.mjs` expands it into one pack per language, plus the modules the runtime imports and a compact static asset for each language.
 
 ```
 languages/_index.json       one row per language: script, family, word order, status
@@ -139,11 +150,11 @@ Coverage is stated, not implied:
 
 | Status | Meaning | Packs |
 |---|---|---|
-| `core` | all 425 concepts, number forms, phrases and grammar | Hindi, Bengali, Marathi, Tamil, Telugu, Kannada, Malayalam, Gujarati, Punjabi, Odia, Urdu, Assamese, Nepali, English (14) |
-| `partial` | A first-party draft still awaiting a native review: twelve of these hold the full 425-concept table, and three hold most of it (Sanskrit 354, Maithili and Konkani 308) | Spanish, French, German, Italian, Portuguese, Russian, Arabic, Chinese, Japanese, Korean, Indonesian, Turkish, Sanskrit, Maithili, Konkani, Dutch, Polish, Ukrainian, Vietnamese, Persian, Swahili (21) |
+| `core` | all 433 concepts, number forms, phrases and grammar | Hindi, Bengali, Marathi, Tamil, Telugu, Kannada, Malayalam, Gujarati, Punjabi, Odia, Urdu, Assamese, Nepali, English (14) |
+| `partial` | A first-party draft still awaiting a native review: twelve of these hold the full 433-concept table, and three hold most of it (Sanskrit 360, Maithili and Konkani 316) | Spanish, French, German, Italian, Portuguese, Russian, Arabic, Chinese, Japanese, Korean, Indonesian, Turkish, Sanskrit, Maithili, Konkani, Dutch, Polish, Ukrainian, Vietnamese, Persian, Swahili (21) |
 | `template` | Full pack schema and language metadata, but **no approved vocabulary yet**; source text is preserved rather than translated | Dogri, Sindhi, Kashmiri, Manipuri, Bodo, Santali (6) |
 
-The catalogue is 41 packs, 14,570 concept forms and 1,426 phrases. A `partial` pack is not a broken pack — its coverage number says exactly how far it reaches, and the site shows that number next to the language name.
+The catalogue is 41 packs, 14,848 concept forms and 1,426 phrases. A `partial` pack is not a broken pack — its coverage number says exactly how far it reaches, and the site shows that number next to the language name.
 
 A template pack is not a broken pack; it carries the same explicit sections for script, alphabet, phonology, syntax, morphology, semantics, transliteration, dialects, stopwords, idioms, compounds, examples, model/runtime status and quality checks. Its real vocabulary and language-specific rules still require reviewed first-party entries from fluent speakers. `npm run validate` checks that every form sits in the script its language declares — a Bengali word cannot hide in a Devanagari pack.
 

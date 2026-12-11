@@ -40,7 +40,7 @@ One row per concept, with a form for every language that can vouch for one.
 
 A missing cell is a real gap. It is not filled by a neighbouring language, a transliteration or a guess — the engine reports it.
 
-The concept set is 425 entries, in two tiers: **core** (86 — the everyday words every core pack promises) and **extended** (339 — the vocabulary a pack grows into). A core pack must carry the core tier; the Indian packs and all eighteen world packs carry both. Maithili and Konkani carry 308 and Sanskrit 354. `
+The concept set is 433 entries, in two tiers: **core** (86 — the everyday words every core pack promises) and **extended** (347 — the vocabulary a pack grows into). A core pack must carry the core tier; the Indian packs and all eighteen world packs carry both. Maithili and Konkani carry 316 and Sanskrit 360. `
 
 The 86 core concepts:
 
@@ -65,7 +65,7 @@ Plus numbers 0–10 and 8 fixed phrases per language (good morning, thank you, h
 ```json
 { "code": "hi", "name": "Hindi", "native": "हिन्दी", "script": "Deva",
   "wordOrder": "SOV", "punctuation": "danda", "status": "core",
-  "stats": { "lexicon": 425, "phrases": 30, "numbers": 29, "signals": 36 },
+  "stats": { "lexicon": 433, "phrases": 30, "numbers": 29, "signals": 36 },
   "pos": { "water": "noun", "go": "verb" },
   "lexicon": { "water": "पानी" },
   "phrases": { "good morning": "सुप्रभात" },
@@ -108,41 +108,41 @@ never counted as translation vocabulary.
 
 | Code | Language | Script | Concepts | Status |
 |---|---|---|---|---|
-| en | English | Latin | 425 | core |
-| hi | Hindi | Devanagari | 425 | core |
-| bn | Bengali | Bengali | 425 | core |
-| mr | Marathi | Devanagari | 425 | core |
-| ta | Tamil | Tamil | 425 | core |
-| te | Telugu | Telugu | 425 | core |
-| kn | Kannada | Kannada | 425 | core |
-| ml | Malayalam | Malayalam | 425 | core |
-| gu | Gujarati | Gujarati | 425 | core |
-| pa | Punjabi | Gurmukhi | 425 | core |
-| or | Odia | Odia | 425 | core |
-| ur | Urdu | Arabic | 425 | core |
-| as | Assamese | Bengali | 425 | core |
-| ne | Nepali | Devanagari | 425 | core |
-| sa | Sanskrit | Devanagari | 354 | partial |
-| mai | Maithili | Devanagari | 308 | partial |
-| kok | Konkani | Devanagari | 308 | partial |
-| es | Spanish | Latin | 425 | partial |
-| fr | French | Latin | 425 | partial |
-| de | German | Latin | 425 | partial |
-| it | Italian | Latin | 425 | partial |
-| pt | Portuguese | Latin | 425 | partial |
-| ru | Russian | Cyrillic | 425 | partial |
-| ar | Arabic | Arabic | 425 | partial |
-| zh | Chinese | Han | 425 | partial |
-| ja | Japanese | Japanese | 425 | partial |
-| ko | Korean | Hangul | 425 | partial |
-| id | Indonesian | Latin | 425 | partial |
-| tr | Turkish | Latin | 425 | partial |
-| nl | Dutch | Latin | 425 | partial |
-| pl | Polish | Latin | 425 | partial |
-| uk | Ukrainian | Cyrillic | 425 | partial |
-| vi | Vietnamese | Latin | 425 | partial |
-| fa | Persian | Arabic | 425 | partial |
-| sw | Swahili | Latin | 425 | partial |
+| en | English | Latin | 433 | core |
+| hi | Hindi | Devanagari | 433 | core |
+| bn | Bengali | Bengali | 433 | core |
+| mr | Marathi | Devanagari | 433 | core |
+| ta | Tamil | Tamil | 433 | core |
+| te | Telugu | Telugu | 433 | core |
+| kn | Kannada | Kannada | 433 | core |
+| ml | Malayalam | Malayalam | 433 | core |
+| gu | Gujarati | Gujarati | 433 | core |
+| pa | Punjabi | Gurmukhi | 433 | core |
+| or | Odia | Odia | 433 | core |
+| ur | Urdu | Arabic | 433 | core |
+| as | Assamese | Bengali | 433 | core |
+| ne | Nepali | Devanagari | 433 | core |
+| sa | Sanskrit | Devanagari | 360 | partial |
+| mai | Maithili | Devanagari | 316 | partial |
+| kok | Konkani | Devanagari | 316 | partial |
+| es | Spanish | Latin | 433 | partial |
+| fr | French | Latin | 433 | partial |
+| de | German | Latin | 433 | partial |
+| it | Italian | Latin | 433 | partial |
+| pt | Portuguese | Latin | 433 | partial |
+| ru | Russian | Cyrillic | 433 | partial |
+| ar | Arabic | Arabic | 433 | partial |
+| zh | Chinese | Han | 433 | partial |
+| ja | Japanese | Japanese | 433 | partial |
+| ko | Korean | Hangul | 433 | partial |
+| id | Indonesian | Latin | 433 | partial |
+| tr | Turkish | Latin | 433 | partial |
+| nl | Dutch | Latin | 433 | partial |
+| pl | Polish | Latin | 433 | partial |
+| uk | Ukrainian | Cyrillic | 433 | partial |
+| vi | Vietnamese | Latin | 433 | partial |
+| fa | Persian | Arabic | 433 | partial |
+| sw | Swahili | Latin | 433 | partial |
 | doi | Dogri | Devanagari | 0 | template |
 | sd | Sindhi | Arabic | 0 | template |
 | ks | Kashmiri | Arabic | 0 | template |
@@ -156,7 +156,7 @@ Why `partial` and `template` exist at all: claiming a language you cannot speak 
 
 - **Present tense only.** Hindi, Urdu, Punjabi, Marathi, Bengali and Nepali conjugate the verb and agree it with its subject (`मैं किताब पढ़ता हूँ`, `मैं स्कूल जा रहा हूँ`). Past, future, imperative and the negative are not applied, and the other 35 targets write the dictionary form. A case marker *is* applied (`मित्र के लिए`), and a place you go to is written bare (`स्कूल जाना`).
 - **One form per concept.** Hindi `वह` covers he, she and that; the reverse lookup returns one of them.
-- **425 concepts for every world language.** The world-language forms are first-party drafts written from standard everyday usage and marked `partial` until a native speaker reviews them; Maithili and Konkani carry 308 concepts with reduced phrase and number data, and Dutch, Polish, Ukrainian, Vietnamese, Persian and Swahili carry the core tier. Sentences outside a pack's vocabulary come back partly translated, with the rest reported.
+- **The whole table for every world language.** The world-language forms are first-party drafts written from standard everyday usage and marked `partial` until a native speaker reviews them; Maithili and Konkani carry 316 concepts and Sanskrit 360, each with reduced phrase and number data. Sentences outside a pack's vocabulary come back partly translated, with the rest reported.
 - **Romanised input is not read as vocabulary.** `paani` is not `पानी`; send the script. Names are the exception — they are romanised by design.
 - **Transliteration is a sound map, not a spelling checker.** A name in the gazetteer is exact; a name outside it is readable but may not match the spelling a native writer would choose. Add it to `_names.json` and it is exact from then on.
 

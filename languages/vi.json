@@ -12,7 +12,7 @@
   "version": 3,
   "schemaVersion": 1,
   "packFormat": "netraindio.language-pack",
-  "engineVersion": "4.7.0",
+  "engineVersion": "4.8.0",
   "resourceState": "first-party-project-data",
   "sources": [
     {
@@ -31,8 +31,8 @@
   ],
   "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
   "stats": {
-    "lexicon": 425,
-    "phrases": 168,
+    "lexicon": 433,
+    "phrases": 175,
     "numbers": 29,
     "signals": 0
   },
@@ -462,7 +462,15 @@
     "if": "conj",
     "maybe": "adv",
     "thousand": "noun",
-    "other": "adj"
+    "other": "adj",
+    "music": "noun",
+    "phone": "noun",
+    "computer": "noun",
+    "time": "noun",
+    "coffee": "noun",
+    "price": "noun",
+    "address": "noun",
+    "meeting": "noun"
   },
   "grammar": {
     "copula": "là",
@@ -552,7 +560,7 @@
     },
     "semantics": {
       "representation": "shared-first-party-concept-ids",
-      "conceptCount": 425,
+      "conceptCount": 433,
       "wordSenseDisambiguation": "not-implemented",
       "semanticRoles": []
     },
@@ -588,8 +596,8 @@
       "sentencePairs": []
     },
     "content": {
-      "lexiconEntries": 425,
-      "phraseEntries": 168,
+      "lexiconEntries": 433,
+      "phraseEntries": 175,
       "numberEntries": 29,
       "vocabularyStatus": "first-party-project-vocabulary",
       "dataCompleteness": "partial-or-core-see-pack-status",
@@ -1036,7 +1044,15 @@
     "if": "nếu",
     "maybe": "có lẽ",
     "thousand": "một nghìn",
-    "other": "khác"
+    "other": "khác",
+    "music": "âm nhạc",
+    "phone": "điện thoại",
+    "computer": "máy tính",
+    "time": "thời gian",
+    "coffee": "cà phê",
+    "price": "giá",
+    "address": "địa chỉ",
+    "meeting": "cuộc họp"
   },
   "phrases": {
     "good morning": "chào buổi sáng",
@@ -1206,7 +1222,14 @@
     "ready": "sẵn sàng",
     "because": "bởi vì",
     "maybe": "có lẽ",
-    "thousand": "một nghìn"
+    "thousand": "một nghìn",
+    "music": "âm nhạc",
+    "phone": "điện thoại",
+    "computer": "máy tính",
+    "time": "thời gian",
+    "coffee": "cà phê",
+    "address": "địa chỉ",
+    "meeting": "cuộc họp"
   },
   "numbers": {
     "0": "không",

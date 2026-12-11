@@ -12,7 +12,7 @@
   "version": 3,
   "schemaVersion": 1,
   "packFormat": "netraindio.language-pack",
-  "engineVersion": "4.7.0",
+  "engineVersion": "4.8.0",
   "resourceState": "first-party-project-data",
   "sources": [
     {
@@ -31,7 +31,7 @@
   ],
   "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
   "stats": {
-    "lexicon": 425,
+    "lexicon": 433,
     "phrases": 51,
     "numbers": 29,
     "signals": 21
@@ -484,7 +484,15 @@
     "if": "conj",
     "maybe": "adv",
     "thousand": "noun",
-    "other": "adj"
+    "other": "adj",
+    "music": "noun",
+    "phone": "noun",
+    "computer": "noun",
+    "time": "noun",
+    "coffee": "noun",
+    "price": "noun",
+    "address": "noun",
+    "meeting": "noun"
   },
   "grammar": {
     "copula": "",
@@ -574,7 +582,7 @@
     },
     "semantics": {
       "representation": "shared-first-party-concept-ids",
-      "conceptCount": 425,
+      "conceptCount": 433,
       "wordSenseDisambiguation": "not-implemented",
       "semanticRoles": []
     },
@@ -632,7 +640,7 @@
       "sentencePairs": []
     },
     "content": {
-      "lexiconEntries": 425,
+      "lexiconEntries": 433,
       "phraseEntries": 51,
       "numberEntries": 29,
       "vocabularyStatus": "first-party-project-vocabulary",
@@ -1080,7 +1088,15 @@
     "if": "যদি",
     "maybe": "হয়তো",
     "thousand": "হাজাৰ",
-    "other": "আন"
+    "other": "আন",
+    "music": "সংগীত",
+    "phone": "ফোন",
+    "computer": "কম্পিউটাৰ",
+    "time": "সময়",
+    "coffee": "কফি",
+    "price": "দাম",
+    "address": "ঠিকনা",
+    "meeting": "সভা"
   },
   "phrases": {
     "good morning": "শুভ ৰাতিপুৱা",

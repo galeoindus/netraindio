@@ -431,7 +431,15 @@
     "if": "si",
     "maybe": "quizás",
     "thousand": "mil",
-    "other": "otro"
+    "other": "otro",
+    "music": "música",
+    "phone": "teléfono",
+    "computer": "computadora",
+    "time": "tiempo",
+    "coffee": "café",
+    "price": "precio",
+    "address": "dirección",
+    "meeting": "reunión"
    },
    "numbers": {
     "0": "cero",
@@ -922,7 +930,15 @@
     "if": "si",
     "maybe": "peut-être",
     "thousand": "mille",
-    "other": "autre"
+    "other": "autre",
+    "music": "musique",
+    "phone": "téléphone",
+    "computer": "ordinateur",
+    "time": "temps",
+    "coffee": "café",
+    "price": "prix",
+    "address": "adresse",
+    "meeting": "réunion"
    },
    "numbers": {
     "0": "zéro",
@@ -1413,7 +1429,15 @@
     "if": "wenn",
     "maybe": "vielleicht",
     "thousand": "tausend",
-    "other": "andere"
+    "other": "andere",
+    "music": "Musik",
+    "phone": "Telefon",
+    "computer": "Computer",
+    "time": "Zeit",
+    "coffee": "Kaffee",
+    "price": "Preis",
+    "address": "Adresse",
+    "meeting": "Besprechung"
    },
    "numbers": {
     "0": "null",
@@ -1904,7 +1928,15 @@
     "if": "se",
     "maybe": "forse",
     "thousand": "mille",
-    "other": "altro"
+    "other": "altro",
+    "music": "musica",
+    "phone": "telefono",
+    "computer": "computer",
+    "time": "tempo",
+    "coffee": "caffè",
+    "price": "prezzo",
+    "address": "indirizzo",
+    "meeting": "riunione"
    },
    "numbers": {
     "0": "zero",
@@ -2395,7 +2427,15 @@
     "if": "se",
     "maybe": "talvez",
     "thousand": "mil",
-    "other": "outro"
+    "other": "outro",
+    "music": "música",
+    "phone": "telefone",
+    "computer": "computador",
+    "time": "tempo",
+    "coffee": "café",
+    "price": "preço",
+    "address": "endereço",
+    "meeting": "reunião"
    },
    "numbers": {
     "0": "zero",
@@ -2886,7 +2926,15 @@
     "if": "если",
     "maybe": "может быть",
     "thousand": "тысяча",
-    "other": "другой"
+    "other": "другой",
+    "music": "музыка",
+    "phone": "телефон",
+    "computer": "компьютер",
+    "time": "время",
+    "coffee": "кофе",
+    "price": "цена",
+    "address": "адрес",
+    "meeting": "встреча"
    },
    "numbers": {
     "0": "ноль",
@@ -3377,7 +3425,15 @@
     "if": "إذا",
     "maybe": "ربما",
     "thousand": "ألف",
-    "other": "آخر"
+    "other": "آخر",
+    "music": "موسيقى",
+    "phone": "هاتف",
+    "computer": "حاسوب",
+    "time": "وقت",
+    "coffee": "قهوة",
+    "price": "سعر",
+    "address": "عنوان",
+    "meeting": "اجتماع"
    },
    "numbers": {
     "0": "صفر",
@@ -3868,7 +3924,15 @@
     "if": "如果",
     "maybe": "也许",
     "thousand": "千",
-    "other": "其他"
+    "other": "其他",
+    "music": "音乐",
+    "phone": "电话",
+    "computer": "电脑",
+    "time": "时间",
+    "coffee": "咖啡",
+    "price": "价格",
+    "address": "地址",
+    "meeting": "会议"
    },
    "numbers": {
     "0": "零",
@@ -4359,7 +4423,15 @@
     "if": "もし",
     "maybe": "たぶん",
     "thousand": "千",
-    "other": "別の"
+    "other": "別の",
+    "music": "音楽",
+    "phone": "電話",
+    "computer": "コンピューター",
+    "time": "時間",
+    "coffee": "コーヒー",
+    "price": "価格",
+    "address": "住所",
+    "meeting": "会議"
    },
    "numbers": {
     "0": "ゼロ",
@@ -4850,7 +4922,15 @@
     "if": "만약",
     "maybe": "아마",
     "thousand": "천",
-    "other": "다른"
+    "other": "다른",
+    "music": "음악",
+    "phone": "전화",
+    "computer": "컴퓨터",
+    "time": "시간",
+    "coffee": "커피",
+    "price": "가격",
+    "address": "주소",
+    "meeting": "회의"
    },
    "numbers": {
     "0": "영",
@@ -5341,7 +5421,15 @@
     "if": "jika",
     "maybe": "mungkin",
     "thousand": "seribu",
-    "other": "lain"
+    "other": "lain",
+    "music": "musik",
+    "phone": "telepon",
+    "computer": "komputer",
+    "time": "waktu",
+    "coffee": "kopi",
+    "price": "harga",
+    "address": "alamat",
+    "meeting": "rapat"
    },
    "numbers": {
     "0": "nol",
@@ -5832,7 +5920,15 @@
     "if": "eğer",
     "maybe": "belki",
     "thousand": "bin",
-    "other": "başka"
+    "other": "başka",
+    "music": "müzik",
+    "phone": "telefon",
+    "computer": "bilgisayar",
+    "time": "zaman",
+    "coffee": "kahve",
+    "price": "fiyat",
+    "address": "adres",
+    "meeting": "toplantı"
    },
    "numbers": {
     "0": "sıfır",
@@ -6323,7 +6419,15 @@
     "if": "als",
     "maybe": "misschien",
     "thousand": "duizend",
-    "other": "ander"
+    "other": "ander",
+    "music": "muziek",
+    "phone": "telefoon",
+    "computer": "computer",
+    "time": "tijd",
+    "coffee": "koffie",
+    "price": "prijs",
+    "address": "adres",
+    "meeting": "vergadering"
    },
    "numbers": {
     "0": "nul",
@@ -6814,7 +6918,15 @@
     "if": "jeśli",
     "maybe": "może",
     "thousand": "tysiąc",
-    "other": "inny"
+    "other": "inny",
+    "music": "muzyka",
+    "phone": "telefon",
+    "computer": "komputer",
+    "time": "czas",
+    "coffee": "kawa",
+    "price": "cena",
+    "address": "adres",
+    "meeting": "spotkanie"
    },
    "numbers": {
     "0": "zero",
@@ -7305,7 +7417,15 @@
     "if": "якщо",
     "maybe": "можливо",
     "thousand": "тисяча",
-    "other": "інший"
+    "other": "інший",
+    "music": "музика",
+    "phone": "телефон",
+    "computer": "комп'ютер",
+    "time": "час",
+    "coffee": "кава",
+    "price": "ціна",
+    "address": "адреса",
+    "meeting": "зустріч"
    },
    "numbers": {
     "0": "нуль",
@@ -7796,7 +7916,15 @@
     "if": "nếu",
     "maybe": "có lẽ",
     "thousand": "một nghìn",
-    "other": "khác"
+    "other": "khác",
+    "music": "âm nhạc",
+    "phone": "điện thoại",
+    "computer": "máy tính",
+    "time": "thời gian",
+    "coffee": "cà phê",
+    "price": "giá",
+    "address": "địa chỉ",
+    "meeting": "cuộc họp"
    },
    "numbers": {
     "0": "không",
@@ -8287,7 +8415,15 @@
     "if": "اگر",
     "maybe": "شاید",
     "thousand": "هزار",
-    "other": "دیگر"
+    "other": "دیگر",
+    "music": "موسیقی",
+    "phone": "تلفن",
+    "computer": "رایانه",
+    "time": "زمان",
+    "coffee": "قهوه",
+    "price": "قیمت",
+    "address": "نشانی",
+    "meeting": "جلسه"
    },
    "numbers": {
     "0": "صفر",
@@ -8778,7 +8914,15 @@
     "if": "ikiwa",
     "maybe": "labda",
     "thousand": "elfu",
-    "other": "nyingine"
+    "other": "nyingine",
+    "music": "muziki",
+    "phone": "simu",
+    "computer": "kompyuta",
+    "time": "wakati",
+    "coffee": "kahawa",
+    "price": "bei",
+    "address": "anwani",
+    "meeting": "mkutano"
    },
    "numbers": {
     "0": "sifuri",

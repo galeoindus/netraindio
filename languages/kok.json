@@ -12,7 +12,7 @@
   "version": 3,
   "schemaVersion": 1,
   "packFormat": "netraindio.language-pack",
-  "engineVersion": "4.7.0",
+  "engineVersion": "4.8.0",
   "resourceState": "first-party-project-data",
   "sources": [
     {
@@ -31,7 +31,7 @@
   ],
   "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
   "stats": {
-    "lexicon": 308,
+    "lexicon": 316,
     "phrases": 16,
     "numbers": 11,
     "signals": 8
@@ -354,7 +354,15 @@
     "after": "adv",
     "above": "adv",
     "below": "adv",
-    "ice": "noun"
+    "ice": "noun",
+    "music": "noun",
+    "phone": "noun",
+    "computer": "noun",
+    "time": "noun",
+    "coffee": "noun",
+    "price": "noun",
+    "address": "noun",
+    "meeting": "noun"
   },
   "grammar": {
     "copula": "आसा",
@@ -444,7 +452,7 @@
     },
     "semantics": {
       "representation": "shared-first-party-concept-ids",
-      "conceptCount": 308,
+      "conceptCount": 316,
       "wordSenseDisambiguation": "not-implemented",
       "semanticRoles": []
     },
@@ -489,7 +497,7 @@
       "sentencePairs": []
     },
     "content": {
-      "lexiconEntries": 308,
+      "lexiconEntries": 316,
       "phraseEntries": 16,
       "numberEntries": 11,
       "vocabularyStatus": "first-party-project-vocabulary",
@@ -820,7 +828,15 @@
     "after": "उपरांत",
     "above": "वयर",
     "below": "सकयल",
-    "ice": "बर्फ"
+    "ice": "बर्फ",
+    "music": "संगीत",
+    "phone": "फोन",
+    "computer": "संगणक",
+    "time": "वेळ",
+    "coffee": "कॉफी",
+    "price": "किंमत",
+    "address": "पत्तो",
+    "meeting": "बैठक"
   },
   "phrases": {
     "good morning": "सुप्रभात",

@@ -12,7 +12,7 @@
   "version": 3,
   "schemaVersion": 1,
   "packFormat": "netraindio.language-pack",
-  "engineVersion": "4.7.0",
+  "engineVersion": "4.8.0",
   "resourceState": "first-party-project-data",
   "sources": [
     {
@@ -31,7 +31,7 @@
   ],
   "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
   "stats": {
-    "lexicon": 425,
+    "lexicon": 433,
     "phrases": 34,
     "numbers": 29,
     "signals": 22
@@ -485,7 +485,15 @@
     "if": "conj",
     "maybe": "adv",
     "thousand": "noun",
-    "other": "adj"
+    "other": "adj",
+    "music": "noun",
+    "phone": "noun",
+    "computer": "noun",
+    "time": "noun",
+    "coffee": "noun",
+    "price": "noun",
+    "address": "noun",
+    "meeting": "noun"
   },
   "grammar": {
     "copula": "هو",
@@ -575,7 +583,7 @@
     },
     "semantics": {
       "representation": "shared-first-party-concept-ids",
-      "conceptCount": 425,
+      "conceptCount": 433,
       "wordSenseDisambiguation": "not-implemented",
       "semanticRoles": []
     },
@@ -634,7 +642,7 @@
       "sentencePairs": []
     },
     "content": {
-      "lexiconEntries": 425,
+      "lexiconEntries": 433,
       "phraseEntries": 34,
       "numberEntries": 29,
       "vocabularyStatus": "first-party-project-vocabulary",
@@ -1082,7 +1090,15 @@
     "if": "إذا",
     "maybe": "ربما",
     "thousand": "ألف",
-    "other": "آخر"
+    "other": "آخر",
+    "music": "موسيقى",
+    "phone": "هاتف",
+    "computer": "حاسوب",
+    "time": "وقت",
+    "coffee": "قهوة",
+    "price": "سعر",
+    "address": "عنوان",
+    "meeting": "اجتماع"
   },
   "phrases": {
     "good morning": "صباح الخير",

@@ -28,10 +28,10 @@ site slower and lower quality without adding useful language coverage.
 ## What the repository currently ships
 
 - 41 language packs total.
-- 14 `core` packs and 21 `partial` packs contain vocabulary; six of the partial packs
-  carry 197 of the 425 concepts, so their concept forms are smaller by design.
+- 14 `core` packs and 21 `partial` packs contain vocabulary; Sanskrit, Maithili and
+  Konkani are short of the full table, so their concept forms are smaller by design.
 - 6 `template` packs currently have no concept vocabulary. They now include the same full schema sections as the other packs (identity, orthography, alphabet status, phonology status, tokenization, syntax, morphology, semantics, transliteration, language identification, dialects, stopwords, idioms, compounds, examples, model/runtime details, quality, grammar, lexicon, phrases and numbers), but they are still not usable for meaningful translation until native-speaker-reviewed content is added.
-- The shared concept table has 425 concepts. Pack-specific phrase, number, grammar,
+- The shared concept table has 433 concepts. Pack-specific phrase, number, grammar,
   variant and language-identification data are stored alongside the pack.
 
 Each generated `languages/<code>.json` is independently inspectable, and its compact static counterpart is published at `/packs/<code>.json`. `/packs/manifest.json` contains the URL, byte count, checksum and size-limit status for every pack. The complete runtime pack can also be fetched from `/api/language/<code>?full=1`. The default

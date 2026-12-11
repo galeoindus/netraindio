@@ -46,6 +46,9 @@ function payloadOf(text, found) {
   if (quoted) return quoted[1].trim();
   let body = stripLanguageClause(text, found);
   body = body.replace(INSTRUCTION_PREFIX, '').trim();
+  // "translate to hindi: good morning" leaves "to : good morning" once the language
+  // name is gone; the preposition and the colon belong to the request, not the text.
+  body = body.replace(/^(?:to|into|in|as)\b[\s,:;-]*/iu, '');
   body = body.replace(/^(?:the\s+)?(?:word|translation)\s+(?:(?:for|of)\s+)?/iu, '');
   body = body.replace(/^(?:word|translation)\s+/iu, '');
   return body.replace(/^[\s,:-]+|[\s,:-?.]+$/g, '').trim();
@@ -145,6 +148,43 @@ export function understand(input) {
     return { intent: 'languages', reply, data: { languages: all }, trace };
   }
 
+  // 2b. The same question in romanised Hindi/Urdu: "water ko tamil me kya kehte hain",
+  // "tamil me water kya hai". Without this the sentence is read as a translation
+  // request and the whole question comes back translated, which answers nothing.
+  const hinglish = /\b(?:kya|kyaa|kaise|kehte|kehtay|bolte|matlab|hai|hain|hoga)\b/iu.test(text)
+    && /\b(?:ko|me|mein|men)\b/iu.test(text);
+  if (hinglish) {
+    const intoFirst = /^(.+?)\s+(?:ko|me|mein)\s+([\p{L}\p{M}]+)\s+(?:me|mein|men)?\s*(?:kya|kaise|kehte|kehtay|bolte)/iu.exec(text);
+    const langFirst = /^([\p{L}\p{M}]+)\s+(?:me|mein|men)\s+(.+?)\s+(?:kya|kaise|kehte|kehtay|bolte)/iu.exec(text);
+    // Both readings are tried: "water ko tamil me kya kehte hain" names the word first,
+    // "hindi me water kya hai" names the language first, and only one of them resolves
+    // to a language we have.
+    const readings = [
+      intoFirst ? { term: intoFirst[1], lang: intoFirst[2] } : null,
+      langFirst ? { term: langFirst[2], lang: langFirst[1] } : null,
+    ].filter(Boolean);
+    const reading = readings
+      .map((row) => ({ ...row, found: findLanguage(row.lang) }))
+      .find((row) => row.found && row.term.trim());
+    if (reading) {
+      const lang = reading.found;
+      const term = reading.term.replace(/\b(?:translate|convert|please)\b/giu, '').trim();
+      if (term && lang) {
+        const result = lookup(term, { to: lang.pack.code });
+        if (result.ok) {
+          const row = result.rows.find((candidate) => candidate.code === lang.pack.code) ?? result.rows[0];
+          trace.push({ step: 'lookup', label: 'Dictionary lookup', detail: `${result.term} → ${row.name}` });
+          return {
+            intent: 'lookup',
+            reply: `“${result.term}” in ${row.name} is ${row.form} (${row.script}).`,
+            lookup: result,
+            trace,
+          };
+        }
+      }
+    }
+  }
+
   // 3. Dictionary: "the Tamil word for water"
   if (/(?:word|translation|meaning)\s+(?:for|of)\b|what(?:'s| is)\s+.+\s+in\s+|क्या (?:कहते|बोलते|मतलब)/iu.test(text) && !/(?:translate|अनुवाद)/iu.test(text)) {
     const payload = dropLanguageName(hindiPayload(text) || payloadOf(text, found), text, found);
@@ -165,6 +205,9 @@ export function understand(input) {
   const looksLikeTranslate = /(?:translate|अनुवाद|तर्जुमा|say\s+.+\s+in\s+|how do (?:you|i|we) say)/iu.test(text) || Boolean(found && hindiPayload(text));
   if (looksLikeTranslate || (found && found.pack.code !== 'en' && text.split(/\s+/).length > 1)) {
     let payload = dropLanguageName(hindiPayload(text) || payloadOf(text, found) || text, text, found);
+    // "translate to hindi: good morning" — the colon is punctuation of the request,
+    // not of the sentence, so it must not survive into the translation.
+    payload = String(payload ?? '').replace(/^\s*[:：-]+\s*/, '').replace(/\s*[:：]\s*$/, '').trim();
     // "translate to Tamil" has no text in it. Translating the instruction itself is
     // the kind of answer that makes a person distrust every other answer.
     const instructionOnly = /^(?:please\s+)?(?:translate|convert|render|say|write|अनुवाद|बताओ|कहो)$/iu.test(payload ?? '');

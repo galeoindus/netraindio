@@ -12,7 +12,7 @@
   "version": 3,
   "schemaVersion": 1,
   "packFormat": "netraindio.language-pack",
-  "engineVersion": "4.7.0",
+  "engineVersion": "4.8.0",
   "resourceState": "first-party-project-data",
   "sources": [
     {
@@ -31,7 +31,7 @@
   ],
   "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
   "stats": {
-    "lexicon": 354,
+    "lexicon": 360,
     "phrases": 28,
     "numbers": 29,
     "signals": 10
@@ -402,7 +402,13 @@
     "because": "conj",
     "if": "conj",
     "thousand": "noun",
-    "other": "adj"
+    "other": "adj",
+    "music": "noun",
+    "phone": "noun",
+    "computer": "noun",
+    "time": "noun",
+    "price": "noun",
+    "meeting": "noun"
   },
   "grammar": {
     "copula": "अस्ति",
@@ -483,7 +489,7 @@
     },
     "semantics": {
       "representation": "shared-first-party-concept-ids",
-      "conceptCount": 354,
+      "conceptCount": 360,
       "wordSenseDisambiguation": "not-implemented",
       "semanticRoles": []
     },
@@ -530,7 +536,7 @@
       "sentencePairs": []
     },
     "content": {
-      "lexiconEntries": 354,
+      "lexiconEntries": 360,
       "phraseEntries": 28,
       "numberEntries": 29,
       "vocabularyStatus": "first-party-project-vocabulary",
@@ -907,7 +913,13 @@
     "because": "यतः",
     "if": "यदि",
     "thousand": "सहस्रम्",
-    "other": "अन्यः"
+    "other": "अन्यः",
+    "music": "सङ्गीतम्",
+    "phone": "दूरभाषः",
+    "computer": "संगणकः",
+    "time": "समयः",
+    "price": "मूल्यम्",
+    "meeting": "सभा"
   },
   "phrases": {
     "good morning": "सुप्रभातम्",

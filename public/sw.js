@@ -1,5 +1,16 @@
-/* Offline app shell and first-party browser engine; pack JSON is cached on demand. */
-const CACHE_NAME = 'netraindio-v4.4.0';
+/**
+ * Offline app shell and first-party browser engine; pack JSON is cached on demand.
+ *
+ * The cache name carries the build stamp (`scripts/build-pages.mjs` replaces
+ * __BUILD__). Without it a deploy could never reach a returning visitor: the old
+ * shell would answer forever while the page said a new version had shipped.
+ */
+const BUILD = '__BUILD__';
+const CACHE_NAME = `netraindio-${BUILD}`;
+
+/** Shell files must be revalidated on every load; a stale app.js next to a new
+ *  index.html is a broken page. Packs and images can be served from the cache. */
+const SHELL_PATHS = new Set(['/', '/index.html', '/styles.css', '/app.js', '/manifest.webmanifest']);
 const SHELL = [
   '/', '/index.html', '/styles.css', '/app.js', '/manifest.webmanifest', '/sw.js',
   '/engine/nlp/script.js', '/engine/nlp/text.js', '/engine/nlp/translit.js', '/engine/nlp/identify.js', '/engine/nlp/names.js',
@@ -49,6 +60,21 @@ self.addEventListener('fetch', (event) => {
         throw new Error('offline');
       }
     }
+    const isShell = SHELL_PATHS.has(url.pathname) || url.pathname.startsWith('/engine/');
+    if (isShell) {
+      // Network first, cache second: a deploy is visible on the next load, and the
+      // site still opens with no connection.
+      try {
+        const fresh = await fetch(request);
+        if (fresh.ok) await cache.put(request, fresh.clone());
+        return fresh;
+      } catch (error) {
+        const cached = await cache.match(request, { ignoreSearch: true });
+        if (cached) return cached;
+        throw error;
+      }
+    }
+
     const cached = await cache.match(request);
     if (cached) return cached;
     try {

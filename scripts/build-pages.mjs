@@ -12,6 +12,7 @@ import { mkdir, readFile, writeFile, readdir, copyFile, stat, rm } from 'node:fs
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = resolve(ROOT, 'dist');
@@ -58,6 +59,38 @@ if (bundleBytes > MAX_FUNCTION_BYTES) {
   throw new Error(`Pages _worker.js is ${(bundleBytes / 1024 / 1024).toFixed(2)} MiB; the platform guard is 64 MiB uncompressed.`);
 }
 await writeFile(join(DIST, '_worker.js'), bundle, 'utf8');
+
+// 4. Stamp the build.
+//
+// Nothing under public/ carries a content hash, so a browser is free to keep an old
+// app.js next to a new index.html — which is exactly how a deploy can look broken.
+// The stamp is a hash of the three files that make up the shell, so it changes when
+// they change and never when they do not. It goes into the URL of each shell asset,
+// into the service worker's cache name, and into the page as a meta tag a reader can
+// check.
+const stamp = createHash('sha256')
+  .update(await readFile(join(PUBLIC, 'app.js'), 'utf8'))
+  .update(await readFile(join(PUBLIC, 'styles.css'), 'utf8'))
+  .update(await readFile(join(PUBLIC, 'index.html'), 'utf8'))
+  .digest('hex')
+  .slice(0, 8);
+const version = JSON.parse(await readFile(join(ROOT, 'package.json'), 'utf8')).version;
+const BUILD = `${version}-${stamp}`;
+
+const indexPath = join(DIST, 'index.html');
+let html = await readFile(indexPath, 'utf8');
+html = html
+  .replaceAll('/styles.css', `/styles.css?v=${BUILD}`)
+  .replaceAll('/app.js', `/app.js?v=${BUILD}`)
+  .replaceAll('/engine/', `/engine/`)
+  .replace('__BUILD__', BUILD);
+await writeFile(indexPath, html, 'utf8');
+
+const swPath = join(DIST, 'sw.js');
+const sw = await readFile(swPath, 'utf8');
+await writeFile(swPath, sw.replaceAll('__BUILD__', BUILD), 'utf8');
+
+console.log(`build stamp ${BUILD}`);
 // The bundle is emitted only as _worker.js; nothing else is published from dist/.
 
 // Pages also wants a 404 page for unknown paths.

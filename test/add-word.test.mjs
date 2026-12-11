@@ -31,13 +31,13 @@ function run(args) {
 test('a template pack reports what it is missing', () => {
   const { status, out } = run(['--list', 'doi']);
   assert.equal(status, 0);
-  assert.match(out, /Dogri \(doi\) · Deva · 0\/425 concepts/);
+  assert.match(out, /Dogri \(doi\) · Deva · 0\/433 concepts/);
   assert.match(out, /\bwater\b/);
 });
 
 test('a filled pack says so instead of listing nothing', () => {
   const { out } = run(['--list', 'hi']);
-  assert.match(out, /425\/425 concepts/);
+  assert.match(out, /433\/433 concepts/);
   assert.match(out, /nothing missing/);
 });
 
@@ -64,9 +64,9 @@ test('the same tool reads the world table, not only the Indian one', () => {
   // should not have to know which file their language is in.
   const world = run(['--list', 'nl']);
   assert.equal(world.status, 0);
-  assert.match(world.out, /Dutch \(nl\) · Latn · 425\/425 concepts/);
+  assert.match(world.out, /Dutch \(nl\) · Latn · 433\/433 concepts/);
   const indian = run(['--list', 'hi']);
-  assert.match(indian.out, /Hindi \(hi\) · Deva · 425\/425 concepts/);
+  assert.match(indian.out, /Hindi \(hi\) · Deva · 433\/433 concepts/);
 });
 
 test('a Latin pack refuses a Devanagari form', () => {
