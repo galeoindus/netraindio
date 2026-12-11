@@ -64,7 +64,7 @@ test('the same tool reads the world table, not only the Indian one', () => {
   // should not have to know which file their language is in.
   const world = run(['--list', 'nl']);
   assert.equal(world.status, 0);
-  assert.match(world.out, /Dutch \(nl\) · Latn · 197\/425 concepts/);
+  assert.match(world.out, /Dutch \(nl\) · Latn · 425\/425 concepts/);
   const indian = run(['--list', 'hi']);
   assert.match(indian.out, /Hindi \(hi\) · Deva · 425\/425 concepts/);
 });

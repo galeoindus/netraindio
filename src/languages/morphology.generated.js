@@ -55,6 +55,10 @@ export const MORPHOLOGY = {
         "m": " रहे हैं",
         "f": " रही हैं"
       }
+    },
+    "negation": {
+      "word": "नहीं",
+      "position": "before"
     }
   },
   "ur": {
@@ -105,6 +109,10 @@ export const MORPHOLOGY = {
         "m": " رہے ہیں",
         "f": " رہی ہیں"
       }
+    },
+    "negation": {
+      "word": "نہیں",
+      "position": "before"
     }
   },
   "pa": {
@@ -178,6 +186,10 @@ export const MORPHOLOGY = {
         "m": " ਰਹੇ ਹਨ",
         "f": " ਰਹੀਆਂ ਹਨ"
       }
+    },
+    "negation": {
+      "word": "ਨਹੀਂ",
+      "position": "before"
     }
   },
   "mr": {
@@ -229,6 +241,10 @@ export const MORPHOLOGY = {
         "m": "त आहेत",
         "f": "त आहेत"
       }
+    },
+    "negation": {
+      "word": "नाही",
+      "position": "before"
     }
   },
   "bn": {
@@ -324,6 +340,10 @@ export const MORPHOLOGY = {
         "m": "চ্ছে",
         "f": "চ্ছে"
       }
+    },
+    "negation": {
+      "word": "না",
+      "position": "after"
     }
   },
   "ne": {

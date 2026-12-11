@@ -12,7 +12,7 @@
   "version": 3,
   "schemaVersion": 1,
   "packFormat": "netraindio.language-pack",
-  "engineVersion": "4.6.0",
+  "engineVersion": "4.7.0",
   "resourceState": "first-party-project-data",
   "sources": [
     {
@@ -548,14 +548,17 @@
     ],
     "water": [
       "water",
-      "waters"
+      "waters",
+      "aqua"
     ],
     "food": [
       "food",
       "foods",
       "meal",
       "meals",
-      "dish"
+      "dish",
+      "dishes",
+      "cuisine"
     ],
     "milk": [
       "milk"
@@ -568,7 +571,8 @@
       "house",
       "houses",
       "home",
-      "homes"
+      "homes",
+      "residence"
     ],
     "mother": [
       "mother",
@@ -598,15 +602,18 @@
       "friends",
       "buddy",
       "pal",
-      "mate"
+      "mate",
+      "companion"
     ],
     "name": [
       "name",
-      "names"
+      "names",
+      "named"
     ],
     "day": [
       "day",
-      "days"
+      "days",
+      "daytime"
     ],
     "night": [
       "night",
@@ -615,7 +622,9 @@
     ],
     "morning": [
       "morning",
-      "mornings"
+      "mornings",
+      "dawn",
+      "daybreak"
     ],
     "sun": [
       "sun",
@@ -679,7 +688,8 @@
       "teacher",
       "teachers",
       "tutor",
-      "instructor"
+      "instructor",
+      "tutors"
     ],
     "city": [
       "city",
@@ -691,7 +701,8 @@
       "road",
       "roads",
       "street",
-      "streets"
+      "streets",
+      "way"
     ],
     "be": [
       "be",
@@ -728,7 +739,8 @@
       "drinks",
       "drank",
       "drunk",
-      "drinking"
+      "drinking",
+      "sip"
     ],
     "see": [
       "see",
@@ -775,46 +787,54 @@
       "writes",
       "wrote",
       "written",
-      "writing"
+      "writing",
+      "type"
     ],
     "give": [
       "give",
       "gives",
       "gave",
       "given",
-      "giving"
+      "giving",
+      "hand over"
     ],
     "take": [
       "take",
       "takes",
       "took",
       "taken",
-      "taking"
+      "taking",
+      "grab"
     ],
     "sleep": [
       "sleep",
       "sleeps",
       "slept",
-      "sleeping"
+      "sleeping",
+      "nap",
+      "rest"
     ],
     "sit": [
       "sit",
       "sits",
       "sat",
-      "sitting"
+      "sitting",
+      "seat"
     ],
     "run": [
       "run",
       "runs",
       "ran",
-      "running"
+      "running",
+      "sprint"
     ],
     "love": [
       "love",
       "loves",
       "loved",
       "loving",
-      "affection"
+      "affection",
+      "adore"
     ],
     "know": [
       "know",
@@ -832,7 +852,8 @@
       "needs",
       "needed",
       "wish",
-      "wishes"
+      "wishes",
+      "desire"
     ],
     "good": [
       "good",
@@ -859,7 +880,8 @@
       "larger",
       "largest",
       "huge",
-      "vast"
+      "vast",
+      "giant"
     ],
     "small": [
       "small",
@@ -874,7 +896,8 @@
       "newer",
       "newest",
       "fresh",
-      "modern"
+      "modern",
+      "recent"
     ],
     "old": [
       "old",
@@ -914,7 +937,8 @@
       "lovely",
       "gorgeous",
       "handsome",
-      "attractive"
+      "attractive",
+      "prettier"
     ],
     "yes": [
       "yes",
@@ -1002,6 +1026,1152 @@
     "but": [
       "but",
       "however"
+    ],
+    "man": [
+      "man",
+      "men",
+      "gentleman",
+      "gentlemen",
+      "male"
+    ],
+    "woman": [
+      "woman",
+      "women",
+      "lady",
+      "ladies",
+      "female"
+    ],
+    "child": [
+      "child",
+      "children",
+      "kid",
+      "kids",
+      "youngster"
+    ],
+    "person": [
+      "person",
+      "people",
+      "persons",
+      "individual",
+      "individuals"
+    ],
+    "knife": [
+      "knife",
+      "knives"
+    ],
+    "wife": [
+      "wife",
+      "wives",
+      "spouse"
+    ],
+    "life": [
+      "life",
+      "lives"
+    ],
+    "leaf": [
+      "leaf",
+      "leaves"
+    ],
+    "foot": [
+      "foot",
+      "feet"
+    ],
+    "tooth": [
+      "tooth",
+      "teeth"
+    ],
+    "box": [
+      "box",
+      "boxes",
+      "carton"
+    ],
+    "bus": [
+      "bus",
+      "buses",
+      "coach"
+    ],
+    "baby": [
+      "baby",
+      "babies",
+      "infant",
+      "infants"
+    ],
+    "country": [
+      "country",
+      "countries",
+      "nation",
+      "nations"
+    ],
+    "story": [
+      "story",
+      "stories",
+      "tale",
+      "tales"
+    ],
+    "library": [
+      "library",
+      "libraries"
+    ],
+    "mango": [
+      "mango",
+      "mangoes",
+      "mangos"
+    ],
+    "potato": [
+      "potato",
+      "potatoes"
+    ],
+    "tomato": [
+      "tomato",
+      "tomatoes"
+    ],
+    "half": [
+      "half",
+      "halves"
+    ],
+    "sheep": [
+      "sheep"
+    ],
+    "fish": [
+      "fish",
+      "fishes"
+    ],
+    "rice": [
+      "rice",
+      "paddy"
+    ],
+    "wheat": [
+      "wheat",
+      "corn"
+    ],
+    "buy": [
+      "buy",
+      "buys",
+      "bought",
+      "buying",
+      "purchase",
+      "purchases",
+      "purchased",
+      "get"
+    ],
+    "sell": [
+      "sell",
+      "sells",
+      "sold",
+      "selling",
+      "vend"
+    ],
+    "begin": [
+      "begin",
+      "begins",
+      "began",
+      "begun",
+      "beginning",
+      "start",
+      "starts",
+      "started",
+      "starting",
+      "commence"
+    ],
+    "finish": [
+      "finish",
+      "finishes",
+      "finished",
+      "finishing",
+      "end",
+      "ends",
+      "ended",
+      "complete",
+      "completed",
+      "over"
+    ],
+    "bring": [
+      "bring",
+      "brings",
+      "brought",
+      "bringing",
+      "fetch",
+      "carry"
+    ],
+    "send": [
+      "send",
+      "sends",
+      "sent",
+      "sending",
+      "dispatch",
+      "post"
+    ],
+    "hold": [
+      "hold",
+      "holds",
+      "held",
+      "holding",
+      "grip"
+    ],
+    "break": [
+      "break",
+      "breaks",
+      "broke",
+      "broken",
+      "breaking",
+      "smash"
+    ],
+    "build": [
+      "build",
+      "builds",
+      "built",
+      "building",
+      "construct",
+      "make",
+      "made"
+    ],
+    "cut": [
+      "cut",
+      "cuts",
+      "cutting",
+      "chop",
+      "slice"
+    ],
+    "wash": [
+      "wash",
+      "washes",
+      "washed",
+      "washing",
+      "clean",
+      "rinse"
+    ],
+    "cook": [
+      "cook",
+      "cooks",
+      "cooked",
+      "cooking",
+      "prepare"
+    ],
+    "play": [
+      "play",
+      "plays",
+      "played",
+      "playing"
+    ],
+    "laugh": [
+      "laugh",
+      "laughs",
+      "laughed",
+      "laughing",
+      "giggle"
+    ],
+    "cry": [
+      "cry",
+      "cries",
+      "cried",
+      "crying",
+      "weep",
+      "sob"
+    ],
+    "sing": [
+      "sing",
+      "sings",
+      "sang",
+      "sung",
+      "singing",
+      "hum"
+    ],
+    "dance": [
+      "dance",
+      "dances",
+      "danced",
+      "dancing"
+    ],
+    "teach": [
+      "teach",
+      "teaches",
+      "taught",
+      "teaching",
+      "instruct"
+    ],
+    "learn": [
+      "learn",
+      "learns",
+      "learnt",
+      "learned",
+      "learning",
+      "study",
+      "studies",
+      "studied"
+    ],
+    "think": [
+      "think",
+      "thinks",
+      "thought",
+      "thinking",
+      "believe"
+    ],
+    "understand": [
+      "understand",
+      "understands",
+      "understood",
+      "understanding",
+      "grasp"
+    ],
+    "remember": [
+      "remember",
+      "remembers",
+      "remembered",
+      "remembering",
+      "recall",
+      "recollect"
+    ],
+    "forget": [
+      "forget",
+      "forgets",
+      "forgot",
+      "forgotten",
+      "forgetting"
+    ],
+    "help": [
+      "help",
+      "helps",
+      "helped",
+      "helping",
+      "assist",
+      "support"
+    ],
+    "wait": [
+      "wait",
+      "waits",
+      "waited",
+      "waiting",
+      "await"
+    ],
+    "meet": [
+      "meet",
+      "meets",
+      "met",
+      "encounter"
+    ],
+    "live": [
+      "live",
+      "lives",
+      "lived",
+      "living",
+      "reside",
+      "stay"
+    ],
+    "die": [
+      "die",
+      "dies",
+      "died",
+      "dying",
+      "perish"
+    ],
+    "grow": [
+      "grow",
+      "grows",
+      "grew",
+      "grown",
+      "growing",
+      "increase"
+    ],
+    "fly": [
+      "fly",
+      "flies",
+      "flew",
+      "flown",
+      "flying"
+    ],
+    "swim": [
+      "swim",
+      "swims",
+      "swam",
+      "swum",
+      "swimming"
+    ],
+    "climb": [
+      "climb",
+      "climbs",
+      "climbed",
+      "climbing",
+      "ascend"
+    ],
+    "carry": [
+      "carry",
+      "carries",
+      "carried",
+      "carrying",
+      "haul"
+    ],
+    "call": [
+      "call",
+      "calls",
+      "called",
+      "calling",
+      "phone",
+      "ring",
+      "telephone"
+    ],
+    "ask": [
+      "ask",
+      "asks",
+      "asked",
+      "asking",
+      "enquire",
+      "inquire",
+      "question"
+    ],
+    "try": [
+      "try",
+      "tries",
+      "tried",
+      "trying",
+      "attempt",
+      "attempted"
+    ],
+    "return": [
+      "return",
+      "returns",
+      "returned",
+      "returning",
+      "come back",
+      "go back"
+    ],
+    "arrive": [
+      "arrive",
+      "arrives",
+      "arrived",
+      "arriving",
+      "reach",
+      "reached"
+    ],
+    "leave": [
+      "leave",
+      "leaves",
+      "left",
+      "leaving",
+      "depart",
+      "exit"
+    ],
+    "travel": [
+      "travel",
+      "travels",
+      "travelled",
+      "traveled",
+      "travelling",
+      "traveling",
+      "journey",
+      "trip"
+    ],
+    "search": [
+      "search",
+      "searches",
+      "searched",
+      "searching",
+      "look for",
+      "hunt"
+    ],
+    "find": [
+      "find",
+      "finds",
+      "found",
+      "finding",
+      "locate",
+      "discover"
+    ],
+    "keep": [
+      "keep",
+      "keeps",
+      "kept",
+      "keeping",
+      "retain",
+      "save"
+    ],
+    "draw": [
+      "draw",
+      "draws",
+      "drew",
+      "drawn",
+      "drawing",
+      "sketch"
+    ],
+    "open": [
+      "open",
+      "opens",
+      "opened",
+      "opening",
+      "unlock"
+    ],
+    "close": [
+      "close",
+      "closes",
+      "closed",
+      "closing",
+      "shut",
+      "shut down"
+    ],
+    "jump": [
+      "jump",
+      "jumps",
+      "jumped",
+      "jumping",
+      "leap",
+      "hop"
+    ],
+    "fall": [
+      "fall",
+      "falls",
+      "fell",
+      "fallen",
+      "falling",
+      "drop"
+    ],
+    "stand": [
+      "stand",
+      "stands",
+      "stood",
+      "standing"
+    ],
+    "push": [
+      "push",
+      "pushes",
+      "pushed",
+      "pushing",
+      "shove"
+    ],
+    "pull": [
+      "pull",
+      "pulls",
+      "pulled",
+      "pulling",
+      "drag"
+    ],
+    "throw": [
+      "throw",
+      "throws",
+      "threw",
+      "thrown",
+      "throwing",
+      "toss"
+    ],
+    "catch": [
+      "catch",
+      "catches",
+      "caught",
+      "catching",
+      "grab",
+      "seize"
+    ],
+    "pay": [
+      "pay",
+      "pays",
+      "paid",
+      "paying"
+    ],
+    "win": [
+      "win",
+      "wins",
+      "won",
+      "winning",
+      "victory"
+    ],
+    "lose": [
+      "lose",
+      "loses",
+      "lost",
+      "losing",
+      "defeat"
+    ],
+    "dig": [
+      "dig",
+      "digs",
+      "dug",
+      "digging"
+    ],
+    "plant": [
+      "plant",
+      "plants",
+      "planted",
+      "planting",
+      "sow",
+      "grow"
+    ],
+    "count": [
+      "count",
+      "counts",
+      "counted",
+      "counting",
+      "number"
+    ],
+    "wear": [
+      "wear",
+      "wears",
+      "wore",
+      "worn",
+      "wearing",
+      "dress"
+    ],
+    "wake": [
+      "wake",
+      "wakes",
+      "woke",
+      "woken",
+      "waking",
+      "awake"
+    ],
+    "lift": [
+      "lift",
+      "lifts",
+      "lifted",
+      "lifting",
+      "raise",
+      "pick up"
+    ],
+    "tie": [
+      "tie",
+      "ties",
+      "tied",
+      "tying",
+      "bind"
+    ],
+    "walk": [
+      "walk",
+      "walks",
+      "walked",
+      "walking",
+      "stroll"
+    ],
+    "car": [
+      "car",
+      "cars",
+      "automobile",
+      "automobiles",
+      "vehicle",
+      "vehicles"
+    ],
+    "market": [
+      "market",
+      "markets",
+      "bazaar",
+      "shop",
+      "shops",
+      "store",
+      "stores"
+    ],
+    "doctor": [
+      "doctor",
+      "doctors",
+      "physician",
+      "medic",
+      "clinic"
+    ],
+    "student": [
+      "student",
+      "students",
+      "pupil",
+      "pupils",
+      "learner"
+    ],
+    "hospital": [
+      "hospital",
+      "hospitals",
+      "clinic",
+      "infirmary"
+    ],
+    "money": [
+      "money",
+      "cash",
+      "currency",
+      "funds"
+    ],
+    "work": [
+      "work",
+      "works",
+      "worked",
+      "working",
+      "job",
+      "jobs",
+      "labour",
+      "labor"
+    ],
+    "question": [
+      "question",
+      "questions",
+      "query",
+      "queries",
+      "doubt"
+    ],
+    "answer": [
+      "answer",
+      "answers",
+      "answered",
+      "reply",
+      "replies",
+      "response"
+    ],
+    "song": [
+      "song",
+      "songs",
+      "tune",
+      "melody"
+    ],
+    "door": [
+      "door",
+      "doors",
+      "gate",
+      "gates"
+    ],
+    "window": [
+      "window",
+      "windows"
+    ],
+    "difficult": [
+      "difficult",
+      "hard",
+      "tough",
+      "tricky"
+    ],
+    "easy": [
+      "easy",
+      "simple",
+      "effortless"
+    ],
+    "tired": [
+      "tired",
+      "weary",
+      "exhausted",
+      "sleepy"
+    ],
+    "medicine": [
+      "medicine",
+      "medicines",
+      "drug",
+      "drugs",
+      "medication"
+    ],
+    "umbrella": [
+      "umbrella",
+      "umbrellas",
+      "raincoat"
+    ],
+    "clock": [
+      "clock",
+      "clocks",
+      "watch",
+      "timepiece"
+    ],
+    "letter": [
+      "letter",
+      "letters",
+      "mail",
+      "epistle"
+    ],
+    "paper": [
+      "paper",
+      "papers",
+      "document",
+      "documents"
+    ],
+    "bottle": [
+      "bottle",
+      "bottles",
+      "flask"
+    ],
+    "cup": [
+      "cup",
+      "cups",
+      "mug",
+      "mugs",
+      "glass"
+    ],
+    "plate": [
+      "plate",
+      "plates",
+      "dish",
+      "dishes"
+    ],
+    "chair": [
+      "chair",
+      "chairs",
+      "seat",
+      "stool"
+    ],
+    "bed": [
+      "bed",
+      "beds",
+      "cot"
+    ],
+    "lamp": [
+      "lamp",
+      "lamps",
+      "light",
+      "bulb"
+    ],
+    "blanket": [
+      "blanket",
+      "blankets",
+      "quilt",
+      "shawl"
+    ],
+    "shoe": [
+      "shoe",
+      "shoes",
+      "footwear"
+    ],
+    "trouser": [
+      "trouser",
+      "trousers",
+      "pants",
+      "jeans"
+    ],
+    "shirt": [
+      "shirt",
+      "shirts",
+      "blouse",
+      "top"
+    ],
+    "cap": [
+      "cap",
+      "caps",
+      "hat",
+      "hats"
+    ],
+    "ring": [
+      "ring",
+      "rings",
+      "band"
+    ],
+    "key": [
+      "key",
+      "keys"
+    ],
+    "bag": [
+      "bag",
+      "bags",
+      "sack",
+      "backpack",
+      "luggage"
+    ],
+    "basket": [
+      "basket",
+      "baskets",
+      "hamper"
+    ],
+    "rope": [
+      "rope",
+      "ropes",
+      "cord",
+      "string"
+    ],
+    "island": [
+      "island",
+      "islands",
+      "isle"
+    ],
+    "storm": [
+      "storm",
+      "storms",
+      "tempest",
+      "gale"
+    ],
+    "fog": [
+      "fog",
+      "fogs",
+      "mist",
+      "haze"
+    ],
+    "dust": [
+      "dust",
+      "dirt",
+      "powder"
+    ],
+    "sand": [
+      "sand",
+      "grit"
+    ],
+    "mud": [
+      "mud",
+      "slush",
+      "clay"
+    ],
+    "rainbow": [
+      "rainbow",
+      "rainbows"
+    ],
+    "thunder": [
+      "thunder",
+      "thunderclap"
+    ],
+    "lightning": [
+      "lightning",
+      "bolt"
+    ],
+    "wave": [
+      "wave",
+      "waves",
+      "surge"
+    ],
+    "season": [
+      "season",
+      "seasons"
+    ],
+    "midnight": [
+      "midnight",
+      "twelve at night"
+    ],
+    "enemy": [
+      "enemy",
+      "enemies",
+      "foe",
+      "rival"
+    ],
+    "stranger": [
+      "stranger",
+      "strangers",
+      "outsider"
+    ],
+    "crowd": [
+      "crowd",
+      "crowds",
+      "throng",
+      "gathering"
+    ],
+    "skin": [
+      "skin",
+      "hide",
+      "complexion"
+    ],
+    "bone": [
+      "bone",
+      "bones"
+    ],
+    "knee": [
+      "knee",
+      "knees"
+    ],
+    "elbow": [
+      "elbow",
+      "elbows"
+    ],
+    "breath": [
+      "breath",
+      "breaths",
+      "breathe"
+    ],
+    "fever": [
+      "fever",
+      "fevers",
+      "temperature"
+    ],
+    "chest": [
+      "chest",
+      "chests",
+      "bosom"
+    ],
+    "warm": [
+      "warm",
+      "warmer",
+      "warmest",
+      "hot"
+    ],
+    "quiet": [
+      "quiet",
+      "silent",
+      "calm",
+      "still"
+    ],
+    "bright": [
+      "bright",
+      "brighter",
+      "brightest",
+      "shiny"
+    ],
+    "sharp": [
+      "sharp",
+      "sharper",
+      "sharpest",
+      "keen"
+    ],
+    "soft": [
+      "soft",
+      "softer",
+      "softest",
+      "gentle"
+    ],
+    "hard": [
+      "hard",
+      "harder",
+      "hardest",
+      "firm"
+    ],
+    "deep": [
+      "deep",
+      "deeper",
+      "deepest"
+    ],
+    "narrow": [
+      "narrow",
+      "narrower",
+      "narrowest",
+      "tight"
+    ],
+    "wide": [
+      "wide",
+      "wider",
+      "widest",
+      "broad"
+    ],
+    "thick": [
+      "thick",
+      "thicker",
+      "thickest"
+    ],
+    "thin": [
+      "thin",
+      "thinner",
+      "thinnest",
+      "slim"
+    ],
+    "round": [
+      "round",
+      "circular"
+    ],
+    "smooth": [
+      "smooth",
+      "smoother",
+      "silky"
+    ],
+    "rough": [
+      "rough",
+      "rougher",
+      "coarse"
+    ],
+    "busy": [
+      "busy",
+      "busier",
+      "occupied"
+    ],
+    "free": [
+      "free",
+      "freer",
+      "available"
+    ],
+    "ready": [
+      "ready",
+      "prepared",
+      "set"
+    ],
+    "true": [
+      "true",
+      "truth",
+      "correct",
+      "right"
+    ],
+    "false": [
+      "false",
+      "wrong",
+      "untrue"
+    ],
+    "rich": [
+      "rich",
+      "richer",
+      "wealthy",
+      "affluent"
+    ],
+    "poor": [
+      "poor",
+      "poorer",
+      "needy"
+    ],
+    "clean": [
+      "clean",
+      "cleaner",
+      "spotless",
+      "tidy"
+    ],
+    "dirty": [
+      "dirty",
+      "dirtier",
+      "filthy",
+      "unclean"
+    ],
+    "full": [
+      "full",
+      "fuller",
+      "filled"
+    ],
+    "empty": [
+      "empty",
+      "emptier",
+      "hollow",
+      "vacant"
+    ],
+    "strong": [
+      "strong",
+      "stronger",
+      "powerful"
+    ],
+    "weak": [
+      "weak",
+      "weaker",
+      "feeble"
+    ],
+    "young": [
+      "young",
+      "younger",
+      "youngest",
+      "youthful"
+    ],
+    "tasty": [
+      "tasty",
+      "tastier",
+      "delicious",
+      "yummy"
+    ],
+    "fast": [
+      "fast",
+      "faster",
+      "fastest",
+      "quick",
+      "rapid",
+      "speedy"
+    ],
+    "slow": [
+      "slow",
+      "slower",
+      "slowest",
+      "sluggish"
+    ],
+    "far": [
+      "far",
+      "farther",
+      "further",
+      "distant"
+    ],
+    "near": [
+      "near",
+      "nearer",
+      "nearby",
+      "close"
+    ],
+    "long": [
+      "long",
+      "longer",
+      "longest"
+    ],
+    "short": [
+      "short",
+      "shorter",
+      "shortest",
+      "brief"
+    ],
+    "high": [
+      "high",
+      "higher",
+      "highest",
+      "tall"
+    ],
+    "low": [
+      "low",
+      "lower",
+      "lowest"
     ]
   },
   "grammar": {

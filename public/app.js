@@ -177,15 +177,17 @@ function updateSourceNote() {
   }
   const pack = state.languages.find((language) => language.code === code);
   $('source-note').textContent = pack
-    ? `${pack.script} · ${pack.wordOrder} · ${pack.stats.lexicon} concepts`
+    ? `${pack.script} · ${pack.wordOrder} · ${pack.stats.lexicon}`
     : '';
 }
 
 function updateTargetNote() {
   const pack = state.languages.find((language) => language.code === $('target-lang').value);
   state.target = $('target-lang').value;
+  // The select already names the language, so the note carries only what the select
+  // cannot: the script, the word order and how far the pack reaches.
   $('target-note').textContent = pack
-    ? `${pack.script} · ${pack.wordOrder} · ${pack.stats.lexicon} concepts`
+    ? `${pack.script} · ${pack.wordOrder} · ${pack.stats.lexicon}`
     : '';
 }
 
@@ -343,29 +345,25 @@ function renderUnknowns(result) {
   }
   box.hidden = false;
 
-  if (result.names?.length) {
-    box.append(el('h3', null, 'Names — carried by sound, not translated'));
-    const names = el('ul');
-    for (const name of result.names.slice(0, 24)) {
-      const item = el('li');
-      item.append(el('code', null, name.surface));
-      item.append(document.createTextNode(` → ${name.form}`));
-      item.append(el('span', 'name-method', ` (${name.method === 'native' ? 'native form' : 'transliterated'})`));
-      names.append(item);
-    }
-    box.append(names);
+  // One pill per word, so the strip stays a footnote to the translation instead of a
+  // second report underneath it.
+  for (const name of (result.names ?? []).slice(0, 12)) {
+    const tag = el('span', 'tag');
+    tag.append(el('strong', null, name.surface));
+    tag.append(document.createTextNode(` → ${name.form}`));
+    tag.append(el('span', 'name-method', name.method === 'native' ? 'native' : 'sound'));
+    tag.title = 'A name is carried by sound into the target script, never translated.';
+    box.append(tag);
   }
-
-  if (result.unknown?.length) {
-    box.append(el('h3', null, `Not in the ${result.target.name} pack — kept as written`));
-    const list = el('ul');
-    for (const word of result.unknown.slice(0, 24)) {
-      const item = el('li');
-      item.append(el('code', null, word.surface));
-      item.append(document.createTextNode(` — ${word.reason}`));
-      list.append(item);
-    }
-    box.append(list);
+  for (const word of (result.unknown ?? []).slice(0, 12)) {
+    const tag = el('span', 'tag');
+    tag.append(el('strong', null, word.surface));
+    tag.append(el('span', 'name-method', 'kept'));
+    tag.title = word.reason;
+    box.append(tag);
+  }
+  if ((result.unknown?.length ?? 0) > 12) {
+    box.append(el('span', 'name-method', `+${result.unknown.length - 12} more in the pack list`));
   }
 }
 
@@ -620,7 +618,7 @@ async function boot() {
   const core = state.languages.filter((language) => language.status === 'core').length;
   const words = state.languages.reduce((sum, language) => sum + language.stats.lexicon, 0);
   const stocked = state.languages.filter((language) => language.stats.lexicon > 0).length;
-  $('foot-stats').textContent = `${state.languages.length} packs · ${stocked} with vocabulary · ${core} core · ${words.toLocaleString('en-IN')} concept forms · engine 4.6.0`;
+  $('foot-stats').textContent = `${state.languages.length} packs · ${stocked} with vocabulary · ${core} core · ${words.toLocaleString('en-IN')} concept forms · engine 4.7.0`;
   setStatus(`${state.languages.length} packs · local engine ready`, 'live');
 
   const english = state.languages.find((language) => language.code === 'en');
@@ -635,6 +633,16 @@ async function boot() {
   renderLedger(null);
 
   $('translate-btn').addEventListener('click', translate);
+
+  // An example is a one-tap way into the translator: it fills the source pane and
+  // translates, so the first thing a visitor sees is a real result and its trace.
+  for (const example of document.querySelectorAll('.example')) {
+    example.addEventListener('click', () => {
+      $('source').value = example.dataset.text ?? example.textContent ?? '';
+      $('source-count').textContent = `${wordCount($('source').value)} words`;
+      translate();
+    });
+  }
   $('swap-btn').addEventListener('click', swap);
   $('detect-btn').addEventListener('click', detectOnly);
   $('ask-btn').addEventListener('click', ask);

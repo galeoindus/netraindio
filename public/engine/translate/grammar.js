@@ -93,6 +93,13 @@ export function applyGrammar(units, target, source = null) {
         continue;
       }
 
+      // do / does / did carry English tense and nothing else: the target writes the
+      // tense on the verb and never writes the auxiliary as a word.
+      if (unit.kind === 'auxiliary') {
+        dropped.push({ surface: unit.surface, reason: 'auxiliary' });
+        continue;
+      }
+
       if (unit.kind === 'prep' || unit.kind === 'particle') {
         if (bareDestination && unit.role === 'dat') {
           // The destination is written bare; the meaning is carried by the verb.

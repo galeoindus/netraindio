@@ -10,7 +10,8 @@
       "vowelEndings": "the same table, used instead when the stem ends in one of vowelChars",
       "vowelChars": "the characters that count as a stem-final vowel in this script",
       "skip": "concept ids this rule set cannot conjugate (an irregular stem): they stay in dictionary form and the result says so",
-      "progressiveVowel": "the progressive endings used when the stem ends in a vowel (Bengali যাচ্ছি, Nepali जाँदै छु)"
+      "progressiveVowel": "the progressive endings used when the stem ends in a vowel (Bengali যাচ্ছি, Nepali जाँदै छु)",
+      "negation": "how this language says 'not': the word, and whether it sits before the verb (Hindi नहीं जाता) or after it (Bengali পড়ি না)"
     },
     "personSource": "The subject pronoun decides the person: I → 1s, you → 2, he → 3s masculine, she → 3s feminine, we → 1p, they → 3p. A clause with a noun subject is 3s. A clause that opens with its verb is an imperative and is left alone."
   },
@@ -63,6 +64,10 @@
           "m": " रहे हैं",
           "f": " रही हैं"
         }
+      },
+      "negation": {
+        "word": "नहीं",
+        "position": "before"
       }
     },
     "ur": {
@@ -113,6 +118,10 @@
           "m": " رہے ہیں",
           "f": " رہی ہیں"
         }
+      },
+      "negation": {
+        "word": "نہیں",
+        "position": "before"
       }
     },
     "pa": {
@@ -186,6 +195,10 @@
           "m": " ਰਹੇ ਹਨ",
           "f": " ਰਹੀਆਂ ਹਨ"
         }
+      },
+      "negation": {
+        "word": "ਨਹੀਂ",
+        "position": "before"
       }
     },
     "mr": {
@@ -237,6 +250,10 @@
           "m": "त आहेत",
           "f": "त आहेत"
         }
+      },
+      "negation": {
+        "word": "नाही",
+        "position": "before"
       }
     },
     "bn": {
@@ -332,6 +349,10 @@
           "m": "চ্ছে",
           "f": "চ্ছে"
         }
+      },
+      "negation": {
+        "word": "না",
+        "position": "after"
       }
     },
     "ne": {

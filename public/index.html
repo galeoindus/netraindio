@@ -79,12 +79,20 @@
   <section class="work">
 
     <div class="hero">
+      <p class="eyebrow">offline · 41 packs · every step visible</p>
       <h1>Translate between 35 languages, on your own device.</h1>
-      <p>Nothing is sent anywhere. Every step is shown, including the words a pack cannot say. 41 packs ship here: 35 carry vocabulary, six are structure waiting for a native speaker's words.</p>
+      <p class="lede">Nothing leaves this page. Every step is shown, including the words a pack cannot say.</p>
+      <div class="examples" id="examples">
+        <button type="button" class="example" data-text="good morning my friend">good morning my friend</button>
+        <button type="button" class="example" data-text="I am going to school">I am going to school</button>
+        <button type="button" class="example" data-text="the meeting is at 11 am tomorrow">a meeting at 11 am</button>
+        <button type="button" class="example" data-text="my name is Grace">my name is Grace</button>
+      </div>
     </div>
 
     <div class="detect-notice" id="detect-notice" role="status" aria-live="polite" hidden></div>
 
+    <div class="card translator">
     <div class="panes">
       <div class="pane">
         <div class="pane-head">
@@ -131,6 +139,7 @@
     </div>
 
     <div class="unknowns" id="unknowns" hidden></div>
+    </div>
 
     <!-- ── one command box ─────────────────────────────────── -->
     <div class="ask">

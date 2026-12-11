@@ -44,6 +44,11 @@ export function subjectOf(units) {
   return null;
 }
 
+/** How this language writes "not": { word, position } or null. */
+export function negationOf(code) {
+  return MORPHOLOGY[code]?.negation ?? null;
+}
+
 export function morphologyOf(code) {
   return MORPHOLOGY[code] ?? null;
 }

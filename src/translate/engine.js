@@ -28,7 +28,7 @@ import { detectScript } from '../nlp/script.js';
 import { knownName, looksLikeName, romanOf, nameInScript } from '../nlp/names.js';
 import { transliterate } from '../nlp/translit.js';
 import { applyGrammar, placeMarker, roleOf, grammarOf } from './grammar.js';
-import { inflectVerb, inflects } from './morphology.js';
+import { inflectVerb, inflects, negationOf } from './morphology.js';
 
 const MAX_PHRASE_WORDS = 4;
 
@@ -45,6 +45,9 @@ const FILLER = new Set([
 
 /** am / is / are are the present copula; was / were / been stay verbs. */
 const COPULA_FORMS = new Set(['am', 'is', 'are', "'s", 're']);
+
+/** do / does / did only carry tense and negation; the target writes neither. */
+const AUXILIARY_FORMS = new Set(['do', 'does', 'did', "don't", "doesn't", "didn't"]);
 
 /**
  * Spans that must survive untouched: a URL, an email, a handle, a money amount, a
@@ -255,6 +258,12 @@ export function analyse(text, pack) {
 
     if (token.type === 'punct') {
       units.push({ kind: 'punct', surface: token.surface });
+      i += 1;
+      continue;
+    }
+
+    if (pack.code === 'en' && AUXILIARY_FORMS.has(token.lower)) {
+      units.push({ kind: 'auxiliary', surface: token.surface });
       i += 1;
       continue;
     }
@@ -534,6 +543,40 @@ function reorderForTarget(units, target, source) {
   return { units: out, moved, direction };
 }
 
+/**
+ * Put the negation where the target language puts it.
+ *
+ * English writes "I do not read"; Hindi writes मैं नहीं पढ़ता हूँ (before the verb) and
+ * Bengali writes আমি পড়ি না (after it). The word itself is the pack's own; only its
+ * position is decided here, per clause, and only when the clause has a verb or a
+ * copula to stand next to.
+ */
+function placeNegation(units, target) {
+  const rule = negationOf(target.code);
+  if (!rule?.word) return units;
+
+  const out = [];
+  let clause = [];
+  const flush = () => {
+    const negative = clause.findIndex((unit) => unit.kind === 'concept' && unit.id === 'not');
+    const verb = clause.findIndex((unit) => (unit.kind === 'concept' && unit.pos === 'verb') || unit.kind === 'copula');
+    if (negative >= 0 && verb >= 0) {
+      const [notUnit] = clause.splice(negative, 1);
+      const at = clause.findIndex((unit) => (unit.kind === 'concept' && unit.pos === 'verb') || unit.kind === 'copula');
+      clause.splice(rule.position === 'after' ? at + 1 : at, 0, { ...notUnit, surface: rule.word });
+    }
+    out.push(...clause);
+    clause = [];
+  };
+
+  for (const unit of units) {
+    clause.push(unit);
+    if (unit.kind === 'punct' && /[.!?।]/.test(unit.surface)) flush();
+  }
+  if (clause.length) flush();
+  return out;
+}
+
 /** The nearest readable form of an unknown word, so a reader is not left with a dead end. */
 function suggest(surface, fromScript, toScript) {
   if (!surface || fromScript === toScript) return null;
@@ -773,7 +816,7 @@ export function translate(text, options = {}) {
     }
     translated += 1;
     // `verb` travels with the unit so the notes can say what the verb step actually did.
-    rendered.push({ kind: unit.kind, surface, pos: unit.pos, plural: unit.plural, marker: unit.marker, verb: unit.verb });
+    rendered.push({ kind: unit.kind, id: unit.id, surface, pos: unit.pos, plural: unit.plural, marker: unit.marker, verb: unit.verb });
   }
   trace.push({
     step: 'transfer',
@@ -791,8 +834,11 @@ export function translate(text, options = {}) {
       : `${target.wordOrder} target · source order kept`,
   });
 
+  // A "not" is placed where the target puts it, not where English put it.
+  const placed = placeNegation(ordered.units, target);
+
   // 6. Render
-  let output = render(ordered.units, target);
+  let output = render(placed, target);
   let protectedCount = 0;
   if (held.kept.length) {
     output = output.replace(/ZQPROTECT([A-Z])/g, (match, letter) => {

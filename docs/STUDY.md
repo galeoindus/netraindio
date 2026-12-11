@@ -92,17 +92,18 @@ populated packs.
 
 ## 4. What is still missing
 
-- **Tense beyond the present.** Six languages now conjugate the present and the
-  progressive (`मैं किताब पढ़ता हूँ`, `मैं स्कूल जा रहा हूँ`, `আমি ভাত খাচ্ছি`), and the copula
-  agrees with its subject. Past, future, imperative, the negative and the other 35
-  targets are still dictionary forms, and the result says which one you got. This is
-  still the largest single gap between this system and a fluent one.
+- **Tense beyond the present.** Six languages conjugate the present and the
+  progressive (`मैं किताब पढ़ता हूँ`, `मैं स्कूल जा रहा हूँ`, `আমি ভাত খাচ্ছি`), agree the copula
+  with its subject and place the negation where the language puts it
+  (`मैं नहीं पढ़ता हूँ`, `আমি পড়ি না`). Past and future are not applied, and the other 35
+  targets still write the dictionary form; the result says which one you got.
+- **Word sense.** One concept has one form, so English "love" (a noun here) cannot be
+  the verb "to love"; the phrase table covers the common sentences instead.
 - **Word-sense disambiguation.** Hindi `वह` is he, she and that; one form comes back.
 - **Six template packs.** Dogri, Sindhi, Kashmiri, Manipuri, Bodo and Santali need a
   native speaker's vocabulary, not a rule change.
-- **Six part-filled world packs.** Dutch, Polish, Ukrainian, Vietnamese, Persian and
-  Swahili carry 197 of the 425 concepts; the rest of the extended table is still empty
-  for them, and their coverage number says so.
+- **Six part-filled Indian packs.** Sanskrit (354), Maithili and Konkani (308) are
+  short of the full table, and the six template packs are empty.
 - **Dravidian verb morphology.** Tamil, Telugu, Kannada and Malayalam still write the
   dictionary form: their stems alternate (வா → வரு, கேள் → கேட்) and a rule set that
   guessed would produce confident nonsense. The table is where those rules go when a

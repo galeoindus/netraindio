@@ -116,11 +116,11 @@ test('a price, a time and a link survive untouched', () => {
 
 /* ── the six languages added in 4.5 ────────────────────────── */
 
-test('the new world packs carry the core tier, numbers and phrases', () => {
+test('the six world packs added in 4.5 now carry the whole concept table', () => {
   for (const code of ['nl', 'pl', 'uk', 'vi', 'fa', 'sw']) {
     const pack = PACKS[code];
     assert.ok(pack, `${code} is missing`);
-    assert.ok(Object.keys(pack.lexicon).length >= 86, `${code} lexicon`);
+    assert.equal(Object.keys(pack.lexicon).length, 425, `${code} lexicon`);
     assert.ok(Object.keys(pack.numbers).length >= 29, `${code} numbers`);
     assert.ok(Object.keys(pack.phrases).length >= 29, `${code} phrases`);
   }
@@ -150,4 +150,50 @@ test('the catalogue grew without losing a pack', () => {
   }
   assert.equal(codes.length, 41);
   assert.equal(new Set(codes).size, 41);
+});
+
+
+/* ── negation and auxiliaries ──────────────────────────────── */
+
+test('"not" is written where the target puts it, not where English puts it', () => {
+  // Hindi puts नहीं before the verb, Bengali puts না after it.
+  assert.equal(translate('I do not read', { to: 'hi', from: 'en' }).output, 'मैं नहीं पढ़ता हूँ');
+  assert.equal(translate('I do not read', { to: 'bn', from: 'en' }).output, 'আমি পড়ি না');
+  assert.equal(translate('I am not happy', { to: 'hi', from: 'en' }).output, 'मैं खुश नहीं हूँ');
+  assert.equal(translate('I do not go to school', { to: 'hi', from: 'en' }).output, 'मैं स्कूल नहीं जाता हूँ');
+});
+
+test('do, does and did are grammar and never come out as words', () => {
+  const result = translate('he does not eat food', { to: 'hi', from: 'en' });
+  assert.equal(result.output, 'वह खाना नहीं खाता है');
+  assert.equal(result.unknown.length, 0);
+});
+
+/* ── the words a reader actually types ─────────────────────── */
+
+test('an irregular plural or past tense finds its concept', () => {
+  const cases = [['men', 'man'], ['women', 'woman'], ['children', 'child'], ['knives', 'knife'],
+    ['leaves', 'leaf'], ['feet', 'foot'], ['teeth', 'tooth'], ['bought', 'buy'],
+    ['taught', 'teach'], ['brought', 'bring'], ['ran', 'run'], ['found', 'find']];
+  for (const [word, concept] of cases) {
+    const unit = analyse(word, getPack('en')).find((entry) => entry.kind === 'concept');
+    assert.equal(unit?.id, concept, word);
+  }
+});
+
+test('a common synonym reaches the same concept', () => {
+  const cases = [['purchased', 'buy'], ['kids', 'child'], ['automobile', 'car'],
+    ['physician', 'doctor'], ['bazaar', 'market'], ['assist', 'help'], ['begin', 'begin']];
+  for (const [word, concept] of cases) {
+    const unit = analyse(word, getPack('en')).find((entry) => entry.kind === 'concept');
+    assert.equal(unit?.id, concept, word);
+  }
+});
+
+test('the English variant table covers a noun, a verb and an adjective', () => {
+  const variants = getPack('en').variants ?? {};
+  assert.ok(variants.man?.includes('men'));
+  assert.ok(variants.buy?.includes('purchased'));
+  assert.ok(variants.difficult?.includes('tough'));
+  assert.ok(Object.keys(variants).length >= 250, String(Object.keys(variants).length));
 });
