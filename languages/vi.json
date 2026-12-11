@@ -12,7 +12,7 @@
   "version": 3,
   "schemaVersion": 1,
   "packFormat": "netraindio.language-pack",
-  "engineVersion": "4.9.0",
+  "engineVersion": "4.10.0",
   "resourceState": "first-party-project-data",
   "sources": [
     {
@@ -31,8 +31,8 @@
   ],
   "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
   "stats": {
-    "lexicon": 434,
-    "phrases": 175,
+    "lexicon": 440,
+    "phrases": 178,
     "numbers": 29,
     "signals": 0
   },
@@ -471,7 +471,13 @@
     "price": "noun",
     "address": "noun",
     "meeting": "noun",
-    "table": "noun"
+    "table": "noun",
+    "it": "pron",
+    "every": "adj",
+    "hello": "adv",
+    "dear": "adj",
+    "late": "adj",
+    "weather": "noun"
   },
   "grammar": {
     "copula": "là",
@@ -561,7 +567,7 @@
     },
     "semantics": {
       "representation": "shared-first-party-concept-ids",
-      "conceptCount": 434,
+      "conceptCount": 440,
       "wordSenseDisambiguation": "not-implemented",
       "semanticRoles": []
     },
@@ -597,8 +603,8 @@
       "sentencePairs": []
     },
     "content": {
-      "lexiconEntries": 434,
-      "phraseEntries": 175,
+      "lexiconEntries": 440,
+      "phraseEntries": 178,
       "numberEntries": 29,
       "vocabularyStatus": "first-party-project-vocabulary",
       "dataCompleteness": "partial-or-core-see-pack-status",
@@ -1054,7 +1060,13 @@
     "price": "giá",
     "address": "địa chỉ",
     "meeting": "cuộc họp",
-    "table": "bàn"
+    "table": "bàn",
+    "it": "nó",
+    "every": "mỗi",
+    "hello": "xin chào",
+    "dear": "thân mến",
+    "late": "trễ",
+    "weather": "thời tiết"
   },
   "phrases": {
     "good morning": "chào buổi sáng",
@@ -1231,7 +1243,10 @@
     "time": "thời gian",
     "coffee": "cà phê",
     "address": "địa chỉ",
-    "meeting": "cuộc họp"
+    "meeting": "cuộc họp",
+    "hello": "xin chào",
+    "dear": "thân mến",
+    "weather": "thời tiết"
   },
   "numbers": {
     "0": "không",

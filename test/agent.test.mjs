@@ -19,7 +19,7 @@ test('agent translates through the local engine and returns an execution plan', 
 });
 
 test('agent warns when a template language has no vocabulary', () => {
-  const result = runAgent({ action: 'translate', text: 'water', from: 'en', to: 'doi' });
+  const result = runAgent({ action: 'translate', text: 'water', from: 'en', to: 'ks' });
   assert.equal(result.ok, true);
   assert.equal(result.results[0].quality.isTemplate, true);
   assert.equal(result.results[0].quality.passed, false);

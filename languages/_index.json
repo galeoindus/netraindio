@@ -224,7 +224,7 @@
       "family": "Indo-Aryan",
       "wordOrder": "SOV",
       "punctuation": "danda",
-      "status": "template",
+      "status": "partial",
       "region": "Jammu"
     },
     {
@@ -236,7 +236,7 @@
       "family": "Indo-Aryan",
       "wordOrder": "SOV",
       "punctuation": "fullstop",
-      "status": "template",
+      "status": "partial",
       "region": "Sindhi diaspora"
     },
     {
@@ -260,7 +260,7 @@
       "family": "Sino-Tibetan",
       "wordOrder": "SOV",
       "punctuation": "fullstop",
-      "status": "template",
+      "status": "partial",
       "region": "Manipur"
     },
     {
@@ -272,7 +272,7 @@
       "family": "Sino-Tibetan",
       "wordOrder": "SOV",
       "punctuation": "danda",
-      "status": "template",
+      "status": "partial",
       "region": "Bodoland, Assam"
     },
     {
@@ -284,7 +284,7 @@
       "family": "Austroasiatic",
       "wordOrder": "SOV",
       "punctuation": "fullstop",
-      "status": "template",
+      "status": "partial",
       "region": "Jharkhand, West Bengal, Odisha"
     },
     {

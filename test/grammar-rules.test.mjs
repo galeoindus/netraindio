@@ -115,3 +115,44 @@ test('a gazetteer roman is not cleaned twice', () => {
 test('the word added with this pass translates inside a sentence', () => {
   assert.equal(say('the book is on the table', 'hi'), 'किताब मेज़ में है');
 });
+
+/* ── address ───────────────────────────────────────────────── */
+
+test('a greeting addresses the person, so the possessive takes its vocative form', () => {
+  assert.equal(say('good morning my friend', 'hi'), 'सुप्रभात मेरे मित्र');
+  assert.equal(say('good night my dear', 'hi'), 'शुभ रात्रि मेरे प्रिय');
+  assert.equal(say('thank you my friend', 'hi'), 'धन्यवाद मेरे मित्र');
+  assert.equal(say('good morning my friend', 'ur'), 'صبح بخیر میرے دوست');
+  assert.equal(say('good morning my friend', 'pa'), 'ਸ਼ੁਭ ਸਵੇਰ ਮੇਰੇ ਦੋਸਤ');
+});
+
+test('a statement about somebody is not a form of address', () => {
+  assert.equal(say('my friend is a doctor', 'hi'), 'मेरा मित्र डॉक्टर है');
+  assert.equal(say('my house is small', 'hi'), 'मेरा घर छोटा है');
+});
+
+/* ── the words added with this pass ────────────────────────── */
+
+test('the everyday words the corpus showed missing now translate', () => {
+  assert.equal(say('hello my friend', 'hi'), 'नमस्ते मेरे मित्र');
+  assert.equal(say('every day', 'hi'), 'हर दिन');
+  assert.equal(say('the weather is good', 'hi'), 'मौसम अच्छा है');
+  assert.equal(say('the train is late', 'hi'), 'ट्रेन देर है');
+});
+
+/* ── the packs filled from sources ─────────────────────────── */
+
+test('the five packs that shipped empty now carry sourced words', () => {
+  const expected = { doi: 'पानी', sd: 'پاڻي', brx: 'दै', sat: 'ᱫᱟᱜ', mni: 'ইশিং' };
+  for (const [code, water] of Object.entries(expected)) {
+    assert.equal(getPack(code).lexicon.water, water, code);
+    assert.equal(translate('water', { to: code }).output, water, code);
+  }
+});
+
+test('Kashmiri is the one pack still waiting for words, and it says so', () => {
+  const result = translate('water', { to: 'ks' });
+  assert.equal(result.coverage, 0);
+  assert.equal(result.output, 'water');
+  assert.ok(result.notes.some((note) => /template pack/.test(note)));
+});

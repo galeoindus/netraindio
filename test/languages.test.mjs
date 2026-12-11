@@ -39,7 +39,7 @@ test('coverage counts what a pack can actually say', () => {
   assert.ok(stats.lexicon >= 70);
   assert.ok(stats.phrases >= 8);
   assert.ok(stats.numbers >= 11);
-  assert.equal(coverageOf(getPack('sat')).total, 0);
+  assert.equal(coverageOf(getPack('ks')).total, 0);
 });
 
 test('languages resolve by code, English name and native name', () => {

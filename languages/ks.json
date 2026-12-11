@@ -12,7 +12,7 @@
   "version": 3,
   "schemaVersion": 1,
   "packFormat": "netraindio.language-pack",
-  "engineVersion": "4.9.0",
+  "engineVersion": "4.10.0",
   "resourceState": "awaiting-first-party-language-review",
   "sources": [
     {

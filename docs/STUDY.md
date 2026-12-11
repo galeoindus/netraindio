@@ -82,7 +82,7 @@ populated packs.
 ## 3. What was rejected, and why
 
 - **A neural model as the only engine.** It would make the offline, zero-dependency,
-  every-step-visible promise untrue, and a 434-concept dictionary is a better teacher of
+  every-step-visible promise untrue, and a 440-concept dictionary is a better teacher of
   what a language pack is missing than a model that guesses fluently.
 - **Machine-translating the missing vocabulary.** A wrong word in a pack is worse than an
   honest gap, because a gap is reported and a wrong word is not.

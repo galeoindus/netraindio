@@ -12,7 +12,7 @@
   "version": 3,
   "schemaVersion": 1,
   "packFormat": "netraindio.language-pack",
-  "engineVersion": "4.9.0",
+  "engineVersion": "4.10.0",
   "resourceState": "first-party-project-data",
   "sources": [
     {
@@ -31,7 +31,7 @@
   ],
   "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
   "stats": {
-    "lexicon": 317,
+    "lexicon": 323,
     "phrases": 14,
     "numbers": 11,
     "signals": 8
@@ -363,7 +363,13 @@
     "price": "noun",
     "address": "noun",
     "meeting": "noun",
-    "table": "noun"
+    "table": "noun",
+    "it": "pron",
+    "every": "adj",
+    "hello": "adv",
+    "dear": "adj",
+    "late": "adj",
+    "weather": "noun"
   },
   "grammar": {
     "copula": "अछि",
@@ -453,7 +459,7 @@
     },
     "semantics": {
       "representation": "shared-first-party-concept-ids",
-      "conceptCount": 317,
+      "conceptCount": 323,
       "wordSenseDisambiguation": "not-implemented",
       "semanticRoles": []
     },
@@ -498,7 +504,7 @@
       "sentencePairs": []
     },
     "content": {
-      "lexiconEntries": 317,
+      "lexiconEntries": 323,
       "phraseEntries": 14,
       "numberEntries": 11,
       "vocabularyStatus": "first-party-project-vocabulary",
@@ -838,7 +844,13 @@
     "price": "मूल्य",
     "address": "पता",
     "meeting": "बैठक",
-    "table": "मेज"
+    "table": "मेज",
+    "it": "ई",
+    "every": "प्रत्येक",
+    "hello": "नमस्ते",
+    "dear": "प्रिय",
+    "late": "देर",
+    "weather": "मौसम"
   },
   "phrases": {
     "good morning": "सुप्रभात",

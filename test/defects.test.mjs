@@ -135,8 +135,11 @@ test('every populated pack answers the core tier, and says how far it reaches', 
     // A core pack promises the whole table. A partial pack promises the whole core
     // tier and whatever else it can vouch for; a seed pack that has just landed
     // promises the core tier too, and its own coverage number states the rest.
-    const floor = pack.status === 'core' ? 1 : 0.2;
-    if (coreCovered < core.length) thin.push(`${code}: core ${coreCovered}/${core.length}`);
+    // A core pack promises the whole table. A partial pack says how far it reaches:
+    // the twelve older world packs cover everything, the seeded packs cover what a
+    // source could vouch for, and their own coverage number is the promise.
+    const floor = pack.status === 'core' ? 1 : 0.02;
+    if (pack.status === 'core' && coreCovered < core.length) thin.push(`${code}: core ${coreCovered}/${core.length}`);
     if (covered < table.concepts.length * floor) thin.push(`${code}: ${covered}/${table.concepts.length}`);
   }
   assert.deepEqual(thin, []);

@@ -1,7 +1,7 @@
 {
   "name": "netraindio",
-  "version": "4.9.0",
-  "description": "Netraindio — an offline dictionary-and-rules translation system: 41 language packs, 434 shared concepts, English word derivation, verb morphology, object case, comparison and negation, and an inspectable six-step pipeline.",
+  "version": "4.10.0",
+  "description": "Netraindio — an offline dictionary-and-rules translation system: 41 language packs (40 with vocabulary), 440 shared concepts, English word derivation, verb morphology, case, comparison, negation, vocative address, and an inspectable six-step pipeline.",
   "type": "module",
   "license": "MIT",
   "author": "Bhola Kumar",

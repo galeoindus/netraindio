@@ -7,13 +7,13 @@
   "family": "Sino-Tibetan",
   "wordOrder": "SOV",
   "punctuation": "fullstop",
-  "status": "template",
+  "status": "partial",
   "region": "Manipur",
   "version": 3,
   "schemaVersion": 1,
   "packFormat": "netraindio.language-pack",
-  "engineVersion": "4.9.0",
-  "resourceState": "awaiting-first-party-language-review",
+  "engineVersion": "4.10.0",
+  "resourceState": "first-party-project-data",
   "sources": [
     {
       "name": "Netraindio repository language tables",
@@ -31,13 +31,27 @@
   ],
   "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
   "stats": {
-    "lexicon": 0,
+    "lexicon": 13,
     "phrases": 0,
-    "numbers": 0,
+    "numbers": 10,
     "signals": 0
   },
   "signals": [],
-  "pos": {},
+  "pos": {
+    "i": "pron",
+    "you": "pron",
+    "we": "pron",
+    "they": "pron",
+    "what": "pron",
+    "water": "noun",
+    "house": "noun",
+    "mother": "noun",
+    "father": "noun",
+    "not": "adv",
+    "where": "adv",
+    "when": "adv",
+    "how": "adv"
+  },
   "grammar": null,
   "profile": {
     "identity": {
@@ -104,7 +118,7 @@
     },
     "semantics": {
       "representation": "shared-first-party-concept-ids",
-      "conceptCount": 0,
+      "conceptCount": 13,
       "wordSenseDisambiguation": "not-implemented",
       "semanticRoles": []
     },
@@ -140,11 +154,11 @@
       "sentencePairs": []
     },
     "content": {
-      "lexiconEntries": 0,
+      "lexiconEntries": 13,
       "phraseEntries": 0,
-      "numberEntries": 0,
-      "vocabularyStatus": "awaiting-first-party-language-review",
-      "dataCompleteness": "metadata-schema-only",
+      "numberEntries": 10,
+      "vocabularyStatus": "first-party-project-vocabulary",
+      "dataCompleteness": "partial-or-core-see-pack-status",
       "idiomEntries": 0,
       "compoundEntries": 0,
       "sentencePairEntries": 0
@@ -160,10 +174,35 @@
       "unknownTerms": "preserved-and-reported",
       "coverage": "measured-per-request",
       "automaticFabrication": false,
-      "nativeSpeakerReview": "required-before-translation-claims"
+      "nativeSpeakerReview": "recommended-for-expansion"
     }
   },
-  "lexicon": {},
+  "lexicon": {
+    "i": "ঐ",
+    "you": "নং",
+    "we": "ঐখোয়",
+    "they": "মখোয়",
+    "what": "করি",
+    "water": "ইশিং",
+    "house": "য়ুম",
+    "mother": "ইমা",
+    "father": "ইপা",
+    "not": "নত্তবা",
+    "where": "কদাইদা",
+    "when": "করম্বাইদা",
+    "how": "করম্না"
+  },
   "phrases": {},
-  "numbers": {}
+  "numbers": {
+    "1": "অমা",
+    "2": "অনি",
+    "3": "অহুম",
+    "4": "মরি",
+    "5": "মঙা",
+    "6": "তরুক",
+    "7": "তরেত",
+    "8": "নিপান",
+    "9": "মাপন",
+    "10": "তরা"
+  }
 }

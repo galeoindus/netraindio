@@ -41,8 +41,8 @@ test('each language asset carries a complete first-party pack schema', async () 
   }
 });
 
-test('the six template packs have real schemas and explicit empty-vocabulary status', async () => {
-  for (const code of ['doi', 'sd', 'ks', 'mni', 'brx', 'sat']) {
+test('the remaining template pack has a real schema and an explicit empty-vocabulary status', async () => {
+  for (const code of ['ks']) {
     const pack = JSON.parse(await readFile(resolve(ASSET_DIR, `${code}.json`), 'utf8'));
     assert.equal(pack.status, 'template');
     assert.equal(pack.stats.lexicon, 0);
@@ -63,5 +63,17 @@ test('published language packs do not carry external data-source or runtime depe
     assert.equal(pack.sources[0].type, 'first-party');
     assert.equal(pack.sources[0].externalRuntimeDependency, false);
     assert.equal(pack.profile.model.neuralInference, false);
+  }
+});
+
+test('the packs filled from sources carry words and say they are partial', async () => {
+  const expected = { doi: 60, sd: 39, brx: 50, sat: 19, mni: 13 };
+  for (const [code, minimum] of Object.entries(expected)) {
+    const pack = JSON.parse(await readFile(resolve(ASSET_DIR, `${code}.json`), 'utf8'));
+    assert.equal(pack.status, 'partial', code);
+    assert.equal(pack.stats.lexicon, minimum, code);
+    assert.ok(Object.keys(pack.numbers).length >= 10, `${code} numbers`);
+    assert.equal(pack.profile.quality.automaticFabrication, false);
+    assert.equal(pack.sources[0].externalRuntimeDependency, false);
   }
 });

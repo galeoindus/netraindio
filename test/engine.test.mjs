@@ -50,7 +50,7 @@ test('unknown words stay in the source and are reported', () => {
 });
 
 test('a template pack says so instead of pretending', () => {
-  const result = translate('water', { to: 'sat' });
+  const result = translate('water', { to: 'ks' });
   assert.equal(result.ok, true);
   assert.equal(result.coverage, 0);
   assert.ok(result.notes.some((note) => /template pack/.test(note)));

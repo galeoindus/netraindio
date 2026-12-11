@@ -3,7 +3,7 @@
  *
  * The promise of the concept space is that any pack can read any other pack's word
  * for a concept. That promise is only true if it is tested pair by pair, so this
- * file walks the whole matrix: 35 populated packs, every ordered pair, a spread of
+ * file walks the whole matrix: 40 populated packs, every ordered pair, a spread of
  * concepts through the table. A homograph is not a failure — वह is he, she and that
  * — but a word that comes back untranslated, or as the wrong concept's form, is.
  */
@@ -30,7 +30,7 @@ function sensesOf(code) {
 const SENSES = new Map(active.map((code) => [code, sensesOf(code)]));
 
 test('the matrix covers every populated pack', () => {
-  assert.equal(active.length, 35, `expected 35 populated packs, saw ${active.length}`);
+  assert.equal(active.length, 40, `expected 40 populated packs, saw ${active.length}`);
 });
 
 test('every ordered pair translates a spread of concepts exactly', () => {

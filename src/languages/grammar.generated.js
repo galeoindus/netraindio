@@ -54,6 +54,14 @@ export const GRAMMAR = {
     "superlative": {
       "marker": "सबसे",
       "position": "pre"
+    },
+    "vocative": {
+      "my": "मेरे",
+      "your": "तुम्हारे",
+      "his": "उसके",
+      "her": "उसके",
+      "our": "हमारे",
+      "their": "उनके"
     }
   },
   "bn": {
@@ -123,6 +131,14 @@ export const GRAMMAR = {
     "superlative": {
       "marker": "सर्वात",
       "position": "pre"
+    },
+    "vocative": {
+      "my": "माझ्या",
+      "your": "तुझ्या",
+      "his": "त्याच्या",
+      "her": "तिच्या",
+      "our": "आमच्या",
+      "their": "त्यांच्या"
     }
   },
   "gu": {
@@ -156,6 +172,14 @@ export const GRAMMAR = {
     "superlative": {
       "marker": "સૌથી",
       "position": "pre"
+    },
+    "vocative": {
+      "my": "મારા",
+      "your": "તારા",
+      "his": "તેના",
+      "her": "તેના",
+      "our": "અમારા",
+      "their": "તેમના"
     }
   },
   "pa": {
@@ -190,6 +214,14 @@ export const GRAMMAR = {
     "superlative": {
       "marker": "ਸਭ ਤੋਂ",
       "position": "pre"
+    },
+    "vocative": {
+      "my": "ਮੇਰੇ",
+      "your": "ਤੇਰੇ",
+      "his": "ਉਸ ਦੇ",
+      "her": "ਉਸ ਦੇ",
+      "our": "ਸਾਡੇ",
+      "their": "ਉਹਨਾਂ ਦੇ"
     }
   },
   "or": {
@@ -303,6 +335,14 @@ export const GRAMMAR = {
     "superlative": {
       "marker": "سب سے",
       "position": "pre"
+    },
+    "vocative": {
+      "my": "میرے",
+      "your": "تمہارے",
+      "his": "اس کے",
+      "her": "اس کے",
+      "our": "ہمارے",
+      "their": "ان کے"
     }
   },
   "sa": {

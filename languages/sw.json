@@ -12,7 +12,7 @@
   "version": 3,
   "schemaVersion": 1,
   "packFormat": "netraindio.language-pack",
-  "engineVersion": "4.9.0",
+  "engineVersion": "4.10.0",
   "resourceState": "first-party-project-data",
   "sources": [
     {
@@ -31,8 +31,8 @@
   ],
   "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
   "stats": {
-    "lexicon": 434,
-    "phrases": 38,
+    "lexicon": 440,
+    "phrases": 39,
     "numbers": 29,
     "signals": 0
   },
@@ -471,7 +471,13 @@
     "price": "noun",
     "address": "noun",
     "meeting": "noun",
-    "table": "noun"
+    "table": "noun",
+    "it": "pron",
+    "every": "adj",
+    "hello": "adv",
+    "dear": "adj",
+    "late": "adj",
+    "weather": "noun"
   },
   "grammar": {
     "copula": "ni",
@@ -560,7 +566,7 @@
     },
     "semantics": {
       "representation": "shared-first-party-concept-ids",
-      "conceptCount": 434,
+      "conceptCount": 440,
       "wordSenseDisambiguation": "not-implemented",
       "semanticRoles": []
     },
@@ -596,8 +602,8 @@
       "sentencePairs": []
     },
     "content": {
-      "lexiconEntries": 434,
-      "phraseEntries": 38,
+      "lexiconEntries": 440,
+      "phraseEntries": 39,
       "numberEntries": 29,
       "vocabularyStatus": "first-party-project-vocabulary",
       "dataCompleteness": "partial-or-core-see-pack-status",
@@ -1053,7 +1059,13 @@
     "price": "bei",
     "address": "anwani",
     "meeting": "mkutano",
-    "table": "meza"
+    "table": "meza",
+    "it": "kile",
+    "every": "kila",
+    "hello": "jambo",
+    "dear": "mpendwa",
+    "late": "marehemu",
+    "weather": "hali ya hewa"
   },
   "phrases": {
     "good morning": "habari za asubuhi",
@@ -1093,7 +1105,8 @@
     "baby": "mtoto mchanga",
     "midnight": "usiku wa manane",
     "busy": "mwenye shughuli",
-    "because": "kwa sababu"
+    "because": "kwa sababu",
+    "weather": "hali ya hewa"
   },
   "numbers": {
     "0": "sifuri",

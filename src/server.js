@@ -106,7 +106,7 @@ export async function handleApi(request, app) {
     if (url.pathname === '/api/health') {
       return json({
         ok: true,
-        engine: 'netraindio/4.9.0',
+        engine: 'netraindio/4.10.0',
         kind: 'first-party-translation-system',
         startedAt: app.started,
         catalogue: catalogue(),

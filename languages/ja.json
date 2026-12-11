@@ -12,7 +12,7 @@
   "version": 3,
   "schemaVersion": 1,
   "packFormat": "netraindio.language-pack",
-  "engineVersion": "4.9.0",
+  "engineVersion": "4.10.0",
   "resourceState": "first-party-project-data",
   "sources": [
     {
@@ -31,7 +31,7 @@
   ],
   "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
   "stats": {
-    "lexicon": 434,
+    "lexicon": 440,
     "phrases": 29,
     "numbers": 29,
     "signals": 22
@@ -494,7 +494,13 @@
     "price": "noun",
     "address": "noun",
     "meeting": "noun",
-    "table": "noun"
+    "table": "noun",
+    "it": "pron",
+    "every": "adj",
+    "hello": "adv",
+    "dear": "adj",
+    "late": "adj",
+    "weather": "noun"
   },
   "grammar": {
     "copula": "です",
@@ -589,7 +595,7 @@
     },
     "semantics": {
       "representation": "shared-first-party-concept-ids",
-      "conceptCount": 434,
+      "conceptCount": 440,
       "wordSenseDisambiguation": "not-implemented",
       "semanticRoles": []
     },
@@ -648,7 +654,7 @@
       "sentencePairs": []
     },
     "content": {
-      "lexiconEntries": 434,
+      "lexiconEntries": 440,
       "phraseEntries": 29,
       "numberEntries": 29,
       "vocabularyStatus": "first-party-project-vocabulary",
@@ -1105,7 +1111,13 @@
     "price": "価格",
     "address": "住所",
     "meeting": "会議",
-    "table": "テーブル"
+    "table": "テーブル",
+    "it": "それ",
+    "every": "毎",
+    "hello": "こんにちは",
+    "dear": "親愛なる",
+    "late": "遅い",
+    "weather": "天気"
   },
   "phrases": {
     "good morning": "おはよう",

@@ -40,7 +40,7 @@ One row per concept, with a form for every language that can vouch for one.
 
 A missing cell is a real gap. It is not filled by a neighbouring language, a transliteration or a guess — the engine reports it.
 
-The concept set is 434 entries, in two tiers: **core** (86 — the everyday words every core pack promises) and **extended** (348 — the vocabulary a pack grows into). A core pack must carry the core tier; the Indian packs and all eighteen world packs carry both. Maithili and Konkani carry 317 and Sanskrit 361. `
+The concept set is 440 entries, in two tiers: **core** (86 — the everyday words every core pack promises) and **extended** (348 — the vocabulary a pack grows into). A core pack must carry the core tier; the Indian packs and all eighteen world packs carry both. Maithili and Konkani carry 323 and Sanskrit 363. `
 
 The 86 core concepts:
 
@@ -65,7 +65,7 @@ Plus numbers 0–10 and 8 fixed phrases per language (good morning, thank you, h
 ```json
 { "code": "hi", "name": "Hindi", "native": "हिन्दी", "script": "Deva",
   "wordOrder": "SOV", "punctuation": "danda", "status": "core",
-  "stats": { "lexicon": 434, "phrases": 30, "numbers": 29, "signals": 36 },
+  "stats": { "lexicon": 440, "phrases": 30, "numbers": 29, "signals": 36 },
   "pos": { "water": "noun", "go": "verb" },
   "lexicon": { "water": "पानी" },
   "phrases": { "good morning": "सुप्रभात" },
@@ -108,47 +108,47 @@ never counted as translation vocabulary.
 
 | Code | Language | Script | Concepts | Status |
 |---|---|---|---|---|
-| en | English | Latin | 434 | core |
-| hi | Hindi | Devanagari | 434 | core |
-| bn | Bengali | Bengali | 434 | core |
-| mr | Marathi | Devanagari | 434 | core |
-| ta | Tamil | Tamil | 434 | core |
-| te | Telugu | Telugu | 434 | core |
-| kn | Kannada | Kannada | 434 | core |
-| ml | Malayalam | Malayalam | 434 | core |
-| gu | Gujarati | Gujarati | 434 | core |
-| pa | Punjabi | Gurmukhi | 434 | core |
-| or | Odia | Odia | 434 | core |
-| ur | Urdu | Arabic | 434 | core |
-| as | Assamese | Bengali | 434 | core |
-| ne | Nepali | Devanagari | 434 | core |
-| sa | Sanskrit | Devanagari | 361 | partial |
-| mai | Maithili | Devanagari | 317 | partial |
-| kok | Konkani | Devanagari | 317 | partial |
-| es | Spanish | Latin | 434 | partial |
-| fr | French | Latin | 434 | partial |
-| de | German | Latin | 434 | partial |
-| it | Italian | Latin | 434 | partial |
-| pt | Portuguese | Latin | 434 | partial |
-| ru | Russian | Cyrillic | 434 | partial |
-| ar | Arabic | Arabic | 434 | partial |
-| zh | Chinese | Han | 434 | partial |
-| ja | Japanese | Japanese | 434 | partial |
-| ko | Korean | Hangul | 434 | partial |
-| id | Indonesian | Latin | 434 | partial |
-| tr | Turkish | Latin | 434 | partial |
-| nl | Dutch | Latin | 434 | partial |
-| pl | Polish | Latin | 434 | partial |
-| uk | Ukrainian | Cyrillic | 434 | partial |
-| vi | Vietnamese | Latin | 434 | partial |
-| fa | Persian | Arabic | 434 | partial |
-| sw | Swahili | Latin | 434 | partial |
-| doi | Dogri | Devanagari | 0 | template |
-| sd | Sindhi | Arabic | 0 | template |
+| en | English | Latin | 440 | core |
+| hi | Hindi | Devanagari | 440 | core |
+| bn | Bengali | Bengali | 440 | core |
+| mr | Marathi | Devanagari | 440 | core |
+| ta | Tamil | Tamil | 440 | core |
+| te | Telugu | Telugu | 440 | core |
+| kn | Kannada | Kannada | 440 | core |
+| ml | Malayalam | Malayalam | 440 | core |
+| gu | Gujarati | Gujarati | 440 | core |
+| pa | Punjabi | Gurmukhi | 440 | core |
+| or | Odia | Odia | 440 | core |
+| ur | Urdu | Arabic | 440 | core |
+| as | Assamese | Bengali | 440 | core |
+| ne | Nepali | Devanagari | 440 | core |
+| sa | Sanskrit | Devanagari | 363 | partial |
+| mai | Maithili | Devanagari | 323 | partial |
+| kok | Konkani | Devanagari | 323 | partial |
+| es | Spanish | Latin | 440 | partial |
+| fr | French | Latin | 440 | partial |
+| de | German | Latin | 440 | partial |
+| it | Italian | Latin | 440 | partial |
+| pt | Portuguese | Latin | 440 | partial |
+| ru | Russian | Cyrillic | 440 | partial |
+| ar | Arabic | Arabic | 440 | partial |
+| zh | Chinese | Han | 440 | partial |
+| ja | Japanese | Japanese | 440 | partial |
+| ko | Korean | Hangul | 440 | partial |
+| id | Indonesian | Latin | 440 | partial |
+| tr | Turkish | Latin | 440 | partial |
+| nl | Dutch | Latin | 440 | partial |
+| pl | Polish | Latin | 440 | partial |
+| uk | Ukrainian | Cyrillic | 440 | partial |
+| vi | Vietnamese | Latin | 440 | partial |
+| fa | Persian | Arabic | 440 | partial |
+| sw | Swahili | Latin | 440 | partial |
+| doi | Dogri | Devanagari | 60 | partial |
+| sd | Sindhi | Arabic | 39 | partial |
 | ks | Kashmiri | Arabic | 0 | template |
-| mni | Manipuri | Bengali | 0 | template |
-| brx | Bodo | Devanagari | 0 | template |
-| sat | Santali | Ol Chiki | 0 | template |
+| mni | Manipuri | Bengali | 13 | partial |
+| brx | Bodo | Devanagari | 50 | partial |
+| sat | Santali | Ol Chiki | 19 | partial |
 
 Why `partial` and `template` exist at all: claiming a language you cannot speak is worse than naming the gap. A template pack still does useful work — it registers the script, the word order and the punctuation, so the first contributed word is immediately translatable in both directions, and `GET /api/language/doi` already answers.
 
@@ -161,3 +161,21 @@ Why `partial` and `template` exist at all: claiming a language you cannot speak 
 - **Transliteration is a sound map, not a spelling checker.** A name in the gazetteer is exact; a name outside it is readable but may not match the spelling a native writer would choose. Add it to `_names.json` and it is exact from then on.
 
 Each of these lifts by adding data, never by patching the pipeline.
+
+## Where the seeded packs came from
+
+The five packs that used to be templates are seeded from published, checkable sources, and
+only with the words those sources spell out. A cell a source does not cover stays empty,
+and the pack's coverage number is the honest measure of what it can say.
+
+| Pack | Sources |
+|---|---|
+| Dogri (doi) | Wikivoyage Dogri phrasebook (greetings, numbers); CIIL/NCERT *Dogri Primer* (numerals); published English–Dogri vocabulary tables (family, nature, body, food, pronouns) |
+| Sindhi (sd) | Sindhi–English dictionary basics and numbers; *Sindhi language* reference tables (numerals, family, food, nature); A1 Sindhi word list |
+| Bodo (brx) | Orunodoi English–Bodo number and phrase tables; Bodo Swadesh list (SEL India); Bharat Bhashakosh Bodo vocabulary |
+| Santali (sat) | English–Santali dictionary (Ol Chiki); Santali Ol Chiki core-word lists |
+| Manipuri (mni) | Wikivoyage Manipuri phrasebook (numerals); Meitei Swadesh list, written in the Bengali script this pack declares |
+
+These are first-party drafts: a form is in the pack because a source spells it, not because
+it looked plausible. Every one still awaits a native review, which is why each stays
+`partial` rather than `core`.

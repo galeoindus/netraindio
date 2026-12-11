@@ -6,7 +6,9 @@ import { understand } from '../src/translate/understand.js';
 import { identify } from '../src/nlp/identify.js';
 import { createApp, handleApi } from '../src/server.js';
 
-const TEMPLATES = ['doi', 'sd', 'ks', 'mni', 'brx', 'sat'];
+// Five of the six packs that shipped as templates now carry sourced vocabulary;
+// Kashmiri is the one still waiting for a contributor.
+const TEMPLATES = ['ks'];
 
 /* ── empty and degenerate input ─────────────────────────────── */
 

@@ -6,7 +6,7 @@
 
 **netraindio is a translating system: a dictionary and a rule set, in a repository you can read.** It is not a neural model and not an AI agent, and it says so on every screen. The browser, the published site and the terminal run the same first-party modules, so a translation happens on your device and never leaves it.
 
-Forty-one packs ship here: 29 with the full 434-concept table, six that carry most of it (Sanskrit 361, Maithili and Konkani 317), and six that are structure waiting for a native speaker's words. Every pack is keyed to the same concept ids. The engine identifies a likely source language, reads the text against that pack, transfers concepts, carries names by sound, and reports every word it could not translate — instead of dropping it.
+Forty-one packs ship here: forty carry vocabulary. Twenty-nine hold the full 440-concept table, six carry most of it (Sanskrit 363, Maithili and Konkani 323), and five — Dogri, Sindhi, Bodo, Santali and Manipuri — carry the words a published source spells out (60, 39, 50, 19 and 13). Kashmiri is the one pack still waiting for a speaker's words. Every pack is keyed to the same concept ids. The engine identifies a likely source language, reads the text against that pack, transfers concepts, carries names by sound, and reports every word it could not translate — instead of dropping it.
 
 Zero npm runtime dependencies and no external translation API or vendor SDK. The language data, engine and interface are in this repository. Hosting and deployment may still incur charges from the chosen platform or account plan.
 
@@ -17,6 +17,16 @@ Zero npm runtime dependencies and no external translation API or vendor SDK. The
 ## What 4.5 to 4.9 changed
 
 Each version is a correction pass over the same engine, not a new one. Every item below has a test that fails on the commit before it — `test/quality.test.mjs`, `test/morphology.test.mjs`, `test/grammar-rules.test.mjs`, `test/add-word.test.mjs` — or a check in `scripts/audit-structure.mjs`.
+
+### 4.10 — address, and five packs that were empty
+
+| Before | Now |
+|---|---|
+| "good morning my friend" → **सुप्रभात मेरा मित्र**: a possessive in the describing form, used to address somebody | **सुप्रभात मेरे मित्र**. A clause that opens with a greeting and carries a possessive before a noun or adjective is a form of address, so the possessive takes its vocative form — Hindi मेरे, Urdu میرے, Punjabi ਮੇਰੇ, Marathi माझ्या. A statement keeps the plain form: "my friend is a doctor" is still मेरा मित्र डॉक्टर है |
+| Dogri, Sindhi, Bodo, Santali and Manipuri were structure with no words at all | They carry the vocabulary a published source spells out — numbers, family, body, nature, food, question words — and each says how far it reaches: Dogri 60 concepts, Bodo 50, Sindhi 39, Santali 19, Manipuri 13. Kashmiri is still a template, and says so |
+| "hello", "dear", "it", "every", "late" and "weather" were unknown words in ordinary sentences | Added across the stocked packs: नमस्ते, प्रिय, यह, हर, देर, मौसम |
+
+The five packs were filled from published sources, not from memory — Wikivoyage phrasebooks for Dogri and Manipuri, the CIIL/NCERT Dogri primer, Swadeshi word lists for Bodo and Manipuri, and vocabulary tables for Sindhi and Santali. Where a source did not spell a word out, the cell is left empty and the pack's coverage number says so.
 
 ### 4.9 — the words a reader actually types, and the clauses they sit in
 
@@ -137,7 +147,7 @@ A language with no entry in that file is translated word by word, and the result
 
 ## The language packs
 
-`languages/_concepts.json` is one table: 434 concepts — pronouns, possessives, family, body, animals, colours, food, weather, nature, time, places, house, kitchen, clothing, work, 70 verbs, 52 adjectives, question words, conjunctions, function words — with a form for every language that can vouch for one. `scripts/build-languages.mjs` expands it into one pack per language, plus the modules the runtime imports and a compact static asset for each language.
+`languages/_concepts.json` is one table: 440 concepts — pronouns, possessives, family, body, animals, colours, food, weather, nature, time, places, house, kitchen, clothing, work, 70 verbs, 52 adjectives, question words, conjunctions, function words — with a form for every language that can vouch for one. `scripts/build-languages.mjs` expands it into one pack per language, plus the modules the runtime imports and a compact static asset for each language.
 
 ```
 languages/_index.json       one row per language: script, family, word order, status
@@ -163,11 +173,11 @@ Coverage is stated, not implied:
 
 | Status | Meaning | Packs |
 |---|---|---|
-| `core` | all 434 concepts, number forms, phrases and grammar | Hindi, Bengali, Marathi, Tamil, Telugu, Kannada, Malayalam, Gujarati, Punjabi, Odia, Urdu, Assamese, Nepali, English (14) |
-| `partial` | A first-party draft still awaiting a native review: twelve of these hold the full 434-concept table, and three hold most of it (Sanskrit 361, Maithili and Konkani 317) | Spanish, French, German, Italian, Portuguese, Russian, Arabic, Chinese, Japanese, Korean, Indonesian, Turkish, Sanskrit, Maithili, Konkani, Dutch, Polish, Ukrainian, Vietnamese, Persian, Swahili (21) |
+| `core` | all 440 concepts, number forms, phrases and grammar | Hindi, Bengali, Marathi, Tamil, Telugu, Kannada, Malayalam, Gujarati, Punjabi, Odia, Urdu, Assamese, Nepali, English (14) |
+| `partial` | A first-party draft still awaiting a native review: twelve hold the full table, three hold most of it (Sanskrit 363, Maithili and Konkani 323), and five carry the words a published source spells out | Spanish, French, German, Italian, Portuguese, Russian, Arabic, Chinese, Japanese, Korean, Indonesian, Turkish, Sanskrit, Maithili, Konkani, Dutch, Polish, Ukrainian, Vietnamese, Persian, Swahili, Dogri, Bodo, Sindhi, Santali, Manipuri (26) |
 | `template` | Full pack schema and language metadata, but **no approved vocabulary yet**; source text is preserved rather than translated | Dogri, Sindhi, Kashmiri, Manipuri, Bodo, Santali (6) |
 
-The catalogue is 41 packs, 14,883 concept forms and 1,433 phrases. A `partial` pack is not a broken pack — its coverage number says exactly how far it reaches, and the site shows that number next to the language name.
+The catalogue is 41 packs, 15,270 concept forms and 1,438 phrases. A `partial` pack is not a broken pack — its coverage number says exactly how far it reaches, and the site shows that number next to the language name.
 
 A template pack is not a broken pack; it carries the same explicit sections for script, alphabet, phonology, syntax, morphology, semantics, transliteration, dialects, stopwords, idioms, compounds, examples, model/runtime status and quality checks. Its real vocabulary and language-specific rules still require reviewed first-party entries from fluent speakers. `npm run validate` checks that every form sits in the script its language declares — a Bengali word cannot hide in a Devanagari pack.
 
@@ -180,7 +190,7 @@ This is a dictionary-and-rules engine, not a neural one. It does not understand 
 - **A fixed vocabulary.** Anything outside the packs stays in the source and is reported. Long sentences will be partly translated.
 - **No romanised-language parsing.** Romanised Hindi (`paani`) is not understood as Hindi vocabulary — send Devanagari.
 - **Language identification is not infallible.** Short text, names, code-switching and languages sharing a script can remain ambiguous; the app now flags low-confidence results instead of claiming certainty.
-- **Six packs are templates.** Dogri, Sindhi, Kashmiri, Manipuri, Bodo and Santali still need reviewed vocabulary before meaningful translation is possible.
+- **One pack is a template.** Kashmiri still needs a speaker's words. Five packs that were templates (Dogri, Sindhi, Bodo, Santali, Manipuri) now carry the vocabulary a published source spells out, and their coverage numbers are small on purpose.
 
 Those limits are the honest boundary of the data in `languages/_concepts.json`. Every one of them lifts by adding rows to that table, not by changing the engine.
 

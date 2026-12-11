@@ -12,7 +12,8 @@
       "copulaByPerson": "the copula written for each person, so 'I am happy' is मैं खुश हूँ and not मैं खुश है",
       "objects": "the pronoun a verb or preposition takes as its object (Hindi मुझे, not मैं), per person",
       "comparative": "how this language says 'than': the marker and whether it follows the noun (मोहन से) or precedes it",
-      "superlative": "how this language says 'the most': the marker written before the adjective (सबसे बड़ा)"
+      "superlative": "how this language says 'the most': the marker written before the adjective (सबसे बड़ा)",
+      "vocative": "the possessive form used when the noun is being addressed, not described: 'good morning my friend' is सुप्रभात मेरे मित्र, not मेरा मित्र"
     }
   },
   "languages": {
@@ -64,6 +65,14 @@
       "superlative": {
         "marker": "सबसे",
         "position": "pre"
+      },
+      "vocative": {
+        "my": "मेरे",
+        "your": "तुम्हारे",
+        "his": "उसके",
+        "her": "उसके",
+        "our": "हमारे",
+        "their": "उनके"
       }
     },
     "bn": {
@@ -133,6 +142,14 @@
       "superlative": {
         "marker": "सर्वात",
         "position": "pre"
+      },
+      "vocative": {
+        "my": "माझ्या",
+        "your": "तुझ्या",
+        "his": "त्याच्या",
+        "her": "तिच्या",
+        "our": "आमच्या",
+        "their": "त्यांच्या"
       }
     },
     "gu": {
@@ -166,6 +183,14 @@
       "superlative": {
         "marker": "સૌથી",
         "position": "pre"
+      },
+      "vocative": {
+        "my": "મારા",
+        "your": "તારા",
+        "his": "તેના",
+        "her": "તેના",
+        "our": "અમારા",
+        "their": "તેમના"
       }
     },
     "pa": {
@@ -200,6 +225,14 @@
       "superlative": {
         "marker": "ਸਭ ਤੋਂ",
         "position": "pre"
+      },
+      "vocative": {
+        "my": "ਮੇਰੇ",
+        "your": "ਤੇਰੇ",
+        "his": "ਉਸ ਦੇ",
+        "her": "ਉਸ ਦੇ",
+        "our": "ਸਾਡੇ",
+        "their": "ਉਹਨਾਂ ਦੇ"
       }
     },
     "or": {
@@ -313,6 +346,14 @@
       "superlative": {
         "marker": "سب سے",
         "position": "pre"
+      },
+      "vocative": {
+        "my": "میرے",
+        "your": "تمہارے",
+        "his": "اس کے",
+        "her": "اس کے",
+        "our": "ہمارے",
+        "their": "ان کے"
       }
     },
     "sa": {

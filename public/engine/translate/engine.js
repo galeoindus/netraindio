@@ -521,6 +521,10 @@ function renderUnit(unit, target, numerals = 'digits') {
       const object = grammarOf(target)?.objects?.[unit.id];
       if (object) return object;
     }
+    if (unit.vocative) {
+      const vocative = grammarOf(target)?.vocative?.[unit.id];
+      if (vocative) return vocative;
+    }
     const form = target.lexicon[unit.id] ?? target.phrases[unit.id] ?? null;
     // A verb arrives with the clause's person and aspect; the morphology table turns
     // the dictionary form into the form that clause needs. A form the table cannot
@@ -632,6 +636,12 @@ function reorderForTarget(units, target, source) {
   return { units: out, moved, direction };
 }
 
+/** An opening that greets somebody, so what follows is being addressed. */
+const GREETING = new Set([
+  'good morning', 'good night', 'good evening', 'good afternoon', 'hello', 'welcome',
+  'thank you', 'sorry', 'excuse me', 'goodbye', 'see you tomorrow', 'nice to meet you',
+]);
+
 /** Words that make a clause a question. */
 const WH = new Set(['what', 'where', 'when', 'why', 'how', 'which', 'who', 'howmany']);
 
@@ -664,6 +674,49 @@ function placeComparative(units, target) {
         clause.splice(at, 0, ...marked);
       } else {
         clause = clause.filter((unit, index) => index !== thanIndex);
+      }
+    }
+    out.push(...clause);
+    clause = [];
+  };
+
+  for (const unit of units) {
+    clause.push(unit);
+    if (unit.kind === 'punct' && /[.!?।]/.test(unit.surface)) flush();
+  }
+  if (clause.length) flush();
+  return out;
+}
+
+/**
+ * "good morning my friend" is not "सुप्रभात मेरा मित्र": the friend is being addressed,
+ * so the possessive takes its vocative form (मेरे). The rule fires only when a clause
+ * opens with a greeting, has a possessive before a noun, and has no verb — that is a
+ * form of address, not a statement about somebody's friend.
+ */
+function placeVocative(units, target) {
+  if (!grammarOf(target)?.vocative) return units;
+
+  const out = [];
+  let clause = [];
+  const flush = () => {
+    const first = clause.find((unit) => unit.kind !== 'punct');
+    const opensWithGreeting = first && (
+      (first.kind === 'phrase' && GREETING.has(first.en))
+      || (first.kind === 'concept' && GREETING.has(first.id))
+    );
+    const hasVerb = clause.some((unit) => (unit.kind === 'concept' && unit.pos === 'verb') || unit.kind === 'copula');
+    if (opensWithGreeting && !hasVerb) {
+      for (let index = 0; index < clause.length; index += 1) {
+        const unit = clause[index];
+        const next = clause.slice(index + 1).find((entry) => entry.kind !== 'punct');
+        // "my friend" and "my dear" are both forms of address.
+        if (unit.kind === 'concept' && unit.pos === 'poss' && next && next.kind === 'concept' && ['noun', 'adj'].includes(next.pos)) {
+          // The surface was already written during transfer, so the addressed form is
+          // substituted here rather than flagged for a later step.
+          const form = grammarOf(target)?.vocative?.[unit.id];
+          if (form) clause[index] = { ...unit, surface: form, vocative: true };
+        }
       }
     }
     out.push(...clause);
@@ -1010,7 +1063,7 @@ export function translate(text, options = {}) {
     }
     translated += 1;
     // `verb` travels with the unit so the notes can say what the verb step actually did.
-    rendered.push({ kind: unit.kind, id: unit.id, surface, pos: unit.pos, plural: unit.plural, marker: unit.marker, verb: unit.verb, degree: unit.degree });
+    rendered.push({ kind: unit.kind, id: unit.id, en: unit.en, surface, pos: unit.pos, plural: unit.plural, marker: unit.marker, verb: unit.verb, degree: unit.degree });
   }
   trace.push({
     step: 'transfer',
@@ -1030,7 +1083,8 @@ export function translate(text, options = {}) {
 
   // Clause-level passes, in the order a reader would apply them: the comparison first
   // (it moves a noun), then the negation, then the question word.
-  const compared = placeComparative(ordered.units, target);
+  const addressed = placeVocative(ordered.units, target);
+  const compared = placeComparative(addressed, target);
   const negated = placeNegation(compared, target);
   const placed = placeQuestion(negated, target);
 

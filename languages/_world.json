@@ -440,7 +440,13 @@
     "price": "precio",
     "address": "dirección",
     "meeting": "reunión",
-    "table": "mesa"
+    "table": "mesa",
+    "it": "ello",
+    "every": "cada",
+    "hello": "hola",
+    "dear": "querido",
+    "late": "tarde",
+    "weather": "tiempo"
    },
    "numbers": {
     "0": "cero",
@@ -940,7 +946,13 @@
     "price": "prix",
     "address": "adresse",
     "meeting": "réunion",
-    "table": "table"
+    "table": "table",
+    "it": "il",
+    "every": "chaque",
+    "hello": "bonjour",
+    "dear": "cher",
+    "late": "tard",
+    "weather": "météo"
    },
    "numbers": {
     "0": "zéro",
@@ -1440,7 +1452,13 @@
     "price": "Preis",
     "address": "Adresse",
     "meeting": "Besprechung",
-    "table": "Tisch"
+    "table": "Tisch",
+    "it": "es",
+    "every": "jeder",
+    "hello": "hallo",
+    "dear": "lieb",
+    "late": "spät",
+    "weather": "Wetter"
    },
    "numbers": {
     "0": "null",
@@ -1940,7 +1958,13 @@
     "price": "prezzo",
     "address": "indirizzo",
     "meeting": "riunione",
-    "table": "tavolo"
+    "table": "tavolo",
+    "it": "esso",
+    "every": "ogni",
+    "hello": "ciao",
+    "dear": "caro",
+    "late": "tardi",
+    "weather": "tempo"
    },
    "numbers": {
     "0": "zero",
@@ -2440,7 +2464,13 @@
     "price": "preço",
     "address": "endereço",
     "meeting": "reunião",
-    "table": "mesa"
+    "table": "mesa",
+    "it": "isso",
+    "every": "cada",
+    "hello": "olá",
+    "dear": "querido",
+    "late": "tarde",
+    "weather": "tempo"
    },
    "numbers": {
     "0": "zero",
@@ -2940,7 +2970,13 @@
     "price": "цена",
     "address": "адрес",
     "meeting": "встреча",
-    "table": "стол"
+    "table": "стол",
+    "it": "это",
+    "every": "каждый",
+    "hello": "привет",
+    "dear": "дорогой",
+    "late": "поздно",
+    "weather": "погода"
    },
    "numbers": {
     "0": "ноль",
@@ -3440,7 +3476,13 @@
     "price": "سعر",
     "address": "عنوان",
     "meeting": "اجتماع",
-    "table": "طاولة"
+    "table": "طاولة",
+    "it": "هو",
+    "every": "كل",
+    "hello": "مرحبا",
+    "dear": "عزيزي",
+    "late": "متأخر",
+    "weather": "طقس"
    },
    "numbers": {
     "0": "صفر",
@@ -3940,7 +3982,13 @@
     "price": "价格",
     "address": "地址",
     "meeting": "会议",
-    "table": "桌子"
+    "table": "桌子",
+    "it": "它",
+    "every": "每",
+    "hello": "你好",
+    "dear": "亲爱的",
+    "late": "晚",
+    "weather": "天气"
    },
    "numbers": {
     "0": "零",
@@ -4440,7 +4488,13 @@
     "price": "価格",
     "address": "住所",
     "meeting": "会議",
-    "table": "テーブル"
+    "table": "テーブル",
+    "it": "それ",
+    "every": "毎",
+    "hello": "こんにちは",
+    "dear": "親愛なる",
+    "late": "遅い",
+    "weather": "天気"
    },
    "numbers": {
     "0": "ゼロ",
@@ -4940,7 +4994,13 @@
     "price": "가격",
     "address": "주소",
     "meeting": "회의",
-    "table": "탁자"
+    "table": "탁자",
+    "it": "그것",
+    "every": "매",
+    "hello": "안녕하세요",
+    "dear": "사랑하는",
+    "late": "늦은",
+    "weather": "날씨"
    },
    "numbers": {
     "0": "영",
@@ -5440,7 +5500,13 @@
     "price": "harga",
     "address": "alamat",
     "meeting": "rapat",
-    "table": "meja"
+    "table": "meja",
+    "it": "itu",
+    "every": "setiap",
+    "hello": "halo",
+    "dear": "sayang",
+    "late": "terlambat",
+    "weather": "cuaca"
    },
    "numbers": {
     "0": "nol",
@@ -5940,7 +6006,13 @@
     "price": "fiyat",
     "address": "adres",
     "meeting": "toplantı",
-    "table": "masa"
+    "table": "masa",
+    "it": "o",
+    "every": "her",
+    "hello": "merhaba",
+    "dear": "sevgili",
+    "late": "geç",
+    "weather": "hava"
    },
    "numbers": {
     "0": "sıfır",
@@ -6440,7 +6512,13 @@
     "price": "prijs",
     "address": "adres",
     "meeting": "vergadering",
-    "table": "tafel"
+    "table": "tafel",
+    "it": "het",
+    "every": "elk",
+    "hello": "hallo",
+    "dear": "lief",
+    "late": "laat",
+    "weather": "weer"
    },
    "numbers": {
     "0": "nul",
@@ -6940,7 +7018,13 @@
     "price": "cena",
     "address": "adres",
     "meeting": "spotkanie",
-    "table": "stół"
+    "table": "stół",
+    "it": "to",
+    "every": "każdy",
+    "hello": "cześć",
+    "dear": "drogi",
+    "late": "późno",
+    "weather": "pogoda"
    },
    "numbers": {
     "0": "zero",
@@ -7440,7 +7524,13 @@
     "price": "ціна",
     "address": "адреса",
     "meeting": "зустріч",
-    "table": "стіл"
+    "table": "стіл",
+    "it": "це",
+    "every": "кожен",
+    "hello": "привіт",
+    "dear": "любий",
+    "late": "пізно",
+    "weather": "погода"
    },
    "numbers": {
     "0": "нуль",
@@ -7940,7 +8030,13 @@
     "price": "giá",
     "address": "địa chỉ",
     "meeting": "cuộc họp",
-    "table": "bàn"
+    "table": "bàn",
+    "it": "nó",
+    "every": "mỗi",
+    "hello": "xin chào",
+    "dear": "thân mến",
+    "late": "trễ",
+    "weather": "thời tiết"
    },
    "numbers": {
     "0": "không",
@@ -8440,7 +8536,13 @@
     "price": "قیمت",
     "address": "نشانی",
     "meeting": "جلسه",
-    "table": "میز"
+    "table": "میز",
+    "it": "آن",
+    "every": "هر",
+    "hello": "سلام",
+    "dear": "عزیز",
+    "late": "دیر",
+    "weather": "هوا"
    },
    "numbers": {
     "0": "صفر",
@@ -8940,7 +9042,13 @@
     "price": "bei",
     "address": "anwani",
     "meeting": "mkutano",
-    "table": "meza"
+    "table": "meza",
+    "it": "kile",
+    "every": "kila",
+    "hello": "jambo",
+    "dear": "mpendwa",
+    "late": "marehemu",
+    "weather": "hali ya hewa"
    },
    "numbers": {
     "0": "sifuri",

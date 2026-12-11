@@ -12,7 +12,7 @@
   "version": 3,
   "schemaVersion": 1,
   "packFormat": "netraindio.language-pack",
-  "engineVersion": "4.9.0",
+  "engineVersion": "4.10.0",
   "resourceState": "first-party-project-data",
   "sources": [
     {
@@ -31,8 +31,8 @@
   ],
   "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
   "stats": {
-    "lexicon": 434,
-    "phrases": 46,
+    "lexicon": 440,
+    "phrases": 47,
     "numbers": 29,
     "signals": 20
   },
@@ -492,7 +492,13 @@
     "price": "noun",
     "address": "noun",
     "meeting": "noun",
-    "table": "noun"
+    "table": "noun",
+    "it": "pron",
+    "every": "adj",
+    "hello": "adv",
+    "dear": "adj",
+    "late": "adj",
+    "weather": "noun"
   },
   "grammar": {
     "copula": "ਹੈ",
@@ -526,6 +532,14 @@
     "superlative": {
       "marker": "ਸਭ ਤੋਂ",
       "position": "pre"
+    },
+    "vocative": {
+      "my": "ਮੇਰੇ",
+      "your": "ਤੇਰੇ",
+      "his": "ਉਸ ਦੇ",
+      "her": "ਉਸ ਦੇ",
+      "our": "ਸਾਡੇ",
+      "their": "ਉਹਨਾਂ ਦੇ"
     },
     "sourceParticles": {
       "ਨੂੰ": "dat",
@@ -606,7 +620,7 @@
     },
     "semantics": {
       "representation": "shared-first-party-concept-ids",
-      "conceptCount": 434,
+      "conceptCount": 440,
       "wordSenseDisambiguation": "not-implemented",
       "semanticRoles": []
     },
@@ -663,8 +677,8 @@
       "sentencePairs": []
     },
     "content": {
-      "lexiconEntries": 434,
-      "phraseEntries": 46,
+      "lexiconEntries": 440,
+      "phraseEntries": 47,
       "numberEntries": 29,
       "vocabularyStatus": "first-party-project-vocabulary",
       "dataCompleteness": "partial-or-core-see-pack-status",
@@ -1120,7 +1134,13 @@
     "price": "ਕੀਮਤ",
     "address": "ਪਤਾ",
     "meeting": "ਬੈਠਕ",
-    "table": "ਮੇਜ਼"
+    "table": "ਮੇਜ਼",
+    "it": "ਇਹ",
+    "every": "ਹਰ",
+    "hello": "ਸਤ ਸ੍ਰੀ ਅਕਾਲ",
+    "dear": "ਪਿਆਰਾ",
+    "late": "ਦੇਰ",
+    "weather": "ਮੌਸਮ"
   },
   "phrases": {
     "good morning": "ਸ਼ੁਭ ਸਵੇਰ",
@@ -1168,7 +1188,8 @@
     "begin": "ਸ਼ੁਰੂ ਕਰਨਾ",
     "finish": "ਖ਼ਤਮ ਕਰਨਾ",
     "travel": "ਸਫ਼ਰ ਕਰਨਾ",
-    "draw": "ਚਿੱਤਰ ਬਣਾਉਣਾ"
+    "draw": "ਚਿੱਤਰ ਬਣਾਉਣਾ",
+    "hello": "ਸਤ ਸ੍ਰੀ ਅਕਾਲ"
   },
   "numbers": {
     "0": "ਜ਼ੀਰੋ",

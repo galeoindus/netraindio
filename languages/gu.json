@@ -12,7 +12,7 @@
   "version": 3,
   "schemaVersion": 1,
   "packFormat": "netraindio.language-pack",
-  "engineVersion": "4.9.0",
+  "engineVersion": "4.10.0",
   "resourceState": "first-party-project-data",
   "sources": [
     {
@@ -31,7 +31,7 @@
   ],
   "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
   "stats": {
-    "lexicon": 434,
+    "lexicon": 440,
     "phrases": 44,
     "numbers": 29,
     "signals": 21
@@ -493,7 +493,13 @@
     "price": "noun",
     "address": "noun",
     "meeting": "noun",
-    "table": "noun"
+    "table": "noun",
+    "it": "pron",
+    "every": "adj",
+    "hello": "adv",
+    "dear": "adj",
+    "late": "adj",
+    "weather": "noun"
   },
   "grammar": {
     "copula": "છે",
@@ -526,6 +532,14 @@
     "superlative": {
       "marker": "સૌથી",
       "position": "pre"
+    },
+    "vocative": {
+      "my": "મારા",
+      "your": "તારા",
+      "his": "તેના",
+      "her": "તેના",
+      "our": "અમારા",
+      "their": "તેમના"
     },
     "sourceParticles": {
       "ને": "dat",
@@ -606,7 +620,7 @@
     },
     "semantics": {
       "representation": "shared-first-party-concept-ids",
-      "conceptCount": 434,
+      "conceptCount": 440,
       "wordSenseDisambiguation": "not-implemented",
       "semanticRoles": []
     },
@@ -664,7 +678,7 @@
       "sentencePairs": []
     },
     "content": {
-      "lexiconEntries": 434,
+      "lexiconEntries": 440,
       "phraseEntries": 44,
       "numberEntries": 29,
       "vocabularyStatus": "first-party-project-vocabulary",
@@ -1121,7 +1135,13 @@
     "price": "કિંમત",
     "address": "સરનામું",
     "meeting": "બેઠક",
-    "table": "ટેબલ"
+    "table": "ટેબલ",
+    "it": "તે",
+    "every": "દરેક",
+    "hello": "નમસ્તે",
+    "dear": "પ્રિય",
+    "late": "મોડું",
+    "weather": "હવામાન"
   },
   "phrases": {
     "good morning": "સુપ્રભાત",

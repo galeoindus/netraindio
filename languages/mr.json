@@ -12,7 +12,7 @@
   "version": 3,
   "schemaVersion": 1,
   "packFormat": "netraindio.language-pack",
-  "engineVersion": "4.9.0",
+  "engineVersion": "4.10.0",
   "resourceState": "first-party-project-data",
   "sources": [
     {
@@ -31,7 +31,7 @@
   ],
   "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
   "stats": {
-    "lexicon": 434,
+    "lexicon": 440,
     "phrases": 40,
     "numbers": 29,
     "signals": 20
@@ -492,7 +492,13 @@
     "price": "noun",
     "address": "noun",
     "meeting": "noun",
-    "table": "noun"
+    "table": "noun",
+    "it": "pron",
+    "every": "adj",
+    "hello": "adv",
+    "dear": "adj",
+    "late": "adj",
+    "weather": "noun"
   },
   "variants": {
     "i": [
@@ -948,6 +954,14 @@
       "marker": "सर्वात",
       "position": "pre"
     },
+    "vocative": {
+      "my": "माझ्या",
+      "your": "तुझ्या",
+      "his": "त्याच्या",
+      "her": "तिच्या",
+      "our": "आमच्या",
+      "their": "त्यांच्या"
+    },
     "sourceParticles": {
       "ला": "dat",
       "मध्ये": "loc",
@@ -1027,7 +1041,7 @@
     },
     "semantics": {
       "representation": "shared-first-party-concept-ids",
-      "conceptCount": 434,
+      "conceptCount": 440,
       "wordSenseDisambiguation": "not-implemented",
       "semanticRoles": []
     },
@@ -1084,7 +1098,7 @@
       "sentencePairs": []
     },
     "content": {
-      "lexiconEntries": 434,
+      "lexiconEntries": 440,
       "phraseEntries": 40,
       "numberEntries": 29,
       "vocabularyStatus": "first-party-project-vocabulary",
@@ -1541,7 +1555,13 @@
     "price": "किंमत",
     "address": "पत्ता",
     "meeting": "बैठक",
-    "table": "टेबल"
+    "table": "टेबल",
+    "it": "ते",
+    "every": "प्रत्येक",
+    "hello": "नमस्कार",
+    "dear": "प्रिय",
+    "late": "उशीर",
+    "weather": "हवामान"
   },
   "phrases": {
     "good morning": "सुप्रभात",

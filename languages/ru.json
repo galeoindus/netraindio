@@ -12,7 +12,7 @@
   "version": 3,
   "schemaVersion": 1,
   "packFormat": "netraindio.language-pack",
-  "engineVersion": "4.9.0",
+  "engineVersion": "4.10.0",
   "resourceState": "first-party-project-data",
   "sources": [
     {
@@ -31,7 +31,7 @@
   ],
   "generated": "scripts/build-languages.mjs — edit languages/_concepts.json, not this file",
   "stats": {
-    "lexicon": 434,
+    "lexicon": 440,
     "phrases": 33,
     "numbers": 29,
     "signals": 24
@@ -496,7 +496,13 @@
     "price": "noun",
     "address": "noun",
     "meeting": "noun",
-    "table": "noun"
+    "table": "noun",
+    "it": "pron",
+    "every": "adj",
+    "hello": "adv",
+    "dear": "adj",
+    "late": "adj",
+    "weather": "noun"
   },
   "grammar": {
     "copula": "",
@@ -586,7 +592,7 @@
     },
     "semantics": {
       "representation": "shared-first-party-concept-ids",
-      "conceptCount": 434,
+      "conceptCount": 440,
       "wordSenseDisambiguation": "not-implemented",
       "semanticRoles": []
     },
@@ -647,7 +653,7 @@
       "sentencePairs": []
     },
     "content": {
-      "lexiconEntries": 434,
+      "lexiconEntries": 440,
       "phraseEntries": 33,
       "numberEntries": 29,
       "vocabularyStatus": "first-party-project-vocabulary",
@@ -1104,7 +1110,13 @@
     "price": "цена",
     "address": "адрес",
     "meeting": "встреча",
-    "table": "стол"
+    "table": "стол",
+    "it": "это",
+    "every": "каждый",
+    "hello": "привет",
+    "dear": "дорогой",
+    "late": "поздно",
+    "weather": "погода"
   },
   "phrases": {
     "good morning": "доброе утро",

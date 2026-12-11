@@ -120,7 +120,7 @@ test('the six world packs added in 4.5 now carry the whole concept table', () =>
   for (const code of ['nl', 'pl', 'uk', 'vi', 'fa', 'sw']) {
     const pack = PACKS[code];
     assert.ok(pack, `${code} is missing`);
-    assert.equal(Object.keys(pack.lexicon).length, 434, `${code} lexicon`);
+    assert.equal(Object.keys(pack.lexicon).length, 440, `${code} lexicon`);
     assert.ok(Object.keys(pack.numbers).length >= 29, `${code} numbers`);
     assert.ok(Object.keys(pack.phrases).length >= 29, `${code} phrases`);
   }
